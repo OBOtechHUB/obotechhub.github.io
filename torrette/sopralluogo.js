@@ -274,7 +274,10 @@ async function aggiungiFoto(files) {
 const NUM = new Set(["h", "rivestimento"]);
 $("sop").addEventListener("input", (e) => {
   const el = e.target, li = el.closest("[data-id]");
-  if (el.id === "cercaProg") { const q = el.value.trim().toLowerCase(); document.querySelectorAll(".progetti li").forEach((x) => { x.hidden = !!q && !x.dataset.cerca.includes(q); }); return; }
+  if (el.id === "cercaProg") { const q = el.value.trim().toLowerCase(); const righe = [...document.querySelectorAll(".progetti li")]; righe.forEach((x) => { x.hidden = !!q && !x.dataset.cerca.includes(q); });
+    // niente di esatto: si accettano gli errori di battitura (mai sui numeri)
+    if (q && righe.every((x) => x.hidden) && window.oboSimile) righe.forEach((x) => { x.hidden = !window.oboSimile.vale(q, x.dataset.cerca); });
+    return; }
   if (el.id === "appunti") return cambia({ appunti: el.value });
   if (el.dataset.vocTesto) return cambia({ vocali: S.dati.vocali.map((v) => (v.id === el.dataset.vocTesto ? { ...v, testo: el.value } : v)) });
   if (li && el.dataset.campo && el.tagName !== "SELECT") cambiaFoto(li.dataset.id, { [el.dataset.campo]: NUM.has(el.dataset.campo) ? el.value.replace(/[^\d]/g, "") : el.value });

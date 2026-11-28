@@ -212,9 +212,24 @@ function disegna() {
   } else $("stato").textContent = T("Indice dei prodotti in preparazione: torna più tardi.", "Product index being prepared: come back later.");
 }
 
-function vistaRicerca(q) {
+// ---------- errori di battitura: se non si trova niente si prova con le parole più vicine del catalogo ----------
+let VOCABOLARIO = null;
+function domandaCorretta(q) {
+  const S = window.oboSimile; if (!S) return "";
+  if (!VOCABOLARIO) { const v = new Set(); for (const t of INDICE) for (const w of t.split(/[^a-z0-9]+/)) if (w.length > 2 && !/^\d+$/.test(w)) v.add(w); VOCABOLARIO = [...v]; }
+  let cambiata = false;
+  const ps = parole(q).map((p) => { if (INDICE.some((t) => t.includes(p))) return p; const c = S.correggi(p, VOCABOLARIO); if (c && c !== p) { cambiata = true; return c; } return p; });
+  return cambiata ? ps.join(" ") : "";
+}
+
+function vistaRicerca(q, daCorrezione) {
   const codici = soloCodici(q);
   if (codici) return tabellaCodici(codici);
+  if (!daCorrezione && !cercaProdotti(q).length && !cercaVoci(PAGINE, q, [1, 2, 3]).length && !cercaVoci(NOTIZIE, q, [1, 2]).length) {
+    const qc = domandaCorretta(q);
+    if (qc && (cercaProdotti(qc).length || cercaVoci(PAGINE, qc, [1, 2, 3]).length))
+      return `<p class="corretto" role="status">${T("Nessun risultato per", "No results for")} «${esc(q)}». ${T("Risultati per", "Showing results for")} <b>«${esc(qc)}»</b>:</p>` + vistaRicerca(qc, true);
+  }
   const trovati = cercaProdotti(q).filter((r) => !soloNuovi || NUOVI.has(r[0]));
   // filtro per famiglia e gruppo, con i conteggi sui risultati (come i filtri del sito OBO)
   const conta = (lista, liv) => { const m = new Map(); for (const r of lista) { const k = famiglia(catDi(r), liv); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); };

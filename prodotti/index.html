@@ -101,6 +101,7 @@
   .codici th { color:var(--tenue); font-size:calc(12px * var(--zoom,1)); }
   .ko { color:#c0392b; }
   .vuoto { color:var(--tenue); padding:20px 0; }
+  .corretto { margin:0 0 12px; padding:8px 12px; border-left:4px solid var(--arancio); background:var(--carta); font-size:calc(14px * var(--zoom,1)); }
   .altro { margin-top:12px; }
   .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px; border:1px solid var(--bordo); background:var(--carta); font-weight:600; cursor:pointer; text-decoration:none; }
   .btn-piccolo { padding:5px 12px; font-size:calc(13px * var(--zoom,1)); margin-left:8px; vertical-align:2px; }
@@ -148,6 +149,7 @@
   <main class="contenitore" id="vista"></main>
   <div class="contenitore"><p class="nota" id="fonte"></p></div>
 </div>
+<script src="../simile.js"></script>
 <script type="module" src="app.js"></script>
 <script src="../manutenzione.js" data-sezione="app:prodotti"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="prodotti"></script>

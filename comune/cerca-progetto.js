@@ -61,9 +61,16 @@
     }
     function mostra(q) {
       q = norm(q).trim();
-      voci = opzioni().filter(function (o) { return !o.vuota && (o.nuovo || !q || norm(o.t + " " + o.extra).indexOf(q) >= 0); });
+      var tutte = opzioni(), simili = false;
+      voci = tutte.filter(function (o) { return !o.vuota && (o.nuovo || !q || norm(o.t + " " + o.extra).indexOf(q) >= 0); });
       var trovate = voci.filter(function (o) { return !o.nuovo; }).length;
-      lista.innerHTML = voci.map(function (o, i) {
+      // niente di esatto: si accettano gli errori di battitura (simile.js), mai sui numeri
+      if (q && !trovate && window.oboSimile) {
+        voci = tutte.filter(function (o) { return !o.vuota && (o.nuovo || window.oboSimile.vale(q, o.t + " " + o.extra)); });
+        trovate = voci.filter(function (o) { return !o.nuovo; }).length; simili = trovate > 0;
+        voci.sort(function (a, b) { return (a.nuovo ? 1 : 0) - (b.nuovo ? 1 : 0); });
+      }
+      lista.innerHTML = (simili ? '<li class="cp-vuoto">Niente con «' + esc(q) + '»: progetti con un nome simile</li>' : "") + voci.map(function (o, i) {
         if (o.nuovo) return '<li role="option" class="cp-nuovo" data-i="' + i + '" aria-selected="' + (i === attiva) + '"><b>' + esc(o.t) + "</b></li>";
         return '<li role="option" data-i="' + i + '" aria-selected="' + (i === attiva) + '"><b>' + evidenzia(o.titolo, q) + "</b><small>" + evidenzia([o.crm, o.extra.replace(o.t, "").trim()].filter(Boolean).join(" · "), q) + "</small></li>";
       }).join("") + (q && !trovate ? '<li class="cp-vuoto">Nessun progetto trovato con «' + esc(q) + '»</li>' : "");

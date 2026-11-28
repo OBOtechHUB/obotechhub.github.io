@@ -2,6 +2,23 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-11-28-tutte-2",
+      "data": "2026-11-28",
+      "app": "tutte",
+      "titolo": "La ricerca perdona gli errori di battitura",
+      "voci": [
+        "In Prodotti OBO, se una parola è scritta male («casetta livelabile», «udhmoe») l'app cerca con la parola giusta e te lo dice",
+        "Lo stesso nella ricerca del progetto (Zavorra WRR, Mappa carichi): un nome scritto con un errore trova comunque il progetto",
+        "I numeri non vengono mai corretti: codici articolo e numeri CRM devono essere esatti"
+      ],
+      "titolo_en": "Search forgives typos",
+      "voci_en": [
+        "In OBO Products a misspelt word is searched with the right spelling, and the app tells you",
+        "Same in the project search (WRR ballast, workload map): a name with a typo still finds the project",
+        "Numbers are never corrected: article codes and CRM numbers must be exact"
+      ]
+    },
+    {
       "id": "2026-11-28-tutte-1",
       "data": "2026-11-28",
       "app": "tutte",
