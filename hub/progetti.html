@@ -172,8 +172,11 @@ $("filtriChi").onclick = (e) => { const b = e.target.closest("button[data-c]"); 
 function elenco() {
   const f = $("cerca").value.trim().toLowerCase();
   const vis = progetti.filter((p) => passaChi(p, chi) && passa(p, filtro) && (!f || [p.codice, p.nome, p.comune].join(" ").toLowerCase().includes(f)));
-  $("lista").innerHTML = vis.length ? vis.map((p) => `<li><button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id === scelto}"><b>${esc([p.codice, p.nome].filter(Boolean).join(" · ") || "Senza nome")}</b><small>${esc(p.comune || "Comune non indicato")} · ${data(p.data_modifica)}${p.condiviso ? ` · <span class="tag">condiviso da ${esc(p.condiviso)}</span>` : ""}${p.lettura ? ` · <span class="tag lettura">di ${esc(p.proprietario)} · sola lettura</span>` : ""}</small>${p.lps || p.zavorra || p.torrette ? `<span class="app-mini">${p.lps ? mini("lps", true) : ""}${p.zavorra ? mini("zavorra", p.zavorra) : ""}${p.torrette ? mini("torrette", p.torrette) : ""}</span>` : ""}</button></li>`).join("")
-    : `<li class="nota">${progetti.length ? "Nessun progetto per questo filtro." : "Non hai ancora progetti: creane uno qui sotto."}</li>`;
+  // voci con la chiave del progetto: l'elenco non si ridisegna da capo, così i progetti che entrano o escono dal filtro si animano (comune/animazioni.js)
+  const voci = vis.length ? vis.map((p) => [p.id, `<li><button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id === scelto}"><b>${esc([p.codice, p.nome].filter(Boolean).join(" · ") || "Senza nome")}</b><small>${esc(p.comune || "Comune non indicato")} · ${data(p.data_modifica)}${p.condiviso ? ` · <span class="tag">condiviso da ${esc(p.condiviso)}</span>` : ""}${p.lettura ? ` · <span class="tag lettura">di ${esc(p.proprietario)} · sola lettura</span>` : ""}</small>${p.lps || p.zavorra || p.torrette ? `<span class="app-mini">${p.lps ? mini("lps", true) : ""}${p.zavorra ? mini("zavorra", p.zavorra) : ""}${p.torrette ? mini("torrette", p.torrette) : ""}</span>` : ""}</button></li>`])
+    : [["nessuno", `<li class="nota">${progetti.length ? "Nessun progetto per questo filtro." : "Non hai ancora progetti: creane uno qui sotto."}</li>`]];
+  if (window.oboAnimazioni && window.oboAnimazioni.sincronizza) window.oboAnimazioni.sincronizza($("lista"), voci);
+  else $("lista").innerHTML = voci.map((v) => v[1]).join("");
 }
 $("cerca").oninput = elenco;
 $("lista").onclick = (e) => { const b = e.target.closest("button[data-id]"); if (b) dettaglio(b.dataset.id); };

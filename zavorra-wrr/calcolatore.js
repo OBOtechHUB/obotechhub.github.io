@@ -302,8 +302,23 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   q('zIndietro').onclick = () => vai(passo - 1);
   q('zAvanti').onclick = () => vai(passo === carte.length - 1 ? 0 : passo + 1);
   // in basso, sempre visibile: la zavorra che risulta adesso
-  const esito = () => { const b = q('resBig'); q('zEsito').innerHTML = `<small>Zavorra</small> <b>${b ? b.innerHTML.replace(/<small>[^<]*<\/small>/, '').trim() : '–'}</b> ${b && /kg/.test(b.textContent) ? '<small>kg</small>' : ''}`; };
-  new MutationObserver(esito).observe(q('resBig'), { childList: true, characterData: true, subtree: true });
+  // numero che scorre quando cambia (comune/animazioni.js); senza la libreria resta testo normale
+  const numeroAnimato = (el, v) => { if (window.oboAnimazioni) window.oboAnimazioni.numero(el, v); else { el.textContent = fmt(v); el.setAttribute('data-valore', String(v)); } };
+  // risultato grande: numero e unità
+  const grande = (v, unita) => {
+    const b = q('resBig');
+    if (!b.querySelector('.z-num')) b.innerHTML = '<span class="z-num"></span> <small></small>';
+    b.querySelector('small').textContent = unita;
+    numeroAnimato(b.querySelector('.z-num'), v);
+  };
+  // in basso, sempre visibile: la zavorra che risulta adesso (il numero scorre quando cambia, come nel risultato)
+  const esito = () => {
+    const b = q('resBig'), n = b && b.querySelector('.z-num'), e = q('zEsito');
+    if (!n) { e.innerHTML = '<small>Zavorra</small> <b></b>'; e.querySelector('b').textContent = b ? b.textContent.trim() || '–' : '–'; return; }
+    if (!e.querySelector('.z-num')) e.innerHTML = '<small>Zavorra</small> <b class="z-num"></b> <small>kg</small>';
+    numeroAnimato(e.querySelector('.z-num'), Number(n.getAttribute('data-valore')));
+  };
+  new MutationObserver(esito).observe(q('resBig'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-valore'] });
   // la scelta del telaio (schede con le foto, disegnate dalla pagina) va nel passo 1
   const metti = () => { const t = document.getElementById('telai'), qui = q('telaiQui'); if (t && qui && t.parentNode !== qui) { qui.appendChild(t); document.querySelector('.titolo-telai')?.remove(); } };
   metti(); setTimeout(metti, 0);
@@ -392,7 +407,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
       add('Pressione del vento', `${fmt(r.q, 2)} kN/m² a ${fmt(state.wind)} km/h`);
       add('Spinta sulle apparecchiature', `${fmt(r.q, 2)} × ${fmt(r.area / 10000, 2)} m² = ${fmt(r.force, 2)} kN (≈ ${fmt(r.force * 102)} kg)`);
       q('resLbl').textContent = 'Telaio a parete';
-      q('resBig').innerHTML = '0 <small>kg di zavorra</small>';
+      grande(0, 'kg di zavorra');
       q('resSub').textContent = 'si fissa alla parete con tasselli adatti al supporto';
       alerts.push(['warn', `Spinta indicativa del vento ${fmt(r.force, 2)} kN più il peso (telaio + ${fmt(r.weight, 1)} kg di apparecchiature): scegli tasselli e verifica la parete con il costruttore del fissaggio. Le istruzioni OBO non danno tabelle di zavorra per i telai a parete.`]);
     } else if (r.err) {
@@ -406,7 +421,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
       add('Valore tabella', `${fmt(r.table, 1)} kg (${colTxt}, ${rowTxt})${r.paren ? ' *' : ''}`);
       add('Calcolo', `${fmt(r.table, 1)} − ${fmt(r.weight, 1)} = ${fmt(r.raw, 1)} kg${r.raw < 0 ? ' → 0' : ''}${fr.double ? ` ÷ 2 = ${fmt(r.perSide, 1)} kg/lato` : ''}`);
       q('resLbl').textContent = `Zavorra totale a ${fmt(state.wind)} km/h`;
-      q('resBig').innerHTML = `${fmt(Math.ceil(r.total))} <small>kg${r.paren ? ' *' : ''}</small>`;
+      grande(Math.ceil(r.total), `kg${r.paren ? ' *' : ''}`);
       q('resSub').textContent = (fr.double ? `${fmt(Math.ceil(r.perSide))} kg per lato, distribuiti in modo uniforme` : 'da mettere sul telaio, distribuiti in modo uniforme') + ` · tabella OBO ${fmt(r.table)} kg meno ${fmt(r.weight)} kg di apparecchiature`;
       if (r.paren) alerts.push(['warn', '* Valore tra parentesi nella tabella OBO: da verificare mediante calcolo strutturale specifico.']);
       if (r.raw < 0) alerts.push(['info', 'Il peso delle apparecchiature supera il valore di tabella: zavorra aggiuntiva non necessaria secondo il metodo OBO.']);

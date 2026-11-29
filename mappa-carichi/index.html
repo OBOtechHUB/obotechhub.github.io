@@ -2658,15 +2658,20 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var P = S('p'), D = S('d'), T = P + D, capT = g.cap * g.ppl.length, prjAll = {}, dk = S('dk'), sd = righe.reduce(function (a, x) { return a + x.o.sd; }, 0);
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prjAll[id] = 1; }); });
     var dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
-    function k(v, l, sub) { return '<div class="kpi"><span class="v">' + v + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="l">' + l + '</span></div>'; }
+    // n = valore numerico (con dec = 1 un decimale): il numero scorre quando cambia (comune/animazioni.js); senza n resta il testo v
+    var nKpi = 0;
+    function k(v, l, sub, n, dec) { var num = typeof n === 'number' && isFinite(n) ? ' data-nf="' + (nKpi) + '" data-raw="' + n + '" data-dec="' + (dec ? 1 : 0) + '"' : ''; nKpi++; return '<div class="kpi"><span class="v"><span' + num + '>' + v + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="l">' + l + '</span></div>'; }
     $('cruKpi').innerHTML =
-      k(fmtH(T), 'Ore impegnate · progetti ' + fmtH(P) + ' h, daily task ' + fmtH(D) + ' h', 'h') +
-      k(capT ? Math.round(T / capT * 100) : 0, 'Occupazione del team su ' + fmtH(capT) + ' h disponibili', '%') +
-      k(T ? Math.round(D / T * 100) : 0, 'Quota delle ore per i daily task', '%') +
-      k(Object.keys(prjAll).length, 'Progetti attivi nel periodo') +
-      k(dailyOk ? (DSTAT ? dk : '–') : '–', DSTAT ? 'Daily task registrati · ' + S('mail') + ' mail' : 'Daily task: numero disponibile dopo lo script 7') +
-      k(DSTAT && dk ? fmtH(sd / dk) : '–', 'Difficoltà media dei daily task (1–5)') +
-      k(S('over'), 'Giorni-persona oltre ' + CAP + ' h');
+      k(fmtH(T), 'Ore impegnate · progetti ' + fmtH(P) + ' h, daily task ' + fmtH(D) + ' h', 'h', Math.round(T * 10) / 10, 1) +
+      k(capT ? Math.round(T / capT * 100) : 0, 'Occupazione del team su ' + fmtH(capT) + ' h disponibili', '%', capT ? Math.round(T / capT * 100) : 0) +
+      k(T ? Math.round(D / T * 100) : 0, 'Quota delle ore per i daily task', '%', T ? Math.round(D / T * 100) : 0) +
+      k(Object.keys(prjAll).length, 'Progetti attivi nel periodo', '', Object.keys(prjAll).length) +
+      k(dailyOk ? (DSTAT ? dk : '–') : '–', DSTAT ? 'Daily task registrati · ' + S('mail') + ' mail' : 'Daily task: numero disponibile dopo lo script 7', '', dailyOk && DSTAT ? dk : null) +
+      k(DSTAT && dk ? fmtH(sd / dk) : '–', 'Difficoltà media dei daily task (1–5)', '', DSTAT && dk ? Math.round(sd / dk * 10) / 10 : null, 1) +
+      k(S('over'), 'Giorni-persona oltre ' + CAP + ' h', '', S('over'));
+    if (window.oboAnimazioni) Array.prototype.forEach.call($('cruKpi').querySelectorAll('[data-nf]'), function (el) {
+      window.oboAnimazioni.numero(el, Number(el.dataset.raw), { formato: { minimumFractionDigits: 0, maximumFractionDigits: el.dataset.dec === '1' ? 1 : 0, useGrouping: false }, chiave: 'cru-' + el.dataset.nf });
+    });
     // confronto tra persone
     var M = CRU.met, leg = '', note = '', max = 0, val, parti, etich;
     var L = { ore: [['fp', 'progetti'], ['fd', 'daily task'], ['fo', 'oltre le ore disponibili']], occ: [['fp', 'occupazione'], ['fo', 'oltre il 100%']], prj: [['pA', 'priorità alta'], ['pM', 'media'], ['pB', 'bassa']], dt: [['pA', 'priorità alta'], ['pM', 'media'], ['pB', 'bassa']], mail: [['mt', 'tecniche'], ['mc', 'commerciali']], diff: [['df', 'difficoltà media (1 molto facile – 5 molto difficile)']], prio: [['pA', 'alta'], ['pM', 'media'], ['pB', 'bassa']], over: [['fo', 'giorni oltre ' + CAP + ' h']] };

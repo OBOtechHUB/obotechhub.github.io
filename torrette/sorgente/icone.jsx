@@ -2,7 +2,7 @@
  * Icone di Torrette: un solo disegno per ogni concetto, uguale in tutta l'app (guida, catalogo, configurazione,
  * carrello, schede). Linee sottili 24×24 con angoli arrotondati, disegnate da noi. Al posto delle emoji.
  */
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 
 export const PERCORSI = {
   massetto: <><rect x="3" y="6.5" width="18" height="3" rx=".6" /><path d="M3 9.5h18v4.5H3z" /><path d="M3 14h18v4.5H3z" /><path d="M6 18.5l4-4.5M11 18.5l4-4.5M16 18.5l4-4.5" /></>,
@@ -99,3 +99,24 @@ export const DESCR_USCITA = (t) => {
   if (/vt2/.test(t)) return "Uscita laterale con sportellino VT2: i cavi escono di lato a coperchio chiuso.";
   return "I cavi escono di lato da una fessura: a coperchio chiuso la torretta resta a filo del pavimento (pulizia a secco).";
 };
+
+/*
+ * Animazioni comuni di OBO Hub (comune/animazioni.js, caricato dalla pagina): se mancano, tutto resta com'è.
+ * Numero: un numero le cui cifre scorrono quando cambia. elencoAnimato: da mettere come ref sul contenitore di un
+ * elenco con le chiavi (key) stabili: le voci che entrano, escono o si spostano si sistemano con un movimento.
+ */
+export function Numero({ valore, decimali }) {
+  const r = useRef(null);
+  useLayoutEffect(() => {
+    const el = r.current; if (!el) return;
+    if (window.oboAnimazioni) window.oboAnimazioni.numero(el, valore, decimali != null ? { decimali } : {});
+    else { el.textContent = Number(valore).toLocaleString("it-IT", decimali != null ? { minimumFractionDigits: decimali, maximumFractionDigits: decimali } : { maximumFractionDigits: 0 }); el.setAttribute("data-valore", String(valore)); }
+  }, [valore, decimali]);
+  return <span ref={r} className="obo-numero" />;
+}
+export function elencoAnimato(el) {
+  if (!el || el.__oboElencoChiesto) return;
+  el.__oboElencoChiesto = true;
+  const avvia = () => { if (window.oboAnimazioni) window.oboAnimazioni.elenco(el); };
+  if (window.oboAnimazioni) avvia(); else document.addEventListener("obo-animazioni", avvia, { once: true });
+}

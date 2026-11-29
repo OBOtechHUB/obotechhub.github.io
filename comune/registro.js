@@ -79,6 +79,10 @@
     } catch (e) { /* senza stile comune l'app resta com'è */ }
     // sigla d'apertura di 2-3 secondi (una volta per sessione per app), poi sparisce
     try { var sg = document.createElement("script"); sg.src = new URL("splash.js", tag && tag.src ? tag.src : location.href).href; sg.setAttribute("data-sigla", (tag && tag.getAttribute("data-app")) || "hub"); (document.head || document.documentElement).appendChild(sg); } catch (e) {}
+    // numeri che scorrono ed elenchi animati (animazioni.js; le librerie stanno in animazioni-lib.js): in ordine, senza fermare la pagina
+    try {
+      ["animazioni-lib.js", "animazioni.js"].forEach(function (f) { var an = document.createElement("script"); an.src = new URL(f, tag && tag.src ? tag.src : location.href).href; an.async = false; (document.head || document.documentElement).appendChild(an); });
+    } catch (e) { /* senza animazioni i numeri restano testo */ }
     var blocco = document.createElement("style");
     blocco.textContent = "html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}@supports (overflow:clip){html,body{overflow-x:clip}}";
     (document.head || document.documentElement).appendChild(blocco);

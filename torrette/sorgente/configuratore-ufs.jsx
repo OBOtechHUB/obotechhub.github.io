@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 // Dati dei sistemi corretti dai colleghi nella tabella condivisa (strumenti/torrette/tabella.mjs): sostituiscono quelli scritti qui sotto.
 import DATI_TABELLA from "./dati-sistemi.json";
 import Guida, { VistaComposta, DisegnoPavimento, DisegnoRivestimento } from "./guida.jsx";
-import { Icona, PERCORSI, FiguraUscita, DESCR_USCITA } from "./icone.jsx";
+import { Icona, PERCORSI, FiguraUscita, DESCR_USCITA, Numero, elencoAnimato } from "./icone.jsx";
 import CODICI_SISTEMI from "./codici-sistemi.json";
 import PAGINE_OBO from "./pagine-obo.json";
 import FOTO_OBO from "./foto-obo.json";
@@ -1816,7 +1816,7 @@ function ElencoTorrette({ righe, sel, onSel }) {
           </div>
         );
       })}
-      <div className="ufs-varianti">
+      <div className="ufs-varianti" ref={elencoAnimato}>
         {visibili.map(([r, i]) => (
           <button key={i} type="button" className="ufs-variante" aria-pressed={sel === i} onClick={() => onSel(i)}>
             <span className="ufs-radio" />
@@ -3341,7 +3341,7 @@ function Carrello({ voci, onRimuovi, onModifica, onSvuota, onChiudi, onSalva, on
             <button type="button" role="tab" aria-selected={vista === "config"} onClick={() => setVista("config")}>Configurazioni</button>
             <button type="button" role="tab" aria-selected={vista === "codici"} onClick={() => setVista("codici")}>Distinta per codice</button>
           </div>
-          <div className="cr-corpo">
+          <div className="cr-corpo" ref={elencoAnimato}>
             {vista === "config" ? voci.map((v, i) => {
               const cod = codiciDi(v), ap = aperta === v.id;
               return (
@@ -3845,7 +3845,7 @@ export default function Configuratore({ carrelloIniziale = [], onCarrello } = {}
           <button onClick={() => setCarrelloAperto(v => !v)} aria-label={`Carrello: ${carrello.length} configurazioni`} title="Carrello"
             style={{ padding: "7px 14px", borderRadius: 999, border: "1px solid #F39B00", background: carrello.length > 0 ? "#F39B00" : "var(--carta, #fff)", color: carrello.length > 0 ? "#fff" : "#d98a00", cursor: "pointer", fontSize: 13, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 002 1.6h8.2a2 2 0 002-1.5L21.5 8H6"/></svg>
-            {!isMobile && "Carrello"}{carrello.length > 0 && <span style={{ background: "#fff", color: "#d98a00", borderRadius: 999, padding: "0 7px", fontSize: 12 }}>{carrello.reduce((a, v) => a + pezzi(v), 0)}</span>}
+            {!isMobile && "Carrello"}{carrello.length > 0 && <span style={{ background: "#fff", color: "#d98a00", borderRadius: 999, padding: "0 7px", fontSize: 12 }}><Numero valore={carrello.reduce((a, v) => a + pezzi(v), 0)} /></span>}
           </button>
         </div>
         {modalita === "wizard" && (

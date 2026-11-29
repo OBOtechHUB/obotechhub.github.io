@@ -1,7 +1,7 @@
 // Guida «Trova la torretta giusta»: una domanda per schermata, con un disegno che spiega che cosa si chiede.
 // I disegni sono fatti qui (SVG), con i colori del tema; le risposte diventano i filtri di `punteggio()`.
 import React, { useMemo, useEffect, useRef } from "react";
-import { Icona as IconaComune } from "./icone.jsx";
+import { Icona as IconaComune, Numero, elencoAnimato } from "./icone.jsx";
 
 // ───────────────────────── disegni ─────────────────────────
 const C = { soletta: "var(--g-soletta)", massetto: "var(--g-massetto)", finito: "var(--g-finito)", metallo: "var(--g-metallo)", linea: "var(--g-linea)", quota: "var(--arancio)", vuoto: "var(--g-vuoto)", testo: "var(--testo)" };
@@ -282,11 +282,12 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
     return null;
   };
 
-  const Scheda = ({ r, tipo }) => {
+  // funzione e non componente: così le schede restano le stesse da un disegno all'altro e l'elenco si può animare
+  const scheda = (r, tipo) => {
     const fam = famiglie.find((f) => f.sistemi.includes(r.key)), ft = fam && foto[fam.id];
     const lf = (fam && haFoto && haFoto(r.key, fam.id)) || [], etFoto = lf.some((x) => x.tipo === "Installato") ? "Installazioni reali" : "Foto del sistema";
     return (
-      <article className={"g-ris " + tipo}>
+      <article key={r.key} className={"g-ris " + tipo}>
         {ft && (lf.length
           ? <button type="button" className="g-ris-foto" onClick={() => onFoto(r.key, fam.id, r.label)} aria-label={etFoto + ": " + r.label}><img src={(fotoScheda && fotoScheda(r.key)) || ft.scheda} alt="" loading="lazy" /><span><IconaComune nome="foto" size={13} stile={{ verticalAlign: "-2px", marginRight: 5 }} />{etFoto}</span></button>
           : <img src={(fotoScheda && fotoScheda(r.key)) || ft.scheda} alt="" loading="lazy" />)}
@@ -337,11 +338,14 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
                 })}</div>
               </div>
             )}
-            <div className="g-elenco">
-              {ris.ok.map((r) => <Scheda key={r.key} r={r} tipo="ok" />)}
-              {ris.parziali.length > 0 && <h4>Adatti con una rinuncia</h4>}
-              {ris.parziali.map((r) => <Scheda key={r.key} r={r} tipo="parziale" />)}
-              {ris.ko.length > 0 && <details><summary>Perché gli altri {ris.ko.length} sistemi non vanno bene</summary>{ris.ko.map((r) => <Scheda key={r.key} r={r} tipo="ko" />)}</details>}
+            <div className="g-elenco" ref={elencoAnimato}>
+              {/* un solo elenco con le chiavi: una scheda che passa da «adatta» a «con una rinuncia» si sposta invece di sparire e ricomparire */}
+              {[
+                ...ris.ok.map((r) => scheda(r, "ok")),
+                ris.parziali.length > 0 ? <h4 key="tit-parziali">Adatti con una rinuncia</h4> : null,
+                ...ris.parziali.map((r) => scheda(r, "parziale")),
+                ris.ko.length > 0 ? <details key="altri"><summary>Perché gli altri {ris.ko.length} sistemi non vanno bene</summary>{ris.ko.map((r) => scheda(r, "ko"))}</details> : null,
+              ]}
             </div>
           </section>
         </div>
@@ -350,7 +354,7 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
       <div className="g-piede">
         <div className="g-dentro g-piede-riga">
           <button type="button" className="g-btn" disabled={passo === 0} onClick={() => setPasso(Math.max(0, passo - 1))}>← Indietro</button>
-          <span className={"g-conteggio" + (adatti ? "" : " zero")} aria-live="polite"><b>{adatti}</b> {adatti === 1 ? "sistema adatto" : "sistemi adatti"}{!fine && <small> finora</small>}{!adatti && alternative[0] && <small className="g-alt-piede"> · senza «{(riassunto.find((x) => x[0] === alternative[0].id) || [])[1]}» {alternative[0].n}</small>}</span>
+          <span className={"g-conteggio" + (adatti ? "" : " zero")} aria-live="polite"><b><Numero valore={adatti} /></b> {adatti === 1 ? "sistema adatto" : "sistemi adatti"}{!fine && <small> finora</small>}{!adatti && alternative[0] && <small className="g-alt-piede"> · senza «{(riassunto.find((x) => x[0] === alternative[0].id) || [])[1]}» {alternative[0].n}</small>}</span>
           {!fine
             ? <button type="button" className="g-btn primario" onClick={() => setPasso(passo + 1)}>{passo === PASSI.length - 1 ? "Vedi il risultato" : riassunto[passo][1] ? "Avanti →" : "Non lo so, avanti →"}</button>
             : <button type="button" className="g-btn" onClick={onCatalogo}>Sfoglia tutto il catalogo</button>}
