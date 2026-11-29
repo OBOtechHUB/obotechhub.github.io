@@ -91,7 +91,7 @@ function scegliTelaio(k) {
 }
 function striscia() {
   const box = $("telai"); if (!box || box.dataset.fatto) return; box.dataset.fatto = "1";
-  box.innerHTML = TELAI.map((t) => `<button type="button" class="telaio" data-k="${t.k}" aria-pressed="false"><img src="https://www.obo.it/out/pictures/generated/product/1/794_794_75/${t.codice}_PG1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(t.nome)}</b><small>art. ${t.codice} · <a href="https://www.obo.it${t.url}" target="_blank" rel="noopener">obo.it</a></small></span></button>`).join("");
+  box.innerHTML = TELAI.map((t) => `<button type="button" class="telaio" data-k="${t.k}" aria-pressed="false"><img src="https://www.obo.it/out/pictures/generated/product/1/794_794_75/${t.codice}_PG1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(t.nome)}</b>${window.oboCodice ? window.oboCodice.html(t.codice, { pagina: "https://www.obo.it" + t.url, piccolo: true }) : `<small>art. ${t.codice} · <a href="https://www.obo.it${t.url}" target="_blank" rel="noopener">obo.it</a></small>`}</span></button>`).join("");
   box.onclick = (e) => { if (e.target.closest("a")) return; const b = e.target.closest(".telaio"); if (b) scegliTelaio(b.dataset.k); };
   const sel = document.querySelector('#zavorra select[id$="-frame"]');
   const codice = new URLSearchParams(location.search).get("codice"), daCodice = TELAI.find((t) => t.codice === codice);

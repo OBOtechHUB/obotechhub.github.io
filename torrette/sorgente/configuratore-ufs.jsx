@@ -1464,7 +1464,7 @@ function Badge({ children, variant = "ok" }) {
 }
 
 // codice articolo: etichetta moderna «Art. 7408847»; tocca per copiarlo, icona per la scheda tecnica
-function CodicePill({ codice }) {
+function CodicePill({ codice, piccolo }) {
   const [copiato, setCopiato] = useState(false);
   if (!codice || codice === "—") return <span className="cod-vuoto">—</span>;
   const isWarn = isBadge(codice), clean = cleanCode(codice), isNA = clean === "N/D", dsUrl = paginaObo(clean);
@@ -1474,7 +1474,7 @@ function CodicePill({ codice }) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(clean).then(fatto).catch(() => {});
   };
   return (
-    <span className="cod">
+    <span className={"cod" + (piccolo ? " piccolo" : "")}>
       <span role="button" tabIndex={0} className={"cod-chip" + (isNA ? " na" : isWarn ? " warn" : "")} onClick={copia} onKeyDown={e => (e.key === "Enter" || e.key === " ") && copia(e)}
         title={isNA ? "Codice non disponibile" : (isWarn ? "Da verificare sul listino OBO prima di ordinare · " : "") + "Tocca per copiare il codice"}>
         {isWarn && <Icona nome="avviso" size={12} />}
@@ -1932,7 +1932,7 @@ function SchedaArchitetto({ sistemaKey, onChiudi }) {
         {codici.length > 0 && (
           <section className="sa-blocco"><h2>Articoli principali</h2>
             <table className="sa-codici"><thead><tr><th>Codice</th><th>Articolo</th><th>Scheda, disegni e BIM</th></tr></thead>
-              <tbody>{codici.map(c => <tr key={c.codice}><td>{c.codice}</td><td>{c.nome}</td><td>{c.pagina ? <a href={c.pagina} target="_blank" rel="noopener">obo.it</a> : "—"}</td></tr>)}</tbody></table>
+              <tbody>{codici.map(c => <tr key={c.codice}><td><CodicePill codice={c.codice} /></td><td>{c.nome}</td><td>{c.pagina ? <a href={c.pagina} target="_blank" rel="noopener">obo.it</a> : "—"}</td></tr>)}</tbody></table>
           </section>
         )}
         {s.note && <section className="sa-blocco"><h2>Note</h2><p>{s.note}</p></section>}
@@ -2355,7 +2355,7 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
                   <Icona nome={d.emoji} size={15} colore={d.colore} />
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ fontSize:11, fontWeight:isActive?700:500, color:"#282a31" }}>{d.label}</div>
-                    <div style={{ fontSize:9, color:"#888" }}>{d.slot===1?"1 Modul45":"½ Modul45"} · {d.codice}</div>
+                    <div style={{ fontSize:9, color:"#888", display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", marginTop:2 }}>{d.slot===1?"1 Modul45":"½ Modul45"}{d.codice ? <CodicePill codice={d.codice} piccolo /> : null}</div>
                   </div>
                   {isActive && <span style={{ fontSize:12, color:d.colore }}>✓</span>}
                 </button>
@@ -3370,7 +3370,7 @@ function Carrello({ voci, onRimuovi, onModifica, onSvuota, onChiudi, onSalva, on
             )}
             {ds.length > 0 && vista === "codici" && (
               <details className="cr-ds"><summary>Pagine dei prodotti su obo.it ({ds.length})</summary>
-                <ul>{ds.map(x => <li key={x.cod}><a href={x.url} target="_blank" rel="noopener">{x.cod} · {x.label}</a></li>)}</ul></details>
+                <ul>{ds.map(x => <li key={x.cod}><CodicePill codice={x.cod} piccolo /> <a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul></details>
             )}
           </div>
           <footer className="cr-piede">

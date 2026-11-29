@@ -163,13 +163,15 @@ function rigaProdotto(r, q = "", dataNuovo = "") {
   const cat = NOMI_CAT.get(catDi(r));
   return `<a class="prodotto" href="${esc(url(r[3]))}" target="_blank" rel="noopener">${img}
     <span>${cat ? `<span class="cat">${esc(cat)}</span>` : ""}<h3>${evidenzia(r[1], q)}${nuovo}</h3>${r[2] ? `<p>${evidenzia(r[2], q)}</p>` : ""}${WRR.includes(r[0]) ? `<span class="zavlink" role="link" tabindex="0" data-zav="${esc(r[0])}">${T("Calcola la zavorra", "Calculate ballast")} →</span>` : ""}</span>
-    <span class="art">${evidenzia(r[0], q)}<small>${T("art.", "item")}${dataNuovo ? ` · ${T("nuovo dal", "new since")} ${dataIt(dataNuovo)}` : r[5] ? ` · ${T("dal", "since")} ${dataIt(r[5])}` : ""}</small></span></a>`;
+    <span class="art">${cod(r[0], { evidenzia: evidenzia(r[0], q) })}${dataNuovo ? `<small>${T("nuovo dal", "new since")} ${dataIt(dataNuovo)}</small>` : r[5] ? `<small>${T("dal", "since")} ${dataIt(r[5])}</small>` : ""}</span></a>`;
 }
+/** Codice articolo con l'aspetto comune di OBO Hub (comune/codice.js); senza quel file resta il codice scritto. */
+function cod(codice, opzioni) { return window.oboCodice ? window.oboCodice.html(codice, opzioni) : (opzioni && opzioni.evidenzia) || esc(codice); }
 function cartaProdotto(r) {
   // novita.json: come prodotti.json + data della novità in fondo (indice 9; 8 nei file vecchi)
   const data = r.length > 9 ? r[9] : r.length > 8 ? r[8] : r[7], img = (r.length > 8 ? r[7] : "") || r[4];
   return `<a class="carta" href="${esc(url(r[3]))}" target="_blank" rel="noopener"><span class="foto">${img ? `<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>
-    <span class="corpo"><span class="data">${T("NUOVO", "NEW")}${data ? ` · ${dataIt(data)}` : ""}</span><h3>${esc(r[1])}</h3><p>${esc(senzaScopri(r[2]))}</p><span class="art">${esc(r[0])}</span>${WRR.includes(r[0]) ? `<span class="zavlink" role="link" tabindex="0" data-zav="${esc(r[0])}">${T("Calcola la zavorra", "Calculate ballast")} →</span>` : ""}</span></a>`;
+    <span class="corpo"><span class="data">${T("NUOVO", "NEW")}${data ? ` · ${dataIt(data)}` : ""}</span><h3>${esc(r[1])}</h3><p>${esc(senzaScopri(r[2]))}</p><span class="art">${cod(r[0])}</span>${WRR.includes(r[0]) ? `<span class="zavlink" role="link" tabindex="0" data-zav="${esc(r[0])}">${T("Calcola la zavorra", "Calculate ballast")} →</span>` : ""}</span></a>`;
 }
 document.addEventListener("click", (e) => { const z = e.target.closest?.("[data-zav]"); if (!z) return; e.preventDefault(); e.stopPropagation(); location.href = `../zavorra-wrr/?codice=${z.dataset.zav}`; }, true);
 document.addEventListener("keydown", (e) => { const z = e.target.closest?.("[data-zav]"); if (z && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); location.href = `../zavorra-wrr/?codice=${z.dataset.zav}`; } });
@@ -178,7 +180,7 @@ const senzaScopri = (t) => String(t || "").replace(/Scopri di più su[\s\S]*?ade
 function cartaEvidenza(x) {
   const en = T("", "en") === "en";
   return `<a class="carta" href="${esc((en && x.urlGlobal) || x.url)}" target="_blank" rel="noopener"><span class="foto">${x.immagine ? `<img src="${esc(x.immagine)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>
-    <span class="corpo"><span class="data">${T("NUOVO", "NEW")}${x.dal ? ` · ${T("in evidenza dal", "highlighted since")} ${dataIt(x.dal)}` : ""}</span><h3>${esc((en && x.nomeEn) || x.nome)}</h3><p>${esc(senzaScopri((en ? x.descrizioneEn : x.descrizione) || x.descrizioneEn))}</p><span class="art">${esc(x.codice)}</span></span></a>`;
+    <span class="corpo"><span class="data">${T("NUOVO", "NEW")}${x.dal ? ` · ${T("in evidenza dal", "highlighted since")} ${dataIt(x.dal)}` : ""}</span><h3>${esc((en && x.nomeEn) || x.nome)}</h3><p>${esc(senzaScopri((en ? x.descrizioneEn : x.descrizione) || x.descrizioneEn))}</p><span class="art">${cod(x.codice)}</span></span></a>`;
 }
 function cartaNotizia(n, q = "") {
   return `<a class="carta" href="${esc(url(n[0]))}" target="_blank" rel="noopener"><span class="foto copri">${n[3] ? `<img src="${esc(n[3])}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>
@@ -276,8 +278,8 @@ function vistaRicerca(q, daCorrezione) {
 function tabellaCodici(codici) {
   const per = new Map(PRODOTTI.map((r) => [r[0], r]));
   const righe = codici.map((c) => { const r = per.get(c); return r
-    ? `<tr><td class="art">${esc(c)}</td><td><a href="${esc(url(r[3]))}" target="_blank" rel="noopener">${esc(r[1])}</a>${NUOVI.has(c) ? `<span class="nuovo">${T("NUOVO", "NEW")}</span>` : ""}<br><small>${esc(r[2] || "")}</small></td><td>${fotoDi(r) ? `<img src="${esc(fotoDi(r))}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#fff;border-radius:6px">` : ""}</td></tr>`
-    : `<tr><td class="art">${esc(c)}</td><td class="ko" colspan="2">${T("Non trovato su obo.it: codice errato o non più a catalogo in Italia.", "Not found on obo.it: wrong code or no longer in the Italian catalogue.")}</td></tr>`; }).join("");
+    ? `<tr><td class="art">${cod(c)}</td><td><a href="${esc(url(r[3]))}" target="_blank" rel="noopener">${esc(r[1])}</a>${NUOVI.has(c) ? `<span class="nuovo">${T("NUOVO", "NEW")}</span>` : ""}<br><small>${esc(r[2] || "")}</small></td><td>${fotoDi(r) ? `<img src="${esc(fotoDi(r))}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#fff;border-radius:6px">` : ""}</td></tr>`
+    : `<tr><td class="art">${cod(c)}</td><td class="ko" colspan="2">${T("Non trovato su obo.it: codice errato o non più a catalogo in Italia.", "Not found on obo.it: wrong code or no longer in the Italian catalogue.")}</td></tr>`; }).join("");
   const trovati = codici.filter((c) => per.has(c)).length;
   return `<h2>${T("Ricerca di più codici", "Multiple code search")} <small>${T(`${trovati} trovati su ${codici.length}`, `${trovati} found out of ${codici.length}`)}</small></h2>
     <table class="codici"><thead><tr><th>${T("Articolo", "Item")}</th><th>${T("Prodotto", "Product")}</th><th></th></tr></thead><tbody>${righe}</tbody></table>

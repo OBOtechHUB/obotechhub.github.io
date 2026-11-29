@@ -301,6 +301,9 @@
   .cod-chip.na { background:#fdecec; border-color:#f2b8b5; color:#b3261e; cursor:default; }
   .cod-ds { display:inline-flex; color:#7694a4; } .cod-ds:hover { color:#a45f00; }
   .cod-vuoto { color:#9aa5ab; font-size:12px; }
+  /* variante piccola e stampa: uguali a comune/codice.js */
+  .cod.piccolo .cod-chip { padding:3px 7px 3px 6px; border-radius:7px; } .cod.piccolo .cod-chip b { font-size:12px; } .cod.piccolo .cod-chip small { font-size:9px; }
+  @media print { .cod-chip { background:#fff; border-color:#c5d9de; } .cod-chip svg { display:none; } }
   .ufs-galleria { margin:0 0 16px; }
   .ufs-scheda-btn, .guida .g-scheda { margin-left:auto; border:1px solid var(--arancio); color:#a45f00; background:#fff; border-radius:999px; padding:6px 12px; font-weight:700; font-size:calc(13px * var(--zoom,1)); cursor:pointer; }
   .guida .g-scheda { margin:8px 0 0; align-self:flex-start; }
@@ -480,7 +483,7 @@
 
 <script src="../manutenzione.js" data-sezione="app:torrette"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="torrette"></script>
-<script src="./ufs.js?v=98440b4524"></script>
+<script src="./ufs.js?v=2967dd5a3c"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
 <script type="module" src="./ufs-app.js?v=447301b651"></script>
