@@ -603,9 +603,38 @@
     };
   })();
 
+  /* Ordine delle app deciso in Amministrazione → Impostazioni → Ordine delle app (funzione ordine_app(), SQL 22 del
+     repository appOBOtechHUB). Prima le app elencate, nell'ordine dato; poi le altre nell'ordine di config.js.
+     Stessa regola di src/calcoli/hub/ordineApp.ts di Progettazione LPS. Senza la funzione resta l'ordine di config.js. */
+  let ordineApp = [];
+  try { const o = JSON.parse(localStorage.getItem("obo-ordine-app") || "[]"); if (Array.isArray(o)) ordineApp = o.filter((x) => typeof x === "string"); } catch {}
+  function ordinaApp(app) {
+    const posto = new Map(ordineApp.map((id, i) => [id, i]));
+    return app.map((a, i) => ({ a, i })).sort((x, y) => {
+      const px = posto.get(x.a.id), py = posto.get(y.a.id);
+      if (px !== undefined && py !== undefined) return px - py;
+      if (px !== undefined) return -1;
+      if (py !== undefined) return 1;
+      return x.i - y.i;
+    }).map((x) => x.a);
+  }
+  let ultimoProfilo = null;
+  // l'ordine si rilegge a ogni apertura; se è cambiato rispetto a quello ricordato, la griglia si ridisegna
+  (async () => {
+    try {
+      const { data, error } = await supabase.rpc("ordine_app");
+      if (error || !Array.isArray(data)) return;
+      const nuovo = data.filter((x) => typeof x === "string");
+      if (nuovo.join() === ordineApp.join()) return;
+      ordineApp = nuovo;
+      try { localStorage.setItem("obo-ordine-app", JSON.stringify(nuovo)); } catch {}
+      if (ultimoProfilo) disegnaApp(ultimoProfilo);
+    } catch { /* senza rete o senza funzione: ordine di config.js o ultimo ricordato */ }
+  })();
   function disegnaApp(profilo) {
+    ultimoProfilo = profilo;
     const griglia = $("griglia"); griglia.innerHTML = "";
-    const mie = profilo ? APP.filter((a) => puoAprire(a, profilo)) : [];
+    const mie = profilo ? ordinaApp(APP.filter((a) => puoAprire(a, profilo))) : [];
     cerca.imposta(profilo, mie);
     $("titolo-app").classList.toggle("nascosto", !mie.length);
     for (const app of mie) {
@@ -616,7 +645,7 @@
       griglia.appendChild(el);
     }
     // personale OBO con account: anche le app non abilitate, con la presentazione e «Richiedi l'accesso» (SQL 21)
-    const altre = profilo && profilo.ruolo !== "visitatore" && profilo.ruolo !== "admin" ? APP.filter((a) => a.richiesta && !a.soloAdmin && !puoAprire(a, profilo)) : [];
+    const altre = profilo && profilo.ruolo !== "visitatore" && profilo.ruolo !== "admin" ? ordinaApp(APP.filter((a) => a.richiesta && !a.soloAdmin && !puoAprire(a, profilo))) : [];
     if (profilo && !mie.length && !altre.length) griglia.innerHTML = '<p class="caricamento">Al momento non hai strumenti abilitati. Chiedi all\'amministratore.</p>';
     if (altre.length) {
       $("titolo-app").classList.remove("nascosto");

@@ -8,6 +8,8 @@ export const CONFIG = {
 };
 
 // Le app di OBO Hub. Per aggiungerne una nuova basta un elemento in più.
+// L'ordine qui è quello predefinito: l'amministratore lo cambia in Amministrazione → Impostazioni → Ordine delle app
+// (trascinando i riquadri); un'app nuova compare in fondo finché non viene ordinata.
 // abilitataSe: riceve le sezioni abilitate all'utente (Admin → Utenti → Cambia sezioni).
 // intro / intro_en: cosa fa l'app, per chi non l'ha ancora abilitata (scheda bloccata con «Richiedi l'accesso»).
 // richiesta: id dell'app nella richiesta all'amministratore (tabella richieste_app, SQL 21); senza, l'app non si richiede.
