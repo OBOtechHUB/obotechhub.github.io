@@ -204,19 +204,20 @@
   // pulsante EN / IT nella barra in alto
   function aggiornaPulsante() {
     var b = document.getElementById("oboLingua"); if (!b) return;
-    b.querySelector(".lab").textContent = lingua === "en" ? "IT" : "EN";
+    b.querySelector(".lab").textContent = b.classList.contains("ml-voce") ? (lingua === "en" ? "Italiano" : "English") : (lingua === "en" ? "IT" : "EN");
     b.title = lingua === "en" ? "Passa all'italiano" : "Switch to English";
   }
   function creaPulsante() {
     var nav = document.getElementById("nav"); if (!nav || document.getElementById("oboLingua")) return;
-    var b = document.createElement("button"); b.type = "button"; b.id = "oboLingua"; b.className = "hubnav-lingua";
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lab"></span>';
+    var piede = document.querySelector(".ml-piede"); // menu laterale comune: la lingua sta in fondo al menu
+    var b = document.createElement("button"); b.type = "button"; b.id = "oboLingua"; b.className = piede ? "ml-voce" : "hubnav-lingua";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lab' + (piede ? ' ml-nome' : '') + '"></span>';
     b.addEventListener("click", function () {
       lingua = lingua === "en" ? "it" : "en";
       try { if (lingua === "en") localStorage.setItem("obo-lingua", "en"); else localStorage.removeItem("obo-lingua"); } catch (e) {}
       location.reload(); // ridisegna anche calendari e grafici nella nuova lingua
     });
-    (document.getElementById("navMenu") || nav).appendChild(b); aggiornaPulsante();
+    (piede || document.getElementById("navMenu") || nav).appendChild(b); aggiornaPulsante();
   }
   // dimensione del testo − / + (condivisa con OBO Hub e Progettazione LPS)
   var PASSI = [0.85, 0.9, 1, 1.1, 1.2, 1.3, 1.45];

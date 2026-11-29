@@ -7,6 +7,7 @@
 <script src="../avviso-uscita.js"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
+<script src="../menu-laterale.js"></script>
 <script src="crm-import.js"></script>
 <script src="../benvenuto.js" data-app="Mappa carichi"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1132,6 +1133,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
 .rmark .mark { display: none; }
 @media (max-width: 860px) { .rmark { display: none; } }
 @media (prefers-reduced-motion: no-preference) { .navmenu:not([hidden]) { animation: tbPop .35s var(--spring) both; } }
+/* menu laterale comune (29/11): da computer la colonna a sinistra sostituisce il pulsante Menu */
+@media (min-width: 1024px) { .nav button.navmore { display: none; } .ml { --ml-testa: 72px; } }
 @media (max-width: 520px) { .navmenu { left: 8px; right: 8px; min-width: 0; } .nav a.hubnav { min-width: 52px; margin-right: 2px; } }
 </style>
 </head>
@@ -1185,19 +1188,36 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       <button type="button" data-go="daily" data-tip="Daily task" aria-label="Daily task"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span class="lab">Daily task</span></button>
       <button type="button" data-go="map" data-tip="Mappa carichi" aria-label="Mappa carichi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="lab">Mappa</span></button>
       <button type="button" data-go="prj" data-tip="Progetti" aria-label="Progetti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="lab">Progetti</span><span class="bdg" id="bdgPrj">0</span></button>
-      <button type="button" class="navmore" id="navMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Menu: altre sezioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lab">Menu</span></button>
-      <div class="navmenu" id="navMenu" role="menu" aria-label="Altre sezioni" hidden>
-      <button type="button" data-go="cru" data-tip="Cruscotto" aria-label="Cruscotto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M9.3 20V5M14.6 20v-6M20 20V8"/></svg><span class="lab">Cruscotto</span></button>
-      <button type="button" data-go="ric" id="navRic" data-tip="Richieste" aria-label="Richieste all'ufficio tecnico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="lab">Richieste</span></button>
-      <button type="button" data-go="team" data-tip="Persone" aria-label="Persone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6"/></svg><span class="lab">Persone</span><span class="bdg" id="bdgTeam">0</span></button>
-      <button type="button" data-go="admin" id="navAdmin" hidden data-tip="Admin" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="lab">Admin</span></button>
-      <button type="button" data-go="offerte" id="navOfferte" hidden data-tip="Offerte" aria-label="Offerte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lab">Offerte</span></button>
-      <button type="button" data-go="crm" id="navCrm" hidden data-tip="Report CRM" aria-label="Report attività CRM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span class="lab">Report CRM</span></button>
-      <button type="button" data-go="data" data-tip="Download" aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg><span class="lab">Download</span></button>
-      <a class="navlink" href="../novita.html?app=mappa" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="lab">Novità</span></a>
-      </div>
+      <button type="button" class="navmore" id="navMenuBtn" aria-expanded="false" aria-label="Menu: tutte le sezioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lab">Menu</span></button>
     </nav>
   </aside>
+<script>
+  /* menu laterale comune (comune/menu-laterale.js): da computer colonna di icone a sinistra, da telefono menu che entra da sinistra */
+  window.MENU_MAPPA = window.oboMenuLaterale ? oboMenuLaterale.crea({
+    app: 'mappa', hub: { href: '../', etichetta: 'OBO Hub' }, etichetta: 'Sezioni della Mappa carichi', tuttiAperti: true,
+    attiva: (location.hash || '#home').slice(1),
+    gruppi: [
+      { id: 'lavoro', titolo: 'Carichi e progetti', icona: "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/></svg>", voci: [
+        { chiave: 'home', go: 'home', etichetta: 'Home', titolo: 'Dashboard', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>" },
+        { chiave: 'ins', go: 'ins', etichetta: 'Inserisci progetto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/></svg>" },
+        { chiave: 'daily', go: 'daily', etichetta: 'Daily task', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>" },
+        { chiave: 'map', go: 'map', etichetta: 'Mappa carichi', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>" },
+        { chiave: 'prj', go: 'prj', etichetta: 'Progetti', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", badge: 'mlBdgPrj' },
+        { chiave: 'cru', go: 'cru', etichetta: 'Cruscotto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V11M9.3 20V5M14.6 20v-6M20 20V8\"/></svg>" } ] },
+      { id: 'ufficio', titolo: 'Ufficio tecnico', icona: "<svg viewBox=\"0 0 24 24\"><path d=\"M4 21V5a2 2 0 0 1 2-2h8l6 6v12z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/></svg>", voci: [
+        { chiave: 'ric', go: 'ric', id: 'navRic', etichetta: 'Richieste', titolo: "Richieste all'ufficio tecnico", icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16v12H8l-4 4z\"/><path d=\"M8 9h8M8 12h5\"/></svg>" },
+        { chiave: 'team', go: 'team', etichetta: 'Persone', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6\"/></svg>", badge: 'bdgTeam' },
+        { chiave: 'offerte', go: 'offerte', id: 'navOfferte', etichetta: 'Offerte', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", nascosta: true },
+        { chiave: 'crm', go: 'crm', id: 'navCrm', etichetta: 'Report CRM', titolo: 'Report attività CRM', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16v16H4z\"/><path d=\"M8 16v-4M12 16V8M16 16v-6\"/></svg>", nascosta: true },
+        { chiave: 'data', go: 'data', etichetta: 'Download', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7 11l5 5 5-5M4 20h16\"/></svg>" } ] },
+      { id: 'admin', titolo: 'Amministrazione', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", voci: [
+        { chiave: 'admin', go: 'admin', id: 'navAdmin', etichetta: 'Admin', titolo: 'Admin: persone e password', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", nascosta: true } ] }
+    ],
+    piede: [ { chiave: 'novita', href: '../novita.html?app=mappa', etichetta: 'Novità', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z\"/></svg>" } ],
+    onVoce: function (v) { if (v.go && window.mappaVai) window.mappaVai(v.go); },
+    onApri: function (si) { var b = document.getElementById('navMenuBtn'); if (b) b.setAttribute('aria-expanded', si ? 'true' : 'false'); }
+  }) : null;
+</script>
   <main class="main">
   <header class="hd">
     <div class="hdt"><h1 id="pgTitle">Dashboard</h1><p class="sub" id="pgSub">Il mese in corso a colpo d'occhio.</p></div>
@@ -2330,11 +2350,12 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('teamAdd').disabled = !isAdmin; $('t-name').disabled = !isAdmin;
     $('t-name').placeholder = isAdmin ? 'Es. Mario Rossi' : 'Solo l\'admin aggiunge persone';
     $('loadCsv').disabled = !isAdmin;
-    $('navAdmin').hidden = !isAdmin; $('navRic').hidden = isVisitor; $('navOfferte').hidden = false; if ($('navCrm')) $('navCrm').hidden = false;
+    if ($('navAdmin')) $('navAdmin').hidden = !isAdmin; if ($('navRic')) $('navRic').hidden = isVisitor; if ($('navOfferte')) $('navOfferte').hidden = false; if ($('navCrm')) $('navCrm').hidden = false;
     // dati di Offerte / Report CRM: si ricaricano solo quando cambia la sessione (accesso, uscita, altro utente)
     if (OF_TOK !== (logged ? token : '')) { OF_TOK = logged ? token : ''; ofClear(); if (OF) OF.loading = false; HCRM = null; if (CRM) { CRM.all = null; CRM.loading = false; }
       if (logged && token) { if (!$('pg-offerte').hidden) ofOpen(); if (!$('pg-crm').hidden) crmOpen(); } }
     document.querySelector('#nav [data-go=ins]').hidden = isVisitor; document.querySelector('#nav [data-go=daily]').hidden = isVisitor; $('heroNew').hidden = isVisitor;
+    if (window.MENU_MAPPA) { MENU_MAPPA.voce('ins').hidden = isVisitor; MENU_MAPPA.voce('daily').hidden = isVisitor; }
     if (typeof renderOutlook === 'function') renderOutlook();
   }
   var MONTHS_FULL = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -3148,6 +3169,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) {
       if (b.dataset.go === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    if (window.MENU_MAPPA) MENU_MAPPA.attiva(id);
     var t = TITLES[id]; $('pgTitle').textContent = t[0]; $('pgSub').textContent = t[1];
     ['pgTitle', 'pgSub'].forEach(function (k) { var e = $(k); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); });
     closePops();
@@ -3158,7 +3180,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('av').textContent = isAdmin ? initials(adminName) : isVisitor ? initials(visName) : me ? initials(me) : '?';
     $('pName').textContent = (window.oboNome || String)(isAdmin ? adminName : isVisitor ? visName : me || 'Ospite'); $('pNameFull').textContent = $('pName').textContent;
     $('pRole').textContent = isAdmin ? 'Admin · gestisce tutto' : isVisitor ? 'Visitatore · sola consultazione' : me ? 'Gestisce i propri progetti' : 'Accesso non effettuato';
-    $('bdgPrj').textContent = projects.length; $('bdgTeam').textContent = people().length;
+    $('bdgPrj').textContent = projects.length; if ($('mlBdgPrj')) $('mlBdgPrj').textContent = projects.length; if ($('bdgTeam')) $('bdgTeam').textContent = people().length;
   }
   var toolLabels = { ex: 'Elimina esempi', prj: 'Elimina tutti i progetti', ppl: 'Elimina tutte le persone' };
   function renderTools() {
@@ -3795,11 +3817,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   window.__ol = { buildEvents: buildEvents, buildIcs: buildIcs, olOptions: olOptions };
 
   /* menu laterale, ricerca, persone */
-  $('nav').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-go]'); if (b) { showPage(b.dataset.go); apriMenuNav(false); } });
-  function apriMenuNav(si) { $('navMenu').hidden = !si; $('navMenuBtn').setAttribute('aria-expanded', si ? 'true' : 'false'); }
-  $('navMenuBtn').addEventListener('click', function (ev) { ev.stopPropagation(); apriMenuNav($('navMenu').hidden); });
-  document.addEventListener('click', function (ev) { if (!$('navMenu').hidden && !ev.target.closest('#navMenu')) apriMenuNav(false); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('navMenu').hidden) { apriMenuNav(false); $('navMenuBtn').focus(); } });
+  $('nav').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-go]'); if (b) showPage(b.dataset.go); });
+  window.mappaVai = function (id) { showPage(id); };
+  // «Menu» (telefono e tablet): apre il menu laterale comune
+  $('navMenuBtn').addEventListener('click', function (ev) { ev.stopPropagation(); if (window.MENU_MAPPA) MENU_MAPPA.commuta(); });
   var tb = $('topbar');
   function closePops() {
     $('themePop').hidden = true; $('mePop').hidden = true;

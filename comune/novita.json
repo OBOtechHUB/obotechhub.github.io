@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-11-29-mappa-1",
+      "data": "2026-11-29",
+      "app": "mappa",
+      "titolo": "Mappa carichi: nuovo menu laterale",
+      "voci": [
+        "Da computer: a sinistra c'è sempre una colonna di icone con tutte le sezioni; passandoci sopra si allarga e mostra i nomi. Con la puntina in alto resta aperta.",
+        "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti», «Ufficio tecnico» e «Amministrazione».",
+        "È lo stesso menu di Progettazione LPS."
+      ]
+    },
+    {
       "id": "2026-11-28-tutte-2",
       "data": "2026-11-28",
       "app": "tutte",
