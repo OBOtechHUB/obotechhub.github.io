@@ -20,12 +20,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Scarica le librerie
+      - name: Scarica le librerie e crea il file unico
         run: |
-          mkdir /tmp/lib && cd /tmp/lib && npm init -y >/dev/null
+          mkdir /tmp/lib && cp strumenti/animazioni/entrata.mjs /tmp/lib/ && cd /tmp/lib && npm init -y >/dev/null
           npm install --no-audit --no-fund number-flow @formkit/auto-animate esbuild >/dev/null
-          node -e "for (const p of ['number-flow','@formkit/auto-animate','esm-env']) { try { const j=require('/tmp/lib/node_modules/'+p+'/package.json'); console.log(p, j.version, j.license, JSON.stringify(j.exports||j.main).slice(0,900)); } catch(e) { console.log(p,'-'); } }"
-          echo "=== number-flow: file"; ls -la node_modules/number-flow node_modules/number-flow/dist | head -60
-          echo "=== number-flow: tipi"; for f in node_modules/number-flow/dist/*.d.ts; do echo "--- $f"; head -c 6000 "$f"; echo; done
-          echo "=== number-flow: README"; head -c 5000 node_modules/number-flow/README.md
-          echo "=== auto-animate: tipi"; head -c 5000 node_modules/@formkit/auto-animate/index.d.ts
+          V=$(node -e "const v=p=>require('/tmp/lib/node_modules/'+p+'/package.json').version; console.log(JSON.stringify({numberFlow:v('number-flow'),autoAnimate:v('@formkit/auto-animate')}))")
+          echo "Versioni: $V"
+          npx esbuild entrata.mjs --bundle --format=iife --target=es2019 --minify --legal-comments=none --define:__VERSIONI__="$V" --outfile=lib.js
+          {
+            echo "/* OBO Hub - librerie grafiche in un solo file, creato dal flusso .github/workflows/librerie-grafiche.yml (non modificare a mano)."
+            echo " * Contiene: number-flow $(node -p "require('./node_modules/number-flow/package.json').version") (licenza MIT) e @formkit/auto-animate $(node -p "require('./node_modules/@formkit/auto-animate/package.json').version") (licenza MIT)."
+            echo " *"
+            echo " * --- number-flow ---"
+            sed 's/^/ * /; s#\*/#* /#g' node_modules/number-flow/LICENSE.md
+            echo " *"
+            echo " * --- @formkit/auto-animate ---"
+            sed 's/^/ * /; s#\*/#* /#g' node_modules/@formkit/auto-animate/LICENSE
+            echo " */"
+            cat lib.js
+          } > "$GITHUB_WORKSPACE/comune/animazioni-lib.js"
+          node --check "$GITHUB_WORKSPACE/comune/animazioni-lib.js"
+          wc -c "$GITHUB_WORKSPACE/comune/animazioni-lib.js"
+          ls node_modules/@formkit/auto-animate | head -20
+      - name: Salva nel ramo
+        run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add comune/animazioni-lib.js
+          git diff --cached --quiet && echo "Librerie già aggiornate" || { git commit -qm "Librerie grafiche: file unico aggiornato" && git push -q; }
