@@ -1,0 +1,31 @@
+name: Librerie grafiche (Number Flow e AutoAnimate)
+
+# Le pagine di OBO Hub non hanno compilazione: questo flusso scarica le due librerie (licenza MIT) e le unisce in
+# un solo file per il browser, comune/animazioni-lib.js, che poi viene salvato nel ramo. Parte solo dal ramo
+# «librerie-grafiche» oppure a mano (per aggiornare le librerie).
+on:
+  workflow_dispatch:
+  push:
+    branches: [librerie-grafiche]
+    paths: [".github/workflows/librerie-grafiche.yml", "strumenti/animazioni/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  unisci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Scarica le librerie
+        run: |
+          mkdir /tmp/lib && cd /tmp/lib && npm init -y >/dev/null
+          npm install --no-audit --no-fund number-flow @formkit/auto-animate esbuild >/dev/null
+          node -e "for (const p of ['number-flow','@formkit/auto-animate','esm-env']) { try { const j=require('/tmp/lib/node_modules/'+p+'/package.json'); console.log(p, j.version, j.license, JSON.stringify(j.exports||j.main).slice(0,900)); } catch(e) { console.log(p,'-'); } }"
+          echo "=== number-flow: file"; ls -la node_modules/number-flow node_modules/number-flow/dist | head -60
+          echo "=== number-flow: tipi"; for f in node_modules/number-flow/dist/*.d.ts; do echo "--- $f"; head -c 6000 "$f"; echo; done
+          echo "=== number-flow: README"; head -c 5000 node_modules/number-flow/README.md
+          echo "=== auto-animate: tipi"; head -c 5000 node_modules/@formkit/auto-animate/index.d.ts
