@@ -2224,45 +2224,37 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
     if (val === "__fisso__") {
       const sf = slotFissi.find(s => s.idx === idx);
       return (
-        <div style={{ width: isMobile?20:24, height: isMobile?44:52, background:`${sf?.colore ?? "#7694a4"}20`, border:`1px dashed ${sf?.colore ?? "#7694a4"}`, borderRadius:3, display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:1 }}>
-          <Icona nome={sf?.emoji || "cieco"} size={isMobile ? 11 : 13} colore={sf?.colore ?? "#7694a4"} />
-          <span style={{ fontSize:6, fontWeight:700, color:sf?.colore ?? "#7694a4", lineHeight:1, textAlign:"center" }}>{sf?.label ?? "fisso"}</span>
+        <div className="bx-slot fisso" style={{ "--c": sf?.colore ?? "#7694a4" }} title={sf?.label ?? "Posto fisso"}>
+          <Icona nome={sf?.emoji || "cieco"} size={14} colore="currentColor" />
+          <small>{sf?.label ?? "fisso"}</small>
         </div>
       );
     }
     const dev = val ? DISPOSITIVI_M45.find(d => d.id === val) : null;
-    const n = dev?.slot === 1 ? 2 : 1;
-    const W = isMobile ? (n===2?42:20) : (n===2?52:24);
-    const H = isMobile ? 44 : 52;
-    const isEmpty = !dev;
-    const isSelected = isEmpty && !!selDispositivo; // slot vuoto con dispositivo pronto da posizionare
+    const doppio = dev?.slot === 1;
+    if (dev) return (
+      <button type="button" className={"bx-slot pieno" + (doppio ? " doppio" : "")} style={{ "--c": dev.colore }} onClick={() => rimuovi(idx)} title={`${dev.label}: tocca per togliere`}>
+        <Icona nome={dev.emoji} size={doppio ? 18 : 14} colore="currentColor" />
+        <small>{dev.label}</small>
+      </button>
+    );
     return (
-      <div
-        onClick={() => dev ? rimuovi(idx) : assegna(idx)}
-        title={dev ? `${dev.label} — click per rimuovere` : selDispositivo ? "Click per posizionare" : "Seleziona prima un dispositivo dalla palette"}
-        style={{ width:W, height:H, background: dev ? `${dev.colore}30` : isSelected ? "#E3F2FD" : "#e8eaed",
-          border: `${isSelected?"2px dashed":"1px solid"} ${dev ? dev.colore : isSelected ? "#1565C0" : "#bbb"}`,
-          borderRadius:3, cursor: dev||selDispositivo ? "pointer" : "default",
-          display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", gap:1,
-          transition:"all 0.1s", flexShrink:0 }}>
-        {dev
-          ? <><Icona nome={dev.emoji} size={isMobile ? (n===2?13:11) : (n===2?16:13)} colore={dev.colore} />
-              <span style={{ fontSize: isMobile?6:7, fontWeight:700, color:dev.colore, lineHeight:1, textAlign:"center", maxWidth:W-4, overflow:"hidden" }}>{dev.label}</span></>
-          : <span style={{ fontSize: isMobile?12:14, color: isSelected?"#1565C0":"#aaa" }}>{isSelected?"▸":"+"}</span>
-        }
-      </div>
+      <button type="button" className={"bx-slot" + (selDispositivo ? " pronto" : "")} onClick={() => assegna(idx)} disabled={!selDispositivo}
+        title={selDispositivo ? "Tocca per mettere qui il dispositivo scelto" : "Scegli prima un dispositivo dall'elenco"} aria-label="Posto libero">
+        +
+      </button>
     );
   };
 
   const renderGriglia = () =>
     Array.from({ length: layout.file }, (_, fila) => (
-      <div key={fila} style={{ display:"flex", alignItems:"center", gap:isMobile?2:3, marginBottom: fila < layout.file-1 ? (isMobile?4:6) : 0 }}>
+      <div key={fila} className="bx-fila">
         {Array.from({ length: layout.mezziPerFila }, (_, i) => {
           const idx = fila * layout.mezziPerFila + i;
           const sep = layout.separatorePrima && i === layout.separatorePrima;
           return (
             <React.Fragment key={idx}>
-              {sep && <div style={{ width:1, height: isMobile?44:52, background:"#ccc", margin:`0 ${isMobile?3:5}px`, flexShrink:0 }} />}
+              {sep && <span className="bx-sep" aria-hidden="true" />}
               {renderSlot(idx)}
             </React.Fragment>
           );
@@ -2294,49 +2286,34 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
   const selDev = selDispositivo ? DISPOSITIVI_M45.find(d => d.id === selDispositivo) : null;
 
   return (
-    <div style={{ background:"#f5f5f5", border:"1px solid #C5CAE9", borderRadius:4, padding: isMobile?"12px":"16px 20px", marginTop:16 }}>
-
-      {/* Header */}
-      <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:12, flexWrap:"wrap", gap:8 }}>
+    <section className="bx" aria-label="Dispositivi nel box">
+      <div className="bx-testa">
         <div>
-          <div style={{ fontSize:11, fontWeight:700, color:"#3F51B5", letterSpacing:1, textTransform:"uppercase" }}><Icona nome="configura" size={12} stile={{ verticalAlign: "-2px", marginRight: 4 }} />Dispositivi — {layout.label}</div>
-          <div style={{ fontSize:10, color:"#666", marginTop:2 }}>
-            {slotsLiberi > 0 ? `${Math.floor(slotsLiberi/2)} Modul45 liberi` : "Box completo"}
-            {selDev && <span style={{ color:"#1565C0", fontWeight:700 }}> · Posiziona: <Icona nome={selDev.emoji} size={12} stile={{ verticalAlign: "-2px" }} /> {selDev.label}</span>}
+          <div className="bx-titolo"><Icona nome="configura" size={18} />Dispositivi nel box <span>{layout.label}</span></div>
+          <div className="bx-sotto">
+            {slotsLiberi > 0 ? `${Math.floor(slotsLiberi/2)} posti Modul45 liberi su ${totMezzi/2}` : "Box completo"}
           </div>
         </div>
-        <button onClick={svuota} style={{ background:"none", border:"1px solid #ddd", color:"#666", padding:"4px 10px", cursor:"pointer", fontSize:10, borderRadius:2 }}>Svuota</button>
+        <button type="button" className="bx-btn piccolo" onClick={svuota}>Svuota</button>
       </div>
 
-      <div style={{ display:"flex", gap:12, flexDirection: isMobile?"column":"row" }}>
-
-        {/* Griglia box */}
-        <div style={{ background:"#eef0f2", padding: isMobile?"10px":"14px 16px", borderRadius:4, overflowX:"auto", flexShrink:0 }}>
-          <div style={{ fontSize:9, color:"#777", letterSpacing:1.5, textTransform:"uppercase", marginBottom:8 }}>
-            {layout.label} — {totMezzi/2} Modul45
-          </div>
+      <div className="bx-corpo">
+        <div className="bx-telaio">
+          <div className="bx-telaio-t">{selDev ? <>Tocca un posto libero per mettere <b>{selDev.label}</b></> : "Vista del box: scegli un dispositivo a destra, poi tocca un posto"}</div>
           {renderGriglia()}
         </div>
 
-        {/* Palette dispositivi */}
-        <div style={{ flex:1, minWidth:0 }}>
-          <div style={{ fontSize:9, color:"#777", letterSpacing:1.5, textTransform:"uppercase", marginBottom:8 }}>
-            {selDev ? `▸ Clicca uno slot vuoto per posizionare: ${selDev.label}` : "Scegli un dispositivo poi clicca uno slot"}
-          </div>
-          {/* Tab categorie */}
-          <div style={{ display:"flex", gap:4, marginBottom:8, flexWrap:"wrap" }}>
+        <div className="bx-elenco">
+          <div className="bx-cat" role="tablist">
             {Object.entries(CAT_LABELS).map(([cat, lbl]) => (
-              <button key={cat} onClick={() => setCatAperta(cat)}
-                style={{ padding:"4px 10px", border:`1px solid ${catAperta===cat?"#3F51B5":"#ddd"}`, background:catAperta===cat?"#3F51B5":"white", color:catAperta===cat?"white":"#555", cursor:"pointer", fontSize:10, fontWeight:700, borderRadius:12 }}>
-                <Icona nome={CAT_ICONE[cat]} size={12} stile={{ verticalAlign: "-2px", marginRight: 4 }} />{lbl}
+              <button type="button" key={cat} role="tab" aria-selected={catAperta === cat} className={"bx-pill" + (catAperta === cat ? " attiva" : "")} onClick={() => setCatAperta(cat)}>
+                <Icona nome={CAT_ICONE[cat]} size={14} />{lbl}
               </button>
             ))}
           </div>
-          {/* Dispositivi categoria */}
-          <div style={{ display:"grid", gridTemplateColumns: isMobile?"1fr 1fr":"1fr", gap:5 }}>
+          <div className="bx-dispositivi">
             {devPerCat(catAperta).map(d => {
               const nSlot = d.slot === 1 ? 2 : 1;
-              // Verifica se esiste almeno uno slot libero per questo dispositivo
               const haSpazio = slots.some((v, i) => {
                 if (v !== null) return false;
                 for (let j = i; j < i + nSlot; j++) { if (j >= totMezzi || slots[j] !== null) return false; }
@@ -2344,20 +2321,10 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
               });
               const isActive = selDispositivo === d.id;
               return (
-                <button key={d.id} onClick={() => setSelDispositivo(isActive ? null : d.id)}
-                  disabled={!haSpazio}
-                  style={{ display:"flex", alignItems:"center", gap:8, padding:"7px 10px",
-                    background: isActive ? `${d.colore}18` : "white",
-                    border:`2px solid ${isActive ? d.colore : "#e0e0e0"}`,
-                    cursor: haSpazio?"pointer":"not-allowed", opacity:haSpazio?1:0.35,
-                    borderRadius:3, textAlign:"left", transition:"all 0.1s" }}>
-                  <div style={{ width: d.slot===1?18:10, height:18, background:d.colore, borderRadius:2, flexShrink:0 }} />
-                  <Icona nome={d.emoji} size={15} colore={d.colore} />
-                  <div style={{ flex:1, minWidth:0 }}>
-                    <div style={{ fontSize:11, fontWeight:isActive?700:500, color:"#282a31" }}>{d.label}</div>
-                    <div style={{ fontSize:9, color:"#888", display:"flex", alignItems:"center", gap:6, flexWrap:"wrap", marginTop:2 }}>{d.slot===1?"1 Modul45":"½ Modul45"}{d.codice ? <CodicePill codice={d.codice} piccolo /> : null}</div>
-                  </div>
-                  {isActive && <span style={{ fontSize:12, color:d.colore }}>✓</span>}
+                <button type="button" key={d.id} className="ufs-scelta bx-disp" aria-pressed={isActive} disabled={!haSpazio} onClick={() => setSelDispositivo(isActive ? null : d.id)} style={{ "--c": d.colore }}>
+                  <span className={"bx-campione" + (d.slot === 1 ? " doppio" : "")} aria-hidden="true"><Icona nome={d.emoji} size={14} colore="currentColor" /></span>
+                  <span className="bx-disp-t"><b>{d.label}</b><small>{d.slot === 1 ? "1 Modul45" : "½ Modul45"}{!haSpazio ? " · non c'è più posto" : ""}</small></span>
+                  {d.codice ? <CodicePill codice={d.codice} piccolo /> : null}
                 </button>
               );
             })}
@@ -2365,26 +2332,18 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
         </div>
       </div>
 
-      {/* Avviso setto */}
       {settiVivi > 0 && (
-        <div style={{ background:"#FFF8E1", border:"1px solid #FFD54F", borderRadius:3, padding:"8px 12px", marginTop:12, fontSize:11, color:"#795548", display:"flex", alignItems:"center", gap:8 }}>
-          <span>⚠</span>
-          <span><strong>Setto separatore obbligatorio</strong> — {settiVivi} coppi{settiVivi>1?"e":"a"} energia/dati adiacenti. {settiVivi}× Art. 7408693 aggiunto al riepilogo.</span>
+        <div className="bx-avviso">
+          <Icona nome="consiglio" size={16} />
+          <span><b>Serve il setto separatore</b>: {settiVivi} {settiVivi > 1 ? "coppie" : "coppia"} energia/dati vicine. Aggiunto al riepilogo ({settiVivi} × ART. 7408693).</span>
         </div>
       )}
 
-      {/* Bottoni */}
-      <div style={{ display:"flex", gap:8, marginTop:14 }}>
-        <button onClick={() => onConferma(getRigheDispositivi())}
-          style={{ background:colore, color:"white", border:"none", padding: isMobile?"9px 14px":"9px 20px", cursor:"pointer", fontSize:12, fontWeight:700, letterSpacing:0.5, textTransform:"uppercase", borderRadius:2, flex: isMobile?1:"unset" }}>
-          ✓ Conferma
-        </button>
-        <button onClick={onAnnulla}
-          style={{ background:"transparent", border:"1px solid #ddd", color:"#666", padding: isMobile?"9px 14px":"9px 16px", cursor:"pointer", fontSize:12, borderRadius:2, flex: isMobile?1:"unset" }}>
-          Salta
-        </button>
+      <div className="bx-azioni">
+        <button type="button" className="bx-btn primario" onClick={() => onConferma(getRigheDispositivi())}>Conferma i dispositivi</button>
+        <button type="button" className="bx-btn" onClick={onAnnulla}>Salta</button>
       </div>
-    </div>
+    </section>
   );
 }
 function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAddToCart, sistemaLabel, sistemaKey, boxScelto }) {
@@ -2401,7 +2360,7 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
   return (
     <div>
       <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
-        <div style={{ width:4, height:20, background:"#2E7D32", borderRadius:2 }} />
+        <div style={{ width:4, height:20, background:"#f39b00", borderRadius:2 }} />
         <div style={{ fontSize: isMobile ? 11 : 13, fontWeight:800, color:"#282a31", letterSpacing:1, textTransform:"uppercase" }}>Riepilogo articoli</div>
         {!isMobile && <div style={{ fontSize:11, color:"#666" }}>— premi «Aggiungi al carrello» per salvare</div>}
       </div>
@@ -2417,9 +2376,7 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
       </div>
 
       {altezza && (
-        <div style={{ marginTop:10, background:"#E6F4EA", border:"1px solid #A5D6A7", padding:"8px 12px", borderRadius:2, fontSize:12, color:"#1B5E20" }}>
-          <Icona nome="altezza" size={14} stile={{ verticalAlign: "-2px", marginRight: 4 }} /><strong>Range altezza:</strong> {altezza}
-        </div>
+        <div className="bx-info"><Icona nome="altezza" size={16} /><span>Altezza regolabile: <b>{altezza}</b></span></div>
       )}
 
       {estensioni && estensioni.length > 0 && (
@@ -2481,40 +2438,28 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
       )}
 
       {haLayoutBox && statoBox === "idle" && (
-        <div style={{ marginTop:14, background:"#f5f5f5", border:"1px solid #C5CAE9", borderRadius:3, padding: isMobile ? "10px 12px" : "12px 16px", display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap" }}>
-          <div>
-            <div style={{ fontSize:12, fontWeight:700, color:"#3F51B5" }}>Vuoi configurare i dispositivi nel box?</div>
-            {!isMobile && <div style={{ fontSize:11, color:"#666", marginTop:2 }}>Opzionale — aggiungi UNEL, Bipasso, RJ45, ecc.</div>}
-          </div>
-          <button onClick={() => setStatoBox("configuring")}
-            style={{ background:"#3F51B5", color:"white", border:"none", padding: isMobile ? "8px 14px" : "8px 18px", cursor:"pointer", fontSize:12, fontWeight:700, borderRadius:2, whiteSpace:"nowrap" }}>
-            <Icona nome="configura" size={14} stile={{ verticalAlign: "-2px", marginRight: 6 }} />Configura box
-          </button>
+        <div className="bx-invito">
+          <div><b>Vuoi scegliere i dispositivi nel box?</b><small>Facoltativo: prese UNEL e bipasso, RJ45, USB, HDMI, ciechi.</small></div>
+          <button type="button" className="bx-btn primario" onClick={() => setStatoBox("configuring")}><Icona nome="configura" size={16} />Configura il box</button>
         </div>
       )}
       {haLayoutBox && statoBox === "configuring" && (
         <ConfiguratoreBox key={`${boxLayout.label}-${boxLayout.mezziPerFila}`} layout={boxLayout} colore={colore} onConferma={handleConfermaDispositivi} onAnnulla={() => setStatoBox("idle")} />
       )}
       {haLayoutBox && statoBox === "done" && (
-        <div style={{ marginTop:10, background:"#E8F5E9", border:"1px solid #A5D6A7", borderRadius:3, padding:"10px 12px", display:"flex", alignItems:"center", justifyContent:"space-between", gap:10 }}>
-          <div style={{ fontSize:12, color:"#2E7D32", fontWeight:600 }}>✓ {righeDispositivi.length} tipo/i aggiunti</div>
-          <button onClick={() => setStatoBox("configuring")} style={{ background:"none", border:"1px solid #A5D6A7", color:"#2E7D32", padding:"5px 10px", cursor:"pointer", fontSize:11, borderRadius:2 }}>Modifica</button>
+        <div className="bx-invito fatto">
+          <div><b>Dispositivi nel box: {righeDispositivi.length} {righeDispositivi.length === 1 ? "articolo" : "articoli"}</b><small>Sono nel riepilogo qui sopra.</small></div>
+          <button type="button" className="bx-btn" onClick={() => setStatoBox("configuring")}><Icona nome="modifica" size={15} />Modifica</button>
         </div>
       )}
 
       {typeof location !== "undefined" && /[?&]dev\b/.test(location.search) && <DevLegenda righe={righe} sistemaKey={sistemaKey} />}
 
-      <div style={{ marginTop:20, display:"flex", gap:10, flexWrap:"wrap" }}>
+      <div className="bx-azioni grandi">
         {onAddToCart && (
-          <button onClick={() => onAddToCart(righeFinali, sistemaLabel, altezza)}
-            style={{ flex: isMobile ? 1 : "unset", background:"#1B5E20", color:"white", border:"none", padding: isMobile ? "12px 16px" : "12px 28px", cursor:"pointer", fontSize: isMobile ? 13 : 14, letterSpacing:1, textTransform:"uppercase", fontWeight:700, borderRadius:2 }}>
-            + Aggiungi al carrello
-          </button>
+          <button type="button" className="bx-btn primario" onClick={() => onAddToCart(righeFinali, sistemaLabel, altezza)}><Icona nome="carrello" size={18} />Aggiungi al carrello</button>
         )}
-        <button onClick={onReset}
-          style={{ flex: isMobile ? 1 : "unset", background:"white", color:"#41525d", border:"1px solid #c5d9de", padding: isMobile ? "12px 16px" : "12px 28px", cursor:"pointer", fontSize: isMobile ? 13 : 14, letterSpacing:1, textTransform:"uppercase", fontWeight:700, borderRadius:2 }}>
-          ↺ Ricomincia questa configurazione
-        </button>
+        <button type="button" className="bx-btn" onClick={onReset}>Ricomincia questa configurazione</button>
       </div>
     </div>
   );

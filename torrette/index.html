@@ -291,6 +291,59 @@
   .ufs-var-t { flex:1; min-width:0; } .ufs-var-t b { display:block; font-size:13.5px; font-weight:600; color:#282a31; } .ufs-var-t small { display:block; color:#7694a4; font-size:11.5px; }
   .ufs-nessuna { color:#7694a4; font-size:13px; margin:4px 0; }
   .ufs-radice button.ufs-uscita, .ufs-radice button.ufs-scelta, .ufs-radice button.ufs-variante { border-radius:14px !important; }
+
+  /* Dispositivi nel box e fondo del riepilogo (30/11/2026): colori OBO, stesse scelte .ufs-scelta delle altre schermate */
+  .bx { margin-top:16px; background:#fff; border:1px solid #e4ebed; border-radius:16px; padding:16px 18px; color:#282a31; }
+  .bx-testa { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .bx-titolo { display:flex; align-items:center; gap:8px; font-size:calc(16px * var(--zoom,1)); font-weight:700; color:#282a31; flex-wrap:wrap; }
+  .bx-titolo svg { color:#f39b00; } .bx-titolo span { font-weight:600; color:#41525d; }
+  .bx-sotto { font-size:13px; color:#41525d; margin-top:3px; }
+  .bx-corpo { display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:start; }
+  .bx-telaio { background:#f3f6f7; border:1px solid #e4ebed; border-radius:14px; padding:14px; overflow-x:auto; max-width:100%; }
+  .bx-telaio-t { font-size:12.5px; color:#41525d; margin-bottom:10px; max-width:340px; } .bx-telaio-t b { color:#a45f00; }
+  .bx-fila { display:flex; align-items:stretch; gap:4px; } .bx-fila + .bx-fila { margin-top:6px; }
+  .ufs-radice button.bx-slot, .bx-slot { width:28px; height:58px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0; border:1.5px dashed #c5d9de; border-radius:8px !important; background:#fff; color:#a9bcc6; font-size:16px; font-weight:400 !important; line-height:1; cursor:default; }
+  .ufs-radice .bx-slot.doppio { width:60px; }
+  .ufs-radice button.bx-slot.pronto { border:2px dashed #f39b00; background:#fff8ec; color:#d98a00; cursor:pointer; }
+  .ufs-radice button.bx-slot.pronto:hover { background:#ffefd2; }
+  .ufs-radice .bx-slot.pieno, .ufs-radice .bx-slot.fisso { border:1.5px solid var(--c); background:color-mix(in srgb, var(--c) 18%, #fff); color:var(--c); cursor:pointer; }
+  .ufs-radice .bx-slot.fisso { border-style:dashed; cursor:default; }
+  .ufs-radice button.bx-slot.pieno:hover { background:color-mix(in srgb, var(--c) 28%, #fff); }
+  .bx-slot small { font-size:8px; font-weight:700; line-height:1.05; text-align:center; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; }
+  .bx-slot:focus-visible { outline:2px solid #f39b00; outline-offset:1px; }
+  .bx-sep { width:2px; border-radius:1px; background:#c5d9de; margin:0 5px; flex:none; }
+  .bx-elenco { min-width:0; display:flex; flex-direction:column; gap:10px; }
+  .bx-cat { display:flex; gap:6px; flex-wrap:wrap; }
+  .ufs-radice button.bx-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border:1px solid #c5d9de; background:#fff; color:#41525d; font-size:13.5px; cursor:pointer; }
+  .ufs-radice button.bx-pill.attiva { background:#282a31; border-color:#282a31; color:#fff; }
+  .bx-dispositivi { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; }
+  .bx-disp { padding:9px 12px !important; gap:10px !important; }
+  .bx-disp:disabled { opacity:.45; cursor:not-allowed; }
+  .bx-disp[aria-pressed="true"] { border-color:#f39b00; }
+  .bx-campione { flex:none; width:22px; height:30px; border-radius:6px; display:grid; place-items:center; color:var(--c); background:color-mix(in srgb, var(--c) 14%, #fff); border:1.5px solid var(--c); }
+  .bx-campione.doppio { width:34px; }
+  .bx-disp-t { flex:1; min-width:0; display:flex; flex-direction:column; } .bx-disp-t b { font-size:14px; color:#282a31; } .bx-disp-t small { font-size:12px; color:#7694a4; }
+  .bx-avviso { display:flex; gap:8px; align-items:flex-start; margin-top:14px; padding:10px 14px; border-radius:12px; background:#fff8ec; border:1px solid #f6c66b; color:#5c3b00; font-size:13px; }
+  .bx-avviso svg { flex:none; color:#d98a00; margin-top:1px; }
+  .bx-azioni { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .bx-azioni.grandi { margin-top:22px; }
+  .ufs-radice button.bx-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 20px; border:1px solid #c5d9de; background:#fff; color:#282a31; font-size:14.5px; cursor:pointer; }
+  .ufs-radice button.bx-btn:hover { border-color:#7694a4; }
+  .ufs-radice button.bx-btn.piccolo { padding:6px 14px; font-size:13px; }
+  .ufs-radice button.bx-btn.primario { background:#f39b00; border-color:#f39b00; color:#fff; }
+  .ufs-radice button.bx-btn.primario:hover { background:#d98a00; border-color:#d98a00; }
+  .bx-azioni.grandi .bx-btn { padding:13px 24px !important; font-size:15px !important; }
+  .bx-info { display:flex; align-items:center; gap:8px; margin-top:12px; padding:9px 14px; border-radius:12px; background:#f3f6f7; border:1px solid #e4ebed; color:#41525d; font-size:13.5px; } .bx-info b { color:#282a31; } .bx-info svg { color:#41525d; flex:none; }
+  .bx-invito { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px; padding:14px 16px; border-radius:14px; background:#fff; border:1px solid #e4ebed; }
+  .bx-invito > div { display:flex; flex-direction:column; min-width:0; } .bx-invito b { font-size:14.5px; color:#282a31; } .bx-invito small { font-size:12.5px; color:#41525d; margin-top:2px; }
+  .bx-invito.fatto { background:#f3f9f5; border-color:#cfe6d6; }
+  :root[data-theme="dark"] .ufs-radice button.bx-btn.primario { filter:invert(1) hue-rotate(180deg); background:#f39b00; color:#fff; }
+  @media (max-width: 720px) {
+    .bx { padding:14px 12px; } .bx-corpo { grid-template-columns:minmax(0,1fr); }
+    .ufs-radice button.bx-slot, .bx-slot { width:24px; height:50px; } .ufs-radice .bx-slot.doppio { width:52px; }
+    .bx-dispositivi { grid-template-columns:minmax(0,1fr); }
+    .bx-azioni .bx-btn { flex:1 1 auto; }
+  }
   /* codice articolo */
   .cod { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
   .cod-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 9px 4px 8px; border-radius:8px; background:#f3f6f7; border:1px solid #dfe7ea; color:#282a31; cursor:pointer; line-height:1; transition:background .12s, border-color .12s; }
@@ -484,7 +537,7 @@
 
 <script src="../manutenzione.js" data-sezione="app:torrette"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="torrette"></script>
-<script src="./ufs.js?v=2967dd5a3c"></script>
+<script src="./ufs.js?v=0e1f20d349"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
 <script type="module" src="./ufs-app.js?v=447301b651"></script>
