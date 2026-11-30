@@ -197,7 +197,8 @@
   .guida .g-scelta.larga { flex-direction:row; align-items:center; }
   .guida .g-fig { background:var(--grigio); padding:14px; display:grid; place-items:center; color:var(--ardesia); min-height:96px; }
   .guida .g-fig svg { width:100%; max-width:320px; height:auto; display:block; }
-  .guida .g-fig svg[width="44"] { width:52px; height:52px; }
+  .guida .g-fig svg[viewBox="0 0 24 24"] { width:52px; height:52px; max-width:none; }
+  .guida .g-fig:has(> svg[viewBox="0 0 24 24"]) { min-height:84px; padding:10px; }
   .guida .g-riga { display:flex; align-items:flex-start; gap:10px; padding:12px 14px 14px; width:100%; box-sizing:border-box; }
   .guida .g-st { display:block; min-width:0; }
   .guida .g-st b { display:block; font-size:calc(16px * var(--zoom,1)); }
