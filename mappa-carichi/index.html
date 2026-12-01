@@ -1385,7 +1385,19 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button></div>
     </div>
     <div class="kpis cru-kpis" id="cruKpi" aria-label="Riepilogo del periodo"></div>
-    <p class="hint" style="margin:8px 0 0">Tocca un riquadro per vedere il suo andamento nel grafico «Andamento» qui sotto.</p>
+    <p class="hint" style="margin:0;flex:none;align-self:flex-start">Tocca un riquadro per vedere il suo andamento nel grafico «Andamento» qui sotto.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cruT">
+    <div class="cru-ctl"><h2 id="h-cruT" style="margin:0">Andamento del team</h2><span class="sub" id="cruTsub" style="margin:0"></span></div>
+    <div class="seg2" id="cruTr" role="group" aria-label="Quale andamento vedere" style="margin:4px 0 12px">
+      <button type="button" data-tr="ore">Ore impegnate</button><button type="button" data-tr="occ">Occupazione</button><button type="button" data-tr="quota">Quota daily task</button><button type="button" data-tr="prj">Progetti attivi</button><button type="button" data-tr="dk">Daily task</button><button type="button" data-tr="diff">Difficoltà</button><button type="button" data-tr="over">Oltre 8 h</button>
+    </div>
+    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px"><label for="cruCf" class="hint" style="margin:0;flex:none">Confronta con</label><select id="cruCf" style="width:auto;max-width:320px"><option value="prec">il periodo precedente</option><option value="anno">lo stesso periodo dell'anno prima</option><option value="no">nessun confronto</option></select></div>
+    <div class="cru-trend" id="cruTrend" role="img"></div>
+    <div class="cru-lab" id="cruTlab" aria-hidden="true"></div>
+    <div class="legend" id="cruTleg" style="margin-top:8px"></div>
+    <p class="hint" id="cruTnote" style="margin:0;flex:none;align-self:flex-start"></p>
   </section>
 
   <section class="panel" aria-labelledby="h-cruP">
@@ -1405,18 +1417,6 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <div class="legend" id="cruLeg" style="margin:0 0 10px"></div>
     <div class="bars" id="cruBars"></div>
     <p class="hint" id="cruNote" style="margin:10px 0 0"></p>
-  </section>
-
-  <section class="panel" aria-labelledby="h-cruT">
-    <div class="cru-ctl"><h2 id="h-cruT" style="margin:0">Andamento del team</h2><span class="sub" id="cruTsub" style="margin:0"></span></div>
-    <div class="seg2" id="cruTr" role="group" aria-label="Quale andamento vedere" style="margin:4px 0 12px">
-      <button type="button" data-tr="ore">Ore impegnate</button><button type="button" data-tr="occ">Occupazione</button><button type="button" data-tr="quota">Quota daily task</button><button type="button" data-tr="prj">Progetti attivi</button><button type="button" data-tr="dk">Daily task</button><button type="button" data-tr="diff">Difficoltà</button><button type="button" data-tr="over">Oltre 8 h</button>
-    </div>
-    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px"><label for="cruCf" class="hint" style="margin:0">Confronta con</label><select id="cruCf" style="width:auto;max-width:320px"><option value="prec">il periodo precedente</option><option value="anno">lo stesso periodo dell'anno prima</option><option value="no">nessun confronto</option></select></div>
-    <div class="cru-trend" id="cruTrend" role="img"></div>
-    <div class="cru-lab" id="cruTlab" aria-hidden="true"></div>
-    <div class="legend" id="cruTleg" style="margin-top:8px"></div>
-    <p class="hint" id="cruTnote" style="margin:6px 0 0"></p>
   </section>
 
   <section class="panel" aria-labelledby="h-cruD">
@@ -2896,7 +2896,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     cruMisura(cols, g.ppl.length);
     var colsP = cruColonneDa(iso(pa), iso(pb), passo); cruMisura(colsP, g.ppl.length);
     var vuotoP = !colsP.some(function (c) { return c.t || c.dk; });
-    var medie = {}; ['ore', 'occ', 'quota', 'prj', 'dk'].forEach(function (k2) { medie[k2] = cruMedia(cols, k2); medie[k2 + 'P'] = vuotoP ? null : cruMedia(colsP, k2); });
+    var medie = {}; ['ore', 'occ', 'quota', 'prj', 'dk', 'over', 'diff'].forEach(function (k2) { medie[k2] = cruMedia(cols, k2); medie[k2 + 'P'] = vuotoP ? null : cruMedia(colsP, k2); });
     var pdA = pa, pdB = pb, labP = interoMese ? MONTHS_FULL[pa.getMonth()] + ' ' + pa.getFullYear() : interoAnno ? 'anno ' + pa.getFullYear() : pdA.toLocaleDateString('it-IT') + ' – ' + pdB.toLocaleDateString('it-IT');
     // progetti con ore nel periodo (stesso progetto su più persone = una riga)
     var L = loads(), PR = {};
@@ -2911,7 +2911,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     return {
       libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
       periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
-      filtri: filtri.join(', '), passo: passo, cols: cols, colsP: vuotoP ? null : colsP, labP: labP, medie: medie, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
+      primo: CRU.tr, filtri: filtri.join(', '), passo: passo, cols: cols, colsP: vuotoP ? null : colsP, labP: labP, medie: medie, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
       kpi: { T: T, P: P, D: D, cap: capT, capPersona: g.cap, giorni: g.wd, oreGiorno: CAP, occ: capT ? T / capT * 100 : 0, quota: T ? D / T * 100 : 0, prj: Object.keys(prj).length,
         dk: DSTAT && dailyOk ? dk : null, mail: S('mail'), tec: S('tec'), diff: DSTAT && dailyOk && dk ? sd / dk : null, over: S('over'), gg: S('gg'), dailyOk: dailyOk },
       persone: righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), p: x.p, d: x.d, tot: x.tot, occ: x.occ, gg: x.gg, over: x.over, np: x.np, dk: x.dk, mail: x.mail, tec: x.tec, diff: x.diff }; })

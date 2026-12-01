@@ -103,23 +103,42 @@
       });
       if (!K.dailyOk) nota(s, 'Con un filtro di progetto, priorità o stato i daily task non si contano.', 6.55);
 
-      // 3 · andamento delle ore (linee: totale, di cui daily task, ore disponibili, media, periodo di confronto)
-      s = P.addSlide(); testata(s, 'Andamento delle ore', 'Ore del team per ' + D.passo + ' · ' + confronto(D, 'ore'), D);
-      grafLinee(P, s, serieLinee(D, 'ore', 'Ore impegnate', C.arancio, [
-        { nome: 'di cui daily task', valori: cols.map(function (c) { return Math.round(c.d * 10) / 10; }), colore: C.daily },
-        { nome: 'Ore disponibili', valori: cols.map(function (c) { return Math.round(c.cap * 10) / 10; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }
-      ]), { x: 0.5, y: 1.45, w: 12.33, h: 5.0, valAxisTitle: 'ore', showValAxisTitle: true, valAxisTitleFontSize: 10, valAxisTitleColor: C.ardesia, valAxisMinVal: 0 });
-
-      // 4 · occupazione e quota daily task (linee con media e confronto, stessa scala 0–100% o più)
-      s = P.addSlide(); testata(s, 'Occupazione e daily task', 'Per ' + D.passo + ': quanto delle ore disponibili è impegnato e quanto vale il tempo dei daily task', D);
-      var occMax = Math.max(100, Math.ceil(Math.max.apply(null, [0].concat(cols.map(function (c) { return c.occ; }), (D.colsP || []).map(function (c) { return c.occ; }))) / 20) * 20);
-      s.addText('Occupazione del team (%)', { x: 0.5, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
-      s.addText(confronto(D, 'occ'), { x: 0.5, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
-      grafLinee(P, s, serieLinee(D, 'occ', 'Occupazione %', C.arancio, [{ nome: '100% = tutte le ore', valori: labs.map(function () { return 100; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }]), { x: 0.5, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: occMax, legendFontSize: 9 });
-      s.addText('Quota delle ore per i daily task (%)', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
-      s.addText(confronto(D, 'quota'), { x: 6.83, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
-      grafLinee(P, s, serieLinee(D, 'quota', 'Quota daily task %', C.daily), { x: 6.83, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: 100, legendFontSize: 9 });
-      nota(s, 'Occupazione = ore impegnate (progetti + daily task) ÷ ore disponibili (giorni lavorativi × ' + K.oreGiorno + ' h × persone). La media è quella dell\'intero periodo.');
+      // andamenti: prima quello scelto nel Cruscotto (D.primo), poi gli altri
+      var andamenti = {
+        ore: function () {
+        // 3 · andamento delle ore (linee: totale, di cui daily task, ore disponibili, media, periodo di confronto)
+        s = P.addSlide(); testata(s, 'Andamento delle ore', 'Ore del team per ' + D.passo + ' · ' + confronto(D, 'ore'), D);
+        grafLinee(P, s, serieLinee(D, 'ore', 'Ore impegnate', C.arancio, [
+          { nome: 'di cui daily task', valori: cols.map(function (c) { return Math.round(c.d * 10) / 10; }), colore: C.daily },
+          { nome: 'Ore disponibili', valori: cols.map(function (c) { return Math.round(c.cap * 10) / 10; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }
+        ]), { x: 0.5, y: 1.45, w: 12.33, h: 5.0, valAxisTitle: 'ore', showValAxisTitle: true, valAxisTitleFontSize: 10, valAxisTitleColor: C.ardesia, valAxisMinVal: 0 });
+        },
+        occ: function () {
+        // 4 · occupazione e quota daily task (linee con media e confronto, stessa scala 0–100% o più)
+        s = P.addSlide(); testata(s, 'Occupazione e daily task', 'Per ' + D.passo + ': quanto delle ore disponibili è impegnato e quanto vale il tempo dei daily task', D);
+        var occMax = Math.max(100, Math.ceil(Math.max.apply(null, [0].concat(cols.map(function (c) { return c.occ; }), (D.colsP || []).map(function (c) { return c.occ; }))) / 20) * 20);
+        s.addText('Occupazione del team (%)', { x: 0.5, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+        s.addText(confronto(D, 'occ'), { x: 0.5, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+        grafLinee(P, s, serieLinee(D, 'occ', 'Occupazione %', C.arancio, [{ nome: '100% = tutte le ore', valori: labs.map(function () { return 100; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }]), { x: 0.5, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: occMax, legendFontSize: 9 });
+        s.addText('Quota delle ore per i daily task (%)', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+        s.addText(confronto(D, 'quota'), { x: 6.83, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+        grafLinee(P, s, serieLinee(D, 'quota', 'Quota daily task %', C.daily), { x: 6.83, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: 100, legendFontSize: 9 });
+        nota(s, 'Occupazione = ore impegnate (progetti + daily task) ÷ ore disponibili (giorni lavorativi × ' + K.oreGiorno + ' h × persone). La media è quella dell\'intero periodo.');
+        },
+        prj: function () {
+          // progetti attivi e giorni-persona oltre le ore giornaliere, con media e confronto
+          s = P.addSlide(); testata(s, 'Progetti attivi e sovraccarichi', 'Per ' + D.passo + ': quanti progetti hanno ore e quanti giorni-persona superano ' + K.oreGiorno + ' h', D);
+          s.addText('Progetti attivi', { x: 0.5, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+          s.addText(confronto(D, 'prj'), { x: 0.5, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+          grafLinee(P, s, serieLinee(D, 'prj', 'Progetti attivi', C.arancio), { x: 0.5, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, legendFontSize: 9 });
+          s.addText('Giorni-persona oltre ' + K.oreGiorno + ' h', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+          s.addText(confronto(D, 'over'), { x: 6.83, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+          grafLinee(P, s, serieLinee(D, 'over', 'Oltre ' + K.oreGiorno + ' h', C.rosso), { x: 6.83, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, legendFontSize: 9 });
+        }
+      };
+      var ordine = ['ore', 'occ', 'prj'], primo = { quota: 'occ', over: 'prj' }[D.primo] || D.primo;
+      if (ordine.indexOf(primo) > 0) { ordine.splice(ordine.indexOf(primo), 1); ordine.unshift(primo); }
+      ordine.forEach(function (k) { andamenti[k](); });
 
       // 5 · per persona (grafico)
       var pp = D.persone.slice().sort(function (a, b) { return b.tot - a.tot; });
