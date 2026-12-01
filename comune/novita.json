@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-01-mappa-2",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Cruscotto: andamenti a scelta e presentazione PowerPoint",
+      "voci": [
+        "Tocca un riquadro del Carico del team (ore, occupazione, quota daily task, progetti, daily task, difficoltà, giorni oltre 8 h): il grafico «Andamento» mostra il suo andamento giorno per giorno, settimana per settimana o mese per mese. Si può scegliere anche con i pulsanti sopra il grafico.",
+        "Nuovo pulsante «Presentazione PowerPoint»: scegli il periodo (questa settimana, mese scorso, trimestre… oppure dal–al) e scarichi un file .pptx con riepilogo, andamento delle ore, occupazione, carico per persona, dettaglio, progetti e daily task. I grafici si possono modificare in PowerPoint."
+      ]
+    },
+    {
       "id": "2026-12-01-mappa-1",
       "data": "2026-12-01",
       "app": "mappa",

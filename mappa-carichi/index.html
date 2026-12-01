@@ -9,6 +9,7 @@
 <script src="../cerca-progetto.js"></script>
 <script src="../menu-laterale.js"></script>
 <script src="crm-import.js"></script>
+<script src="presentazione.js" defer></script>
 <script src="../benvenuto.js" data-app="Mappa carichi"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -423,6 +424,17 @@ textarea { border-radius: 16px; }
 .cru-col i.p { background: var(--heat); border-radius: 0 0 3px 3px; } .cru-col i.d { background: var(--daily, #1f8a70); border-radius: 3px 3px 0 0; }
 .cru-col.we { opacity: .35; }
 .cru-col .cap { position: absolute; left: -2px; right: -2px; border-top: 1px dashed var(--muted); }
+.cru-col i.v { background: var(--g-p, var(--heat)); border-radius: 3px 3px 0 0; } .cru-col i.v.oltre { background: var(--g-over, var(--over)); }
+.cru-col .tt { position: absolute; left: 50%; transform: translateX(-50%); font-size: calc(10px * var(--zoom, 1)); color: var(--muted); white-space: nowrap; pointer-events: none; }
+.cru-kpis .kpi[data-tr] { cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+.cru-kpis .kpi[data-tr]:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.cru-kpis .kpi[data-tr].on { box-shadow: inset 0 0 0 2px var(--accent); }
+.cru-kpis .kpi[data-tr]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#cruTr { flex-wrap: wrap; border-radius: 16px; }
+.ppt-velo { position: fixed; inset: 0; z-index: 120; background: rgba(20,22,26,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ppt-velo[hidden] { display: none; }
+.ppt-fin { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 20px 60px -20px rgba(0,0,0,.5); }
+.ppt-fin h2 { margin: 0 0 6px; }
 .cru-lab { display: flex; gap: 3px; font-size: calc(10px * var(--zoom, 1)); color: var(--muted); overflow-x: hidden; }
 .cru-lab span { flex: 1 0 14px; max-width: 46px; text-align: center; white-space: nowrap; }
 .f.pA { background: var(--over); } .f.pM { background: var(--heat); } .f.pB { background: color-mix(in srgb, var(--heat) 40%, var(--cell)); }
@@ -1348,6 +1360,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   </div>
 
+  <div class="ppt-velo" id="pptVelo" hidden>
+    <div class="ppt-fin" role="dialog" aria-modal="true" aria-labelledby="pptTit">
+      <h2 id="pptTit">Presentazione PowerPoint</h2>
+      <p class="hint" style="margin:0 0 12px">Scegli il periodo: la presentazione contiene riepilogo, andamento delle ore, occupazione, carico per persona, tabella di dettaglio, progetti e daily task. Valgono anche i filtri scelti in alto.</p>
+      <div class="seg2" id="pptRap" role="group" aria-label="Periodo veloce" style="flex-wrap:wrap;border-radius:16px;margin-bottom:12px"><button type="button" data-r="w">Questa settimana</button><button type="button" data-r="pw">Settimana scorsa</button><button type="button" data-r="m">Questo mese</button><button type="button" data-r="pm">Mese scorso</button><button type="button" data-r="q">Trimestre</button><button type="button" data-r="y">Anno</button></div>
+      <div class="row" style="gap:12px;flex-wrap:wrap"><div class="field"><label for="pptDa">Dal</label><input type="date" id="pptDa"></div><div class="field"><label for="pptA">Al</label><input type="date" id="pptA"></div></div>
+      <p class="hint" id="pptMsg" role="status" style="min-height:1.4em;margin:10px 0"></p>
+      <div class="row" style="gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" id="pptNo">Annulla</button><button type="button" class="primary" id="pptSi">Crea presentazione</button></div>
+    </div>
+  </div>
+
   <div class="page" id="pg-cru" hidden>
   <section class="panel" aria-labelledby="h-cru">
     <div class="cru-ctl">
@@ -1358,9 +1381,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <button type="button" data-p="q" aria-pressed="false">Trimestre</button>
         <button type="button" data-p="y" aria-pressed="false">Anno</button>
       </div>
-      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button></div>
+      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button></div>
     </div>
     <div class="kpis cru-kpis" id="cruKpi" aria-label="Riepilogo del periodo"></div>
+    <p class="hint" style="margin:8px 0 0">Tocca un riquadro per vedere il suo andamento nel grafico «Andamento» qui sotto.</p>
   </section>
 
   <section class="panel" aria-labelledby="h-cruP">
@@ -1384,9 +1408,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
 
   <section class="panel" aria-labelledby="h-cruT">
     <div class="cru-ctl"><h2 id="h-cruT" style="margin:0">Andamento del team</h2><span class="sub" id="cruTsub" style="margin:0"></span></div>
+    <div class="seg2" id="cruTr" role="group" aria-label="Quale andamento vedere" style="margin:4px 0 12px">
+      <button type="button" data-tr="ore">Ore impegnate</button><button type="button" data-tr="occ">Occupazione</button><button type="button" data-tr="quota">Quota daily task</button><button type="button" data-tr="prj">Progetti attivi</button><button type="button" data-tr="dk">Daily task</button><button type="button" data-tr="diff">Difficoltà</button><button type="button" data-tr="over">Oltre 8 h</button>
+    </div>
     <div class="cru-trend" id="cruTrend" role="img"></div>
     <div class="cru-lab" id="cruTlab" aria-hidden="true"></div>
-    <div class="legend" style="margin-top:8px"><span><i style="background:var(--g-p, var(--heat))"></i>progetti</span><span><i style="background:var(--g-d, var(--daily))"></i>daily task</span><span><i style="border:1px dashed var(--g-over, var(--muted));background:transparent"></i>ore disponibili del team</span></div>
+    <div class="legend" id="cruTleg" style="margin-top:8px"></div>
+    <p class="hint" id="cruTnote" style="margin:6px 0 0"></p>
   </section>
 
   <section class="panel" aria-labelledby="h-cruD">
@@ -2650,8 +2678,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') : '<span class="empty">Nessuna persona ancora. Inserisci un progetto o aggiungi il team dalla sezione Persone.</span>';
   }
   // ---------- Cruscotto: pagina unica di condivisione del carico ----------
-  var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1 };
-  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; } } catch (e) {}
+  var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1, tr: 'ore' };
+  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; } } catch (e) {}
   function cruRange() {
     var r = CRU.ref, a, b, lab;
     if (CRU.per === 'w') { a = mondayOf(r); b = addDays(a, 6); lab = 'Sett. ' + fmtShort(a) + ' – ' + fmtShort(addDays(a, 4)) + ' ' + addDays(a, 4).getFullYear(); }
@@ -2665,7 +2693,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     CRU.ref = CRU.per === 'w' ? addDays(mondayOf(r), 7 * dir) : CRU.per === 'q' ? new Date(r.getFullYear(), r.getMonth() + 3 * dir, 1) : CRU.per === 'y' ? new Date(r.getFullYear() + dir, 0, 1) : new Date(r.getFullYear(), r.getMonth() + dir, 1);
     renderCru();
   }
-  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir })); } catch (e) {} }
+  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr })); } catch (e) {} }
   function stk(parts, max, title) { // barra impilata generica: parts = [[classe, valore], ...]
     var m = max || 1, h = parts.filter(function (x) { return x[1] > 0; }).map(function (x) { return '<div class="f ' + x[0] + '" style="width:' + (x[1] / m * 100) + '%"></div>'; }).join('');
     return '<div class="t stk" title="' + esc(title || '') + '">' + h + '</div>';
@@ -2689,7 +2717,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     // n = valore numerico (con dec = 1 un decimale): il numero scorre quando cambia (comune/animazioni.js); senza n resta il testo v
     var nKpi = 0;
-    function k(v, l, sub, n, dec) { var num = typeof n === 'number' && isFinite(n) ? ' data-nf="' + (nKpi) + '" data-raw="' + n + '" data-dec="' + (dec ? 1 : 0) + '"' : ''; nKpi++; return '<div class="kpi"><span class="v"><span' + num + '>' + v + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="l">' + l + '</span></div>'; }
+    // ogni riquadro è un pulsante: mostra il suo andamento nel grafico «Andamento del team» (CRU.tr)
+    var TRK = ['ore', 'occ', 'quota', 'prj', 'dk', 'diff', 'over'];
+    function k(v, l, sub, n, dec) { var num = typeof n === 'number' && isFinite(n) ? ' data-nf="' + (nKpi) + '" data-raw="' + n + '" data-dec="' + (dec ? 1 : 0) + '"' : '', tr = TRK[nKpi]; nKpi++; return '<div class="kpi' + (CRU.tr === tr ? ' on' : '') + '" data-tr="' + tr + '" role="button" tabindex="0" aria-pressed="' + (CRU.tr === tr) + '" title="Mostra l\'andamento nel grafico qui sotto"><span class="v"><span' + num + '>' + v + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="l">' + l + '</span><span class="kh">Andamento</span></div>'; }
     $('cruKpi').innerHTML =
       k(fmtH(T), 'Ore impegnate · progetti ' + fmtH(P) + ' h, daily task ' + fmtH(D) + ' h', 'h', Math.round(T * 10) / 10, 1) +
       k(capT ? Math.round(T / capT * 100) : 0, 'Occupazione del team su ' + fmtH(capT) + ' h disponibili', '%', capT ? Math.round(T / capT * 100) : 0) +
@@ -2729,10 +2759,35 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (CRU.per === 'w' || CRU.per === 'm') for (d = new Date(r.a); d <= r.b; d = addDays(d, 1)) cols.push({ a: iso(d), b: iso(d), lab: String(d.getDate()), we: !isWork(d), wd: isWork(d) ? 1 : 0 });
     else if (CRU.per === 'q') for (d = mondayOf(r.a); d <= r.b; d = addDays(d, 7)) { var wdN = 0; for (var j = 0; j < 5; j++) { var dj = addDays(d, j); if (dj >= r.a && dj <= r.b) wdN++; } cols.push({ a: iso(d), b: iso(addDays(d, 6)), lab: fmtShort(d), wd: wdN }); }
     else for (var mi = 0; mi < 12; mi++) cols.push({ a: iso(new Date(r.a.getFullYear(), mi, 1)), b: iso(new Date(r.a.getFullYear(), mi + 1, 0)), lab: MONTHS[mi], wd: wdays(r.a.getFullYear(), mi) });
-    cols.forEach(function (c) { c.p = 0; c.d = 0; righe.forEach(function (x) { Object.keys(x.o.perGiorno).forEach(function (dk2) { if (dk2 >= c.a && dk2 <= c.b) { c.p += x.o.perGiorno[dk2].p; c.d += x.o.perGiorno[dk2].d; } }); }); c.cap = c.wd * CAP * g.ppl.length; });
-    var tmax = Math.max.apply(null, [1].concat(cols.map(function (c) { return Math.max(c.p + c.d, c.cap); })));
-    $('cruTrend').innerHTML = cols.map(function (c) { return '<div class="cru-col' + (c.we ? ' we' : '') + '" title="' + esc(c.lab) + ': progetti ' + fmtH(c.p) + ' h · daily task ' + fmtH(c.d) + ' h · disponibili ' + fmtH(c.cap) + ' h">' + (c.p ? '<i class="p" style="height:' + (c.p / tmax * 100) + '%"></i>' : '') + (c.d ? '<i class="d" style="height:' + (c.d / tmax * 100) + '%"></i>' : '') + (c.cap ? '<span class="cap" style="bottom:' + (c.cap / tmax * 100) + '%"></span>' : '') + '</div>'; }).join('');
-    $('cruTrend').setAttribute('aria-label', 'Ore del team per ' + (CRU.per === 'q' ? 'settimana' : CRU.per === 'y' ? 'mese' : 'giorno') + ', progetti e daily task');
+    // ogni colonna = gli stessi conti dei riquadri, solo per quel giorno / settimana / mese
+    cols.forEach(function (c) {
+      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
+      rc.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { pj[id] = 1; }); });
+      c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = c.wd * CAP * g.ppl.length;
+      c.occ = c.cap ? c.t / c.cap * 100 : 0; c.quota = c.t ? c.d / c.t * 100 : 0; c.prj = Object.keys(pj).length;
+      c.dk = Sc('dk'); c.mail = Sc('mail'); var sdc = rc.reduce(function (a2, x) { return a2 + x.o.sd; }, 0); c.diff = c.dk ? sdc / c.dk : 0; c.over = Sc('over');
+    });
+    var TR = CRU.tr, unita = { ore: 'h', occ: '%', quota: '%', prj: '', dk: '', diff: '', over: '' }[TR];
+    var nomeTr = { ore: 'Ore impegnate', occ: 'Occupazione del team', quota: 'Quota delle ore per i daily task', prj: 'Progetti attivi', dk: 'Daily task registrati', diff: 'Difficoltà media dei daily task', over: 'Giorni-persona oltre ' + CAP + ' h' }[TR];
+    Array.prototype.forEach.call(document.querySelectorAll('#cruTr button'), function (b) { b.setAttribute('aria-pressed', b.dataset.tr === TR ? 'true' : 'false'); });
+    var fv = function (v) { return TR === 'ore' || TR === 'diff' ? fmtH(Math.round(v * 10) / 10) : String(Math.round(v)); };
+    var tmax = TR === 'ore' ? Math.max.apply(null, [1].concat(cols.map(function (c) { return Math.max(c.t, c.cap); })))
+      : TR === 'occ' ? Math.max.apply(null, [100].concat(cols.map(function (c) { return c.occ; }))) : TR === 'quota' ? 100 : TR === 'diff' ? 5
+      : Math.max.apply(null, [1].concat(cols.map(function (c) { return c[TR]; })));
+    var pochi = cols.length <= 31, nd = (TR === 'dk' || TR === 'diff') && (!DSTAT || !dailyOk);
+    $('cruTrend').innerHTML = cols.map(function (c) {
+      var tit = esc(c.lab) + ': ', corpo = '', v = TR === 'ore' ? c.t : c[TR];
+      if (TR === 'ore') { tit += 'progetti ' + fmtH(c.p) + ' h · daily task ' + fmtH(c.d) + ' h · disponibili ' + fmtH(c.cap) + ' h'; corpo = (c.p ? '<i class="p" style="height:' + (c.p / tmax * 100) + '%"></i>' : '') + (c.d ? '<i class="d" style="height:' + (c.d / tmax * 100) + '%"></i>' : '') + (c.cap ? '<span class="cap" style="bottom:' + (c.cap / tmax * 100) + '%"></span>' : ''); }
+      else { tit += nd ? 'dato non disponibile' : fv(v) + (unita ? ' ' + unita : '') + (TR === 'occ' ? ' (' + fmtH(c.t) + ' / ' + fmtH(c.cap) + ' h)' : TR === 'dk' ? ' · ' + c.mail + ' mail' : TR === 'quota' ? ' (' + fmtH(c.d) + ' h su ' + fmtH(c.t) + ' h)' : ''); corpo = !nd && v ? '<i class="v' + (TR === 'occ' && v > 100 ? ' oltre' : TR === 'over' ? ' oltre' : '') + '" style="height:' + (v / tmax * 100) + '%"></i>' : ''; if (TR === 'occ') corpo += '<span class="cap" style="bottom:' + (100 / tmax * 100) + '%"></span>'; }
+      var lab = !nd && v && pochi && cols.length <= 16 ? '<span class="tt" style="bottom:calc(' + Math.min(100, v / tmax * 100) + '% + 2px)">' + fv(v) + '</span>' : '';
+      return '<div class="cru-col' + (c.we ? ' we' : '') + '" title="' + tit + '">' + corpo + lab + '</div>'; }).join('');
+    $('cruTrend').setAttribute('aria-label', nomeTr + ' per ' + (CRU.per === 'q' ? 'settimana' : CRU.per === 'y' ? 'mese' : 'giorno'));
+    $('h-cruT').textContent = 'Andamento: ' + nomeTr.charAt(0).toLowerCase() + nomeTr.slice(1);
+    var sw = function (c2, t2, tr2) { return '<span><i style="' + (tr2 ? 'border:1px dashed var(--g-over, var(--muted));background:transparent' : 'background:' + c2) + '"></i>' + t2 + '</span>'; };
+    $('cruTleg').innerHTML = TR === 'ore' ? sw('var(--g-p, var(--heat))', 'progetti') + sw('var(--g-d, var(--daily))', 'daily task') + sw('', 'ore disponibili del team', 1)
+      : TR === 'occ' ? sw('var(--g-p, var(--heat))', 'occupazione') + sw('var(--g-over, var(--over))', 'oltre il 100%') + sw('', '100% (tutte le ore disponibili)', 1)
+      : sw(TR === 'over' ? 'var(--g-over, var(--over))' : 'var(--g-p, var(--heat))', nomeTr.toLowerCase());
+    $('cruTnote').textContent = nd ? (DSTAT ? 'Con un filtro di progetto, priorità o stato i daily task non si contano.' : 'Numero e difficoltà dei daily task compaiono dopo lo script 7 in Supabase.') : TR === 'diff' ? 'Media da 1 (molto facile) a 5 (molto difficile); colonna vuota = nessun daily task.' : TR === 'prj' ? 'Progetti con ore pianificate in quel ' + (CRU.per === 'q' ? 'periodo di una settimana' : CRU.per === 'y' ? 'mese' : 'giorno') + '.' : 'Tocca un riquadro in alto o un pulsante qui sopra per cambiare andamento.';
     $('cruTlab').innerHTML = cols.map(function (c) { return '<span>' + esc(c.lab) + '</span>'; }).join('');
     $('cruTsub').textContent = CRU.per === 'q' ? 'per settimana' : CRU.per === 'y' ? 'per mese' : 'per giorno';
     // tabella
@@ -2747,6 +2802,71 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   $('cruPer').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-p]'); if (!b) return; CRU.per = b.dataset.p; cruSave(); renderCru(); });
   $('cruMet').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-m]'); if (!b) return; CRU.met = b.dataset.m; cruSave(); renderCru(); });
+  // ---------- Presentazione PowerPoint del carico (presentazione.js + ../pptxgen.bundle.js) ----------
+  function cruDatiPeriodo(da, a) {
+    var g = aggrega(da, a), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
+    var P = S('p'), D = S('d'), T = P + D, capT = g.cap * g.ppl.length, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
+    righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prj[id] = 1; }); });
+    var giorni = Math.round((parse(a) - parse(da)) / 864e5) + 1, cols = [], passo, d;
+    if (giorni <= 31) { passo = 'giorno'; for (d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) cols.push({ a: iso(d), b: iso(d), lab: d.getDate() + ' ' + MONTHS[d.getMonth()], wd: 1 }); }
+    else if (giorni <= 120) { passo = 'settimana'; for (d = mondayOf(parse(da)); iso(d) <= a; d = addDays(d, 7)) { var a0 = iso(d) < da ? da : iso(d), b0 = iso(addDays(d, 6)) > a ? a : iso(addDays(d, 6)), w = 0; for (var dd = parse(a0); iso(dd) <= b0; dd = addDays(dd, 1)) if (isWork(dd)) w++; cols.push({ a: a0, b: b0, lab: fmtShort(parse(a0)), wd: w }); } }
+    else { passo = 'mese'; for (d = new Date(parse(da).getFullYear(), parse(da).getMonth(), 1); iso(d) <= a; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { var am = iso(d) < da ? da : iso(d), fm = new Date(d.getFullYear(), d.getMonth() + 1, 0), bm = iso(fm) > a ? a : iso(fm), wm = 0; for (var dm = parse(am); iso(dm) <= bm; dm = addDays(dm, 1)) if (isWork(dm)) wm++; cols.push({ a: am, b: bm, lab: MONTHS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2), wd: wm }); } }
+    cols.forEach(function (c) {
+      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
+      c.p = Sc('p'); c.d = Sc('d'); c.cap = c.wd * CAP * g.ppl.length; c.occ = c.cap ? (c.p + c.d) / c.cap * 100 : 0; c.quota = c.p + c.d ? c.d / (c.p + c.d) * 100 : 0; c.dk = Sc('dk');
+    });
+    // progetti con ore nel periodo (stesso progetto su più persone = una riga)
+    var L = loads(), PR = {};
+    Object.keys(L).forEach(function (k2) { var i = k2.lastIndexOf('|'), per = k2.slice(0, i), ds = k2.slice(i + 1); if (ds < da || ds > a || g.ppl.indexOf(per) < 0) return;
+      L[k2].items.forEach(function (x) { if (x._daily) return; var ch = (x.crm || '') + '|' + x.name, o = PR[ch] = PR[ch] || { crm: x.crm || '', nome: x.name, persone: {}, prio: x.prio, h: 0 }; o.h += x.dates ? Number(x.dates[ds] || 0) : Number(x.hpd || 0); o.persone[(window.oboNome || String)(per)] = 1; if (x.prio === 'Alta') o.prio = 'Alta'; }); });
+    var progetti = Object.keys(PR).map(function (k2) { var o = PR[k2]; o.persone = Object.keys(o.persone).join(', '); return o; }).sort(function (x, y) { return y.h - x.h; });
+    var filtri = []; if (FLT.persone.length) filtri.push(FLT.persone.length + (FLT.persone.length === 1 ? ' persona scelta' : ' persone scelte')); if (FLT.prj) filtri.push('un solo progetto'); if (FLT.prio) filtri.push('priorità ' + FLT.prio.toLowerCase()); if (FLT.stato) filtri.push('stato: ' + FLT.stato);
+    var dA = parse(da), dB = parse(a), periodo;
+    if (da.slice(8) === '01' && iso(addDays(dB, 1)).slice(8) === '01' && da.slice(0, 7) === a.slice(0, 7)) periodo = MONTHS_FULL[dA.getMonth()] + ' ' + dA.getFullYear();
+    else if (da.slice(5) === '01-01' && a.slice(5) === '12-31' && da.slice(0, 4) === a.slice(0, 4)) periodo = 'anno ' + da.slice(0, 4);
+    else periodo = 'dal ' + dA.getDate() + ' ' + MONTHS_FULL[dA.getMonth()] + (dA.getFullYear() !== dB.getFullYear() ? ' ' + dA.getFullYear() : '') + ' al ' + dB.getDate() + ' ' + MONTHS_FULL[dB.getMonth()] + ' ' + dB.getFullYear();
+    return {
+      libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
+      periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
+      filtri: filtri.join(', '), passo: passo, cols: cols, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
+      kpi: { T: T, P: P, D: D, cap: capT, capPersona: g.cap, giorni: g.wd, oreGiorno: CAP, occ: capT ? T / capT * 100 : 0, quota: T ? D / T * 100 : 0, prj: Object.keys(prj).length,
+        dk: DSTAT && dailyOk ? dk : null, mail: S('mail'), tec: S('tec'), diff: DSTAT && dailyOk && dk ? sd / dk : null, over: S('over'), gg: S('gg'), dailyOk: dailyOk },
+      persone: righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), p: x.p, d: x.d, tot: x.tot, occ: x.occ, gg: x.gg, over: x.over, np: x.np, dk: x.dk, mail: x.mail, tec: x.tec, diff: x.diff }; })
+    };
+  }
+  function pptRapido(r) {
+    var t = CRU.ref, a, b;
+    if (r === 'w' || r === 'pw') { a = addDays(mondayOf(today), r === 'pw' ? -7 : 0); b = addDays(a, 6); }
+    else if (r === 'm' || r === 'pm') { a = new Date(today.getFullYear(), today.getMonth() - (r === 'pm' ? 1 : 0), 1); b = new Date(a.getFullYear(), a.getMonth() + 1, 0); }
+    else if (r === 'q') { var q0 = Math.floor(t.getMonth() / 3) * 3; a = new Date(t.getFullYear(), q0, 1); b = new Date(t.getFullYear(), q0 + 3, 0); }
+    else { a = new Date(t.getFullYear(), 0, 1); b = new Date(t.getFullYear(), 11, 31); }
+    $('pptDa').value = iso(a); $('pptA').value = iso(b); pptSegna(r);
+  }
+  function pptSegna(r) { Array.prototype.forEach.call(document.querySelectorAll('#pptRap button'), function (x) { x.setAttribute('aria-pressed', x.dataset.r === r ? 'true' : 'false'); }); }
+  function pptChiudi() { $('pptVelo').hidden = true; $('pptMsg').textContent = ''; if (pptChiudi.prima) try { pptChiudi.prima.focus(); } catch (e) {} }
+  $('cruPptx').addEventListener('click', function () { var r = cruRange(); $('pptDa').value = iso(r.a); $('pptA').value = iso(r.b); pptSegna(''); $('pptSi').disabled = false; pptChiudi.prima = this; $('pptVelo').hidden = false; $('pptDa').focus(); });
+  $('pptRap').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-r]'); if (b) pptRapido(b.dataset.r); });
+  $('pptDa').addEventListener('change', function () { pptSegna(''); }); $('pptA').addEventListener('change', function () { pptSegna(''); });
+  $('pptNo').addEventListener('click', pptChiudi);
+  $('pptVelo').addEventListener('click', function (ev) { if (ev.target === this) pptChiudi(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('pptVelo').hidden) pptChiudi(); });
+  $('pptSi').addEventListener('click', function () {
+    var da = $('pptDa').value, a = $('pptA').value, msg = $('pptMsg'), btn = this;
+    if (!da || !a) { msg.textContent = 'Scegli le due date.'; return; }
+    if (da > a) { msg.textContent = 'La data «Dal» viene dopo la data «Al».'; return; }
+    if ((parse(a) - parse(da)) / 864e5 > 731) { msg.textContent = 'Scegli al massimo due anni.'; return; }
+    if (!window.MappaPresentazione) { msg.textContent = 'Presentazione non disponibile: ricarica la pagina.'; return; }
+    btn.disabled = true; msg.textContent = 'Preparo la presentazione…';
+    var dati; try { dati = cruDatiPeriodo(da, a); } catch (e) { btn.disabled = false; msg.textContent = 'Errore nel calcolo dei dati: ' + (e && e.message || e); return; }
+    window.MappaPresentazione.crea(dati).then(function (r) {
+      var el = document.createElement('a'); el.href = URL.createObjectURL(r.blob); el.download = r.nome; document.body.appendChild(el); el.click(); el.remove(); setTimeout(function () { URL.revokeObjectURL(el.href); }, 5000);
+      btn.disabled = false; msg.textContent = 'Fatto: ' + r.nome + ' scaricata.'; setTimeout(function () { if (!$('pptVelo').hidden && /^Fatto/.test(msg.textContent)) pptChiudi(); }, 1800);
+    }).catch(function (e) { btn.disabled = false; msg.textContent = 'Presentazione non creata: ' + (e && e.message || e) + '. Controlla la connessione e riprova.'; });
+  });
+  function cruTr(tr, scorri) { CRU.tr = tr; cruSave(); renderCru(); if (scorri && $('h-cruT').getBoundingClientRect().top > innerHeight - 120) $('h-cruT').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  $('cruTr').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-tr]'); if (b) cruTr(b.dataset.tr); });
+  $('cruKpi').addEventListener('click', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t) cruTr(t.dataset.tr, true); });
+  $('cruKpi').addEventListener('keydown', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); cruTr(t.dataset.tr, true); } });
   $('cruPrev').addEventListener('click', function () { cruMove(-1); });
   $('cruNext').addEventListener('click', function () { cruMove(1); });
   $('cruNow').addEventListener('click', function () { CRU.ref = new Date(today.getFullYear(), today.getMonth(), today.getDate()); renderCru(); });
