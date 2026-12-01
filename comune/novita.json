@@ -2,6 +2,21 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-01-mappa-4",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Festivi, consegne, pianificatore, ore fatte e competenze",
+      "voci": [
+        "Festivi italiani, Pasquetta, santo patrono e chiusure aziendali non contano più come giorni lavorativi: in Mappa compaiono come «FEST» e le ore disponibili scendono. I progetti a periodo che attraversano un festivo finiscono un giorno dopo.",
+        "Nel progetto si può scrivere la data di consegna promessa: nell'elenco e nel Cruscotto («Consegne e ritardi») si vede se il progetto finisce in tempo o in ritardo.",
+        "Nuova sezione «Pianifica»: si trascinano i progetti tra settimane e persone e si vedono subito le percentuali. Si salvano solo i propri progetti; per gli altri si copia la proposta.",
+        "Nuova sezione «Ore fatte»: ogni settimana ognuno conferma le ore lavorate (anche con «Uguali al pianificato»). Nel Cruscotto il confronto ore fatte / pianificate.",
+        "In «Persone» ognuno segna le proprie competenze; in Richieste e negli allarmi si vede chi ha spazio e cosa sa fare.",
+        "Nel Cruscotto: linea del tempo dei progetti e pulsante «Riepilogo della settimana» (testo da copiare o mandare per email, e presentazione della settimana).",
+        "La presentazione PowerPoint ha le nuove pagine Consegne e ritardi, Linea del tempo e Ore fatte."
+      ]
+    },
+    {
       "id": "2026-12-01-mappa-3",
       "data": "2026-12-01",
       "app": "mappa",

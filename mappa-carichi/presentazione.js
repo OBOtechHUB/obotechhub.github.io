@@ -102,6 +102,7 @@
         s.addText(t[2], { x: x + 0.25, y: y + 1.55, w: 2.5, h: 0.5, fontFace: F, fontSize: 10, color: i === 1 ? C.chiaro : C.grigio, margin: 0, valign: 'top' });
       });
       if (!K.dailyOk) nota(s, 'Con un filtro di progetto, priorità o stato i daily task non si contano.', 6.55);
+      else if (D.festivi && D.festivi.length) nota(s, 'Festivi e chiusure del periodo (non contano come giorni lavorativi): ' + D.festivi.slice(0, 8).join(', ') + (D.festivi.length > 8 ? '…' : '') + '.', 6.55);
 
       // andamenti: prima quello scelto nel Cruscotto (D.primo), poi gli altri
       var andamenti = {
@@ -151,7 +152,7 @@
           s.addShape('rect', { x: xx, y: yy, w: 3.95, h: 1.1, fill: { color: C.velo }, line: { color: C.velo } });
           s.addShape('rect', { x: xx, y: yy, w: 0.09, h: 1.1, fill: { color: colore[x.livello] }, line: { color: colore[x.livello] } });
           s.addText(x.nome + ' · ' + (x.cap ? pct(x.occ * 100) : 'assente'), { x: xx + 0.22, y: yy + 0.1, w: 3.6, h: 0.35, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
-          s.addText(testo[x.livello] + ' · ' + n1(x.tot) + ' h su ' + n1(x.cap) + ' h' + (x.over ? ' · ' + x.over + (x.over === 1 ? ' giorno oltre' : ' giorni oltre') : '') + (x.ass ? ' · assenze ' + n1(x.ass) + ' h' : ''), { x: xx + 0.22, y: yy + 0.48, w: 3.6, h: 0.5, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0, valign: 'top' });
+          s.addText(testo[x.livello] + ' · ' + n1(x.tot) + ' h su ' + n1(x.cap) + ' h' + (x.over ? ' · ' + x.over + (x.over === 1 ? ' giorno oltre' : ' giorni oltre') : '') + (x.ass ? ' · assenze ' + n1(x.ass) + ' h' : '') + (x.livello === 'verde' && x.competenze && x.competenze.length ? ' · sa fare: ' + x.competenze.join(', ') : ''), { x: xx + 0.22, y: yy + 0.48, w: 3.6, h: 0.5, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0, valign: 'top' });
         });
         nota(s, 'Rosso: più ore delle disponibili o giorni oltre · giallo: dal 90% · verde: sotto il 50%.');
       })();
@@ -176,6 +177,48 @@
         }));
         s.addTable(rows, { x: 0.5, y: 1.45, w: 12.33, colW: [wNome].concat(cal.colonne.map(function () { return wC; })), fontFace: F, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.28 });
         nota(s, (D.passo === 'giorno' ? 'Numero = ore pianificate quel giorno. ' : 'Percentuale = ore pianificate sulle ore disponibili. ') + 'Rosso = oltre le ore disponibili · grigio con sigla = assente (FER ferie, PER permesso, TRA trasferta, FOR formazione).' + (cal.righe.length > 16 ? ' Mostrate le prime 16 persone.' : ''));
+      })();
+
+      // consegne e ritardi
+      if (D.consegne && D.consegne.length) (function () {
+        s = P.addSlide(); var rit = D.consegne.filter(function (x) { return x.stato === 'ritardo'; }).length;
+        testata(s, 'Consegne e ritardi', D.consegne.length + (D.consegne.length === 1 ? ' progetto' : ' progetti') + ' con consegna nel periodo o in ritardo' + (rit ? ' · ' + rit + ' in ritardo' : ''), D);
+        var lab = { ritardo: 'In ritardo', vicino: 'Entro 7 giorni', ok: 'In tempo', fatto: 'Consegna passata' }, col = { ritardo: C.rosso, vicino: C.arancio, ok: '2F8F5B', fatto: C.grigio };
+        var tC = [['Consegna', 'CRM', 'Progetto', 'Persona', 'Ultimo giorno pianificato', 'Ore dopo la consegna', 'Stato'].map(function (t, i) { return { text: t, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: i === 5 ? 'right' : 'left' } }; })];
+        D.consegne.slice(0, 15).forEach(function (x, i) { var f = { color: i % 2 ? C.velo : C.bianco };
+          tC.push([x.consegna, x.crm || '–', x.nome, x.persona, x.fine, x.dopo ? n1(x.dopo) + ' h' : '–', lab[x.stato]].map(function (v, j) { return { text: String(v), options: { fill: f, align: j === 5 ? 'right' : 'left', bold: j === 6, color: j === 6 ? col[x.stato] : C.scuro } }; })); });
+        s.addTable(tC, { x: 0.5, y: 1.45, w: 12.33, colW: [1.3, 1.3, 3.6, 2.0, 1.7, 1.2, 1.23], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.3 });
+      })();
+
+      // linea del tempo dei progetti
+      if (D.gantt && D.gantt.some(function (r) { return r.barre.length; })) (function () {
+        s = P.addSlide(); testata(s, 'Linea del tempo dei progetti', 'Colore = priorità (rosso alta, arancio media, grigio bassa) · ◆ = consegna', D);
+        var pd = function (ds) { var q = ds.split('-'); return new Date(+q[0], q[1] - 1, +q[2]); }, isoL = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }, d0 = pd(D.da), d1 = pd(D.a), giorni = Math.round((d1 - d0) / 864e5) + 1, ml = 2.2, x0 = 0.5 + ml, iw = 12.33 - ml, y = 1.6, bh = 0.2, gap = 0.06, maxY = 6.75;
+        var xd = function (ds) { return x0 + Math.round((pd(ds) - d0) / 864e5) / giorni * iw; }, wDay = iw / giorni, cp = { Alta: C.rosso, Media: C.arancio, Bassa: C.grigio };
+        for (var d = new Date(d0); d <= d1; d.setDate(d.getDate() + 1)) if (d.getDate() === 1 || d.getTime() === d0.getTime()) { var xx = xd(isoL(d)); s.addShape('line', { x: xx, y: 1.45, w: 0, h: 5.3, line: { color: C.chiaro, width: 0.5 } }); s.addText(['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'][d.getMonth()] + ' ' + String(d.getFullYear()).slice(2), { x: xx + 0.03, y: 1.3, w: 1, h: 0.2, fontFace: F, fontSize: 8, color: C.grigio, margin: 0 }); }
+        var tagliate = 0;
+        D.gantt.forEach(function (r) {
+          var hh = r.corsie * (bh + gap) + 0.08; if (y + hh > maxY) { tagliate++; return; }
+          s.addShape('line', { x: 0.5, y: y, w: 12.33, h: 0, line: { color: C.velo, width: 0.5 } });
+          s.addText(r.nome, { x: 0.5, y: y + 0.02, w: ml - 0.1, h: 0.25, fontFace: F, fontSize: 9, bold: true, color: C.scuro, margin: 0 });
+          r.barre.forEach(function (b) { var bx = xd(b.s), bw = Math.max(0.05, xd(b.e) - bx + wDay), by = y + 0.04 + b.l * (bh + gap);
+            s.addShape('roundRect', { x: bx, y: by, w: bw, h: bh, rectRadius: 0.03, fill: { color: cp[b.prio] || C.arancio }, line: { color: cp[b.prio] || C.arancio } });
+            if (bw > 0.7) s.addText(b.nome, { x: bx + 0.03, y: by, w: bw - 0.05, h: bh, fontFace: F, fontSize: 7, color: C.bianco, margin: 0, valign: 'middle', fit: 'shrink' });
+            if (b.consegna) s.addShape('diamond', { x: xd(b.consegna) + wDay / 2 - 0.08, y: by + 0.02, w: 0.16, h: 0.16, fill: { color: b.ritardo ? C.rosso : C.scuro }, line: { color: C.bianco, width: 0.5 } }); });
+          y += hh;
+        });
+        if (tagliate) nota(s, 'Altre ' + tagliate + ' persone non entrano nella diapositiva: sono nel Cruscotto.');
+      })();
+
+      // ore fatte e pianificate (SQL 13)
+      if (D.oreFatte && D.oreFatte.some(function (x) { return x.settimane; })) (function () {
+        s = P.addSlide(); testata(s, 'Ore fatte e ore pianificate', 'Solo le settimane confermate da ognuno (ore dei progetti, senza daily task)', D);
+        var L = D.oreFatte.filter(function (x) { return x.settimane; }), nomi = L.map(function (x) { return x.nome; });
+        s.addChart(P.ChartType.bar, [{ name: 'Pianificate', labels: nomi, values: L.map(function (x) { return Math.round(x.pian * 10) / 10; }) }, { name: 'Fatte', labels: nomi, values: L.map(function (x) { return Math.round(x.fatte * 10) / 10; }) }],
+          asse({ x: 0.5, y: 1.45, w: 7.4, h: 5.0, barDir: 'bar', barGrouping: 'clustered', chartColors: [C.chiaro, C.arancio], catAxisOrientation: 'maxMin', valAxisMinVal: 0, barGapWidthPct: 40 }));
+        var tO = [['Persona', 'Sett. confermate', 'Differenza'].map(function (t, i) { return { text: t, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: i ? 'right' : 'left' } }; })];
+        D.oreFatte.forEach(function (x, i) { var f = { color: i % 2 ? C.velo : C.bianco }, df = x.fatte - x.pian; tO.push([x.nome, x.settimane + ' / ' + x.settTot, x.settimane ? (df > 0 ? '+' : '') + n1(df) + ' h' : '–'].map(function (v, j) { return { text: v, options: { fill: f, align: j ? 'right' : 'left', color: j === 2 && df > 0.01 ? C.rosso : C.scuro } }; })); });
+        s.addTable(tO.slice(0, 16), { x: 8.1, y: 1.45, w: 4.73, colW: [2.2, 1.3, 1.23], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.3 });
       })();
 
       // assenze del periodo (SQL 12)

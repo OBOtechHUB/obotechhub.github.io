@@ -164,6 +164,8 @@ table.map { border-collapse: separate; border-spacing: 0; width: 100%; min-width
 .cellbtn.over { background: var(--over); color: var(--on-over); font-weight: 600; }
 .cellbtn.ass { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 22%, var(--cell)) 0 4px, var(--cell) 4px 8px); color: var(--muted); font-size: calc(10px * var(--zoom, 1)); font-weight: 600; }
 .cellbtn.assp { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--muted) 55%, transparent); }
+.cellbtn.fest { background: color-mix(in srgb, var(--muted) 14%, var(--cell)); color: var(--muted); font-size: calc(9px * var(--zoom, 1)); font-weight: 600; letter-spacing: .02em; }
+.exd.festd { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
 .cellbtn[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 0; }
 .cellbtn { position: relative; overflow: hidden; }
 .cellbtn .dq { position: absolute; left: 0; right: 0; bottom: 0; background: var(--daily, #1f8a70); pointer-events: none; }
@@ -441,6 +443,16 @@ textarea { border-radius: 16px; }
 .ppt-velo[hidden] { display: none; }
 .ppt-fin { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 20px 60px -20px rgba(0,0,0,.5); }
 .ppt-fin h2 { margin: 0 0 6px; }
+/* pianificatore */
+table.pian td.pc { vertical-align: top; min-width: 120px; padding: 4px; }
+table.pian td.pc.drop { outline: 2px dashed var(--accent); outline-offset: -3px; }
+table.pian .pp { font-weight: 700; font-size: calc(12px * var(--zoom, 1)); display: block; margin-bottom: 3px; }
+table.pian .pp small { font-weight: 400; color: var(--muted); }
+.pchip { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 6px; padding: 3px 6px; margin: 2px 0; font-size: calc(11px * var(--zoom, 1)); cursor: grab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pchip.mio { border-left: 3px solid var(--accent); } .pchip.sim { border-style: dashed; border-color: var(--accent); } .pchip.sel { outline: 2px solid var(--accent); }
+.pchip[aria-disabled="true"] { cursor: default; }
+/* linea del tempo */
+.gantt svg { display: block; } .gantt { overflow-x: auto; }
 /* assenze */
 .ass-tipo { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: calc(11px * var(--zoom, 1)); font-weight: 600; background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--fg); white-space: nowrap; }
 .ass-tipo.Ferie { background: color-mix(in srgb, #2f8f5b 22%, transparent); } .ass-tipo.Permesso { background: color-mix(in srgb, var(--accent) 24%, transparent); }
@@ -1242,6 +1254,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         { chiave: 'home', go: 'home', etichetta: 'Home', titolo: 'Dashboard', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>" },
         { chiave: 'ins', go: 'ins', etichetta: 'Inserisci progetto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/></svg>" },
         { chiave: 'daily', go: 'daily', etichetta: 'Daily task', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>" },
+        { chiave: 'pian', go: 'pian', etichetta: 'Pianifica', titolo: 'Sposta i progetti e guarda i carichi', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M9 4v16\"/><path d=\"M13 15h5m-2-2 2 2-2 2\"/></svg>" },
+        { chiave: 'ore', go: 'ore', id: 'navOre', etichetta: 'Ore fatte', titolo: 'Conferma le ore della settimana', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>" },
         { chiave: 'ass', go: 'ass', etichetta: 'Assenze', titolo: 'Ferie, permessi, trasferte e formazione', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M9 15l6 4M15 15l-6 4\"/></svg>" },
         { chiave: 'map', go: 'map', etichetta: 'Mappa carichi', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>" },
         { chiave: 'prj', go: 'prj', etichetta: 'Progetti', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", badge: 'mlBdgPrj' },
@@ -1387,6 +1401,33 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   </div>
 
+  <div class="page" id="pg-pian" hidden>
+  <section class="panel" aria-labelledby="h-pian">
+    <div class="bar"><h2 id="h-pian">Pianifica</h2>
+      <div class="grp"><button type="button" id="pianPrev">&larr; 4 settimane</button><button type="button" id="pianOggi">Da questa settimana</button><button type="button" id="pianNext">4 settimane &rarr;</button></div></div>
+    <p class="hint" style="margin:0;flex:none">Trascina un progetto (oppure toccalo e poi tocca la casella) su un'altra settimana o un'altra persona: le percentuali cambiano subito. È una prova: non cambia niente finché non salvi. Puoi salvare solo i tuoi progetti spostati di settimana; per gli altri copia la proposta e mandala.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><span class="sub" id="pianStato" style="margin:0"></span><button type="button" class="primary" id="pianSalva" hidden>Salva i miei spostamenti</button><button type="button" id="pianCopia" hidden>Copia la proposta</button><button type="button" id="pianAnnulla" hidden>Annulla le prove</button></div>
+    <div class="scroll"><table class="map pian" id="pianT"></table></div>
+    <div class="legend"><span><i style="background:var(--cell)"></i>libero</span><span><i style="background:color-mix(in srgb,var(--heat) 60%,var(--cell))"></i>impegnato</span><span><i style="background:var(--over)"></i>oltre le ore disponibili</span><span>Bordo tratteggiato = progetto spostato nella prova.</span></div>
+  </section>
+  </div>
+
+  <div class="page" id="pg-ore" hidden>
+  <p class="panel" id="oreErr" role="status" hidden style="border-left:4px solid var(--accent)"></p>
+  <section class="panel" id="oreBox" aria-labelledby="h-ore">
+    <div class="bar"><h2 id="h-ore">Ore fatte</h2>
+      <div class="grp"><button type="button" id="orePrev">&larr; Settimana</button><button type="button" id="oreOggi">Questa settimana</button><button type="button" id="oreNext">Settimana &rarr;</button><span class="range" id="oreSett"></span></div></div>
+    <div id="oreMieP">
+      <p class="sub" id="oreConf" style="margin:0 0 8px"></p>
+      <div class="scroll"><table class="list" id="oreMie"></table></div>
+      <div class="row" style="margin-top:12px;gap:10px;flex-wrap:wrap"><button class="primary" type="button" id="oreSalva">Conferma le ore</button><button type="button" id="oreUguali">Uguali al pianificato</button><span class="hint" id="oreMsg" role="status"></span></div>
+    </div>
+    <h3 class="dh3">Il team in questa settimana</h3>
+    <div class="scroll"><table class="list" id="oreTeam"></table></div>
+    <p class="hint" style="margin:0;flex:none">Ore dei progetti (senza daily task). Ognuno conferma solo le sue; le ore confermate si confrontano con quelle pianificate nel Cruscotto e nella presentazione.</p>
+  </section>
+  </div>
+
   <div class="page" id="pg-ass" hidden>
   <p class="panel" id="assErr" role="status" hidden style="border-left:4px solid var(--accent)"></p>
   <section class="panel" id="assFormP" aria-labelledby="h-assnew">
@@ -1422,6 +1463,16 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   </div>
 
+  <div class="ppt-velo" id="riepVelo" hidden>
+    <div class="ppt-fin" role="dialog" aria-modal="true" aria-labelledby="riepTit">
+      <h2 id="riepTit">Riepilogo della settimana</h2>
+      <p class="hint" style="margin:0 0 10px">Testo pronto da incollare in un'email o in Teams. Con «Presentazione della settimana» scarichi anche il PowerPoint di questa settimana.</p>
+      <textarea id="riepTxt" rows="16" style="width:100%;font-family:var(--font-mono);font-size:12px" readonly></textarea>
+      <p class="hint" id="riepMsg" role="status" style="min-height:1.4em;margin:8px 0"></p>
+      <div class="row" style="gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" id="riepChiudi">Chiudi</button><button type="button" id="riepMail">Apri email</button><button type="button" id="riepPpt">Presentazione della settimana</button><button type="button" class="primary" id="riepCopia">Copia il testo</button></div>
+    </div>
+  </div>
+
   <div class="ppt-velo" id="pptVelo" hidden>
     <div class="ppt-fin" role="dialog" aria-modal="true" aria-labelledby="pptTit">
       <h2 id="pptTit">Presentazione PowerPoint</h2>
@@ -1443,7 +1494,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <button type="button" data-p="q" aria-pressed="false">Trimestre</button>
         <button type="button" data-p="y" aria-pressed="false">Anno</button>
       </div>
-      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button></div>
+      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button></div>
     </div>
     <div class="kpis cru-kpis" id="cruKpi" aria-label="Riepilogo del periodo"></div>
     <p class="hint" style="margin:0;flex:none;align-self:flex-start">Tocca un riquadro per vedere il suo andamento nel grafico «Andamento» qui sotto.</p>
@@ -1472,6 +1523,21 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <div class="cal-anno" id="calAnno"></div>
     <div class="cal-leg"><span>meno</span><i style="background:var(--cell);border:1px solid var(--line)"></i><i style="background:color-mix(in srgb,var(--heat) 40%,var(--cell))"></i><i style="background:color-mix(in srgb,var(--heat) 70%,var(--cell))"></i><i style="background:var(--heat)"></i><span>pieno</span><i style="background:var(--over)"></i><span>oltre le ore disponibili</span><i style="background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 45%,var(--cell)) 0 2px,var(--cell) 2px 4px)"></i><span>assente</span></div>
     <p class="hint" id="calSint" style="margin:0;flex:none;align-self:flex-start"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cruCons">
+    <div class="cru-ctl"><h2 id="h-cruCons" style="margin:0">Consegne e ritardi</h2></div>
+    <div id="cruCons"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-gantt">
+    <div class="cru-ctl"><h2 id="h-gantt" style="margin:0">Linea del tempo dei progetti</h2><span class="sub" style="margin:0">colore = priorità · ◆ = consegna (rosso se in ritardo) · linea arancio = oggi</span></div>
+    <div class="gantt" id="cruGantt"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cruOre">
+    <div class="cru-ctl"><h2 id="h-cruOre" style="margin:0">Ore fatte e ore pianificate</h2><button type="button" id="cruOreVai">Conferma le tue ore</button></div>
+    <div id="cruOre"></div>
   </section>
 
   <section class="panel" aria-labelledby="h-cruP">
@@ -1523,6 +1589,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <div class="field">
           <label for="f-prio">Priorità</label>
           <select id="f-prio"><option value="Alta">Alta</option><option value="Media" selected>Media</option><option value="Bassa">Bassa</option></select>
+        </div>
+        <div class="field">
+          <label for="f-consegna">Consegna (facoltativa)</label>
+          <input id="f-consegna" type="date" aria-describedby="f-consegnaH">
+          <small class="fhint" id="f-consegnaH">La mette chi ha il progetto</small>
         </div>
         <div class="field wide">
           <label id="modeLbl">Pianificazione</label>
@@ -1602,6 +1673,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       <span><i style="background:color-mix(in srgb,var(--heat) 35%,var(--cell))"></i>fino a 4 h</span>
       <span><i style="background:var(--heat)"></i>8 h (pieno)</span>
       <span><i style="background:var(--over)"></i>oltre le ore disponibili</span>
+      <span><i style="background:color-mix(in srgb,var(--muted) 18%,var(--cell))"></i>festivo o chiusura aziendale (FEST)</span>
       <span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 35%,var(--cell)) 0 3px,var(--cell) 3px 6px)"></i>assente (FER ferie, PER permesso, TRA trasferta, FOR formazione)</span>
       <span><i style="background:var(--daily)"></i>parte delle ore per i daily task (banda in basso, alta quanto la loro quota)</span>
       <span>Tocca una cella per vedere progetti e daily task di quel giorno.</span>
@@ -1716,6 +1788,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   <div class="page" id="pg-ric" hidden>
   <section class="panel" aria-labelledby="h-ric">
     <h2 id="h-ric">Richieste all'ufficio tecnico</h2>
+    <details class="panel" style="padding:10px 12px" id="ricChi"><summary><b>Chi può prenderla?</b> Persone con più ore libere nei prossimi 10 giorni lavorativi, con le loro competenze</summary>
+      <div class="row" style="margin:10px 0;gap:10px;align-items:center"><label for="ricTag" class="hint" style="margin:0;flex:none">Competenza</label><select id="ricTag" style="width:auto;max-width:260px"></select></div>
+      <div id="ricSpazio"></div>
+    </details>
     <p class="hint">Le richieste si aprono in Progettazione LPS (pagina Richieste). Qui le metti in mappa: diventano un progetto con le ore stimate, a partire dal giorno scelto.</p>
     <div class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
       <div class="field"><label for="ric-start">Inizio in mappa</label><input type="date" id="ric-start"></div>
@@ -1728,6 +1804,19 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </div>
 
   <div class="page" id="pg-team" hidden>
+  <section class="panel" id="compBox" aria-labelledby="h-comp">
+    <h2 id="h-comp">Competenze</h2>
+    <form id="compForm" class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap" autocomplete="off">
+      <div class="field"><label for="comp-person">Persona</label><select id="comp-person"></select></div>
+      <div class="field wide" style="flex:1 1 320px"><label for="comp-tags">Cosa sa fare (separate da virgola)</label><input id="comp-tags" maxlength="600" placeholder="Es. LPS, SPD, Torrette"></div>
+      <button class="primary" type="submit">Salva competenze</button>
+    </form>
+    <div id="compSug" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <p class="hint" id="compMsg" role="status" style="margin:0;flex:none"></p>
+    <h3 class="dh3">Chi ha spazio e cosa sa fare (prossimi 10 giorni lavorativi)</h3>
+    <div id="compSpazio"></div>
+  </section>
+
   <section class="panel" aria-labelledby="h-team">
     <h2 id="h-team">Persone del team</h2>
     <form id="teamForm" class="row" autocomplete="off">
@@ -1747,6 +1836,25 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </div>
 
   <div class="page" id="pg-admin" hidden>
+  <section class="panel" id="calAdm" aria-labelledby="h-caladm">
+    <h2 id="h-caladm">Calendario aziendale</h2>
+    <p class="sub" id="calAdmNaz" style="margin:0"></p>
+    <div class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div class="field"><label for="calPatrono">Santo patrono (vale ogni anno)</label><input type="date" id="calPatrono"></div>
+      <button type="button" id="calPatronoSalva">Salva patrono</button>
+    </div>
+    <h3 class="dh3">Chiusure aziendali (ponti, ferie collettive)</h3>
+    <form id="calChForm" class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap" autocomplete="off">
+      <div class="field"><label for="calChDal">Dal</label><input type="date" id="calChDal" required></div>
+      <div class="field"><label for="calChAl">Al</label><input type="date" id="calChAl" required></div>
+      <div class="field wide"><label for="calChNome">Nome</label><input id="calChNome" maxlength="80" placeholder="Es. Chiusura estiva"></div>
+      <button class="primary" type="submit">Aggiungi chiusura</button>
+    </form>
+    <div class="scroll"><table class="list" id="calChiusure"></table></div>
+    <p class="hint" id="calAdmMsg" role="status" style="margin:0;flex:none"></p>
+    <p class="hint" style="margin:0;flex:none">Festivi e chiusure non sono giorni lavorativi: le ore disponibili si abbassano e i progetti «a periodo» saltano quei giorni (finiscono un giorno dopo). «Togli» non cancella: resta nello storico.</p>
+  </section>
+
   <section class="panel" aria-labelledby="h-pw">
     <h2 id="h-pw">Password di accesso</h2>
     <p class="sub" style="margin:0">Le password sono sempre due: una per l'Admin e una per tutti i Guest. La password Guest è quella standard, valida solo al primo accesso: ogni Guest deve poi sceglierne una personale (vedi sotto).</p>
@@ -1973,8 +2081,26 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function pad(n) { return String(n).padStart(2, '0'); }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parse(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
-  function isWork(d) { return d.getDay() !== 0 && d.getDay() !== 6; }
-  function nextWork(d) { d = new Date(d); while (!isWork(d)) d.setDate(d.getDate() + 1); return d; }
+  /* ===== Calendario: festività nazionali italiane + Pasquetta + santo patrono e chiusure aziendali (SQL 13, impostate dall'admin) ===== */
+  var CALAZ = { patrono: '', chiusure: [], ok: null, err: '' }, FEST_CACHE = {};
+  var FEST_FISSE = { '01-01': 'Capodanno', '01-06': 'Epifania', '04-25': 'Festa della Liberazione', '05-01': 'Festa del Lavoro', '06-02': 'Festa della Repubblica', '08-15': 'Ferragosto', '11-01': 'Ognissanti', '12-08': 'Immacolata', '12-25': 'Natale', '12-26': 'Santo Stefano' };
+  function pasqua(y) { // calcolo gregoriano (Meeus/Jones/Butcher)
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, mese - 1, giorno);
+  }
+  function festiviAnno(y) {
+    if (FEST_CACHE[y]) return FEST_CACHE[y];
+    var m = {}; Object.keys(FEST_FISSE).forEach(function (k) { m[y + '-' + k] = FEST_FISSE[k]; });
+    var pq = pasqua(y), pm = new Date(pq); pm.setDate(pq.getDate() + 1); m[iso(pm)] = 'Lunedì dell\'Angelo (Pasquetta)';
+    if (CALAZ.patrono && /^\d{2}-\d{2}$/.test(CALAZ.patrono)) m[y + '-' + CALAZ.patrono] = m[y + '-' + CALAZ.patrono] || 'Santo patrono';
+    (CALAZ.chiusure || []).forEach(function (c) { if (c.annullata || !c.dal) return; for (var d = parse(c.dal); iso(d) <= (c.al || c.dal); d.setDate(d.getDate() + 1)) if (d.getFullYear() === y && !m[iso(d)]) m[iso(d)] = c.nome || 'Chiusura aziendale'; });
+    return (FEST_CACHE[y] = m);
+  }
+  /** nome della festività o della chiusura aziendale di quel giorno, '' se è un giorno normale */
+  function festivo(ds) { return festiviAnno(+ds.slice(0, 4))[ds] || ''; }
+  function isFeriale(d) { return d.getDay() !== 0 && d.getDay() !== 6; }
+  function isWork(d) { return isFeriale(d) && !festivo(iso(d)); }
+  function nextWork(d) { d = new Date(d); for (var g = 0; g < 400 && !isWork(d); g++) d.setDate(d.getDate() + 1); return d; }
   function addDays(d, n) { d = new Date(d); d.setDate(d.getDate() + n); return d; }
   function mondayOf(d) {
     d = new Date(d); var w = d.getDay();
@@ -2058,7 +2184,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       lastState = sig;
       setAdmins((r.people || []).filter(function (x) { return x.is_admin; }).map(function (x) { return x.name; }));
       projects = r.projects || []; team = (r.people || []).filter(function (x) { return !x.is_admin && !x.is_visitor; }).map(function (x) { return x.name; }); visitors = (r.people || []).filter(function (x) { return x.is_visitor; }).map(function (x) { return x.name; });
-      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad();
+      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad(); if (!quiet || SQL13.ok === null) sql13Load();
     });
   }
   function startSession(r) {
@@ -2350,8 +2476,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         var k = p + '|' + iso(d), e = L[k], sp = split(e, iso(d));
         var hrs = MAPV === 'prj' ? sp.p : MAPV === 'daily' ? sp.d : sp.t;
         tot += hrs; totD += sp.d; totP += sp.p;
-        var cls = 'cellbtn', style = '', txt = '', band = '', ag = assGiorno(p, iso(d)), cg = capGiorno(p, iso(d), d);
-        if (!hrs && ag && !cg) { cls += ' ass'; txt = ASS_SIGLA[ag.tipi[0]] || 'ASS'; }
+        var cls = 'cellbtn', style = '', txt = '', band = '', ag = assGiorno(p, iso(d)), cg = capGiorno(p, iso(d), d), fe = festivo(iso(d));
+        if (!hrs && fe) { cls += ' fest'; txt = 'FEST'; }
+        else if (!hrs && ag && !cg) { cls += ' ass'; txt = ASS_SIGLA[ag.tipi[0]] || 'ASS'; }
         else if (!hrs) cls += ' free';
         else if (MAPV === 'daily') { cls += ' donly'; txt = fmtH(hrs); style = '--q:' + Math.round(30 + 70 * Math.min(1, hrs / CAP)) + '%;' + (hrs < CAP * 0.3 ? 'color:var(--fg);' : ''); }
         else if (hrs > cg + 0.01) { cls += ' over'; txt = fmtH(hrs); }
@@ -2360,7 +2487,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         if (MAPV === 'tutto' && sp.d > 0 && sp.t > 0) band = '<i class="dq" style="height:' + Math.max(12, Math.round(sp.d / sp.t * 100)) + '%"></i>';
         var tcls = 'c' + (i % 5 === 0 ? ' mon' : '') + (iso(d) === iso(today) ? ' today' : '');
         var sel = selected && selected.p === p && selected.d === iso(d);
-        h += '<td class="' + tcls + '"><button type="button" class="' + cls + '" style="' + style + '" data-p="' + encodeURIComponent(p) + '" data-d="' + iso(d) + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + esc(p) + ', ' + fmtShort(d) + ', ' + (hrs ? fmtH(hrs) + ' ore' + (MAPV === 'tutto' && sp.d ? ', di cui ' + fmtH(sp.d) + ' di daily task' : '') : 'libero') + (ag ? ', assente: ' + ag.tipi.join(', ').toLowerCase() + ' ' + fmtH(ag.ore) + ' h' : '') + '" title="' + (ag ? esc(ag.tipi.join(', ') + ' · ' + fmtH(ag.ore) + ' h di assenza · disponibili ' + fmtH(cg) + ' h') : '') + '">' + band + '<span class="tx">' + txt + '</span></button></td>';
+        h += '<td class="' + tcls + '"><button type="button" class="' + cls + '" style="' + style + '" data-p="' + encodeURIComponent(p) + '" data-d="' + iso(d) + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + esc(p) + ', ' + fmtShort(d) + ', ' + (hrs ? fmtH(hrs) + ' ore' + (MAPV === 'tutto' && sp.d ? ', di cui ' + fmtH(sp.d) + ' di daily task' : '') : 'libero') + (ag ? ', assente: ' + ag.tipi.join(', ').toLowerCase() + ' ' + fmtH(ag.ore) + ' h' : '') + '" title="' + (fe ? esc(fe) : ag ? esc(ag.tipi.join(', ') + ' · ' + fmtH(ag.ore) + ' h di assenza · disponibili ' + fmtH(cg) + ' h') : '') + '">' + band + '<span class="tx">' + txt + '</span></button></td>';
       });
       h += '<td class="tot">' + fmtH(tot) + ' h' + (MAPV === 'tutto' && totD ? '<small><span class="sw-p">P ' + fmtH(totP) + '</span> · <span class="sw-d">D ' + fmtH(totD) + '</span></small>' : '') + '</td></tr>';
     });
@@ -2388,7 +2515,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     rows.forEach(function (p) {
       var pc = p.prio === 'Alta' ? 'a' : p.prio === 'Media' ? 'm' : 'b';
       h += '<tr><td>' + nm(p.person) + '</td><td class="idc">' + (p.crm ? esc(p.crm) : '<span class="empty">–</span>') + '</td><td>' + esc(p.name) + '</td><td><span class="pill ' + pc + '">' + esc(p.prio) + '</span></td>' +
-        '<td class="num">' + fmtShort(nextWork(parse(p.start))) + ' → ' + fmtShort(endDate(p)) + '</td>' +
+        '<td class="num">' + fmtShort(nextWork(parse(p.start))) + ' → ' + fmtShort(endDate(p)) + (consegnaDi(p) ? '<br><small class="' + (iso(endDate(p)) > consegnaDi(p) ? 'neg' : 'hint') + '">consegna ' + fmtShort(parse(consegnaDi(p))) + (iso(endDate(p)) > consegnaDi(p) ? ' · in ritardo' : '') + '</small>' : '') + '</td>' +
         '<td class="num">' + schedCell(p) + '</td><td class="num">' + fmtH(totalH(p)) + ' h</td>' +
         '<td class="act"><button type="button" class="small" data-edit="' + p.id + '"' + (canEdit(p) ? '' : ' disabled') + '>Modifica</button><button type="button" class="small danger" data-del="' + p.id + '"' + (canEdit(p) ? '' : ' disabled title="Solo chi lo ha creato o l\'admin"') + '>Elimina</button></td></tr>';
     });
@@ -2949,6 +3076,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     cruDisegna();
     $('cruAll').innerHTML = allarmiHtml(false).html;
     renderCalAnno();
+    $('cruCons').innerHTML = consegneHtml(iso(r.a), iso(r.b)).html;
+    ganttSvg($('cruGantt'), iso(r.a), iso(r.b));
+    $('cruOre').innerHTML = oreFatteHtml(iso(r.a), iso(r.b)); $('cruOreVai').hidden = isVisitor || isAdmin;
     // tabella
     var C = [['n', 'Persona'], ['p', 'Ore progetti'], ['d', 'Ore daily task'], ['tot', 'Totale'], ['occ', 'Occupazione'], ['ass', 'Assenze'], ['gg', 'Giorni impegnati'], ['over', 'Giorni > ' + CAP + ' h'], ['np', 'Progetti'], ['pa', 'Prog. alta'], ['dk', 'Daily task'], ['mail', 'Mail (tec / comm)'], ['diff', 'Difficoltà media']];
     var tr = righe.slice().sort(function (a, b) { var va = a[CRU.sort], vb = b[CRU.sort]; return (typeof va === 'string' ? va.localeCompare(vb, 'it') : va - vb) * CRU.dir || a.n.localeCompare(b.n, 'it'); });
@@ -3007,7 +3137,14 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }) };
     // sovraccarichi e spazio libero nel periodo (stessa regola del Cruscotto: rosso oltre, giallo ≥ 90%, verde < 50%)
     var stato = righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), occ: x.occ, tot: x.tot, cap: x.cap, over: x.over, ass: x.ass, livello: x.occ > 1 || x.over ? 'rosso' : x.occ >= 0.9 ? 'giallo' : x.cap > 0 && x.occ < 0.5 ? 'verde' : '' }; });
+    // consegne, linea del tempo, ore fatte, competenze (SQL 13) e festivi del periodo
+    var consP = consegneHtml(da, a).righe.map(function (x) { return { crm: x.p.crm || '', nome: x.p.name, persona: (window.oboNome || String)(x.p.person), consegna: parse(x.c).toLocaleDateString('it-IT'), fine: parse(x.fine).toLocaleDateString('it-IT'), dopo: x.dopo, stato: x.st }; });
+    var gantt = ganttDati(da, a).map(function (r) { return { nome: (window.oboNome || String)(r.n), corsie: r.corsie, barre: r.bars.map(function (b) { return { nome: b.p.name, crm: b.p.crm || '', prio: b.p.prio, s: b.s, e: b.e, l: b.l, consegna: b.c && b.c >= da && b.c <= a ? b.c : '', ritardo: !!(b.c && iso(endDate(b.p)) > b.c) }; }) }; });
+    var OF2 = oreFattePeriodo(da, a), oreF = g.ppl.map(function (n) { var o = OF2[n] || { pian: 0, fatte: 0, settimane: 0, settTot: 0 }; return { nome: (window.oboNome || String)(n), pian: o.pian, fatte: o.fatte, settimane: o.settimane, settTot: o.settTot }; });
+    var festP = []; for (var dfe = parse(da); iso(dfe) <= a; dfe = addDays(dfe, 1)) if (isFeriale(dfe) && festivo(iso(dfe))) festP.push(dfe.toLocaleDateString('it-IT') + ' ' + festivo(iso(dfe)));
+    stato.forEach(function (x, i) { x.competenze = COMP[righe[i].n] || []; });
     return {
+      consegne: consP, gantt: gantt, oreFatte: SQL13.ok ? oreF : null, festivi: festP, da: da, a: a,
       assenze: assP, calendario: cal, stato: stato, assOk: ASS.ok === true,
       libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
       periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
@@ -3059,6 +3196,48 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   $('assQuando').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-q]'); if (b) { ASSF.quando = b.dataset.q; assRender(); } });
   $('assChi').addEventListener('change', function () { ASSF.chi = this.value; assRender(); });
   $('assList').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-ass-mod],button[data-ass-ann]'); if (!b) return; if (b.dataset.assMod) assModifica(b.dataset.assMod); else assAnnulla(b.dataset.assAnn, b); });
+  // calendario aziendale (Admin)
+  $('calPatronoSalva').addEventListener('click', function () { var v = $('calPatrono').value; calAdmSalva({ patrono: v ? v.slice(5) : '', chiusure: CALAZ.chiusure || [] }, v ? 'Patrono salvato.' : 'Patrono tolto.'); });
+  $('calChForm').addEventListener('submit', function (ev) { ev.preventDefault(); var d1 = $('calChDal').value, d2 = $('calChAl').value || d1; if (!d1 || d2 < d1) { $('calAdmMsg').textContent = 'Controlla le date.'; return; } var ch = (CALAZ.chiusure || []).concat([{ id: 'c' + Date.now().toString(36), dal: d1, al: d2, nome: $('calChNome').value.trim() || 'Chiusura aziendale', annullata: false }]); calAdmSalva({ patrono: CALAZ.patrono, chiusure: ch }, 'Chiusura aggiunta.'); $('calChForm').reset(); });
+  $('calChDal').addEventListener('change', function () { if (!$('calChAl').value || $('calChAl').value < this.value) $('calChAl').value = this.value; });
+  $('calChiusure').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-calt]'); if (!b) return; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Conferma'; return; } var ch = (CALAZ.chiusure || []).map(function (c) { return c.id === b.dataset.calt ? Object.assign({}, c, { annullata: true }) : c; }); calAdmSalva({ patrono: CALAZ.patrono, chiusure: ch }, 'Chiusura tolta (resta nello storico).'); });
+  // competenze
+  $('compForm').addEventListener('submit', compSalva);
+  $('comp-person').addEventListener('change', function () { $('comp-tags').dataset.toccato = ''; $('comp-tags').value = (COMP[this.value] || []).join(', '); });
+  $('comp-tags').addEventListener('input', function () { this.dataset.toccato = '1'; });
+  $('compSug').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-ctag]'); if (!b) return; var t = $('comp-tags'), L = t.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean); if (L.indexOf(b.dataset.ctag) < 0) L.push(b.dataset.ctag); t.value = L.join(', '); t.dataset.toccato = '1'; });
+  $('ricTag').addEventListener('change', ricChiRender);
+  // ore fatte
+  $('orePrev').addEventListener('click', function () { OREF.sett = addDays(OREF.sett, -7); oreRender(); });
+  $('oreNext').addEventListener('click', function () { OREF.sett = addDays(OREF.sett, 7); oreRender(); });
+  $('oreOggi').addEventListener('click', function () { OREF.sett = mondayOf(today); oreRender(); });
+  $('oreSalva').addEventListener('click', function () { oreSalva(false); });
+  $('oreUguali').addEventListener('click', function () { oreSalva(true); });
+  $('cruOreVai').addEventListener('click', function () { showPage('ore'); });
+  // pianifica
+  $('pianPrev').addEventListener('click', function () { PIAN.sett = addDays(PIAN.sett, -28); pianRender(); });
+  $('pianNext').addEventListener('click', function () { PIAN.sett = addDays(PIAN.sett, 28); pianRender(); });
+  $('pianOggi').addEventListener('click', function () { PIAN.sett = mondayOf(today); pianRender(); });
+  $('pianAnnulla').addEventListener('click', function () { PIAN.sim = {}; PIAN.sel = null; pianRender(); });
+  $('pianSalva').addEventListener('click', pianSalva);
+  $('pianCopia').addEventListener('click', function () { var t = pianTesto(); try { navigator.clipboard.writeText(t).then(function () { toast('Proposta copiata: incollala in Teams o in un\'email.'); }); } catch (e) { prompt('Copia la proposta', t); } });
+  $('pianT').addEventListener('click', function (ev) {
+    var ch = ev.target.closest('.pchip'); if (ch) { PIAN.sel = PIAN.sel && PIAN.sel.id === ch.dataset.pid ? null : { id: ch.dataset.pid, w: +ch.dataset.w }; pianRender(); return; }
+    var td = ev.target.closest('td.pc'); if (td && PIAN.sel) pianSposta(PIAN.sel.id, decodeURIComponent(td.dataset.n), +td.dataset.w);
+  });
+  $('pianT').addEventListener('dragstart', function (ev) { var ch = ev.target.closest('.pchip'); if (!ch) return; PIAN.drag = { id: ch.dataset.pid, w: +ch.dataset.w }; try { ev.dataTransfer.setData('text/plain', ch.dataset.pid); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {} });
+  $('pianT').addEventListener('dragover', function (ev) { var td = ev.target.closest('td.pc'); if (!td || !PIAN.drag) return; ev.preventDefault(); Array.prototype.forEach.call(document.querySelectorAll('#pianT td.drop'), function (x) { if (x !== td) x.classList.remove('drop'); }); td.classList.add('drop'); });
+  $('pianT').addEventListener('drop', function (ev) { var td = ev.target.closest('td.pc'); if (!td || !PIAN.drag) return; ev.preventDefault(); pianSposta(PIAN.drag.id, decodeURIComponent(td.dataset.n), +td.dataset.w); });
+  $('pianT').addEventListener('dragend', function () { PIAN.drag = null; Array.prototype.forEach.call(document.querySelectorAll('#pianT td.drop'), function (x) { x.classList.remove('drop'); }); });
+  // riepilogo della settimana
+  function riepChiudi() { $('riepVelo').hidden = true; }
+  $('cruRiep').addEventListener('click', function () { $('riepTxt').value = riepilogoTesto(); $('riepMsg').textContent = ''; $('riepVelo').hidden = false; $('riepCopia').focus(); });
+  $('riepChiudi').addEventListener('click', riepChiudi);
+  $('riepVelo').addEventListener('click', function (ev) { if (ev.target === this) riepChiudi(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('riepVelo').hidden) riepChiudi(); });
+  $('riepCopia').addEventListener('click', function () { var t = $('riepTxt'); try { navigator.clipboard.writeText(t.value).then(function () { $('riepMsg').textContent = 'Copiato: incollalo in Teams o in un\'email.'; }, function () { t.select(); document.execCommand('copy'); $('riepMsg').textContent = 'Copiato.'; }); } catch (e) { t.select(); document.execCommand('copy'); $('riepMsg').textContent = 'Copiato.'; } });
+  $('riepMail').addEventListener('click', function () { var t = $('riepTxt').value; location.href = 'mailto:?subject=' + encodeURIComponent('Carichi ufficio tecnico – settimana del ' + fmtShort(mondayOf(today))) + '&body=' + encodeURIComponent(t.length > 1800 ? t.slice(0, 1800) + '\n…' : t); });
+  $('riepPpt').addEventListener('click', function () { var a0 = mondayOf(today), b0 = addDays(a0, 4); $('riepMsg').textContent = 'Preparo la presentazione…'; if (!window.MappaPresentazione) { $('riepMsg').textContent = 'Presentazione non disponibile: ricarica la pagina.'; return; } window.MappaPresentazione.crea(cruDatiPeriodo(iso(a0), iso(b0))).then(function (r) { var el = document.createElement('a'); el.href = URL.createObjectURL(r.blob); el.download = r.nome; document.body.appendChild(el); el.click(); el.remove(); $('riepMsg').textContent = 'Scaricata: ' + r.nome; }).catch(function (e) { $('riepMsg').textContent = 'Presentazione non creata: ' + (e && e.message || e); }); });
   $('cruCf').value = CRU.cf; $('cruCf').addEventListener('change', function () { CRU.cf = this.value; cruSave(); renderCru(); });
   $('cruTr').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-tr]'); if (b) cruTr(b.dataset.tr); });
   $('cruKpi').addEventListener('click', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t) cruTr(t.dataset.tr, true); });
@@ -3480,7 +3659,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') + '</tbody>';
     $('of-more').hidden = rows.length <= OF.limit;
   }
-  var PAGES = ['home', 'cru', 'ins', 'map', 'prj', 'daily', 'ass', 'ric', 'team', 'admin', 'offerte', 'crm', 'data'];
+  var PAGES = ['home', 'cru', 'ins', 'map', 'pian', 'prj', 'daily', 'ore', 'ass', 'ric', 'team', 'admin', 'offerte', 'crm', 'data'];
   var TITLES = {
     home: ['Dashboard', 'Il mese in corso a colpo d\'occhio.'],
     cru: ['Cruscotto', 'Carico del team in un\'unica pagina: ore di progetti e daily task, attività, difficoltà e priorità, per il periodo scelto.'],
@@ -3488,6 +3667,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     map: ['Mappa carichi', 'Chi è carico e chi ha spazio, giorno per giorno.'],
     prj: ['Progetti', 'Sposta le priorità, modifica o elimina i tuoi progetti.'],
     ric: ['Richieste', 'Richieste all\'ufficio tecnico aperte in Progettazione LPS: mettile in mappa con le ore stimate.'],
+    ore: ['Ore fatte', 'A fine settimana conferma le ore vere: si confrontano con quelle pianificate.'],
+    pian: ['Pianifica', 'Prova a spostare i progetti tra persone e settimane e guarda subito come cambiano i carichi.'],
     ass: ['Assenze', 'Ferie, permessi, trasferte e formazione: abbassano le ore disponibili di quei giorni.'],
     daily: ['Daily task', 'Le mail tecniche e commerciali a cui hai risposto, giorno per giorno, e il report della settimana.'],
     team: ['Persone', 'Il team dell\'ufficio tecnico.'],
@@ -3497,9 +3678,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     data: ['Download', 'Scarica i progetti e gli appuntamenti per Outlook.']
   };
   function showPage(id) {
-    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric'))) id = 'home';
+    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore'))) id = 'home';
     if (id === 'daily') dOpen();
     if (id === 'ass') assOpen();
+    if (id === 'ore') oreOpen();
+    if (id === 'pian') pianRender();
     if (id === 'ric') ricOpen();
     if (id === 'offerte') ofOpen();
     if (id === 'crm') crmOpen();
@@ -3570,7 +3753,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var b = e.target.closest('#acc-chart .acc-b'); if (b) { ACC.sel = b.dataset.d; accRender(); return; }
     var p = e.target.closest('#acc-per button'); if (p) { ACC.n = +p.dataset.n; accRender(); }
   });
-  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); }
+  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); calAdmRender(); compRender(); if ($('compSpazio')) $('compSpazio').innerHTML = spazioHtml(''); ricChiRender(); if (!$('pg-ore').hidden) oreRender(); if (!$('pg-pian').hidden) pianRender(); }
   function setPrio(id, pr) {
     var p = projects.filter(function (x) { return x.id === id; })[0];
     if (!p || !canEdit(p) || PRIOS.indexOf(pr) < 0 || p.prio === pr) return;
@@ -3589,12 +3772,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       return;
     }
     var d = Number($('f-days').value), h = Number($('f-hpd').value);
-    $('calc').textContent = d > 0 && h > 0 ? 'Totale: ' + fmtH(d * h) + ' ore in ' + d + (d === 1 ? ' giorno' : ' giorni') + ' lavorativi (sab e dom esclusi)' : '';
+    $('calc').textContent = d > 0 && h > 0 ? 'Totale: ' + fmtH(d * h) + ' ore in ' + d + (d === 1 ? ' giorno' : ' giorni') + ' lavorativi (sabati, domeniche, festivi e chiusure esclusi)' : '';
   }
   function renderExactCal() {
     var y = exMonth.getFullYear(), m = exMonth.getMonth(), nd = new Date(y, m + 1, 0).getDate(), h = '', first = true;
     for (var i = 1; i <= nd; i++) {
-      var d = new Date(y, m, i); if (!isWork(d)) continue;
+      var d = new Date(y, m, i); if (!isFeriale(d)) continue;
+      if (festivo(iso(d))) { if (first) { for (var e0 = 0; e0 < d.getDay() - 1; e0++) h += '<span class="exd empty"></span>'; first = false; } h += '<span class="exd festd" title="' + esc(festivo(iso(d))) + '">' + i + '</span>'; continue; }
       if (first) { for (var e = 0; e < d.getDay() - 1; e++) h += '<span class="exd empty"></span>'; first = false; }
       var k = iso(d), on = exact[k] !== undefined, hh = on && exact[k] > 0;
       h += '<button type="button" class="exd' + (k === iso(today) ? ' today' : '') + '" data-d="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + DOWS[d.getDay()] + ' ' + i + ' ' + MONTHS_FULL[m] + (hh ? ', ' + fmtH(exact[k]) + ' ore' : on ? ', ore da indicare' : '') + '"><b>' + i + '</b>' + (hh ? '<i>' + fmtH(exact[k]) + ' h</i>' : on ? '<i>– h</i>' : '') + '</button>';
@@ -3641,7 +3825,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   $('exClear').addEventListener('click', function () { exact = {}; renderExact(); });
 
   function resetForm() {
-    editingId = null; $('form').reset();
+    editingId = null; $('form').reset(); if ($('f-consegna')) { $('f-consegna').value = ''; $('f-consegna').disabled = !!isAdmin; }
     // nessun valore proposto: periodo, date e ore li sceglie chi inserisce
     $('f-start').value = ''; $('f-days').value = ''; $('f-hpd').value = ''; $('ex-def').value = ''; $('f-prio').value = 'Media';
     exact = {}; exMonth = new Date(today.getFullYear(), today.getMonth(), 1); setMode('');
@@ -3672,6 +3856,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (editingId) { projects = projects.map(function (x) { return x.id === editingId ? Object.assign({}, p, { id: editingId }) : x; }); }
     else { p.id = uid(); projects.push(p); }
     save();
+    // data di consegna (SQL 13): solo chi ha il progetto; si salva dopo il progetto
+    var pidC = editingId || p.id, cons = $('f-consegna').value || '';
+    if (cons !== consegnaDi({ id: pidC }) && p.person === me) {
+      EXTRA[pidC] = { consegna: cons };
+      if (!CLOUD) { try { localStorage.setItem(KEY + '-consegne', JSON.stringify(EXTRA)); } catch (e) {} }
+      else syncQ.then(function () { return rpc('app_progetto_consegna', { token: token, id: pidC, consegna: cons }); }).then(function (r) { if (r && r.error) toast(r.error); }).catch(function (e) { toast(manca13(e) ? SQL13.msg : errTxt(e)); });
+    }
     var s = nextWork(parse(p.start)), vis = visibleDays();
     if (s < vis[0] || s > vis[vis.length - 1]) weekStart = mondayOf(s);
     resetForm(); renderAll();
@@ -3697,6 +3888,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (e.dataset.edit) {
       var p = projects.filter(function (x) { return x.id === e.dataset.edit; })[0]; if (!p || !canEdit(p)) return;
       editingId = p.id; showPage('ins');
+      $('f-consegna').value = consegnaDi(p); $('f-consegna').disabled = p.person !== me;
       $('f-person').value = p.person; $('f-name').value = p.name; $('f-crm').value = p.crm || ''; $('f-prio').value = p.prio; $('f-start').value = p.start; $('f-days').value = p.days; $('f-hpd').value = Math.min(12, Math.max(0.5, Math.round(Number(p.hpd) * 2) / 2));
       if (p.dates) { exact = {}; Object.keys(p.dates).forEach(function (k) { exact[k] = Number(p.dates[k]); }); exMonth = new Date(parse(p.start).getFullYear(), parse(p.start).getMonth(), 1); setMode('exact'); } else { exact = {}; setMode('period'); }
       $('submitBtn').textContent = 'Salva modifiche'; $('cancelEdit').hidden = false; updateCalc();
@@ -4320,6 +4512,268 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     rpc('app_assenza_annulla', { token: token, id: id }).then(function () { if (ASSF.edit && ASSF.edit.id === id) assReset(); assLoad(); }).catch(function (e) { $('assMsg').textContent = errTxt(e); });
   }
 
+  /* ===== SQL 13: calendario aziendale, consegne, ore fatte, competenze ===== */
+  var SQL13 = { ok: null, msg: 'Funzione non ancora attiva: l\'amministratore deve eseguire database/13-calendario-consegne-ore-competenze.sql in Supabase.' };
+  var EXTRA = {}, ORE = { items: [], ok: null }, COMP = {}, COMP_PROPOSTE = ['LPS', 'SPD', 'Impianti di terra', 'Torrette', 'Passerelle e staffaggi', 'Fotovoltaico', 'Antincendio', 'Offerte', 'CAD', 'Verifiche', 'Formazione clienti'];
+  function manca13(e) { return /app_calendario|app_progetti_extra|app_consuntivi|app_competenze|app_progetto_consegna|schema cache|HTTP 404|does not exist/i.test((e && e.message) || ''); }
+  function sql13Load() {
+    if (!CLOUD) {
+      try { CALAZ.patrono = localStorage.getItem(KEY + '-patrono') || ''; CALAZ.chiusure = JSON.parse(localStorage.getItem(KEY + '-chiusure') || '[]'); EXTRA = JSON.parse(localStorage.getItem(KEY + '-consegne') || '{}'); COMP = JSON.parse(localStorage.getItem(KEY + '-competenze') || '{}'); ORE.items = JSON.parse(localStorage.getItem(KEY + '-ore') || '[]').filter(function (x) { return !x.annullata; }); } catch (e) {}
+      FEST_CACHE = {}; SQL13.ok = true; CALAZ.ok = true; ORE.ok = true; renderAll(); return;
+    }
+    if (!token) return;
+    Promise.all([
+      rpc('app_calendario_get', { token: token }).then(function (r) { var c = (r && r.calendario) || {}; CALAZ.patrono = c.patrono || ''; CALAZ.chiusure = c.chiusure || []; CALAZ.ok = true; }),
+      rpc('app_progetti_extra_list', { token: token }).then(function (r) { EXTRA = {}; ((r && r.items) || []).forEach(function (x) { EXTRA[x.id] = { consegna: x.consegna }; }); }),
+      rpc('app_consuntivi_list', { token: token, from: iso(addDays(today, -800)), to: iso(addDays(today, 7)) }).then(function (r) { ORE.items = (r && r.items) || []; ORE.ok = true; }),
+      rpc('app_competenze_list', { token: token }).then(function (r) { COMP = {}; ((r && r.items) || []).forEach(function (x) { COMP[x.person] = x.tags || []; }); })
+    ]).then(function () { SQL13.ok = true; FEST_CACHE = {}; renderAll(); })
+      .catch(function (e) { SQL13.ok = manca13(e) ? false : SQL13.ok; FEST_CACHE = {}; renderAll(); });
+  }
+  function consegnaDi(p) { var x = EXTRA[p.id]; return x && x.consegna ? x.consegna : ''; }
+
+  // --- Admin: calendario aziendale ---
+  function calAdmRender() {
+    if (!$('calAdm')) return;
+    var y = today.getFullYear(), f = festiviAnno(y), naz = Object.keys(f).filter(function (k) { return FEST_FISSE[k.slice(5)] || /Pasquetta/.test(f[k]); }).sort();
+    $('calAdmNaz').textContent = 'Festività nazionali ' + y + ' (calcolate da sole, anche Pasquetta): ' + naz.map(function (k) { var d = parse(k); return d.getDate() + ' ' + MONTHS[d.getMonth()] + (isFeriale(d) ? '' : ' (' + DOWS[d.getDay()] + ')'); }).join(', ') + '.';
+    $('calPatrono').value = CALAZ.patrono ? y + '-' + CALAZ.patrono : '';
+    var ch = (CALAZ.chiusure || []).filter(function (c) { return !c.annullata; }).sort(function (a, b) { return a.dal < b.dal ? -1 : 1; });
+    $('calChiusure').innerHTML = ch.length ? '<thead><tr><th>Dal</th><th>Al</th><th>Nome</th><th class="num">Giorni feriali</th><th></th></tr></thead><tbody>' + ch.map(function (c) {
+      var n = 0; for (var d = parse(c.dal); iso(d) <= c.al; d = addDays(d, 1)) if (isFeriale(d)) n++;
+      return '<tr><td>' + parse(c.dal).toLocaleDateString('it-IT') + '</td><td>' + parse(c.al).toLocaleDateString('it-IT') + '</td><td>' + esc(c.nome || '') + '</td><td class="num">' + n + '</td><td class="act"><button type="button" class="small" data-calt="' + esc(c.id) + '">Togli</button></td></tr>'; }).join('') + '</tbody>' : '<tbody><tr><td class="empty" style="padding:12px">Nessuna chiusura aziendale segnata.</td></tr></tbody>';
+    $('calAdmMsg').textContent = SQL13.ok === false ? SQL13.msg : '';
+  }
+  function calAdmSalva(nuovo, msg) {
+    var c = { patrono: nuovo.patrono, chiusure: nuovo.chiusure };
+    if (!CLOUD) { try { localStorage.setItem(KEY + '-patrono', c.patrono); localStorage.setItem(KEY + '-chiusure', JSON.stringify(c.chiusure)); } catch (e) {} CALAZ.patrono = c.patrono; CALAZ.chiusure = c.chiusure; FEST_CACHE = {}; renderAll(); $('calAdmMsg').textContent = msg; return; }
+    $('calAdmMsg').textContent = 'Salvataggio…';
+    rpc('app_calendario_set', { token: token, calendario: c }).then(function (r) {
+      if (r && r.error) { $('calAdmMsg').textContent = r.error; return; }
+      CALAZ.patrono = c.patrono; CALAZ.chiusure = c.chiusure; FEST_CACHE = {}; renderAll(); $('calAdmMsg').textContent = msg;
+    }).catch(function (e) { $('calAdmMsg').textContent = manca13(e) ? SQL13.msg : errTxt(e); });
+  }
+
+  // --- Competenze (pagina Persone) ---
+  function compRender() {
+    if (!$('compBox')) return;
+    var io = isAdmin ? adminName : me, puo = !isVisitor && !!io;
+    $('compForm').hidden = !puo;
+    var sel = $('comp-person');
+    if (isAdmin) { var cv = sel.value; sel.innerHTML = people().filter(function (n) { return !isAdminName(n) && !isVisitorName(n); }).map(function (n) { return '<option value="' + esc(n) + '">' + nm(n) + '</option>'; }).join(''); if (cv) sel.value = cv; sel.disabled = false; }
+    else { sel.innerHTML = '<option value="' + esc(me || '') + '">' + nm(me || '') + '</option>'; sel.disabled = true; }
+    if (!$('comp-tags').dataset.toccato) $('comp-tags').value = (COMP[sel.value] || []).join(', ');
+    $('compSug').innerHTML = COMP_PROPOSTE.map(function (t) { return '<button type="button" class="small" data-ctag="' + esc(t) + '">+ ' + esc(t) + '</button>'; }).join(' ');
+    $('compMsg').textContent = SQL13.ok === false ? SQL13.msg : $('compMsg').textContent;
+  }
+  function compSalva(ev) {
+    ev.preventDefault();
+    var per = $('comp-person').value, tags = $('comp-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (!CLOUD) { COMP[per] = tags; try { localStorage.setItem(KEY + '-competenze', JSON.stringify(COMP)); } catch (e) {} $('comp-tags').dataset.toccato = ''; $('compMsg').textContent = 'Salvate.'; renderAll(); return; }
+    $('compMsg').textContent = 'Salvataggio…';
+    rpc('app_competenze_set', { token: token, person: per, tags: tags }).then(function (r) {
+      if (r && r.error) { $('compMsg').textContent = r.error; return; }
+      COMP[isAdmin ? per : me] = tags; $('comp-tags').dataset.toccato = ''; $('compMsg').textContent = 'Salvate.'; renderAll();
+    }).catch(function (e) { $('compMsg').textContent = manca13(e) ? SQL13.msg : errTxt(e); });
+  }
+  function chiHaSpazio(filtroTag) {
+    var A = allarmiCarico();
+    return A.righe.map(function (x) { return { n: x.n, libere: Math.max(0, x.cap - x.h), occ: x.occ, tags: COMP[x.n] || [], cap: x.cap }; })
+      .filter(function (x) { return !filtroTag || x.tags.some(function (t) { return t.toLowerCase() === filtroTag.toLowerCase(); }); })
+      .sort(function (a, b) { return b.libere - a.libere; });
+  }
+  function spazioHtml(filtroTag) {
+    var L = chiHaSpazio(filtroTag);
+    if (!L.length) return '<p class="empty" style="margin:0">' + (filtroTag ? 'Nessuno ha la competenza «' + esc(filtroTag) + '».' : 'Nessuna persona nei carichi.') + '</p>';
+    return '<div class="scroll"><table class="list"><thead><tr><th>Persona</th><th>Competenze</th><th class="num">Ore libere (10 gg lav.)</th><th class="num">Occupazione</th></tr></thead><tbody>' + L.map(function (x) {
+      return '<tr><td><strong>' + nm(x.n) + '</strong></td><td>' + (x.tags.length ? x.tags.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join(' ') : '<span class="empty">–</span>') + '</td><td class="num">' + fmtH(x.libere) + ' h</td><td class="num">' + (x.cap ? Math.round(x.occ * 100) + '%' : 'assente') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+
+  // --- Ore fatte (consuntivo settimanale) ---
+  var OREF = { sett: mondayOf(addDays(today, isFeriale(today) && today.getDay() >= 4 ? 0 : -7)) };
+  function oreOpen() { oreRender(); }
+  function oreRender() {
+    if (!$('oreBox')) return;
+    var io = me, sett = iso(OREF.sett), fine = iso(addDays(OREF.sett, 6));
+    $('oreSett').textContent = 'Settimana dal ' + fmtShort(OREF.sett) + ' al ' + fmtShort(addDays(OREF.sett, 4)) + ' ' + addDays(OREF.sett, 4).getFullYear();
+    $('oreErr').hidden = SQL13.ok !== false; $('oreErr').textContent = SQL13.msg;
+    var mie = $('oreMie'), puo = !isVisitor && !isAdmin && !!io;
+    $('oreMieP').hidden = !puo;
+    if (puo) {
+      var pian = {}, L = loads();
+      for (var d = new Date(OREF.sett); iso(d) <= fine; d = addDays(d, 1)) { var e = L[io + '|' + iso(d)]; if (e) e.items.forEach(function (x) { if (x._daily) return; var o = pian[x.id] || (pian[x.id] = { id: x.id, nome: x.name, crm: x.crm, h: 0 }); o.h += projHours(x, iso(d)); }); }
+      var fatte = ORE.items.filter(function (x) { return x.person === io && x.settimana === sett; });
+      fatte.forEach(function (x) { if (x.progetto_id && !pian[x.progetto_id]) pian[x.progetto_id] = { id: x.progetto_id, nome: x.progetto, crm: '', h: 0 }; });
+      var righe = Object.keys(pian).map(function (k) { return pian[k]; }); righe.push({ id: '', nome: 'Altro (non a progetto)', crm: '', h: 0 });
+      mie.innerHTML = '<thead><tr><th>Progetto</th><th class="num">Ore pianificate</th><th class="num">Ore fatte</th><th>Nota</th></tr></thead><tbody>' + righe.map(function (r) {
+        var f = fatte.filter(function (x) { return x.progetto_id === r.id; })[0];
+        return '<tr data-pid="' + esc(r.id) + '" data-nome="' + esc(r.nome) + '" data-cid="' + esc(f ? f.id : '') + '"><td>' + (r.crm ? '<span class="crm">' + esc(r.crm) + '</span> ' : '') + esc(r.nome) + '</td><td class="num">' + (r.h ? fmtH(r.h) + ' h' : '–') + '</td><td class="num"><input type="text" inputmode="decimal" class="oreIn" aria-label="Ore fatte per ' + esc(r.nome) + '" value="' + (f ? String(Number(f.ore)).replace('.', ',') : '') + '" placeholder="' + (r.h ? String(r.h).replace('.', ',') : '0') + '" style="width:80px;text-align:right"></td><td><input type="text" class="oreNota" maxlength="500" value="' + esc(f ? f.nota || '' : '') + '" placeholder="facoltativa"></td></tr>'; }).join('') + '</tbody>';
+      $('oreConf').textContent = fatte.length ? 'Già confermate: ' + fmtH(fatte.reduce(function (a, x) { return a + Number(x.ore); }, 0)) + ' h. Puoi correggerle.' : 'Non ancora confermate. Se le ore sono quelle pianificate premi «Uguali al pianificato».';
+    }
+    // riepilogo del team per la settimana
+    var ppl = carichi(), L2 = loads();
+    $('oreTeam').innerHTML = '<thead><tr><th>Persona</th><th class="num">Pianificate</th><th class="num">Fatte</th><th class="num">Differenza</th><th>Stato</th></tr></thead><tbody>' + ppl.map(function (n) {
+      var pn = 0; for (var d2 = new Date(OREF.sett); iso(d2) <= fine; d2 = addDays(d2, 1)) { var e2 = L2[n + '|' + iso(d2)]; if (e2) e2.items.forEach(function (x) { if (!x._daily) pn += projHours(x, iso(d2)); }); }
+      var fx = ORE.items.filter(function (x) { return x.person === n && x.settimana === sett; }), fn = fx.reduce(function (a, x) { return a + Number(x.ore); }, 0), df = fn - pn;
+      return '<tr><td><strong>' + nm(n) + '</strong></td><td class="num">' + fmtH(pn) + ' h</td><td class="num">' + (fx.length ? fmtH(fn) + ' h' : '–') + '</td><td class="num' + (fx.length && df > 0.01 ? ' neg' : '') + '">' + (fx.length ? (df > 0 ? '+' : '') + fmtH(df) + ' h' : '–') + '</td><td>' + (fx.length ? '<span class="pill b">confermate</span>' : sett <= iso(today) ? '<span class="pill a">da confermare</span>' : '') + '</td></tr>'; }).join('') + '</tbody>';
+  }
+  function oreSalva(uguali) {
+    var righe = [], sett = iso(OREF.sett);
+    Array.prototype.forEach.call(document.querySelectorAll('#oreMie tbody tr'), function (tr) {
+      var inp = tr.querySelector('.oreIn'), v = inp.value.trim() || (uguali ? inp.placeholder : ''), nota = tr.querySelector('.oreNota').value.trim();
+      if (v === '' && !tr.dataset.cid) return;
+      var o = parseFloat(String(v || '0').replace(',', '.')); if (!(o >= 0)) return;
+      if (!o && !tr.dataset.cid && !nota) return;
+      righe.push({ id: tr.dataset.cid || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)), progetto_id: tr.dataset.pid, progetto: tr.dataset.nome, ore: o, nota: nota });
+    });
+    if (!righe.length) { $('oreMsg').textContent = 'Scrivi almeno un numero di ore.'; return; }
+    if (!CLOUD) { var Lx = ORE.items.filter(function (x) { return !righe.some(function (r) { return r.id === x.id; }); }); righe.forEach(function (r) { Lx.push(Object.assign({ person: me, settimana: sett }, r)); }); ORE.items = Lx; try { localStorage.setItem(KEY + '-ore', JSON.stringify(Lx)); } catch (e) {} $('oreMsg').textContent = 'Ore confermate.'; renderAll(); oreRender(); return; }
+    $('oreMsg').textContent = 'Salvataggio…';
+    rpc('app_consuntivi_save', { token: token, settimana: sett, righe: righe }).then(function (r) {
+      if (r && r.error) { $('oreMsg').textContent = r.error; return; }
+      return rpc('app_consuntivi_list', { token: token, from: iso(addDays(today, -800)), to: iso(addDays(today, 7)) }).then(function (q) { ORE.items = (q && q.items) || []; $('oreMsg').textContent = 'Ore confermate.'; renderAll(); oreRender(); });
+    }).catch(function (e) { $('oreMsg').textContent = manca13(e) ? SQL13.msg : errTxt(e); });
+  }
+  /** ore fatte e pianificate (solo progetti, non daily task) per persona in un periodo: settimane confermate che iniziano nel periodo */
+  function oreFattePeriodo(da, a) {
+    var L = loads(), out = {};
+    carichi().forEach(function (n) {
+      var pn = 0, fn = 0, settC = {}, settTot = 0;
+      for (var d = mondayOf(parse(da)); iso(d) <= a; d = addDays(d, 7)) {
+        var s0 = iso(d), fx = ORE.items.filter(function (x) { return x.person === n && x.settimana === s0; });
+        if (iso(d) <= iso(today)) settTot++;
+        if (!fx.length) continue;
+        settC[s0] = 1; fn += fx.reduce(function (q, x) { return q + Number(x.ore); }, 0);
+        for (var dd = new Date(d); iso(dd) <= iso(addDays(d, 6)); dd = addDays(dd, 1)) { var e = L[n + '|' + iso(dd)]; if (e) e.items.forEach(function (x) { if (!x._daily) pn += projHours(x, iso(dd)); }); }
+      }
+      out[n] = { pian: pn, fatte: fn, settimane: Object.keys(settC).length, settTot: settTot };
+    });
+    return out;
+  }
+
+  /* ===== Pianifica: prova a spostare i progetti (settimane × persone), salva solo i propri ===== */
+  var PIAN = { sett: mondayOf(today), n: 8, sim: {}, sel: null };
+  function pianProgetto(p) { var sm = PIAN.sim[p.id]; if (!sm) return p; var q = Object.assign({}, p, { person: sm.person }); if (sm.shift) { if (p.dates) { q.dates = {}; Object.keys(p.dates).forEach(function (k) { q.dates[iso(addDays(parse(k), 7 * sm.shift))] = p.dates[k]; }); q.start = Object.keys(q.dates).sort()[0]; } else q.start = iso(addDays(parse(p.start), 7 * sm.shift)); } return q; }
+  function pianCarichi(sim) {
+    var m = {}; projects.forEach(function (p0) {
+      if (!inCarichi(p0.person) || !passa(p0)) return; var p = sim ? pianProgetto(p0) : p0;
+      projDays(p).forEach(function (x) { var w = iso(mondayOf(parse(x.k))), k = p.person + '|' + w, o = m[k] || (m[k] = { h: 0, prj: {} }); o.h += x.h; o.prj[p0.id] = (o.prj[p0.id] || 0) + x.h; });
+    });
+    return m;
+  }
+  function pianRender() {
+    if (!$('pianT')) return;
+    var ppl = carichi(), sett = []; for (var i = 0; i < PIAN.n; i++) sett.push(addDays(PIAN.sett, 7 * i));
+    var M0 = pianCarichi(false), M1 = pianCarichi(true), byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
+    var h = '<thead><tr><th class="who">Persona</th>' + sett.map(function (w) { return '<th>' + fmtShort(w) + '<br><small>' + fmtShort(addDays(w, 4)) + '</small></th>'; }).join('') + '</tr></thead><tbody>';
+    ppl.forEach(function (n) {
+      h += '<tr><td class="who">' + nm(n) + '</td>';
+      sett.forEach(function (w, wi) {
+        var ws = iso(w), cap = capPeriodo(n, ws, iso(addDays(w, 4))), o1 = M1[n + '|' + ws] || { h: 0, prj: {} }, o0 = M0[n + '|' + ws] || { h: 0 }, pc = cap ? o1.h / cap : (o1.h ? 2 : 0), pc0 = cap ? o0.h / cap : 0;
+        var bg = !o1.h ? 'var(--cell)' : pc > 1.001 ? 'var(--over)' : 'color-mix(in srgb, var(--heat) ' + Math.round(20 + 70 * Math.min(1, pc)) + '%, var(--cell))', fg = pc > 1.001 || pc > 0.55 ? 'var(--on-over, #fff)' : 'var(--fg)';
+        var chips = Object.keys(o1.prj).map(function (id) { var p = byId[id], mio = p && p.person === me, sm = !!PIAN.sim[id]; return '<button type="button" class="pchip' + (mio ? ' mio' : '') + (sm ? ' sim' : '') + (PIAN.sel && PIAN.sel.id === id ? ' sel' : '') + '" draggable="true" data-pid="' + esc(id) + '" data-w="' + wi + '" title="' + esc((p.crm ? p.crm + ' · ' : '') + p.name + ' · ' + fmtH(o1.prj[id]) + ' h questa settimana') + '">' + esc(p.name) + ' · ' + fmtH(o1.prj[id]) + ' h</button>'; }).join('');
+        h += '<td class="pc" data-n="' + encodeURIComponent(n) + '" data-w="' + wi + '"><span class="pp" style="background:' + bg + ';color:' + fg + ';border-radius:4px;padding:2px 5px">' + (cap ? Math.round(pc * 100) + '%' : (festivo(ws) ? 'festivi' : 'assente')) + (Math.abs(pc - pc0) > 0.005 ? ' <small style="color:inherit;opacity:.85">(prima ' + Math.round(pc0 * 100) + '%)</small>' : '') + '<small style="color:inherit;opacity:.85"> · ' + fmtH(o1.h) + '/' + fmtH(cap) + ' h</small></span>' + chips + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('pianT').innerHTML = h + '</tbody>';
+    var ids = Object.keys(PIAN.sim), miei = ids.filter(function (id) { var p = byId[id], sm = PIAN.sim[id]; return p && p.person === me && sm.person === me && sm.shift; });
+    $('pianStato').textContent = ids.length ? ids.length + (ids.length === 1 ? ' progetto spostato nella prova' : ' progetti spostati nella prova') + (miei.length < ids.length ? ' · ' + (ids.length - miei.length) + ' da proporre a chi li ha' : '') : 'Nessuna prova in corso.';
+    $('pianSalva').hidden = !miei.length || isVisitor; $('pianCopia').hidden = !ids.length; $('pianAnnulla').hidden = !ids.length;
+  }
+  function pianSposta(id, n, wi) {
+    var p = projects.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var cur = PIAN.sim[id] || { person: p.person, shift: 0 }, from = PIAN.sel && PIAN.sel.id === id ? PIAN.sel.w : (PIAN.drag ? PIAN.drag.w : wi);
+    var nuovo = { person: n, shift: cur.shift + (wi - from) };
+    if (nuovo.person === p.person && !nuovo.shift) delete PIAN.sim[id]; else PIAN.sim[id] = nuovo;
+    PIAN.sel = null; PIAN.drag = null; pianRender();
+  }
+  function pianTesto() {
+    var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
+    return 'Proposta di spostamento dei carichi (Mappa carichi):\n' + Object.keys(PIAN.sim).map(function (id) { var p = byId[id], sm = PIAN.sim[id]; if (!p) return ''; var q = pianProgetto(p);
+      return '- ' + (p.crm ? p.crm + ' ' : '') + p.name + ': ' + (sm.person !== p.person ? 'da ' + (window.oboNome || String)(p.person) + ' a ' + (window.oboNome || String)(sm.person) : (window.oboNome || String)(p.person)) + (sm.shift ? ', ' + (sm.shift > 0 ? '+' : '') + sm.shift + (Math.abs(sm.shift) === 1 ? ' settimana' : ' settimane') + ' (dal ' + fmtShort(nextWork(parse(q.start))) + ')' : ''); }).filter(Boolean).join('\n');
+  }
+  function pianSalva() {
+    var n = 0; projects = projects.map(function (p) { var sm = PIAN.sim[p.id]; if (!sm || p.person !== me || sm.person !== me || !sm.shift) return p; n++; var q = pianProgetto(Object.assign({}, p)); delete PIAN.sim[p.id]; var nuovo = Object.assign({}, p, { start: q.start }); if (p.dates) nuovo.dates = q.dates; return nuovo; });
+    if (n) { save(); renderAll(); toast(n + (n === 1 ? ' progetto spostato.' : ' progetti spostati.')); }
+  }
+
+  /* ===== Cruscotto: consegne, linea del tempo, ore fatte ===== */
+  function consegneHtml(da, a) {
+    var oggi = iso(today), rows = projects.filter(function (p) { return consegnaDi(p) && inCarichi(p.person) && passa(p) && carichi().indexOf(p.person) >= 0; }).map(function (p) {
+      var c = consegnaDi(p), fine = iso(endDate(p)), dopo = 0; projDays(p).forEach(function (x) { if (x.k > c) dopo += x.h; });
+      var st = fine > c ? 'ritardo' : c < oggi ? 'fatto' : (parse(c) - today) / 864e5 <= 7 ? 'vicino' : 'ok';
+      return { p: p, c: c, fine: fine, dopo: dopo, st: st };
+    }).filter(function (x) { return x.st === 'ritardo' || (x.c >= da && x.c <= iso(addDays(parse(a), 30))); }).sort(function (x, y) { return (x.st === 'ritardo' ? 0 : 1) - (y.st === 'ritardo' ? 0 : 1) || (x.c < y.c ? -1 : 1); });
+    if (!rows.length) return { html: '<p class="empty" style="margin:0">' + (Object.keys(EXTRA).length ? 'Nessuna consegna nel periodo.' : 'Nessun progetto ha ancora una data di consegna: si mette in Inserisci o modificando il progetto.') + '</p>', righe: [] };
+    var lab = { ritardo: '<span class="pill a">in ritardo</span>', vicino: '<span class="pill m">entro 7 giorni</span>', ok: '<span class="pill b">in tempo</span>', fatto: '<span class="pill">consegna passata</span>' };
+    return { righe: rows, html: '<div class="scroll"><table class="list"><thead><tr><th>Consegna</th><th>Progetto</th><th>Persona</th><th>Ultimo giorno pianificato</th><th class="num">Ore dopo la consegna</th><th>Stato</th></tr></thead><tbody>' + rows.map(function (x) {
+      return '<tr><td class="num">' + parse(x.c).toLocaleDateString('it-IT') + '</td><td>' + (x.p.crm ? '<span class="crm">' + esc(x.p.crm) + '</span> ' : '') + esc(x.p.name) + '</td><td>' + nm(x.p.person) + '</td><td class="num">' + parse(x.fine).toLocaleDateString('it-IT') + '</td><td class="num' + (x.dopo ? ' neg' : '') + '">' + (x.dopo ? fmtH(x.dopo) + ' h' : '–') + '</td><td>' + lab[x.st] + '</td></tr>'; }).join('') + '</tbody></table></div>' };
+  }
+  function ganttDati(da, a) {
+    var ppl = carichi(), out = [];
+    ppl.forEach(function (n) {
+      var bars = projects.filter(function (p) { return p.person === n && inCarichi(n) && passa(p); }).map(function (p) { var ks = projDays(p).map(function (x) { return x.k; }); if (!ks.length) return null; var s0 = ks[0], e0 = ks[ks.length - 1]; if (e0 < da || s0 > a) return null; return { p: p, s: s0 < da ? da : s0, e: e0 > a ? a : e0, ore: projDays(p).filter(function (x) { return x.k >= da && x.k <= a; }).reduce(function (q, x) { return q + x.h; }, 0), c: consegnaDi(p) }; }).filter(Boolean).sort(function (x, y) { return x.s < y.s ? -1 : 1; });
+      var corsie = []; bars.forEach(function (b) { for (var i = 0; i < corsie.length; i++) if (corsie[i] < b.s) { corsie[i] = b.e; b.l = i; return; } b.l = corsie.length; corsie.push(b.e); });
+      out.push({ n: n, bars: bars, corsie: Math.max(1, corsie.length) });
+    });
+    return out;
+  }
+  function ganttSvg(el, da, a) {
+    var G = ganttDati(da, a), d0 = parse(da), giorni = Math.round((parse(a) - d0) / 864e5) + 1, W = Math.max(600, el.clientWidth || 900), ml = 130, mr = 10, iw = W - ml - mr, bh = 16, gap = 4, y = 22, h = '';
+    var x = function (ds) { return ml + Math.round((parse(ds) - d0) / 864e5) / giorni * iw; }, wDay = iw / giorni, COLP = { Alta: 'var(--over)', Media: 'var(--g-p, var(--heat))', Bassa: 'var(--g-d, #7694A4)' };
+    // intestazione: mesi o settimane
+    for (var d = new Date(d0); iso(d) <= a; d = addDays(d, 1)) { if (d.getDate() === 1 || iso(d) === da) h += '<text x="' + x(iso(d)) + '" y="12" font-size="10" fill="var(--muted)">' + MONTHS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) + '</text><line x1="' + x(iso(d)) + '" x2="' + x(iso(d)) + '" y1="16" y2="9999" stroke="var(--line)"/>'; else if (giorni <= 45 && d.getDay() === 1) h += '<text x="' + x(iso(d)) + '" y="12" font-size="9" fill="var(--muted)">' + d.getDate() + '</text><line x1="' + x(iso(d)) + '" x2="' + x(iso(d)) + '" y1="16" y2="9999" stroke="var(--g-griglia, var(--line))"/>'; }
+    if (iso(today) >= da && iso(today) <= a) h += '<line x1="' + x(iso(today)) + '" x2="' + x(iso(today)) + '" y1="16" y2="9999" stroke="var(--accent)" stroke-width="1.5"/>';
+    G.forEach(function (r) {
+      var hh = r.corsie * (bh + gap) + 6;
+      h += '<rect x="0" y="' + y + '" width="' + W + '" height="' + hh + '" fill="transparent" stroke="var(--line)" stroke-width=".5"/><text x="4" y="' + (y + 14) + '" font-size="11" font-weight="600" fill="var(--fg)">' + nm(r.n) + '</text>';
+      r.bars.forEach(function (b) { var bx = x(b.s), bw = Math.max(3, x(b.e) - bx + wDay), by = y + 3 + b.l * (bh + gap), tard = b.c && iso(endDate(b.p)) > b.c;
+        h += '<g><title>' + esc((b.p.crm ? b.p.crm + ' · ' : '') + b.p.name + ' · ' + fmtShort(nextWork(parse(b.p.start))) + ' → ' + fmtShort(endDate(b.p)) + ' · ' + fmtH(b.ore) + ' h nel periodo' + (b.c ? ' · consegna ' + fmtShort(parse(b.c)) + (tard ? ' (in ritardo)' : '') : '')) + '</title><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="3" fill="' + (COLP[b.p.prio] || COLP.Media) + '" opacity=".85"/>' + (bw > 40 ? '<text x="' + (bx + 4) + '" y="' + (by + 12) + '" font-size="10" fill="#fff">' + esc(b.p.name.slice(0, Math.floor(bw / 6))) + '</text>' : '') + '</g>';
+        if (b.c && b.c >= da && b.c <= a) { var cx = x(b.c) + wDay / 2; h += '<path d="M' + cx + ' ' + (by - 1) + ' l5 9 l-5 9 l-5 -9 z" fill="' + (tard ? 'var(--over)' : 'var(--fg)') + '"><title>Consegna ' + esc(b.p.name) + ': ' + fmtShort(parse(b.c)) + '</title></path>'; } });
+      y += hh;
+    });
+    if (!G.length) h += '<text x="' + ml + '" y="40" font-size="12" fill="var(--muted)">Nessuna persona nei carichi.</text>';
+    el.innerHTML = '<svg width="' + W + '" height="' + (y + 4) + '" viewBox="0 0 ' + W + ' ' + (y + 4) + '" role="img" aria-label="Linea del tempo dei progetti">' + h.replace(/y2="9999"/g, 'y2="' + (y + 4) + '"') + '</svg>';
+  }
+  function oreFatteHtml(da, a) {
+    if (SQL13.ok === false) return '<p class="empty" style="margin:0">' + esc(SQL13.msg) + '</p>';
+    var O = oreFattePeriodo(da, a), ppl = carichi();
+    var tot = { p: 0, f: 0 }; ppl.forEach(function (n) { tot.p += O[n].pian; tot.f += O[n].fatte; });
+    return '<div class="scroll"><table class="list"><thead><tr><th>Persona</th><th class="num">Settimane confermate</th><th class="num">Pianificate (sett. confermate)</th><th class="num">Fatte</th><th class="num">Differenza</th></tr></thead><tbody>' + ppl.map(function (n) { var o = O[n], df = o.fatte - o.pian;
+      return '<tr><td><strong>' + nm(n) + '</strong></td><td class="num">' + o.settimane + ' / ' + o.settTot + '</td><td class="num">' + (o.settimane ? fmtH(o.pian) + ' h' : '–') + '</td><td class="num">' + (o.settimane ? fmtH(o.fatte) + ' h' : '–') + '</td><td class="num' + (o.settimane && df > 0.01 ? ' neg' : '') + '">' + (o.settimane ? (df > 0 ? '+' : '') + fmtH(df) + ' h (' + (o.pian ? (df > 0 ? '+' : '') + Math.round(df / o.pian * 100) + '%' : '–') + ')' : '–') + '</td></tr>'; }).join('') +
+      '<tr class="sum"><td><strong>Team</strong></td><td></td><td class="num">' + fmtH(tot.p) + ' h</td><td class="num">' + fmtH(tot.f) + ' h</td><td class="num">' + ((tot.f - tot.p) > 0 ? '+' : '') + fmtH(tot.f - tot.p) + ' h</td></tr></tbody></table></div>';
+  }
+  function ricChiRender() {
+    if (!$('ricSpazio')) return;
+    var tags = {}; Object.keys(COMP).forEach(function (n) { (COMP[n] || []).forEach(function (t) { tags[t] = 1; }); });
+    var cv = $('ricTag').value; $('ricTag').innerHTML = '<option value="">Tutte</option>' + Object.keys(tags).sort().map(function (t) { return '<option' + (t === cv ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+    $('ricSpazio').innerHTML = spazioHtml($('ricTag').value);
+  }
+
+  /* ===== Riepilogo della settimana (per email o Teams) ===== */
+  function riepilogoTesto() {
+    var A = allarmiCarico(), r = [], g0 = parse(A.giorni[0]), g1 = parse(A.giorni[A.giorni.length - 1]);
+    r.push('Carichi dell\'ufficio tecnico · prossimi 10 giorni lavorativi (' + fmtShort(g0) + ' – ' + fmtShort(g1) + ')');
+    var rossi = A.righe.filter(function (x) { return x.occ > 1 || x.oltre.length; }), verdi = A.righe.filter(function (x) { return x.cap > 0 && x.occ < 0.5; });
+    r.push(''); r.push('Sovraccarichi: ' + (rossi.length ? '' : 'nessuno'));
+    rossi.forEach(function (x) { r.push('- ' + (window.oboNome || String)(x.n) + ': ' + Math.round(x.occ * 100) + '% (' + fmtH(x.h) + ' h su ' + fmtH(x.cap) + ' h)' + (x.oltre.length ? ', ' + x.oltre.length + ' giorni oltre' : '')); });
+    r.push(''); r.push('Hanno spazio: ' + (verdi.length ? '' : 'nessuno'));
+    verdi.forEach(function (x) { r.push('- ' + (window.oboNome || String)(x.n) + ': ' + Math.round(x.occ * 100) + '%, ' + fmtH(Math.max(0, x.cap - x.h)) + ' h libere' + ((COMP[x.n] || []).length ? ' (' + COMP[x.n].join(', ') + ')' : '')); });
+    var as = ASS.items.filter(function (x) { return x.al >= A.giorni[0] && x.dal <= A.giorni[A.giorni.length - 1]; });
+    r.push(''); r.push('Assenze: ' + (as.length ? '' : 'nessuna'));
+    as.forEach(function (x) { r.push('- ' + (window.oboNome || String)(x.person) + ': ' + x.tipo.toLowerCase() + ' dal ' + fmtShort(parse(x.dal)) + ' al ' + fmtShort(parse(x.al))); });
+    var fe = A.giorni.length ? [] : []; for (var d = new Date(g0); d <= g1; d = addDays(d, 1)) if (isFeriale(d) && festivo(iso(d))) fe.push(fmtShort(d) + ' ' + festivo(iso(d)));
+    if (fe.length) { r.push(''); r.push('Festivi e chiusure: ' + fe.join(', ')); }
+    var C = consegneHtml(iso(today), iso(addDays(today, 14))).righe.filter(function (x) { return x.st === 'ritardo' || x.st === 'vicino'; });
+    r.push(''); r.push('Consegne da tenere d\'occhio: ' + (C.length ? '' : 'nessuna'));
+    C.forEach(function (x) { r.push('- ' + (x.p.crm ? x.p.crm + ' ' : '') + x.p.name + ' (' + (window.oboNome || String)(x.p.person) + '): consegna ' + fmtShort(parse(x.c)) + (x.st === 'ritardo' ? ', IN RITARDO (ultimo giorno pianificato ' + fmtShort(parse(x.fine)) + ')' : '')); });
+    var sPrec = iso(mondayOf(addDays(today, -7))), mancano = carichi().filter(function (n) { return !ORE.items.some(function (x) { return x.person === n && x.settimana === sPrec; }); });
+    if (SQL13.ok) { r.push(''); r.push('Ore fatte della settimana scorsa da confermare: ' + (mancano.length ? mancano.map(function (n) { return (window.oboNome || String)(n); }).join(', ') : 'tutte confermate')); }
+    r.push(''); r.push('Dettagli: Mappa carichi → Cruscotto (https://obotechhub.github.io/mappa-carichi/#cru)');
+    return r.join('\n');
+  }
+
   /* ===== Allarmi del carico: prossimi 10 giorni lavorativi, ore pianificate contro ore disponibili (assenze comprese) ===== */
   function allarmiCarico() {
     var giorni = [], d = new Date(today); while (giorni.length < 10) { if (isWork(d)) giorni.push(iso(d)); d = addDays(d, 1); }
@@ -4338,7 +4792,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var verdi = A.righe.filter(function (x) { return x.cap > 0 && x.occ < 0.5; }).sort(function (x, y) { return x.occ - y.occ; });
     var gg = function (l) { return l.slice(0, 4).map(function (ds) { return fmtShort(parse(ds)); }).join(', ') + (l.length > 4 ? '…' : ''); };
     var ass = function (x) { return x.assG ? ' · assente ' + x.assG + (x.assG === 1 ? ' giorno' : ' giorni') + ' (' + x.tipi.join(', ').toLowerCase() + ')' : ''; };
-    var card = function (cls, x, sotto) { return '<div class="allarme ' + cls + '"><b>' + nm(x.n) + ' · ' + (x.cap ? Math.round(x.occ * 100) + '%' : 'assente') + '</b><small>' + fmtH(x.h) + ' h pianificate su ' + fmtH(x.cap) + ' h disponibili' + ass(x) + '</small>' + (sotto ? '<small>' + sotto + '</small>' : '') + '</div>'; };
+    var card = function (cls, x, sotto) { var tg = (typeof COMP === 'object' && COMP[x.n]) || []; return '<div class="allarme ' + cls + '"><b>' + nm(x.n) + ' · ' + (x.cap ? Math.round(x.occ * 100) + '%' : 'assente') + '</b><small>' + fmtH(x.h) + ' h pianificate su ' + fmtH(x.cap) + ' h disponibili' + ass(x) + '</small>' + (sotto ? '<small>' + sotto + '</small>' : '') + (cls === 'verde' && tg.length ? '<small>Competenze: ' + tg.map(esc).join(', ') + '</small>' : '') + '</div>'; };
     var h = '<p class="hint" style="margin:0 0 8px;flex:none">Prossimi 10 giorni lavorativi (' + fmtShort(dA) + ' – ' + fmtShort(dB) + '): ore già pianificate contro ore disponibili, assenze comprese.</p>';
     if (!rossi.length && !gialli.length) h += '<p class="allarmi-vuoto" style="margin:0 0 8px">Nessun sovraccarico in vista.</p>';
     h += '<div class="allarmi">' + rossi.map(function (x) { return card('rosso', x, x.oltre.length ? x.oltre.length + (x.oltre.length === 1 ? ' giorno' : ' giorni') + ' oltre le ore disponibili: ' + gg(x.oltre) : ''); }).join('') +
