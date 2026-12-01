@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-30T10:34+00:00",
+ "aggiornato": "2026-12-01T18:03+00:00",
  "fonte": "OBO.global - Product highlights",
  "urlFonte": "https://www.obo-bettermann.com/en-xi",
  "prodotti": [
@@ -8,12 +8,12 @@
    "nome": "Limitatori corrente da fulmine MCF-C",
    "nomeEn": "Lightning current arrester MCF-C",
    "descrizione": "Limitatore combinato, limitatore di corrente da fulmine tipo 1• Livello di protezione < 1,3 kV consente la protezione dell'apparecchio• Per l'equipotenzializzazione con protezione da fulmini secondo VDE 0185-305 (IEC 62305)• Capacità di scarica corrente da fulmine fino a 50 kA (10/350) per polo e fi",
-   "descrizioneEn": "Lightning current arrester MCF-C Lightning protection equipotential bonding according to VDE 0185-305 (IEC 62305) Lightning current arresting capacity 25 kA (10/350) Fulfils the requirements of the VDE-AR-N 4100 for use in the pre-meter area The FS version has a potential-free changeover contact for remote signalling",
+   "descrizioneEn": "4 executions Lightning current arrester MCF-C Lightning protection equipotential bonding according to VDE 0185-305 (IEC 62305) Lightning current arresting capacity 25 kA (10/350) Fulfils the requirements of the VDE-AR-N 4100 for use in the pre-meter area The FS version has a potential-free changeover contact for remote signalling",
    "immagine": "https://www.obo-bettermann.com/out/pictures/master/product/1/5096915_PG1.jpg",
    "url": "https://www.obo.it/it-it/prodotti/limitatori-corrente-da-fulmine-mcf-c-ip20-no-25-1-5096915.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/lightning-current-arrester-mcf-c-ip20-no-25-1-5096915.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5095257",
@@ -25,7 +25,7 @@
    "url": "https://www.obo.it/it-it/prodotti/limitatore-di-sovratensione-v20-con-fusibile-integrato-ip20-3-n-pe-5095257.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/surge-arrester-v20-with-integrated-pre-fuse-ip20-3-n-pe-5095257.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5094946",
@@ -37,7 +37,7 @@
    "url": "https://www.obo.it/it-it/prodotti/limitatore-di-sovratensione-v10-mini-ip20-3-n-pe-5094946.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/surge-arrester-v10-mini-ip20-3-n-pe-5094946.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5080291",
@@ -49,7 +49,7 @@
    "url": "https://www.obo.it/it-it/prodotti/protezione-base-per-dispositivi-knx-2-24-170-5080291.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/basis-protection-for-knx-devices-2-24-170-5080291.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   }
  ],
  "storico": [
@@ -58,12 +58,12 @@
    "nome": "Limitatori corrente da fulmine MCF-C",
    "nomeEn": "Lightning current arrester MCF-C",
    "descrizione": "Limitatore combinato, limitatore di corrente da fulmine tipo 1• Livello di protezione < 1,3 kV consente la protezione dell'apparecchio• Per l'equipotenzializzazione con protezione da fulmini secondo VDE 0185-305 (IEC 62305)• Capacità di scarica corrente da fulmine fino a 50 kA (10/350) per polo e fi",
-   "descrizioneEn": "Lightning current arrester MCF-C Lightning protection equipotential bonding according to VDE 0185-305 (IEC 62305) Lightning current arresting capacity 25 kA (10/350) Fulfils the requirements of the VDE-AR-N 4100 for use in the pre-meter area The FS version has a potential-free changeover contact for remote signalling",
+   "descrizioneEn": "4 executions Lightning current arrester MCF-C Lightning protection equipotential bonding according to VDE 0185-305 (IEC 62305) Lightning current arresting capacity 25 kA (10/350) Fulfils the requirements of the VDE-AR-N 4100 for use in the pre-meter area The FS version has a potential-free changeover contact for remote signalling",
    "immagine": "https://www.obo-bettermann.com/out/pictures/master/product/1/5096915_PG1.jpg",
    "url": "https://www.obo.it/it-it/prodotti/limitatori-corrente-da-fulmine-mcf-c-ip20-no-25-1-5096915.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/lightning-current-arrester-mcf-c-ip20-no-25-1-5096915.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5095257",
@@ -75,7 +75,7 @@
    "url": "https://www.obo.it/it-it/prodotti/limitatore-di-sovratensione-v20-con-fusibile-integrato-ip20-3-n-pe-5095257.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/surge-arrester-v20-with-integrated-pre-fuse-ip20-3-n-pe-5095257.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5094946",
@@ -87,7 +87,7 @@
    "url": "https://www.obo.it/it-it/prodotti/limitatore-di-sovratensione-v10-mini-ip20-3-n-pe-5094946.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/surge-arrester-v10-mini-ip20-3-n-pe-5094946.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   },
   {
    "codice": "5080291",
@@ -99,7 +99,7 @@
    "url": "https://www.obo.it/it-it/prodotti/protezione-base-per-dispositivi-knx-2-24-170-5080291.html",
    "urlGlobal": "https://www.obo-bettermann.com/en-xi/products/basis-protection-for-knx-devices-2-24-170-5080291.html",
    "dal": "2026-11-17",
-   "visto": "2026-11-30"
+   "visto": "2026-12-01"
   }
  ]
 }
