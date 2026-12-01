@@ -2,6 +2,18 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-01-mappa-3",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Assenze, allarmi di sovraccarico e calendario dell'anno",
+      "voci": [
+        "Nuova sezione «Assenze» nel menu: ognuno segna ferie, permessi, trasferte e formazione (giornata intera o solo alcune ore). Nei giorni di assenza le ore disponibili si abbassano da sole in Mappa, Home, storico, Cruscotto e presentazione, quindi l'occupazione è quella vera. In Mappa i giorni di assenza sono rigati (FER, PER, TRA, FOR). Annullare un'assenza non la cancella.",
+        "Allarmi: per i prossimi 10 giorni lavorativi il Cruscotto mostra chi è oltre le ore disponibili (in rosso, con i giorni), chi è quasi pieno e chi ha spazio per nuovi lavori; in Home compare il riquadro «Attenzione ai carichi» quando qualcuno è in sovraccarico.",
+        "Calendario dell'anno nel Cruscotto: un quadretto per ogni giorno lavorativo, colorato con le ore pianificate sulle ore disponibili, per tutto il team o per una persona.",
+        "I «giorni oltre» ora contano le ore disponibili vere (per esempio ore pianificate in un giorno di ferie)."
+      ]
+    },
+    {
       "id": "2026-12-01-mappa-2",
       "data": "2026-12-01",
       "app": "mappa",

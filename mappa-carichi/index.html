@@ -162,6 +162,8 @@ table.map { border-collapse: separate; border-spacing: 0; width: 100%; min-width
 .cellbtn.free { background: transparent; color: transparent; }
 .cellbtn.busy { color: var(--on-heat); }
 .cellbtn.over { background: var(--over); color: var(--on-over); font-weight: 600; }
+.cellbtn.ass { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 22%, var(--cell)) 0 4px, var(--cell) 4px 8px); color: var(--muted); font-size: calc(10px * var(--zoom, 1)); font-weight: 600; }
+.cellbtn.assp { box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--muted) 55%, transparent); }
 .cellbtn[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 0; }
 .cellbtn { position: relative; overflow: hidden; }
 .cellbtn .dq { position: absolute; left: 0; right: 0; bottom: 0; background: var(--daily, #1f8a70); pointer-events: none; }
@@ -190,6 +192,9 @@ table.list { border-collapse: collapse; width: 100%; min-width: 640px; }
 #filtri.panel[hidden] { display: none; }
 #filtri label.fsel { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; width: auto; margin: 0; }
 #filtri select { width: auto; padding: 6px 30px 6px 10px; min-height: 0; }
+#filtri label.fsel { max-width: 100%; min-width: 0; }
+#filtri label.fsel .cp { flex: 1 1 200px; min-width: 0; max-width: 100%; }
+@media (max-width: 560px) { #filtri label.fsel:has(.cp) { flex: 1 1 100%; } }
 #filtri .fpop label { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; text-align: left; width: 100%; margin: 0; color: var(--fg); font-size: calc(14px * var(--zoom, 1)); }
 #filtri .fpop input[type=checkbox] { width: 18px; height: 18px; min-height: 0; padding: 0; margin: 0; flex: none; }
 .filtri .fl { color: var(--muted); font-size: calc(12px * var(--zoom, 1)); margin-right: 4px; }
@@ -413,7 +418,7 @@ textarea { border-radius: 16px; }
 .bar-row .f.fd { background: var(--daily, #1f8a70); }
 .bar-row .f.fo { background: var(--over); }
 .bar-row.wide { grid-template-columns: minmax(80px, 160px) minmax(0, 1fr) 170px; }
-.bars-nav { display: flex; align-items: center; gap: 6px; }
+.bars-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cru-kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
 .cru-kpis .kpi .v { font-size: calc(30px * var(--zoom, 1)); }
 .cru-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -436,6 +441,22 @@ textarea { border-radius: 16px; }
 .ppt-velo[hidden] { display: none; }
 .ppt-fin { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto; box-shadow: 0 20px 60px -20px rgba(0,0,0,.5); }
 .ppt-fin h2 { margin: 0 0 6px; }
+/* assenze */
+.ass-tipo { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: calc(11px * var(--zoom, 1)); font-weight: 600; background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--fg); white-space: nowrap; }
+.ass-tipo.Ferie { background: color-mix(in srgb, #2f8f5b 22%, transparent); } .ass-tipo.Permesso { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.ass-tipo.Trasferta { background: color-mix(in srgb, #7694A4 30%, transparent); } .ass-tipo.Formazione { background: color-mix(in srgb, #8e6bbf 24%, transparent); }
+#assList td.az { white-space: nowrap; text-align: right; } #assList td.az button { padding: 4px 10px; font-size: calc(12px * var(--zoom, 1)); }
+/* allarmi del carico */
+.allarmi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.allarme { border: 1px solid var(--line); border-left: 4px solid var(--c, var(--accent)); border-radius: 10px; padding: 10px 12px; background: var(--surface); }
+.allarme b { display: block; } .allarme small { color: var(--muted); display: block; margin-top: 2px; }
+.allarme.rosso { --c: var(--over); } .allarme.verde { --c: #2f8f5b; } .allarme.giallo { --c: var(--accent); }
+.allarmi-vuoto { color: var(--muted); font-size: calc(13px * var(--zoom, 1)); }
+/* calendario dell'anno */
+.cal-anno { overflow-x: auto; padding-bottom: 4px; }
+.cal-anno svg { display: block; }
+.cal-leg { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: calc(11px * var(--zoom, 1)); color: var(--muted); }
+.cal-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
 .cru-lab { display: flex; gap: 3px; font-size: calc(10px * var(--zoom, 1)); color: var(--muted); overflow-x: hidden; }
 .cru-lab span { flex: 1 0 14px; max-width: 46px; text-align: center; white-space: nowrap; }
 .f.pA { background: var(--over); } .f.pM { background: var(--heat); } .f.pB { background: color-mix(in srgb, var(--heat) 40%, var(--cell)); }
@@ -1221,6 +1242,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         { chiave: 'home', go: 'home', etichetta: 'Home', titolo: 'Dashboard', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>" },
         { chiave: 'ins', go: 'ins', etichetta: 'Inserisci progetto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/></svg>" },
         { chiave: 'daily', go: 'daily', etichetta: 'Daily task', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>" },
+        { chiave: 'ass', go: 'ass', etichetta: 'Assenze', titolo: 'Ferie, permessi, trasferte e formazione', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M9 15l6 4M15 15l-6 4\"/></svg>" },
         { chiave: 'map', go: 'map', etichetta: 'Mappa carichi', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>" },
         { chiave: 'prj', go: 'prj', etichetta: 'Progetti', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><circle cx=\"4\" cy=\"6\" r=\"1\"/><circle cx=\"4\" cy=\"12\" r=\"1\"/><circle cx=\"4\" cy=\"18\" r=\"1\"/></svg>", badge: 'mlBdgPrj' },
         { chiave: 'cru', go: 'cru', etichetta: 'Cruscotto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V11M9.3 20V5M14.6 20v-6M20 20V8\"/></svg>" } ] },
@@ -1286,6 +1308,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   <section class="kpis" id="kpis" aria-label="Riepilogo del mese (tocca un riquadro per i dettagli)"></section>
   <section class="panel kdet" id="kpiDetail" aria-live="polite" hidden></section>
+  <section class="panel" id="homeAllP" aria-labelledby="h-homeAll" hidden>
+    <div class="bar"><h2 id="h-homeAll" style="margin:0">Attenzione ai carichi</h2><button type="button" id="homeAllCru">Apri il Cruscotto</button></div>
+    <div id="homeAll"></div>
+  </section>
 
   <section class="panel" id="acc-sec" aria-labelledby="h-acc" hidden>
     <div class="bar">
@@ -1361,6 +1387,41 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   </div>
 
+  <div class="page" id="pg-ass" hidden>
+  <p class="panel" id="assErr" role="status" hidden style="border-left:4px solid var(--accent)"></p>
+  <section class="panel" id="assFormP" aria-labelledby="h-assnew">
+    <h2 id="h-assnew">Segna un'assenza</h2>
+    <form id="assForm" autocomplete="off">
+      <div class="row">
+        <div class="field"><label for="ass-person">Persona</label><select id="ass-person"></select></div>
+        <div class="field"><label for="ass-tipo">Tipo</label><select id="ass-tipo" required><option value="">Scegli…</option><option>Ferie</option><option>Permesso</option><option>Trasferta</option><option>Formazione</option><option>Altro</option></select></div>
+        <div class="field"><label for="ass-dal">Dal</label><input id="ass-dal" type="date" required></div>
+        <div class="field"><label for="ass-al">Al</label><input id="ass-al" type="date" required></div>
+        <div class="field narrow"><label for="ass-ore">Ore al giorno</label><input id="ass-ore" type="text" inputmode="decimal" value="8" aria-describedby="ass-oreH"><small class="fhint" id="ass-oreH">8 = giornata intera; per un permesso es. 4</small></div>
+      </div>
+      <div class="row" style="margin-top:10px"><div class="field" style="flex-basis:100%"><label for="ass-nota">Nota (la vedono solo la persona e l'amministratore)</label><input id="ass-nota" type="text" maxlength="500" placeholder="Facoltativa"></div></div>
+      <p class="hint" id="assCalc" style="margin:10px 0 0;flex:none"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" type="submit" id="assSubmit">Segna assenza</button>
+        <button type="button" id="assCancel" hidden>Annulla modifica</button>
+        <span class="hint" id="assMsg" role="status"></span>
+      </div>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="h-asslist">
+    <div class="bar">
+      <h2 id="h-asslist">Assenze del team</h2>
+      <div class="grp">
+        <span class="seg2" id="assQuando" role="group" aria-label="Quali assenze"><button type="button" data-q="prossime" aria-pressed="true">In corso e prossime</button><button type="button" data-q="passate" aria-pressed="false">Passate</button><button type="button" data-q="tutte" aria-pressed="false">Tutte</button></span>
+        <select id="assChi" aria-label="Persona" style="width:auto;max-width:240px"></select>
+      </div>
+    </div>
+    <p class="sub" id="assCnt" style="margin:0"></p>
+    <div class="scroll"><table class="list" id="assList"></table></div>
+    <p class="hint" style="margin:0;flex:none">Le assenze abbassano le ore disponibili in Mappa, Home, Persone, Cruscotto e presentazione. Annullare un'assenza non la cancella: resta nello storico.</p>
+  </section>
+  </div>
+
   <div class="ppt-velo" id="pptVelo" hidden>
     <div class="ppt-fin" role="dialog" aria-modal="true" aria-labelledby="pptTit">
       <h2 id="pptTit">Presentazione PowerPoint</h2>
@@ -1398,6 +1459,19 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <div class="cru-lab" id="cruTlab" aria-hidden="true"></div>
     <div class="legend" id="cruTleg" style="margin-top:8px"></div>
     <p class="hint" id="cruTnote" style="margin:0;flex:none;align-self:flex-start"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cruA">
+    <div class="cru-ctl"><h2 id="h-cruA" style="margin:0">Sovraccarichi e spazio libero</h2></div>
+    <div id="cruAll"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cal">
+    <div class="cru-ctl"><h2 id="h-cal" style="margin:0">Calendario dell'anno</h2>
+      <div class="bars-nav"><select id="calChi" aria-label="Persona del calendario" style="width:auto;max-width:240px"></select><button type="button" id="calPrev" aria-label="Anno precedente">&larr;</button><span class="range" id="calY"></span><button type="button" id="calNext" aria-label="Anno successivo">&rarr;</button></div></div>
+    <div class="cal-anno" id="calAnno"></div>
+    <div class="cal-leg"><span>meno</span><i style="background:var(--cell);border:1px solid var(--line)"></i><i style="background:color-mix(in srgb,var(--heat) 40%,var(--cell))"></i><i style="background:color-mix(in srgb,var(--heat) 70%,var(--cell))"></i><i style="background:var(--heat)"></i><span>pieno</span><i style="background:var(--over)"></i><span>oltre le ore disponibili</span><i style="background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 45%,var(--cell)) 0 2px,var(--cell) 2px 4px)"></i><span>assente</span></div>
+    <p class="hint" id="calSint" style="margin:0;flex:none;align-self:flex-start"></p>
   </section>
 
   <section class="panel" aria-labelledby="h-cruP">
@@ -1527,7 +1601,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       <span><i style="background:var(--cell)"></i>libero</span>
       <span><i style="background:color-mix(in srgb,var(--heat) 35%,var(--cell))"></i>fino a 4 h</span>
       <span><i style="background:var(--heat)"></i>8 h (pieno)</span>
-      <span><i style="background:var(--over)"></i>oltre 8 h</span>
+      <span><i style="background:var(--over)"></i>oltre le ore disponibili</span>
+      <span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 35%,var(--cell)) 0 3px,var(--cell) 3px 6px)"></i>assente (FER ferie, PER permesso, TRA trasferta, FOR formazione)</span>
       <span><i style="background:var(--daily)"></i>parte delle ore per i daily task (banda in basso, alta quanto la loro quota)</span>
       <span>Tocca una cella per vedere progetti e daily task di quel giorno.</span>
     </div>
@@ -1983,7 +2058,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       lastState = sig;
       setAdmins((r.people || []).filter(function (x) { return x.is_admin; }).map(function (x) { return x.name; }));
       projects = r.projects || []; team = (r.people || []).filter(function (x) { return !x.is_admin && !x.is_visitor; }).map(function (x) { return x.name; }); visitors = (r.people || []).filter(function (x) { return x.is_visitor; }).map(function (x) { return x.name; });
-      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad();
+      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad();
     });
   }
   function startSession(r) {
@@ -2173,7 +2248,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       var i = k.lastIndexOf('|'), per = k.slice(0, i), dk = k.slice(i + 1);
       if (dk < da || dk > a || !out[per]) return;
       var o = out[per], sp = split(L[k], dk);
-      o.p += sp.p; o.d += sp.d; o.gg++; if (L[k].h > CAP) o.over++;
+      o.p += sp.p; o.d += sp.d; o.gg++; if (L[k].h > capGiorno(per, dk) + 0.01) o.over++;
       o.perGiorno[dk] = sp;
       L[k].items.forEach(function (x) { if (!x._daily && !o.prj[x.id]) { o.prj[x.id] = x; if (o.prio[x.prio] != null) o.prio[x.prio]++; } });
     });
@@ -2185,7 +2260,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       if (x.k != null) { o.dk += x.k; o.sd += x.sd || 0; o.dprio.Alta += x.pa || 0; o.dprio.Media += x.pm || 0; o.dprio.Bassa += x.pb || 0; }
     });
     var wd = 0; for (var d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) wd++;
-    return { per: out, ppl: ppl, wd: wd, cap: wd * CAP, da: da, a: a };
+    // ore disponibili vere per persona: giorni lavorativi × CAP meno le assenze (SQL 12)
+    var capT = 0; ppl.forEach(function (n) { var o = out[n]; o.cap = capPeriodo(n, da, a); o.ass = wd * CAP - o.cap; capT += o.cap; });
+    return { per: out, ppl: ppl, wd: wd, cap: wd * CAP, capT: capT, da: da, a: a };
   }
   function barraPD(o, cap, extra) {
     var t = o.p + o.d, base = Math.max(cap, t) || 1, over = cap && t > cap;
@@ -2201,6 +2278,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function setAdmins(list) { ADMINS.length = 0; list.forEach(function (n) { ADMINS.push(n); }); ADMINS.sort(function (x, y) { return x.localeCompare(y, 'it'); }); }
   function saveAdmins() { if (!CLOUD) { try { localStorage.setItem(KEY + '-admins', JSON.stringify(ADMINS)); } catch (e) {} } }
   function isAdminName(n) { return ADMINS.indexOf(n) >= 0; }
+  function isVisitorName(n) { return typeof visitors !== "undefined" && visitors.indexOf(n) >= 0; }
   /* persone nei carichi: false = non compare in mappa, calendario, dashboard e storico (scelta dell'Admin) */
   var CAR = {};
   if (!CLOUD) try { CAR = JSON.parse(localStorage.getItem(KEY + '-carichi') || '{}') || {}; } catch (e) { CAR = {}; }
@@ -2272,15 +2350,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         var k = p + '|' + iso(d), e = L[k], sp = split(e, iso(d));
         var hrs = MAPV === 'prj' ? sp.p : MAPV === 'daily' ? sp.d : sp.t;
         tot += hrs; totD += sp.d; totP += sp.p;
-        var cls = 'cellbtn', style = '', txt = '', band = '';
-        if (!hrs) cls += ' free';
+        var cls = 'cellbtn', style = '', txt = '', band = '', ag = assGiorno(p, iso(d)), cg = capGiorno(p, iso(d), d);
+        if (!hrs && ag && !cg) { cls += ' ass'; txt = ASS_SIGLA[ag.tipi[0]] || 'ASS'; }
+        else if (!hrs) cls += ' free';
         else if (MAPV === 'daily') { cls += ' donly'; txt = fmtH(hrs); style = '--q:' + Math.round(30 + 70 * Math.min(1, hrs / CAP)) + '%;' + (hrs < CAP * 0.3 ? 'color:var(--fg);' : ''); }
-        else if (hrs > CAP) { cls += ' over'; txt = fmtH(hrs); }
+        else if (hrs > cg + 0.01) { cls += ' over'; txt = fmtH(hrs); }
         else { cls += ' busy'; txt = fmtH(hrs); style = 'background:color-mix(in srgb,var(--heat) ' + Math.round(25 + 75 * (hrs / CAP)) + '%,var(--cell));'; if (hrs < CAP * 0.45) style += 'color:var(--fg);'; }
+        if (ag && cg && hrs) cls += ' assp';
         if (MAPV === 'tutto' && sp.d > 0 && sp.t > 0) band = '<i class="dq" style="height:' + Math.max(12, Math.round(sp.d / sp.t * 100)) + '%"></i>';
         var tcls = 'c' + (i % 5 === 0 ? ' mon' : '') + (iso(d) === iso(today) ? ' today' : '');
         var sel = selected && selected.p === p && selected.d === iso(d);
-        h += '<td class="' + tcls + '"><button type="button" class="' + cls + '" style="' + style + '" data-p="' + encodeURIComponent(p) + '" data-d="' + iso(d) + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + esc(p) + ', ' + fmtShort(d) + ', ' + (hrs ? fmtH(hrs) + ' ore' + (MAPV === 'tutto' && sp.d ? ', di cui ' + fmtH(sp.d) + ' di daily task' : '') : 'libero') + '">' + band + '<span class="tx">' + txt + '</span></button></td>';
+        h += '<td class="' + tcls + '"><button type="button" class="' + cls + '" style="' + style + '" data-p="' + encodeURIComponent(p) + '" data-d="' + iso(d) + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + esc(p) + ', ' + fmtShort(d) + ', ' + (hrs ? fmtH(hrs) + ' ore' + (MAPV === 'tutto' && sp.d ? ', di cui ' + fmtH(sp.d) + ' di daily task' : '') : 'libero') + (ag ? ', assente: ' + ag.tipi.join(', ').toLowerCase() + ' ' + fmtH(ag.ore) + ' h' : '') + '" title="' + (ag ? esc(ag.tipi.join(', ') + ' · ' + fmtH(ag.ore) + ' h di assenza · disponibili ' + fmtH(cg) + ' h') : '') + '">' + band + '<span class="tx">' + txt + '</span></button></td>';
       });
       h += '<td class="tot">' + fmtH(tot) + ' h' + (MAPV === 'tutto' && totD ? '<small><span class="sw-p">P ' + fmtH(totP) + '</span> · <span class="sw-d">D ' + fmtH(totD) + '</span></small>' : '') + '</td></tr>';
     });
@@ -2518,13 +2598,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (kpiSel < 0 || !dash) { box.hidden = true; box.innerHTML = ''; return; }
     var mn = MONTHS_FULL[dash.m] + ' ' + dash.y, h = '', title = '', rows;
     var ppl = dash.ppl.slice().sort(function (a, b) { return (dash.per[b] || 0) - (dash.per[a] || 0) || a.localeCompare(b, 'it'); });
-    var wd = dash.ppl.length ? dash.cap / CAP : 0;
+    var wd = dash.ppl.length ? dash.cap / CAP : 0, dA1 = iso(new Date(dash.y, dash.m, 1)), dB1 = iso(new Date(dash.y, dash.m + 1, 0)), cP = {}; function capN(n) { if (cP[n] == null) cP[n] = capPeriodo(n, dA1, dB1); return cP[n]; }
     if (kpiSel === 0) {
       title = 'Persone impegnate in ' + mn;
       var act = ppl.filter(function (n) { return dash.per[n]; }), idle = ppl.filter(function (n) { return !dash.per[n]; });
       h = '<div class="scroll"><table class="list"><thead><tr><th>Persona</th><th>Progetti</th><th>Giorni impegnati</th><th>Ore</th><th>Occupazione</th><th></th></tr></thead><tbody>' +
-        (act.length ? act.map(function (n) { return '<tr><td>' + nm(n) + '</td><td class="num">' + Object.keys(dash.ppj[n] || {}).length + '</td><td class="num">' + dash.dpp[n] + '</td><td class="num">' + fmtH(dash.per[n]) + ' h</td><td class="num">' + occ(dash.per[n], dash.cap) + '</td><td><button type="button" class="small" data-kp="' + encodeURIComponent(n) + '">Vedi progetti</button></td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">Nessuno impegnato in questo mese.</td></tr>') +
-        '</tbody></table></div>' + (idle.length ? '<p class="note">Senza impegni nel mese: ' + idle.map(esc).join(', ') + '.</p>' : '');
+        (act.length ? act.map(function (n) { return '<tr><td>' + nm(n) + '</td><td class="num">' + Object.keys(dash.ppj[n] || {}).length + '</td><td class="num">' + dash.dpp[n] + '</td><td class="num">' + fmtH(dash.per[n]) + ' h</td><td class="num">' + occ(dash.per[n], capN(n)) + '</td><td><button type="button" class="small" data-kp="' + encodeURIComponent(n) + '">Vedi progetti</button></td></tr>'; }).join('') : '<tr><td colspan="6" class="empty">Nessuno impegnato in questo mese.</td></tr>') +
+        '</tbody></table></div>' + (idle.length ? '<p class="note">Senza impegni nel mese: ' + idle.map(nm).join(', ') + '.</p>' : '');
     } else if (kpiSel === 1) {
       title = 'Progetti attivi in ' + mn;
       rows = Object.keys(dash.projH).map(function (k) { return dash.projH[k]; }).sort(function (a, b) { return b.h - a.h || a.p.name.localeCompare(b.p.name, 'it'); });
@@ -2536,15 +2616,15 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       Object.keys(dash.projH).forEach(function (k) { var o = dash.projH[k]; pc[o.p.prio] = (pc[o.p.prio] || 0) + o.h; });
       var per1 = dash.ppl.length ? dash.cap : 0;
       h = '<div class="scroll"><table class="list"><thead><tr><th>Persona</th><th>Ore pianificate</th><th>Ore disponibili</th><th>Ore libere</th><th>Occupazione</th></tr></thead><tbody>' +
-        ppl.map(function (n) { var hh = dash.per[n] || 0, fr = per1 - hh; return '<tr><td>' + nm(n) + '</td><td class="num">' + fmtH(hh) + ' h</td><td class="num">' + fmtH(per1) + ' h</td><td class="num' + (fr < 0 ? ' neg' : '') + '">' + (fr < 0 ? '−' + fmtH(-fr) + ' (oltre)' : fmtH(fr) + ' h') + '</td><td class="num">' + occ(hh, per1) + '</td></tr>'; }).join('') +
-        '<tr><td><strong>Team</strong></td><td class="num"><strong>' + fmtH(dash.hours) + ' h</strong></td><td class="num"><strong>' + fmtH(per1 * dash.ppl.length) + ' h</strong></td><td class="num"><strong>' + fmtH(per1 * dash.ppl.length - dash.hours) + ' h</strong></td><td class="num">' + occ(dash.hours, per1 * dash.ppl.length) + '</td></tr></tbody></table></div>' +
-        '<p class="note">Per priorità: Alta ' + fmtH(pc.Alta || 0) + ' h · Media ' + fmtH(pc.Media || 0) + ' h · Bassa ' + fmtH(pc.Bassa || 0) + ' h. Ore disponibili = giorni feriali del mese × ' + CAP + ' h.</p>';
+        ppl.map(function (n) { var hh = dash.per[n] || 0, cn = capN(n), fr = cn - hh; return '<tr><td>' + nm(n) + '</td><td class="num">' + fmtH(hh) + ' h</td><td class="num">' + fmtH(cn) + ' h' + (cn < per1 ? ' <small class="hint">(assenze ' + fmtH(per1 - cn) + ' h)</small>' : '') + '</td><td class="num' + (fr < 0 ? ' neg' : '') + '">' + (fr < 0 ? '−' + fmtH(-fr) + ' (oltre)' : fmtH(fr) + ' h') + '</td><td class="num">' + occ(hh, cn) + '</td></tr>'; }).join('') +
+        '<tr><td><strong>Team</strong></td><td class="num"><strong>' + fmtH(dash.hours) + ' h</strong></td><td class="num"><strong>' + fmtH(dash.capVera) + ' h</strong></td><td class="num"><strong>' + fmtH(dash.capVera - dash.hours) + ' h</strong></td><td class="num">' + occ(dash.hours, dash.capVera) + '</td></tr></tbody></table></div>' +
+        '<p class="note">Per priorità: Alta ' + fmtH(pc.Alta || 0) + ' h · Media ' + fmtH(pc.Media || 0) + ' h · Bassa ' + fmtH(pc.Bassa || 0) + ' h. Ore disponibili = giorni feriali del mese × ' + CAP + ' h, meno le assenze segnate.</p>';
     } else {
-      title = 'Giorni-persona oltre ' + CAP + ' h in ' + mn;
+      title = 'Giorni-persona oltre le ore disponibili in ' + mn;
       rows = dash.overL.slice().sort(function (a, b) { return a.d - b.d || a.p.localeCompare(b.p, 'it'); });
       h = rows.length ? '<div class="scroll"><table class="list"><thead><tr><th>Giorno</th><th>Persona</th><th>Ore</th><th>Oltre soglia</th><th>Progetti in quel giorno</th></tr></thead><tbody>' +
-        rows.map(function (r) { return '<tr><td class="num">' + WD[r.d.getDay()] + ' ' + fmtShort(r.d) + '</td><td>' + esc(r.p) + '</td><td class="num">' + fmtH(r.h) + ' h</td><td class="num neg">+' + fmtH(r.h - CAP) + ' h</td><td>' + r.items.map(function (x) { return (x.crm ? '[' + esc(x.crm) + '] ' : '') + esc(x.name); }).join(', ') + '</td></tr>'; }).join('') + '</tbody></table></div>'
-        : '<p class="empty">Nessun giorno oltre ' + CAP + ' h in questo mese.</p>';
+        rows.map(function (r) { return '<tr><td class="num">' + WD[r.d.getDay()] + ' ' + fmtShort(r.d) + '</td><td>' + nm(r.p) + '</td><td class="num">' + fmtH(r.h) + ' h</td><td class="num neg">+' + fmtH(r.h - (r.cap != null ? r.cap : CAP)) + ' h' + (r.cap != null && r.cap < CAP ? ' <small class="hint">(assente)</small>' : '') + '</td><td>' + r.items.map(function (x) { return (x.crm ? '[' + esc(x.crm) + '] ' : '') + esc(x.name); }).join(', ') + '</td></tr>'; }).join('') + '</tbody></table></div>'
+        : '<p class="empty">Nessun giorno oltre le ore disponibili in questo mese.</p>';
     }
     box.innerHTML = '<div class="kd-hd"><h3>' + title + '</h3><button type="button" class="small" id="kdClose">Chiudi</button></div>' + h;
     box.hidden = false;
@@ -2588,18 +2668,20 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     Object.keys(L).forEach(function (k) {
       var i = k.lastIndexOf('|'), p = k.slice(0, i), d = parse(k.slice(i + 1)), ym = d.getFullYear() * 12 + d.getMonth();
       per[p] = per[p] || {}; per[p][ym] = (per[p][ym] || 0) + L[k].h;
-      if (L[k].h > CAP) { ovr[p] = ovr[p] || {}; ovr[p][ym] = (ovr[p][ym] || 0) + 1; }
+      if (L[k].h > capGiorno(p, k.slice(i + 1), d) + 0.01) { ovr[p] = ovr[p] || {}; ovr[p][ym] = (ovr[p][ym] || 0) + 1; }
     });
     var endYm = monthStart.getFullYear() * 12 + monthStart.getMonth(), nowYm = today.getFullYear() * 12 + today.getMonth(), ms = [];
     for (var i = histN - 1; i >= 0; i--) { var ym = endYm - i, y = Math.floor(ym / 12), m = ym % 12; ms.push({ ym: ym, y: y, m: m, cap: wdays(y, m) * CAP }); }
     var first = ms[0], last = ms[ms.length - 1];
-    $('histRange').textContent = 'Da ' + MONTHS_FULL[first.m] + ' ' + first.y + ' a ' + MONTHS_FULL[last.m] + ' ' + last.y + '. Ore pianificate e % sulle ore disponibili (' + CAP + ' h per giorno feriale).';
+    $('histRange').textContent = 'Da ' + MONTHS_FULL[first.m] + ' ' + first.y + ' a ' + MONTHS_FULL[last.m] + ' ' + last.y + '. Ore pianificate e % sulle ore disponibili (' + CAP + ' h per giorno feriale, meno le assenze).';
     Array.prototype.forEach.call(document.querySelectorAll('#histN button'), function (b) { b.setAttribute('aria-pressed', +b.dataset.n === histN ? 'true' : 'false'); });
     var ppl = carichi();
     function tot(n) { return ms.reduce(function (a, x) { return a + ((per[n] || {})[x.ym] || 0); }, 0); }
     ppl = ppl.slice().sort(function (a, b) { return tot(b) - tot(a) || a.localeCompare(b, 'it'); });
     function cls(pct) { return pct > 1 ? 'ox' : pct >= 0.9 ? 'hi' : pct >= 0.5 ? 'mid' : 'lo'; }
     function lab(x) { return MONTHS[x.m] + ' ' + String(x.y).slice(2); }
+    // ore disponibili per persona e mese, assenze tolte
+    var capPM = {}; function cpm(n, x) { var k = n + '|' + x.ym; if (capPM[k] == null) capPM[k] = capPeriodo(n, iso(new Date(x.y, x.m, 1)), iso(new Date(x.y, x.m + 1, 0))); return capPM[k]; }
     var capAll = ms.reduce(function (a, x) { return a + x.cap; }, 0);
     var h = '<thead><tr><th>Persona</th>' + ms.map(function (x) { return '<th' + (x.ym === nowYm ? ' class="cur"' : '') + '>' + lab(x) + '</th>'; }).join('') + '<th>Totale</th><th>Media</th><th>Mese di picco</th><th>Ultimo mese</th></tr></thead><tbody>';
     if (!ppl.length) h += '<tr><td class="who" colspan="' + (ms.length + 5) + '">Nessuna persona ancora.</td></tr>';
@@ -2607,24 +2689,24 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       var pm = per[n] || {}, t = tot(n), peak = null;
       h += '<tr><td class="who" title="' + nm(n) + '">' + nm(n) + '</td>';
       ms.forEach(function (x) {
-        var hh = pm[x.ym] || 0, pc = x.cap ? hh / x.cap : 0, od = (ovr[n] || {})[x.ym] || 0;
+        var cx = cpm(n, x), hh = pm[x.ym] || 0, pc = cx ? hh / cx : (hh ? 2 : 0), od = (ovr[n] || {})[x.ym] || 0;
         if (hh && (!peak || pc > peak.pc)) peak = { pc: pc, x: x, h: hh };
         var cv = crmDi(n, x), cvTxt = cv ? '<span class="crmn" title="' + cv + ' conversazioni del CRM">' + cv + ' conv. CRM</span>' : '';
         if (!hh) h += cv ? '<td class="hcrm" title="' + nm(n) + ', ' + MONTHS_FULL[x.m] + ' ' + x.y + ': nessun progetto, ' + cv + ' conversazioni del CRM"><span class="crmv"><b>' + cv + '</b><small>conv. CRM</small></span></td>' : '<td class="hz" title="Nessun impegno">&ndash;</td>';
-        else h += '<td class="hc ' + cls(pc) + (x.ym === nowYm ? ' cur' : '') + '" title="' + nm(n) + ', ' + MONTHS_FULL[x.m] + ' ' + x.y + ': ' + fmtH(hh) + ' h su ' + fmtH(x.cap) + ' h disponibili' + (od ? ', ' + od + ' giorni oltre ' + CAP + ' h' : '') + (cv ? ', ' + cv + ' conversazioni del CRM' : '') + '"><b>' + fmtH(hh) + ' h</b><small>' + Math.round(pc * 100) + '%</small>' + (od ? '<span class="flag">!' + od + '</span>' : '') + cvTxt + '</td>';
+        else h += '<td class="hc ' + cls(pc) + (x.ym === nowYm ? ' cur' : '') + '" title="' + nm(n) + ', ' + MONTHS_FULL[x.m] + ' ' + x.y + ': ' + fmtH(hh) + ' h su ' + fmtH(cx) + ' h disponibili' + (cx < x.cap ? ' (assenze ' + fmtH(x.cap - cx) + ' h)' : '') + (od ? ', ' + od + ' giorni oltre le ore disponibili' : '') + (cv ? ', ' + cv + ' conversazioni del CRM' : '') + '"><b>' + fmtH(hh) + ' h</b><small>' + Math.round(pc * 100) + '%</small>' + (od ? '<span class="flag">!' + od + '</span>' : '') + cvTxt + '</td>';
       });
-      var a = ms[ms.length - 1], b = ms[ms.length - 2], pa = a.cap ? (pm[a.ym] || 0) / a.cap : 0, pb = b && b.cap ? (pm[b.ym] || 0) / b.cap : 0, d = Math.round((pa - pb) * 100);
+      var a = ms[ms.length - 1], b = ms[ms.length - 2], ca = cpm(n, a), cb = b ? cpm(n, b) : 0, pa = ca ? (pm[a.ym] || 0) / ca : 0, pb = cb ? (pm[b.ym] || 0) / cb : 0, d = Math.round((pa - pb) * 100);
       var tr = !b || (!pm[a.ym] && !pm[b.ym]) ? '&ndash;' : d > 0 ? '<span class="up">&#9650; +' + d + ' pt</span>' : d < 0 ? '<span class="dn">&#9660; ' + d + ' pt</span>' : '= stabile';
-      h += '<td class="tot">' + fmtH(t) + ' h</td><td class="avg">' + (capAll ? Math.round(t / capAll * 100) : 0) + '%</td><td class="pk">' + (peak ? lab(peak.x) + ' · ' + Math.round(peak.pc * 100) + '%' : '&ndash;') + '</td><td class="tr">' + tr + '</td></tr>';
+      h += '<td class="tot">' + fmtH(t) + ' h</td><td class="avg">' + (function () { var cn = ms.reduce(function (a2, x) { return a2 + cpm(n, x); }, 0); return cn ? Math.round(t / cn * 100) : 0; })() + '%</td><td class="pk">' + (peak ? lab(peak.x) + ' · ' + Math.round(peak.pc * 100) + '%' : '&ndash;') + '</td><td class="tr">' + tr + '</td></tr>';
     });
     if (ppl.length) {
       var gt = 0;
       h += '<tr class="sum"><td class="who">Team</td>' + ms.map(function (x) {
         var s2 = ppl.reduce(function (a2, n) { return a2 + ((per[n] || {})[x.ym] || 0); }, 0); gt += s2;
-        var pc = x.cap && ppl.length ? s2 / (x.cap * ppl.length) : 0;
+        var cT = ppl.reduce(function (a2, n) { return a2 + cpm(n, x); }, 0), pc = cT ? s2 / cT : 0;
         var c2 = ppl.reduce(function (a2, n) { return a2 + crmDi(n, x); }, 0), c2t = c2 ? '<span class="crmn">' + c2 + ' conv. CRM</span>' : '';
         return s2 ? '<td>' + fmtH(s2) + ' h<br><small class="hint">' + Math.round(pc * 100) + '%</small>' + c2t + '</td>' : c2 ? '<td class="hcrm"><span class="crmv"><b>' + c2 + '</b><small>conv. CRM</small></span></td>' : '<td>&ndash;</td>';
-      }).join('') + '<td class="tot">' + fmtH(gt) + ' h</td><td class="avg">' + (capAll && ppl.length ? Math.round(gt / (capAll * ppl.length) * 100) : 0) + '%</td><td></td><td></td></tr>';
+      }).join('') + '<td class="tot">' + fmtH(gt) + ' h</td><td class="avg">' + (function () { var cT = 0; ppl.forEach(function (n) { ms.forEach(function (x) { cT += cpm(n, x); }); }); return cT ? Math.round(gt / cT * 100) : 0; })() + '%</td><td></td><td></td></tr>';
     }
     $('histT').innerHTML = h + '</tbody>';
     if ($('histCrmLeg')) $('histCrmLeg').hidden = !(HCRM && Object.keys(HCRM).length);
@@ -2643,7 +2725,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       var i = k.lastIndexOf('|'), p = k.slice(0, i), ds = k.slice(i + 1), d = parse(ds);
       if (d.getMonth() !== m || d.getFullYear() !== y) return;
       hours += L[k].h; per[p] = (per[p] || 0) + L[k].h; dpp[p] = (dpp[p] || 0) + 1;
-      if (L[k].h > CAP) { over++; overL.push({ p: p, d: d, h: L[k].h, items: L[k].items }); }
+      if (L[k].h > capGiorno(p, ds, d) + 0.01) { over++; overL.push({ p: p, d: d, h: L[k].h, items: L[k].items, cap: capGiorno(p, ds, d) }); }
       L[k].items.forEach(function (x) {
         if (!x._daily) { pr[x.id] = 1; ppj[p] = ppj[p] || {}; ppj[p][x.id] = 1; } // i daily task non sono progetti
         var o = projH[x.id] = projH[x.id] || { p: x, h: 0, days: 0 };
@@ -2652,16 +2734,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     });
     var wd = 0, nd = new Date(y, m + 1, 0).getDate();
     for (var i = 1; i <= nd; i++) if (isWork(new Date(y, m, i))) wd++;
-    var ppl = carichi(), cap = wd * CAP;
+    var ppl = carichi(), cap = wd * CAP, dA0 = iso(new Date(y, m, 1)), dB0 = iso(new Date(y, m + 1, 0)), capVera = ppl.reduce(function (a2, n) { return a2 + capPeriodo(n, dA0, dB0); }, 0);
     function tile(k, cls, inner, lab) {
       return '<div class="kpi' + cls + (kpiSel === k ? ' on' : '') + '" data-k="' + k + '" role="button" tabindex="0" aria-expanded="' + (kpiSel === k ? 'true' : 'false') + '" aria-controls="kpiDetail">' + inner + '<span class="l">' + lab + '</span><span class="kh">Dettagli &rsaquo;</span></div>';
     }
     $('kpis').innerHTML =
       tile(0, '', '<span class="v" data-n="' + Object.keys(per).length + '">' + Object.keys(per).length + '<small>/ ' + ppl.length + '</small></span>', 'Persone impegnate in ' + MONTHS_FULL[m]) +
       tile(1, '', '<span class="v" data-n="' + Object.keys(pr).length + '">' + Object.keys(pr).length + '</span>', 'Progetti attivi nel mese') +
-      tile(2, '', '<span class="v" data-dec="1" data-n="' + hours + '">' + fmtH(hours) + '<small>h</small></span>', 'Ore pianificate su ' + fmtH(cap * ppl.length) + ' h disponibili') +
-      tile(3, over ? ' alert' : '', '<span class="v" data-n="' + over + '">' + over + '</span>', 'Giorni-persona oltre ' + CAP + ' h');
-    dash = { m: m, y: y, per: per, projH: projH, overL: overL, dpp: dpp, ppj: ppj, cap: cap, ppl: ppl, hours: hours };
+      tile(2, '', '<span class="v" data-dec="1" data-n="' + hours + '">' + fmtH(hours) + '<small>h</small></span>', 'Ore pianificate su ' + fmtH(capVera) + ' h disponibili' + (capVera < cap * ppl.length ? ' (assenze tolte)' : '')) +
+      tile(3, over ? ' alert' : '', '<span class="v" data-n="' + over + '">' + over + '</span>', 'Giorni-persona oltre le ore disponibili');
+    dash = { m: m, y: y, per: per, projH: projH, overL: overL, dpp: dpp, ppj: ppj, cap: cap, capVera: capVera, ppl: ppl, hours: hours };
+    if ($('homeAll')) { var AL = allarmiHtml(true); $('homeAll').innerHTML = AL.html; $('homeAllP').hidden = !AL.n; }
     renderKpiDetail();
     countUp();
     renderBars();
@@ -2675,8 +2758,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var g = aggrega(da, a), per = g.per;
     var rows = g.ppl.slice().sort(function (x, y) { return (per[y].p + per[y].d) - (per[x].p + per[x].d) || x.localeCompare(y, 'it'); });
     $('bars').innerHTML = rows.length ? rows.map(function (n) {
-      var o = per[n], h = o.p + o.d, pct = g.cap ? h / g.cap : 0;
-      return '<div class="bar-row wide"><span class="n" title="' + nm(n) + '">' + nm(n) + '</span>' + barraPD(o, g.cap) + '<span class="p split">' + fmtH(h) + ' h · ' + Math.round(pct * 100) + '%<small><span class="sw-p">P ' + fmtH(o.p) + '</span> · <span class="sw-d">D ' + fmtH(o.d) + '</span></small></span></div>';
+      var o = per[n], h = o.p + o.d, pct = o.cap ? h / o.cap : 0;
+      return '<div class="bar-row wide"><span class="n" title="' + nm(n) + (o.ass ? ' · assente ' + fmtH(o.ass) + ' h' : '') + '">' + nm(n) + '</span>' + barraPD(o, o.cap) + '<span class="p split">' + fmtH(h) + ' h · ' + Math.round(pct * 100) + '%<small><span class="sw-p">P ' + fmtH(o.p) + '</span> · <span class="sw-d">D ' + fmtH(o.d) + '</span></small></span></div>';
     }).join('') : '<span class="empty">Nessuna persona ancora. Inserisci un progetto o aggiungi il team dalla sezione Persone.</span>';
   }
   // ---------- Cruscotto: pagina unica di condivisione del carico ----------
@@ -2703,7 +2786,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function cruRighe(g) {
     return g.ppl.map(function (n) {
       var o = g.per[n], tot = o.p + o.d, np = Object.keys(o.prj).length;
-      return { n: n, o: o, p: o.p, d: o.d, tot: tot, occ: g.cap ? tot / g.cap : 0, gg: o.gg, over: o.over, np: np, pa: o.prio.Alta, pm: o.prio.Media, pb: o.prio.Bassa,
+      return { n: n, o: o, p: o.p, d: o.d, tot: tot, cap: o.cap, ass: o.ass, occ: o.cap ? tot / o.cap : (tot ? 9 : 0), gg: o.gg, over: o.over, np: np, pa: o.prio.Alta, pm: o.prio.Media, pb: o.prio.Bassa,
         dk: o.dk, mail: o.mail, tec: o.tec, com: o.mail - o.tec, diff: o.dk ? o.sd / o.dk : 0, da: o.dprio.Alta, dm: o.dprio.Media, db: o.dprio.Bassa };
     });
   }
@@ -2721,7 +2804,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     cols.forEach(function (c) {
       var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
       rc.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { pj[id] = 1; }); });
-      c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = c.wd * CAP * nPpl;
+      c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = gc.capT;
       c.occ = c.cap ? c.t / c.cap * 100 : 0; c.quota = c.t ? c.d / c.t * 100 : 0; c.prj = Object.keys(pj).length;
       c.dk = Sc('dk'); c.mail = Sc('mail'); c.sd = rc.reduce(function (a2, x) { return a2 + x.o.sd; }, 0); c.diff = c.dk ? c.sd / c.dk : null; c.over = Sc('over');
     });
@@ -2816,7 +2899,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     Array.prototype.forEach.call(document.querySelectorAll('#cruPer button'), function (b) { b.setAttribute('aria-pressed', b.dataset.p === CRU.per ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('#cruMet button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === CRU.met ? 'true' : 'false'); });
     var S = function (k) { return righe.reduce(function (a, x) { return a + x[k]; }, 0); };
-    var P = S('p'), D = S('d'), T = P + D, capT = g.cap * g.ppl.length, prjAll = {}, dk = S('dk'), sd = righe.reduce(function (a, x) { return a + x.o.sd; }, 0);
+    var P = S('p'), D = S('d'), T = P + D, capT = g.capT, prjAll = {}, dk = S('dk'), sd = righe.reduce(function (a, x) { return a + x.o.sd; }, 0);
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prjAll[id] = 1; }); });
     var dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     // n = valore numerico (con dec = 1 un decimale): il numero scorre quando cambia (comune/animazioni.js); senza n resta il testo v
@@ -2841,15 +2924,15 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('cruLeg').innerHTML = (L[M] || []).map(function (x) { var c = { fp: 'var(--g-p, var(--heat))', fd: 'var(--g-d, var(--daily))', fo: 'var(--g-over, var(--over))', pA: 'var(--g-over, var(--over))', pM: 'var(--g-p, var(--heat))', pB: 'var(--g-p2, var(--heat))', mt: 'var(--g-s, var(--accent))', mc: 'var(--g-d, var(--accent))', df: 'var(--g-p, var(--daily))' }[x[0]]; return '<span><i style="background:' + c + '"></i>' + x[1] + '</span>'; }).join('');
     var key = { ore: 'tot', occ: 'occ', prj: 'np', dt: 'dk', mail: 'mail', diff: 'diff', prio: 'np', over: 'over' }[M];
     var ord = righe.slice().sort(function (a, b) { return (M === 'prio' ? (b.pa + b.pm + b.pb + b.da + b.dm + b.db) - (a.pa + a.pm + a.pb + a.da + a.dm + a.db) : b[key] - a[key]) || a.n.localeCompare(b.n, 'it'); });
-    ord.forEach(function (x) { var v = M === 'ore' ? Math.max(x.tot, g.cap) : M === 'occ' ? Math.max(1, x.occ) : M === 'prio' ? x.pa + x.pm + x.pb + x.da + x.dm + x.db : M === 'diff' ? 5 : x[key]; if (v > max) max = v; });
+    ord.forEach(function (x) { var v = M === 'ore' ? Math.max(x.tot, x.cap) : M === 'occ' ? Math.max(1, x.occ) : M === 'prio' ? x.pa + x.pm + x.pb + x.da + x.dm + x.db : M === 'diff' ? 5 : x[key]; if (v > max) max = v; });
     if ((M === 'dt' || M === 'diff') && !DSTAT) note = 'Numero, difficoltà e priorità dei daily task di tutto il team compaiono dopo che l\'amministratore esegue database/7-daily-statistiche.sql in Supabase (solo lettura, nessun dato cambia).';
     else if (!dailyOk && (M === 'dt' || M === 'mail' || M === 'diff')) note = 'Con un filtro di progetto, priorità o stato i daily task non si contano.';
     else if (M === 'prio') note = 'Conta i progetti attivi nel periodo e i daily task registrati, per priorità.';
-    else if (M === 'ore' || M === 'occ') note = 'Ore disponibili per persona nel periodo: ' + fmtH(g.cap) + ' h (' + g.wd + ' giorni lavorativi × ' + CAP + ' h).';
+    else if (M === 'ore' || M === 'occ') note = 'Ore disponibili per persona nel periodo: ' + fmtH(g.cap) + ' h (' + g.wd + ' giorni lavorativi × ' + CAP + ' h), meno le assenze segnate.';
     $('cruNote').textContent = note;
     $('cruBars').innerHTML = ord.length ? ord.map(function (x) {
-      if (M === 'ore') { parti = null; val = barraPD(x.o, g.cap); etich = fmtH(x.tot) + ' h<small><span class="sw-p">P ' + fmtH(x.p) + '</span> · <span class="sw-d">D ' + fmtH(x.d) + '</span></small>'; }
-      else if (M === 'occ') { val = stk([[x.occ > 1 ? 'fo' : 'fp', x.occ]], max); etich = Math.round(x.occ * 100) + '%<small>' + fmtH(x.tot) + ' / ' + fmtH(g.cap) + ' h</small>'; }
+      if (M === 'ore') { parti = null; val = barraPD(x.o, x.cap); etich = fmtH(x.tot) + ' h<small><span class="sw-p">P ' + fmtH(x.p) + '</span> · <span class="sw-d">D ' + fmtH(x.d) + '</span></small>'; }
+      else if (M === 'occ') { val = stk([[x.occ > 1 ? 'fo' : 'fp', x.occ]], max); etich = (x.cap ? Math.round(x.occ * 100) + '%' : 'assente') + '<small>' + fmtH(x.tot) + ' / ' + fmtH(x.cap) + ' h' + (x.ass ? ' · assenze ' + fmtH(x.ass) + ' h' : '') + '</small>'; }
       else if (M === 'prj') { val = stk([['pA', x.pa], ['pM', x.pm], ['pB', x.pb]], max, 'Alta ' + x.pa + ' · Media ' + x.pm + ' · Bassa ' + x.pb); etich = x.np + (x.np === 1 ? ' progetto' : ' progetti') + '<small>A ' + x.pa + ' · M ' + x.pm + ' · B ' + x.pb + '</small>'; }
       else if (M === 'dt') { val = stk([['pA', x.da], ['pM', x.dm], ['pB', x.db]], max); etich = (DSTAT ? x.dk : '–') + ' attività<small>' + fmtH(x.d) + ' h</small>'; }
       else if (M === 'mail') { val = stk([['mt', x.tec], ['mc', x.com]], max); etich = x.mail + ' mail<small>tec ' + x.tec + ' · comm ' + x.com + '</small>'; }
@@ -2864,15 +2947,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     Array.prototype.forEach.call(document.querySelectorAll('#cruTr button'), function (b) { b.setAttribute('aria-pressed', b.dataset.tr === TR ? 'true' : 'false'); });
     CRU.ultimo = { tr: TR, cols: cols, colsP: colsP, pr: pr, r: r, dailyOk: dailyOk };
     cruDisegna();
+    $('cruAll').innerHTML = allarmiHtml(false).html;
+    renderCalAnno();
     // tabella
-    var C = [['n', 'Persona'], ['p', 'Ore progetti'], ['d', 'Ore daily task'], ['tot', 'Totale'], ['occ', 'Occupazione'], ['gg', 'Giorni impegnati'], ['over', 'Giorni > ' + CAP + ' h'], ['np', 'Progetti'], ['pa', 'Prog. alta'], ['dk', 'Daily task'], ['mail', 'Mail (tec / comm)'], ['diff', 'Difficoltà media']];
+    var C = [['n', 'Persona'], ['p', 'Ore progetti'], ['d', 'Ore daily task'], ['tot', 'Totale'], ['occ', 'Occupazione'], ['ass', 'Assenze'], ['gg', 'Giorni impegnati'], ['over', 'Giorni > ' + CAP + ' h'], ['np', 'Progetti'], ['pa', 'Prog. alta'], ['dk', 'Daily task'], ['mail', 'Mail (tec / comm)'], ['diff', 'Difficoltà media']];
     var tr = righe.slice().sort(function (a, b) { var va = a[CRU.sort], vb = b[CRU.sort]; return (typeof va === 'string' ? va.localeCompare(vb, 'it') : va - vb) * CRU.dir || a.n.localeCompare(b.n, 'it'); });
     function c2(v, txt) { return '<td class="num' + (v ? '' : ' zero') + '">' + txt + '</td>'; }
     $('cruTab').innerHTML = '<thead><tr>' + C.map(function (c) { return '<th data-s="' + c[0] + '"' + (CRU.sort === c[0] ? ' aria-sort="' + (CRU.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      (tr.length ? tr.map(function (x) { return '<tr><td><strong>' + nm(x.n) + '</strong></td>' + c2(x.p, fmtH(x.p) + ' h') + c2(x.d, fmtH(x.d) + ' h') + c2(x.tot, '<strong>' + fmtH(x.tot) + ' h</strong>') + c2(x.occ, occ(x.tot, g.cap)) + c2(x.gg, x.gg) + c2(x.over, x.over) + c2(x.np, x.np) + c2(x.pa, x.pa) + c2(x.dk, DSTAT ? x.dk : '–') + c2(x.mail, x.mail + ' (' + x.tec + ' / ' + x.com + ')') + c2(x.dk, x.dk ? fmtH(x.diff) : '–') + '</tr>'; }).join('')
-        + '<tr class="sum"><td><strong>Team</strong></td>' + c2(P, fmtH(P) + ' h') + c2(D, fmtH(D) + ' h') + c2(T, '<strong>' + fmtH(T) + ' h</strong>') + c2(T, occ(T, capT)) + c2(S('gg'), S('gg')) + c2(S('over'), S('over')) + c2(1, Object.keys(prjAll).length) + c2(S('pa'), S('pa')) + c2(dk, DSTAT ? dk : '–') + c2(S('mail'), S('mail') + ' (' + S('tec') + ' / ' + S('com') + ')') + c2(dk, dk ? fmtH(sd / dk) : '–') + '</tr>'
+      (tr.length ? tr.map(function (x) { return '<tr><td><strong>' + nm(x.n) + '</strong></td>' + c2(x.p, fmtH(x.p) + ' h') + c2(x.d, fmtH(x.d) + ' h') + c2(x.tot, '<strong>' + fmtH(x.tot) + ' h</strong>') + c2(x.occ, occ(x.tot, x.cap)) + c2(x.ass, x.ass ? fmtH(x.ass) + ' h' : '–') + c2(x.gg, x.gg) + c2(x.over, x.over) + c2(x.np, x.np) + c2(x.pa, x.pa) + c2(x.dk, DSTAT ? x.dk : '–') + c2(x.mail, x.mail + ' (' + x.tec + ' / ' + x.com + ')') + c2(x.dk, x.dk ? fmtH(x.diff) : '–') + '</tr>'; }).join('')
+        + '<tr class="sum"><td><strong>Team</strong></td>' + c2(P, fmtH(P) + ' h') + c2(D, fmtH(D) + ' h') + c2(T, '<strong>' + fmtH(T) + ' h</strong>') + c2(T, occ(T, capT)) + c2(S('ass'), S('ass') ? fmtH(S('ass')) + ' h' : '–') + c2(S('gg'), S('gg')) + c2(S('over'), S('over')) + c2(1, Object.keys(prjAll).length) + c2(S('pa'), S('pa')) + c2(dk, DSTAT ? dk : '–') + c2(S('mail'), S('mail') + ' (' + S('tec') + ' / ' + S('com') + ')') + c2(dk, dk ? fmtH(sd / dk) : '–') + '</tr>'
         : '<tr><td colspan="' + C.length + '" class="empty">Nessuna persona nei carichi per i filtri scelti.</td></tr>') + '</tbody>';
-    CRU._tsv = [['Periodo: ' + r.lab]].concat([C.map(function (c) { return c[1]; })]).concat(tr.map(function (x) { return [x.n, fmtH(x.p), fmtH(x.d), fmtH(x.tot), Math.round(x.occ * 100) + '%', x.gg, x.over, x.np, x.pa, DSTAT ? x.dk : '', x.mail + ' (' + x.tec + '/' + x.com + ')', x.dk ? fmtH(x.diff) : '']; }));
+    CRU._tsv = [['Periodo: ' + r.lab]].concat([C.map(function (c) { return c[1]; })]).concat(tr.map(function (x) { return [x.n, fmtH(x.p), fmtH(x.d), fmtH(x.tot), Math.round(x.occ * 100) + '%', x.ass ? fmtH(x.ass) : '', x.gg, x.over, x.np, x.pa, DSTAT ? x.dk : '', x.mail + ' (' + x.tec + '/' + x.com + ')', x.dk ? fmtH(x.diff) : '']; }));
   }
   $('cruPer').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-p]'); if (!b) return; CRU.per = b.dataset.p; cruSave(); renderCru(); });
   $('cruMet').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-m]'); if (!b) return; CRU.met = b.dataset.m; cruSave(); renderCru(); });
@@ -2886,7 +2971,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   function cruDatiPeriodo(da, a) {
     var g = aggrega(da, a), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
-    var P = S('p'), D = S('d'), T = P + D, capT = g.cap * g.ppl.length, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
+    var P = S('p'), D = S('d'), T = P + D, capT = g.capT, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prj[id] = 1; }); });
     var giorni = Math.round((parse(a) - parse(da)) / 864e5) + 1, cols = [], passo, d;
     // periodo di confronto: mese / anno precedente se il periodo è un mese o un anno intero, altrimenti gli stessi giorni subito prima
@@ -2947,6 +3032,18 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).catch(function (e) { btn.disabled = false; msg.textContent = 'Presentazione non creata: ' + (e && e.message || e) + '. Controlla la connessione e riprova.'; });
   });
   function cruTr(tr, scorri) { CRU.tr = tr; cruSave(); renderCru(); if (scorri && $('h-cruT').getBoundingClientRect().top > innerHeight - 120) $('h-cruT').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  $('calChi').addEventListener('change', function () { CALY.chi = this.value; renderCalAnno(); });
+  $('calPrev').addEventListener('click', function () { CALY.anno--; renderCalAnno(); });
+  $('calNext').addEventListener('click', function () { CALY.anno++; renderCalAnno(); });
+  $('homeAllCru').addEventListener('click', function () { showPage('cru'); });
+  $('assForm').addEventListener('submit', assSalva);
+  $('assCancel').addEventListener('click', function () { assReset(); $('assMsg').textContent = ''; });
+  ['ass-dal', 'ass-al', 'ass-ore'].forEach(function (k) { $(k).addEventListener('input', assCalc); });
+  $('ass-dal').addEventListener('change', function () { if (!$('ass-al').value || $('ass-al').value < this.value) $('ass-al').value = this.value; assCalc(); });
+  $('ass-tipo').addEventListener('change', function () { if (this.value === 'Permesso' && Number(String($('ass-ore').value).replace(',', '.')) >= CAP) $('ass-ore').value = '4'; assCalc(); });
+  $('assQuando').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-q]'); if (b) { ASSF.quando = b.dataset.q; assRender(); } });
+  $('assChi').addEventListener('change', function () { ASSF.chi = this.value; assRender(); });
+  $('assList').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-ass-mod],button[data-ass-ann]'); if (!b) return; if (b.dataset.assMod) assModifica(b.dataset.assMod); else assAnnulla(b.dataset.assAnn, b); });
   $('cruCf').value = CRU.cf; $('cruCf').addEventListener('change', function () { CRU.cf = this.value; cruSave(); renderCru(); });
   $('cruTr').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-tr]'); if (b) cruTr(b.dataset.tr); });
   $('cruKpi').addEventListener('click', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t) cruTr(t.dataset.tr, true); });
@@ -3368,7 +3465,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') + '</tbody>';
     $('of-more').hidden = rows.length <= OF.limit;
   }
-  var PAGES = ['home', 'cru', 'ins', 'map', 'prj', 'daily', 'ric', 'team', 'admin', 'offerte', 'crm', 'data'];
+  var PAGES = ['home', 'cru', 'ins', 'map', 'prj', 'daily', 'ass', 'ric', 'team', 'admin', 'offerte', 'crm', 'data'];
   var TITLES = {
     home: ['Dashboard', 'Il mese in corso a colpo d\'occhio.'],
     cru: ['Cruscotto', 'Carico del team in un\'unica pagina: ore di progetti e daily task, attività, difficoltà e priorità, per il periodo scelto.'],
@@ -3376,6 +3473,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     map: ['Mappa carichi', 'Chi è carico e chi ha spazio, giorno per giorno.'],
     prj: ['Progetti', 'Sposta le priorità, modifica o elimina i tuoi progetti.'],
     ric: ['Richieste', 'Richieste all\'ufficio tecnico aperte in Progettazione LPS: mettile in mappa con le ore stimate.'],
+    ass: ['Assenze', 'Ferie, permessi, trasferte e formazione: abbassano le ore disponibili di quei giorni.'],
     daily: ['Daily task', 'Le mail tecniche e commerciali a cui hai risposto, giorno per giorno, e il report della settimana.'],
     team: ['Persone', 'Il team dell\'ufficio tecnico.'],
     admin: ['Admin', 'Cambia le password di accesso.'],
@@ -3386,6 +3484,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function showPage(id) {
     if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric'))) id = 'home';
     if (id === 'daily') dOpen();
+    if (id === 'ass') assOpen();
     if (id === 'ric') ricOpen();
     if (id === 'offerte') ofOpen();
     if (id === 'crm') crmOpen();
@@ -3456,7 +3555,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var b = e.target.closest('#acc-chart .acc-b'); if (b) { ACC.sel = b.dataset.d; accRender(); return; }
     var p = e.target.closest('#acc-per button'); if (p) { ACC.n = +p.dataset.n; accRender(); }
   });
-  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); }
+  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); }
   function setPrio(id, pr) {
     var p = projects.filter(function (x) { return x.id === id; })[0];
     if (!p || !canEdit(p) || PRIOS.indexOf(pr) < 0 || p.prio === pr) return;
@@ -4123,6 +4222,148 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       dRender();
     }).catch(function (e) { DT.items = []; DT.err = /app_daily|schema cache|HTTP 404/i.test((e && e.message) || '') ? 'Daily task non ancora attivo: l\'amministratore deve eseguire database/5-daily-task-e-persone.sql e 6-daily-tempo.sql in Supabase.' : errTxt(e); dRender(); });
   }
+  /* ===== Assenze (ferie, permessi, trasferte, formazione · SQL 12): abbassano le ore disponibili ===== */
+  var ASS = { items: [], ok: null, map: {}, err: '' }, ASS_TIPI = ['Ferie', 'Permesso', 'Trasferta', 'Formazione', 'Altro'], ASS_SIGLA = { Ferie: 'FER', Permesso: 'PER', Trasferta: 'TRA', Formazione: 'FOR', Altro: 'ASS' };
+  function assSet(items) {
+    var m = {};
+    ASS.items = items.slice().sort(function (x, y) { return x.dal < y.dal ? -1 : x.dal > y.dal ? 1 : String(x.person).localeCompare(String(y.person), 'it'); });
+    ASS.items.forEach(function (x) {
+      for (var d = parse(x.dal); iso(d) <= x.al; d = addDays(d, 1)) if (isWork(d)) {
+        var k = x.person + '|' + iso(d), o = m[k] || (m[k] = { ore: 0, tipi: [] });
+        o.ore = Math.min(CAP, o.ore + (Number(x.ore) || 0)); if (o.tipi.indexOf(x.tipo) < 0) o.tipi.push(x.tipo);
+      }
+    });
+    ASS.map = m;
+  }
+  function assGiorno(p, ds) { return ASS.map[p + '|' + ds] || null; }
+  function assOre(p, ds) { var o = ASS.map[p + '|' + ds]; return o ? o.ore : 0; }
+  /** ore disponibili di una persona in un giorno: 0 nei festivi, CAP meno le ore di assenza */
+  function capGiorno(p, ds, d) { if (!isWork(d || parse(ds))) return 0; return Math.max(0, CAP - assOre(p, ds)); }
+  function capPeriodo(p, da, a) { var c = 0; for (var d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) c += Math.max(0, CAP - assOre(p, iso(d))); return c; }
+  function assLocale() { try { return JSON.parse(localStorage.getItem(KEY + '-assenze') || '[]'); } catch (e) { return []; } }
+  function assLoad() {
+    var a = iso(addDays(today, -800)), b = iso(addDays(today, 400));
+    if (!CLOUD) { assSet(assLocale().filter(function (x) { return !x.annullata; })); ASS.ok = true; renderAll(); return; }
+    if (!token) return;
+    rpc('app_assenze_list', { token: token, from: a, to: b }).then(function (r) { ASS.ok = true; ASS.err = ''; assSet((r && r.items) || []); renderAll(); })
+      .catch(function (e) { ASS.ok = false; ASS.err = /app_assenze|schema cache|HTTP 404|does not exist/i.test((e && e.message) || '') ? 'Assenze non ancora attive: l\'amministratore deve eseguire database/12-assenze.sql in Supabase. Finché manca, le ore disponibili sono ' + CAP + ' h per ogni giorno feriale.' : errTxt(e); assSet([]); if (!$('pg-ass').hidden) assRender(); });
+  }
+  function assChi() { return isAdmin ? adminName : me; }
+  function assPuo(x) { var io = assChi(); return !isVisitor && !!io && (x.creato_da === io || (x.person === io && !isAdmin)); }
+  function assGiorniLav(da, a) { var n = 0; for (var d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) n++; return n; }
+  var ASSF = { edit: null, chi: '', quando: 'prossime' };
+  function assOpen() { if (ASS.ok === null) assLoad(); assRender(); }
+  function assRender() {
+    var io = assChi(), puo = !isVisitor && !!io && CLOUD !== null;
+    $('assFormP').hidden = !puo;
+    $('assErr').hidden = !ASS.err; $('assErr').textContent = ASS.err;
+    var sel = $('ass-person');
+    if (isAdmin) { var ppl = people().filter(function (n) { return !isVisitorName(n); }); sel.innerHTML = ppl.map(function (n) { return '<option value="' + esc(n) + '">' + nm(n) + '</option>'; }).join(''); sel.disabled = false; if (ASSF.edit) sel.value = ASSF.edit.person; }
+    else { sel.innerHTML = '<option value="' + esc(io || '') + '">' + nm(io || '') + '</option>'; sel.disabled = true; }
+    var chiSel = $('assChi'), cv = ASSF.chi; chiSel.innerHTML = '<option value="">Tutte le persone</option>' + people().filter(function (n) { return !isVisitorName(n); }).map(function (n) { return '<option value="' + esc(n) + '"' + (n === cv ? ' selected' : '') + '>' + nm(n) + '</option>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#assQuando button'), function (b) { b.setAttribute('aria-pressed', b.dataset.q === ASSF.quando ? 'true' : 'false'); });
+    var oggi = iso(today), its = ASS.items.filter(function (x) { return (!cv || x.person === cv) && (ASSF.quando === 'tutte' || (ASSF.quando === 'prossime' ? x.al >= oggi : x.al < oggi)); });
+    if (ASSF.quando === 'passate') its = its.slice().reverse();
+    var tot = its.reduce(function (a2, x) { return a2 + assGiorniLav(x.dal, x.al) * Math.min(CAP, Number(x.ore) || 0); }, 0);
+    $('assCnt').textContent = its.length ? its.length + (its.length === 1 ? ' assenza' : ' assenze') + ' · ' + fmtH(tot) + ' h tolte dalle ore disponibili' : '';
+    $('assList').innerHTML = its.length ? '<thead><tr><th>Persona</th><th>Tipo</th><th>Periodo</th><th class="num">Giorni lav.</th><th class="num">Ore al giorno</th><th>Nota</th><th>Segnata da</th><th></th></tr></thead><tbody>' + its.map(function (x) {
+      var gl = assGiorniLav(x.dal, x.al), per = x.dal === x.al ? fmtShort(parse(x.dal)) + ' ' + x.dal.slice(0, 4) : fmtShort(parse(x.dal)) + ' – ' + fmtShort(parse(x.al)) + ' ' + x.al.slice(0, 4), corrente = x.dal <= oggi && x.al >= oggi;
+      return '<tr' + (corrente ? ' class="cur"' : '') + '><td><strong>' + nm(x.person) + '</strong></td><td><span class="ass-tipo ' + esc(x.tipo) + '">' + esc(x.tipo) + '</span></td><td>' + per + (corrente ? ' <small class="hint">in corso</small>' : '') + '</td><td class="num">' + gl + '</td><td class="num">' + (Number(x.ore) >= CAP ? 'giornata' : fmtH(Number(x.ore)) + ' h') + '</td><td>' + esc(x.nota || '') + '</td><td>' + nm(x.creato_da || '') + '</td><td class="az">' + (assPuo(x) ? '<button type="button" data-ass-mod="' + esc(x.id) + '">Modifica</button> <button type="button" data-ass-ann="' + esc(x.id) + '">Annulla</button>' : '') + '</td></tr>';
+    }).join('') + '</tbody>' : '<tbody><tr><td class="empty" style="padding:16px">' + (ASS.ok === null ? 'Caricamento…' : 'Nessuna assenza ' + (ASSF.quando === 'prossime' ? 'in corso o in programma' : ASSF.quando === 'passate' ? 'passata' : '') + (cv ? ' per ' + nm(cv) : '') + '.') + '</td></tr></tbody>';
+    assCalc();
+  }
+  function assCalc() {
+    var da = $('ass-dal').value, a = $('ass-al').value, o = parseFloat(String($('ass-ore').value).replace(',', '.')) || CAP;
+    if (!da || !a) { $('assCalc').textContent = 'Scegli le date: i giorni lavorativi del periodo si calcolano da soli.'; return; }
+    if (a < da) { $('assCalc').textContent = 'La data «Al» viene prima della data «Dal».'; return; }
+    var gl = assGiorniLav(da, a); $('assCalc').textContent = gl + (gl === 1 ? ' giorno lavorativo' : ' giorni lavorativi') + ' · ' + fmtH(gl * Math.min(CAP, o)) + ' h tolte dalle ore disponibili.';
+  }
+  function assReset() { ASSF.edit = null; $('assForm').reset(); $('ass-ore').value = CAP; $('assSubmit').textContent = 'Segna assenza'; $('assCancel').hidden = true; assCalc(); }
+  function assSalva(ev) {
+    ev.preventDefault();
+    var item = { id: ASSF.edit ? ASSF.edit.id : 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), person: $('ass-person').value, tipo: $('ass-tipo').value, dal: $('ass-dal').value, al: $('ass-al').value, ore: parseFloat(String($('ass-ore').value).replace(',', '.')) || CAP, nota: $('ass-nota').value.trim() };
+    var msg = $('assMsg');
+    if (!item.tipo) { msg.textContent = 'Scegli il tipo di assenza.'; return; }
+    if (!item.dal || !item.al) { msg.textContent = 'Scegli le date.'; return; }
+    if (item.al < item.dal) { msg.textContent = 'La data «Al» viene prima della data «Dal».'; return; }
+    if (!CLOUD) { var L2 = assLocale().filter(function (x) { return x.id !== item.id; }); item.creato_da = assChi() || 'Io'; if (!isAdmin) item.person = assChi(); L2.push(item); try { localStorage.setItem(KEY + '-assenze', JSON.stringify(L2)); } catch (e) {} assReset(); msg.textContent = 'Salvata.'; assLoad(); return; }
+    $('assSubmit').disabled = true; msg.textContent = 'Salvataggio…';
+    rpc('app_assenza_save', { token: token, item: item }).then(function (r) {
+      $('assSubmit').disabled = false;
+      if (r && r.error) { msg.textContent = r.error; return; }
+      msg.textContent = 'Salvata: le ore disponibili sono già aggiornate.'; assReset(); assLoad();
+    }).catch(function (e) { $('assSubmit').disabled = false; msg.textContent = /app_assenza|schema cache|HTTP 404/i.test((e && e.message) || '') ? 'Assenze non ancora attive: serve database/12-assenze.sql.' : errTxt(e); });
+  }
+  function assModifica(id) {
+    var x = ASS.items.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+    ASSF.edit = x; $('ass-person').value = x.person; $('ass-tipo').value = x.tipo; $('ass-dal').value = x.dal; $('ass-al').value = x.al; $('ass-ore').value = String(Number(x.ore)).replace('.', ','); $('ass-nota').value = x.nota || '';
+    $('assSubmit').textContent = 'Salva modifica'; $('assCancel').hidden = false; assCalc(); $('h-assnew').scrollIntoView({ block: 'start', behavior: 'smooth' }); $('ass-tipo').focus();
+  }
+  function assAnnulla(id, btn) {
+    if (btn.dataset.armed !== '1') { btn.dataset.armed = '1'; btn.textContent = 'Conferma annulla'; setTimeout(function () { if (btn.isConnected) { btn.dataset.armed = '0'; btn.textContent = 'Annulla'; } }, 4000); return; }
+    if (!CLOUD) { var L2 = assLocale().map(function (x) { if (x.id === id) x.annullata = true; return x; }); try { localStorage.setItem(KEY + '-assenze', JSON.stringify(L2)); } catch (e) {} assLoad(); return; }
+    rpc('app_assenza_annulla', { token: token, id: id }).then(function () { if (ASSF.edit && ASSF.edit.id === id) assReset(); assLoad(); }).catch(function (e) { $('assMsg').textContent = errTxt(e); });
+  }
+
+  /* ===== Allarmi del carico: prossimi 10 giorni lavorativi, ore pianificate contro ore disponibili (assenze comprese) ===== */
+  function allarmiCarico() {
+    var giorni = [], d = new Date(today); while (giorni.length < 10) { if (isWork(d)) giorni.push(iso(d)); d = addDays(d, 1); }
+    var L = loads(), out = [];
+    carichi().forEach(function (n) {
+      var h = 0, cap = 0, oltre = [], assG = 0, tipi = {};
+      giorni.forEach(function (ds) { var e = L[n + '|' + ds], hh = e ? e.h : 0, cg = capGiorno(n, ds); h += hh; cap += cg; if (hh > cg + 0.01) oltre.push(ds); var ag = assGiorno(n, ds); if (ag) { assG++; ag.tipi.forEach(function (t) { tipi[t] = 1; }); } });
+      out.push({ n: n, h: h, cap: cap, occ: cap ? h / cap : (h ? 9 : 0), oltre: oltre, assG: assG, tipi: Object.keys(tipi) });
+    });
+    return { giorni: giorni, righe: out };
+  }
+  function allarmiHtml(compatto) {
+    var A = allarmiCarico(), dA = parse(A.giorni[0]), dB = parse(A.giorni[A.giorni.length - 1]);
+    var rossi = A.righe.filter(function (x) { return x.occ > 1 || x.oltre.length; }).sort(function (x, y) { return y.occ - x.occ; });
+    var gialli = A.righe.filter(function (x) { return rossi.indexOf(x) < 0 && x.occ >= 0.9; }).sort(function (x, y) { return y.occ - x.occ; });
+    var verdi = A.righe.filter(function (x) { return x.cap > 0 && x.occ < 0.5; }).sort(function (x, y) { return x.occ - y.occ; });
+    var gg = function (l) { return l.slice(0, 4).map(function (ds) { return fmtShort(parse(ds)); }).join(', ') + (l.length > 4 ? '…' : ''); };
+    var ass = function (x) { return x.assG ? ' · assente ' + x.assG + (x.assG === 1 ? ' giorno' : ' giorni') + ' (' + x.tipi.join(', ').toLowerCase() + ')' : ''; };
+    var card = function (cls, x, sotto) { return '<div class="allarme ' + cls + '"><b>' + nm(x.n) + ' · ' + (x.cap ? Math.round(x.occ * 100) + '%' : 'assente') + '</b><small>' + fmtH(x.h) + ' h pianificate su ' + fmtH(x.cap) + ' h disponibili' + ass(x) + '</small>' + (sotto ? '<small>' + sotto + '</small>' : '') + '</div>'; };
+    var h = '<p class="hint" style="margin:0 0 8px;flex:none">Prossimi 10 giorni lavorativi (' + fmtShort(dA) + ' – ' + fmtShort(dB) + '): ore già pianificate contro ore disponibili, assenze comprese.</p>';
+    if (!rossi.length && !gialli.length) h += '<p class="allarmi-vuoto" style="margin:0 0 8px">Nessun sovraccarico in vista.</p>';
+    h += '<div class="allarmi">' + rossi.map(function (x) { return card('rosso', x, x.oltre.length ? x.oltre.length + (x.oltre.length === 1 ? ' giorno' : ' giorni') + ' oltre le ore disponibili: ' + gg(x.oltre) : ''); }).join('') +
+      gialli.map(function (x) { return card('giallo', x, 'quasi pieno'); }).join('') +
+      (compatto ? '' : verdi.map(function (x) { return card('verde', x, 'ha spazio per nuovi lavori'); }).join('')) + '</div>';
+    return { html: h, n: rossi.length };
+  }
+
+  /* ===== Calendario dell'anno: un quadretto per giorno lavorativo, colore = ore pianificate sulle ore disponibili ===== */
+  var CALY = { anno: today.getFullYear(), chi: '' };
+  function renderCalAnno() {
+    if (!$('calAnno')) return;
+    var ppl = carichi(), chi = CALY.chi && ppl.indexOf(CALY.chi) >= 0 ? CALY.chi : '', chiL = chi ? [chi] : ppl, L = loads(), y = CALY.anno;
+    $('calChi').innerHTML = '<option value="">Tutto il team</option>' + ppl.map(function (n) { return '<option value="' + esc(n) + '"' + (n === chi ? ' selected' : '') + '>' + nm(n) + '</option>'; }).join('');
+    $('calY').textContent = String(y);
+    var g0 = mondayOf(new Date(y, 0, 1)), cell = 13, gap = 3, ml = 30, mt = 18, sett = 0, x, h = '', tot = 0, capT = 0, pieni = 0, oltre = 0, assT = 0, mesi = '';
+    for (var d = new Date(g0); d.getFullYear() <= y || (d.getFullYear() > y && d <= addDays(new Date(y, 11, 31), 6)); d = addDays(d, 7)) {
+      if (d > new Date(y, 11, 31)) break;
+      x = ml + sett * (cell + gap);
+      for (var j = 0; j < 5; j++) {
+        var dd = addDays(d, j); if (dd.getFullYear() !== y) continue;
+        var ds = iso(dd), hh = 0, cap = 0, ass = 0, tipi = {};
+        chiL.forEach(function (n) { var e = L[n + '|' + ds]; hh += e ? e.h : 0; cap += capGiorno(n, ds, dd); var ag = assGiorno(n, ds); if (ag) { ass += ag.ore; ag.tipi.forEach(function (t) { tipi[t] = 1; }); } });
+        var feriale = isWork(dd), pc = cap ? hh / cap : (hh ? 2 : 0), col, tit = DOWS[dd.getDay()] + ' ' + dd.getDate() + ' ' + MONTHS[dd.getMonth()] + ': ';
+        if (!feriale) { col = 'transparent'; tit += 'festivo'; }
+        else if (!cap && ass) { col = 'url(#calRig)'; tit += (chi ? Object.keys(tipi).join(', ') : 'tutti assenti'); assT++; }
+        else if (!hh) { col = 'var(--cell)'; tit += 'nessuna ora pianificata' + (ass ? ' · assenze ' + fmtH(ass) + ' h (' + Object.keys(tipi).join(', ').toLowerCase() + ')' : ''); }
+        else { col = pc > 1.001 ? 'var(--over)' : 'color-mix(in srgb, var(--heat) ' + Math.round(20 + 80 * Math.min(1, pc)) + '%, var(--cell))'; tit += fmtH(hh) + ' h su ' + fmtH(cap) + ' h (' + Math.round(pc * 100) + '%)' + (ass ? ' · assenze ' + fmtH(ass) + ' h' : ''); }
+        if (feriale) { tot += hh; capT += cap; if (pc >= 0.9 && pc <= 1.001) pieni++; if (pc > 1.001) oltre++; }
+        h += '<rect x="' + x + '" y="' + (mt + j * (cell + gap)) + '" width="' + cell + '" height="' + cell + '" rx="3" fill="' + col + '"' + (ds === iso(today) ? ' stroke="var(--fg)" stroke-width="1.5"' : feriale ? ' stroke="var(--line)" stroke-width=".5"' : '') + '><title>' + esc(tit) + '</title></rect>';
+      }
+      var primo = addDays(d, 0); for (var k2 = 0; k2 < 7; k2++) { var dk2 = addDays(d, k2); if (dk2.getDate() === 1 && dk2.getFullYear() === y) mesi += '<text x="' + x + '" y="11" font-size="10" fill="var(--muted)">' + MONTHS[dk2.getMonth()] + '</text>'; }
+      sett++;
+    }
+    var giorniLab = ['lun', 'mar', 'mer', 'gio', 'ven'].map(function (t, j) { return j % 2 === 0 ? '<text x="0" y="' + (mt + j * (cell + gap) + 10) + '" font-size="10" fill="var(--muted)">' + t + '</text>' : ''; }).join('');
+    var W = ml + sett * (cell + gap), H = mt + 5 * (cell + gap);
+    $('calAnno').innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Calendario del carico ' + y + (chi ? ' di ' + esc(chi) : ' del team') + '"><defs><pattern id="calRig" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--cell)"/><rect width="2" height="4" fill="color-mix(in srgb, var(--muted) 45%, transparent)"/></pattern></defs>' + mesi + giorniLab + h + '</svg>';
+    $('calSint').textContent = (chi ? nm(chi) : 'Team') + ' · ' + y + ': ' + fmtH(tot) + ' h pianificate su ' + fmtH(capT) + ' h disponibili (' + (capT ? Math.round(tot / capT * 100) : 0) + '%) · ' + pieni + ' giorni pieni (90–100%) · ' + oltre + ' giorni oltre · ' + assT + (chi ? ' giorni di assenza intera.' : ' giorni con tutti assenti.');
+  }
+
   /* ore di gestione dei daily task per persona e giorno (tutto il team, solo i totali): servono alla Mappa dei carichi e alla pagina Persone */
   var DORE = {}, DSTAT = false;
   function doreSet(items) {
