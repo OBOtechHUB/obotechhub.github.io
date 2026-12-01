@@ -67,7 +67,7 @@
     "Non riesco a contattare il server. Riprova tra poco o rientra da OBO Hub.": "Can't reach the server. Try again shortly or sign in again from OBO Hub.",
     "Non è stato possibile salvare il file da qui.": "The file could not be saved from here.", "Nuova password personale": "New personal password",
     "Nuova persona": "New person", "Nuova persona…": "New person…", "Nuovo impegno": "New commitment", "Nuovo progetto": "New project", "OBO Italia · mappa carichi": "OBO Italia · workload map",
-    "Offerta tecnica gara cantiere": "Technical bid for site tender", "Offerte": "Quotes", "Offerte, posta Tecnico e dichiarazioni per persona, stato e macro famiglia.": "Quotes, Technical mailbox and declarations by person, status and product family.",
+    "Offerta tecnica gara cantiere": "Technical bid for site tender", "Offerte": "Quotes", "Offerte old (pre-CRM)": "Quotes old (pre-CRM)", "Offerte – versione old (pre-CRM)": "Quotes – old version (pre-CRM)", "Offerte – versione old (pre-CRM): la versione nuova è Report CRM": "Quotes – old version (pre-CRM): the new version is CRM report", "Offerte, posta Tecnico e dichiarazioni per persona, stato e macro famiglia.": "Quotes, Technical mailbox and declarations by person, status and product family.",
     "Oggetto": "Subject", "Oggi": "Today", "Operazione non consentita.": "Operation not allowed.", "Ore per i giorni scelti": "Hours for the chosen days",
     "Ore pianificate in": "Hours planned in", "Ore pianificate su": "Hours planned out of", "Ore previste in questo giorno:": "Hours planned on this day:", "Ore totali": "Total hours",
     "Ore/giorno": "Hours/day", "Ospite": "Guest", "Password Admin": "Admin password", "Password Admin errata.": "Wrong Admin password.", "Password Guest": "Guest password",
