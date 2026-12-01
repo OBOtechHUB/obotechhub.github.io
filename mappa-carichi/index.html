@@ -2993,13 +2993,28 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (da.slice(8) === '01' && iso(addDays(dB, 1)).slice(8) === '01' && da.slice(0, 7) === a.slice(0, 7)) periodo = MONTHS_FULL[dA.getMonth()] + ' ' + dA.getFullYear();
     else if (da.slice(5) === '01-01' && a.slice(5) === '12-31' && da.slice(0, 4) === a.slice(0, 4)) periodo = 'anno ' + da.slice(0, 4);
     else periodo = 'dal ' + dA.getDate() + ' ' + MONTHS_FULL[dA.getMonth()] + (dA.getFullYear() !== dB.getFullYear() ? ' ' + dA.getFullYear() : '') + ' al ' + dB.getDate() + ' ' + MONTHS_FULL[dB.getMonth()] + ' ' + dB.getFullYear();
+    // assenze del periodo (SQL 12) e calendario persona × giorno/settimana/mese, come nel Cruscotto
+    var assP = ASS.items.filter(function (x) { return x.al >= da && x.dal <= a && g.ppl.indexOf(x.person) >= 0; }).map(function (x) {
+      var d1 = x.dal < da ? da : x.dal, d2 = x.al > a ? a : x.al, gl = 0; for (var dd = parse(d1); iso(dd) <= d2; dd = addDays(dd, 1)) if (isWork(dd)) gl++;
+      return { nome: (window.oboNome || String)(x.person), tipo: x.tipo, dal: parse(x.dal).toLocaleDateString('it-IT'), al: parse(x.al).toLocaleDateString('it-IT'), giorni: gl, ore: gl * Math.min(CAP, Number(x.ore) || 0), oreGiorno: Number(x.ore) || 0 };
+    });
+    var Lc = loads(), cal = { colonne: cols.map(function (c) { return c.lab; }), righe: g.ppl.map(function (n) {
+      return { nome: (window.oboNome || String)(n), celle: cols.map(function (c) {
+        var hh = 0, cp = 0, ass = 0, tipi = {};
+        for (var dd = parse(c.a); iso(dd) <= c.b; dd = addDays(dd, 1)) { if (!isWork(dd)) continue; var ds = iso(dd), e = Lc[n + '|' + ds], ag = assGiorno(n, ds); hh += e ? e.h : 0; cp += capGiorno(n, ds, dd); if (ag) { ass += ag.ore; ag.tipi.forEach(function (t) { tipi[t] = 1; }); } }
+        return { h: hh, cap: cp, ass: ass, tipi: Object.keys(tipi) };
+      }) };
+    }) };
+    // sovraccarichi e spazio libero nel periodo (stessa regola del Cruscotto: rosso oltre, giallo ≥ 90%, verde < 50%)
+    var stato = righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), occ: x.occ, tot: x.tot, cap: x.cap, over: x.over, ass: x.ass, livello: x.occ > 1 || x.over ? 'rosso' : x.occ >= 0.9 ? 'giallo' : x.cap > 0 && x.occ < 0.5 ? 'verde' : '' }; });
     return {
+      assenze: assP, calendario: cal, stato: stato, assOk: ASS.ok === true,
       libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
       periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
       primo: CRU.tr, filtri: filtri.join(', '), passo: passo, cols: cols, colsP: vuotoP ? null : colsP, labP: labP, medie: medie, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
-      kpi: { T: T, P: P, D: D, cap: capT, capPersona: g.cap, giorni: g.wd, oreGiorno: CAP, occ: capT ? T / capT * 100 : 0, quota: T ? D / T * 100 : 0, prj: Object.keys(prj).length,
+      kpi: { T: T, P: P, D: D, cap: capT, capNominale: g.cap * g.ppl.length, assOre: g.cap * g.ppl.length - capT, capPersona: g.cap, giorni: g.wd, oreGiorno: CAP, occ: capT ? T / capT * 100 : 0, quota: T ? D / T * 100 : 0, prj: Object.keys(prj).length,
         dk: DSTAT && dailyOk ? dk : null, mail: S('mail'), tec: S('tec'), diff: DSTAT && dailyOk && dk ? sd / dk : null, over: S('over'), gg: S('gg'), dailyOk: dailyOk },
-      persone: righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), p: x.p, d: x.d, tot: x.tot, occ: x.occ, gg: x.gg, over: x.over, np: x.np, dk: x.dk, mail: x.mail, tec: x.tec, diff: x.diff }; })
+      persone: righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), p: x.p, d: x.d, tot: x.tot, occ: x.occ, cap: x.cap, ass: x.ass, gg: x.gg, over: x.over, np: x.np, dk: x.dk, mail: x.mail, tec: x.tec, diff: x.diff }; })
     };
   }
   function pptRapido(r) {

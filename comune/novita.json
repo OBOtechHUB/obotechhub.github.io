@@ -10,7 +10,8 @@
         "Nuova sezione «Assenze» nel menu: ognuno segna ferie, permessi, trasferte e formazione (giornata intera o solo alcune ore). Nei giorni di assenza le ore disponibili si abbassano da sole in Mappa, Home, storico, Cruscotto e presentazione, quindi l'occupazione è quella vera. In Mappa i giorni di assenza sono rigati (FER, PER, TRA, FOR). Annullare un'assenza non la cancella.",
         "Allarmi: per i prossimi 10 giorni lavorativi il Cruscotto mostra chi è oltre le ore disponibili (in rosso, con i giorni), chi è quasi pieno e chi ha spazio per nuovi lavori; in Home compare il riquadro «Attenzione ai carichi» quando qualcuno è in sovraccarico.",
         "Calendario dell'anno nel Cruscotto: un quadretto per ogni giorno lavorativo, colorato con le ore pianificate sulle ore disponibili, per tutto il team o per una persona.",
-        "I «giorni oltre» ora contano le ore disponibili vere (per esempio ore pianificate in un giorno di ferie)."
+        "I «giorni oltre» ora contano le ore disponibili vere (per esempio ore pianificate in un giorno di ferie).",
+        "Anche nella presentazione PowerPoint: ore disponibili con le assenze tolte, nuove diapositive «Sovraccarichi e spazio libero», «Calendario del periodo» e «Assenze del periodo», colonna Assenze nel dettaglio per persona."
       ]
     },
     {

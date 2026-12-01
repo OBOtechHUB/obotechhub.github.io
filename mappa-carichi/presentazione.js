@@ -83,7 +83,7 @@
         { x: 3.0, y: 5.3, w: 9.6, h: 0.9, fontFace: F, fontSize: 13, color: C.ardesia, valign: 'middle', margin: 0 });
 
       // 2 · riepilogo
-      s = P.addSlide(); testata(s, 'Riepilogo del periodo', D.intervallo + ' · ore disponibili: ' + n1(K.cap) + ' h (' + K.giorni + ' giorni lavorativi × ' + K.oreGiorno + ' h × ' + D.persone.length + ' persone)', D);
+      s = P.addSlide(); testata(s, 'Riepilogo del periodo', D.intervallo + ' · ore disponibili: ' + n1(K.cap) + ' h (' + K.giorni + ' giorni lavorativi × ' + K.oreGiorno + ' h × ' + D.persone.length + ' persone' + (K.assOre > 0.01 ? ', meno ' + n1(K.assOre) + ' h di assenze' : '') + ')', D);
       var tiles = [
         [n1(K.T) + ' h', 'Ore impegnate', 'progetti ' + n1(K.P) + ' h · daily task ' + n1(K.D) + ' h'],
         [pct(K.occ), 'Occupazione del team', n1(K.T) + ' h su ' + n1(K.cap) + ' h disponibili'],
@@ -91,7 +91,7 @@
         [n0(K.prj), 'Progetti attivi', 'con ore nel periodo'],
         [K.dk == null ? '–' : n0(K.dk), 'Daily task registrati', K.dk == null ? 'dato non disponibile' : K.mail + ' mail (' + K.tec + ' tecniche, ' + (K.mail - K.tec) + ' commerciali)'],
         [K.diff == null ? '–' : n1(K.diff), 'Difficoltà media', 'daily task, da 1 a 5'],
-        [n0(K.over), 'Giorni-persona oltre ' + K.oreGiorno + ' h', 'giorni con troppe ore']
+        [n0(K.over), 'Giorni-persona oltre le ore disponibili', 'giorni con troppe ore']
       ];
       tiles.forEach(function (t, i) {
         var col = i % 4, riga = Math.floor(i / 4), x = 0.5 + col * 3.13, y = 1.6 + riga * 2.45;
@@ -131,7 +131,7 @@
           s.addText('Progetti attivi', { x: 0.5, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
           s.addText(confronto(D, 'prj'), { x: 0.5, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
           grafLinee(P, s, serieLinee(D, 'prj', 'Progetti attivi', C.arancio), { x: 0.5, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, legendFontSize: 9 });
-          s.addText('Giorni-persona oltre ' + K.oreGiorno + ' h', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+          s.addText('Giorni-persona oltre le ore disponibili', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
           s.addText(confronto(D, 'over'), { x: 6.83, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
           grafLinee(P, s, serieLinee(D, 'over', 'Oltre ' + K.oreGiorno + ' h', C.rosso), { x: 6.83, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, legendFontSize: 9 });
         }
@@ -140,9 +140,58 @@
       if (ordine.indexOf(primo) > 0) { ordine.splice(ordine.indexOf(primo), 1); ordine.unshift(primo); }
       ordine.forEach(function (k) { andamenti[k](); });
 
+      // sovraccarichi e spazio libero nel periodo (come nel Cruscotto)
+      (function () {
+        var st = D.stato.filter(function (x) { return x.livello; }).sort(function (a, b) { return b.occ - a.occ; });
+        s = P.addSlide(); testata(s, 'Sovraccarichi e spazio libero', 'Nel periodo: ore pianificate contro ore disponibili per persona, assenze comprese', D);
+        if (!st.length) { nota(s, 'Nessun sovraccarico e nessuno sotto il 50% nel periodo.', 2); return; }
+        var colore = { rosso: C.rosso, giallo: C.arancio, verde: '2F8F5B' }, testo = { rosso: 'Oltre le ore disponibili', giallo: 'Quasi pieno', verde: 'Ha spazio per nuovi lavori' };
+        st.slice(0, 12).forEach(function (x, i) {
+          var col = i % 3, riga = Math.floor(i / 3), xx = 0.5 + col * 4.15, yy = 1.5 + riga * 1.25;
+          s.addShape('rect', { x: xx, y: yy, w: 3.95, h: 1.1, fill: { color: C.velo }, line: { color: C.velo } });
+          s.addShape('rect', { x: xx, y: yy, w: 0.09, h: 1.1, fill: { color: colore[x.livello] }, line: { color: colore[x.livello] } });
+          s.addText(x.nome + ' · ' + (x.cap ? pct(x.occ * 100) : 'assente'), { x: xx + 0.22, y: yy + 0.1, w: 3.6, h: 0.35, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+          s.addText(testo[x.livello] + ' · ' + n1(x.tot) + ' h su ' + n1(x.cap) + ' h' + (x.over ? ' · ' + x.over + (x.over === 1 ? ' giorno oltre' : ' giorni oltre') : '') + (x.ass ? ' · assenze ' + n1(x.ass) + ' h' : ''), { x: xx + 0.22, y: yy + 0.48, w: 3.6, h: 0.5, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0, valign: 'top' });
+        });
+        nota(s, 'Rosso: più ore delle disponibili o giorni oltre · giallo: dal 90% · verde: sotto il 50%.');
+      })();
+
+      // calendario del periodo: persona × giorno (o settimana, mese), colore = ore pianificate sulle ore disponibili
+      (function () {
+        var cal = D.calendario; if (!cal.righe.length || !cal.colonne.length) return;
+        var nC = cal.colonne.length, wNome = 2.1, wTot = 12.33 - wNome, wC = wTot / nC, fs = nC > 24 ? 6 : nC > 16 ? 7 : 8;
+        s = P.addSlide(); testata(s, 'Calendario del periodo', 'Per ' + D.passo + ': ore pianificate sulle ore disponibili di ogni persona (rigato = assente)', D);
+        var mix = function (p) { // dal grigio chiaro all'arancio OBO
+          var a = [228, 235, 237], b = [243, 155, 0], t = Math.max(0, Math.min(1, p)); return a.map(function (v, i) { return ('0' + Math.round(v + (b[i] - v) * t).toString(16)).slice(-2); }).join('').toUpperCase(); };
+        var head = [{ text: 'Persona', options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, fontSize: 9 } }].concat(cal.colonne.map(function (l) { return { text: l, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: 'center', fontSize: fs } }; }));
+        var rows = [head].concat(cal.righe.slice(0, 16).map(function (r) {
+          return [{ text: r.nome, options: { fontSize: 9, bold: true } }].concat(r.celle.map(function (c) {
+            var p = c.cap ? c.h / c.cap : (c.h ? 2 : 0), fill, txt = '', col = C.scuro;
+            if (!c.cap && c.ass) { fill = 'D5DEE2'; txt = (c.tipi[0] || 'ASS').slice(0, 3).toUpperCase(); col = C.ardesia; }
+            else if (!c.h) { fill = C.bianco; }
+            else if (p > 1.001) { fill = C.rosso; txt = D.passo === 'giorno' ? n1(c.h) : pct(p * 100); col = C.bianco; }
+            else { fill = mix(p); txt = D.passo === 'giorno' ? n1(c.h) : pct(p * 100); }
+            return { text: txt, options: { fill: { color: fill }, color: col, align: 'center', fontSize: fs } };
+          }));
+        }));
+        s.addTable(rows, { x: 0.5, y: 1.45, w: 12.33, colW: [wNome].concat(cal.colonne.map(function () { return wC; })), fontFace: F, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.28 });
+        nota(s, (D.passo === 'giorno' ? 'Numero = ore pianificate quel giorno. ' : 'Percentuale = ore pianificate sulle ore disponibili. ') + 'Rosso = oltre le ore disponibili · grigio con sigla = assente (FER ferie, PER permesso, TRA trasferta, FOR formazione).' + (cal.righe.length > 16 ? ' Mostrate le prime 16 persone.' : ''));
+      })();
+
+      // assenze del periodo (SQL 12)
+      if (D.assenze.length) (function () {
+        s = P.addSlide(); var tot = D.assenze.reduce(function (a, x) { return a + x.ore; }, 0);
+        testata(s, 'Assenze del periodo', D.assenze.length + (D.assenze.length === 1 ? ' assenza' : ' assenze') + ' · ' + n1(tot) + ' h tolte dalle ore disponibili', D);
+        var tA = [['Persona', 'Tipo', 'Dal', 'Al', 'Giorni lav. nel periodo', 'Ore al giorno', 'Ore tolte'].map(function (t, i) { return { text: t, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: i >= 4 ? 'right' : 'left' } }; })];
+        D.assenze.slice(0, 16).forEach(function (x, i) { var f = { color: i % 2 ? C.velo : C.bianco };
+          tA.push([x.nome, x.tipo, x.dal, x.al, String(x.giorni), x.oreGiorno >= K.oreGiorno ? 'giornata' : n1(x.oreGiorno) + ' h', n1(x.ore) + ' h'].map(function (v, j) { return { text: v, options: { fill: f, align: j >= 4 ? 'right' : 'left', bold: j === 6 } }; })); });
+        s.addTable(tA, { x: 0.5, y: 1.45, w: 12.33, colW: [2.8, 1.6, 1.4, 1.4, 1.9, 1.5, 1.73], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.3 });
+        if (D.assenze.length > 16) nota(s, 'Altre ' + (D.assenze.length - 16) + ' assenze non sono in elenco: sono nella sezione Assenze della Mappa carichi.');
+      })();
+
       // 5 · per persona (grafico)
       var pp = D.persone.slice().sort(function (a, b) { return b.tot - a.tot; });
-      s = P.addSlide(); testata(s, 'Carico per persona', 'Ore impegnate nel periodo · ore disponibili per persona: ' + n1(K.capPersona) + ' h', D);
+      s = P.addSlide(); testata(s, 'Carico per persona', 'Ore impegnate nel periodo · ore disponibili per persona: ' + n1(K.capPersona) + ' h meno le sue assenze', D);
       if (pp.length) {
         var nomi = pp.map(function (x) { return x.nome; });
         s.addChart(P.ChartType.bar, [{ name: 'Progetti', labels: nomi, values: pp.map(function (x) { return Math.round(x.p * 10) / 10; }) }, { name: 'Daily task', labels: nomi, values: pp.map(function (x) { return Math.round(x.d * 10) / 10; }) }],
@@ -154,16 +203,16 @@
 
       // 6 · dettaglio per persona (tabella)
       s = P.addSlide(); testata(s, 'Dettaglio per persona', 'Ore, occupazione, progetti e daily task nel periodo', D);
-      var intest = ['Persona', 'Progetti h', 'Daily h', 'Totale', 'Occup.', 'Giorni', '> ' + K.oreGiorno + ' h', 'Progetti', 'Daily task', 'Mail (tec/comm)', 'Diff.'];
+      var intest = ['Persona', 'Progetti h', 'Daily h', 'Totale', 'Occup.', 'Assenze h', 'Giorni', 'Giorni oltre', 'Progetti', 'Daily task', 'Mail (tec/comm)', 'Diff.'];
       var tab = [intest.map(function (t, i) { return { text: t, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: i ? 'right' : 'left' } }; })];
       pp.slice(0, 16).forEach(function (x, i) {
         var f = { color: i % 2 ? C.velo : C.bianco };
-        tab.push([x.nome, n1(x.p), n1(x.d), n1(x.tot), pct(x.occ * 100), n0(x.gg), n0(x.over), n0(x.np), K.dk == null ? '–' : n0(x.dk), x.mail + ' (' + x.tec + '/' + (x.mail - x.tec) + ')', x.dk ? n1(x.diff) : '–']
+        tab.push([x.nome, n1(x.p), n1(x.d), n1(x.tot), pct(x.occ * 100), x.ass ? n1(x.ass) : '–', n0(x.gg), n0(x.over), n0(x.np), K.dk == null ? '–' : n0(x.dk), x.mail + ' (' + x.tec + '/' + (x.mail - x.tec) + ')', x.dk ? n1(x.diff) : '–']
           .map(function (v, j) { return { text: String(v), options: { fill: f, align: j ? 'right' : 'left', bold: j === 3, color: j === 4 && x.occ > 1 ? C.rosso : C.scuro } }; }));
       });
-      tab.push(['Team', n1(K.P), n1(K.D), n1(K.T), pct(K.occ), n0(K.gg), n0(K.over), n0(K.prj), K.dk == null ? '–' : n0(K.dk), K.mail + ' (' + K.tec + '/' + (K.mail - K.tec) + ')', K.diff == null ? '–' : n1(K.diff)]
+      tab.push(['Team', n1(K.P), n1(K.D), n1(K.T), pct(K.occ), K.assOre > 0.01 ? n1(K.assOre) : '–', n0(K.gg), n0(K.over), n0(K.prj), K.dk == null ? '–' : n0(K.dk), K.mail + ' (' + K.tec + '/' + (K.mail - K.tec) + ')', K.diff == null ? '–' : n1(K.diff)]
         .map(function (v, j) { return { text: String(v), options: { bold: true, fill: { color: C.chiaro }, align: j ? 'right' : 'left' } }; }));
-      s.addTable(tab, { x: 0.5, y: 1.45, w: 12.33, colW: [2.33, 0.95, 0.95, 0.95, 0.9, 0.85, 0.85, 0.95, 1.0, 1.7, 0.9], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.28, autoPage: true, autoPageRepeatHeader: true, newSlideStartY: 1.45 });
+      s.addTable(tab, { x: 0.5, y: 1.45, w: 12.33, colW: [2.13, 0.9, 0.85, 0.9, 0.8, 0.9, 0.75, 0.75, 0.85, 0.95, 1.65, 0.9], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.28, autoPage: true, autoPageRepeatHeader: true, newSlideStartY: 1.45 });
       if (pp.length > 16) nota(s, 'Sono mostrate le 16 persone con più ore; l\'elenco completo è nel Cruscotto (Copia tabella).');
 
       // 7 · progetti del periodo
