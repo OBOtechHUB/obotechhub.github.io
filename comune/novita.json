@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-01-mappa-1",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Report CRM: filtri che si toccano",
+      "voci": [
+        "Tocca il riquadro di un responsabile (o la sua riga nella tabella) per vedere sotto solo le sue attività: grafici, giorni, settimane, temi, dati e CSV. «Attività totali» o «Mostra tutti» tolgono il filtro.",
+        "Tocca «Giorno di picco» per vedere solo quel giorno.",
+        "Nuovo periodo «Ultima settimana»; il pulsante del periodo scelto resta evidenziato. I periodi partono dall'ultima attività importata («Mese di novembre» invece di «Mese in corso»)."
+      ]
+    },
+    {
       "id": "2026-11-29-mappa-1",
       "data": "2026-11-29",
       "app": "mappa",
