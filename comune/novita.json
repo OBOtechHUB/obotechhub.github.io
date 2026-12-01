@@ -7,8 +7,8 @@
       "app": "mappa",
       "titolo": "Cruscotto: andamenti a scelta e presentazione PowerPoint",
       "voci": [
-        "Tocca un riquadro del Carico del team (ore, occupazione, quota daily task, progetti, daily task, difficoltà, giorni oltre 8 h): il grafico «Andamento» mostra il suo andamento giorno per giorno, settimana per settimana o mese per mese. Si può scegliere anche con i pulsanti sopra il grafico.",
-        "Nuovo pulsante «Presentazione PowerPoint»: scegli il periodo (questa settimana, mese scorso, trimestre… oppure dal–al) e scarichi un file .pptx con riepilogo, andamento delle ore, occupazione, carico per persona, dettaglio, progetti e daily task. I grafici si possono modificare in PowerPoint."
+        "Tocca un riquadro del Carico del team (ore, occupazione, quota daily task, progetti, daily task, difficoltà, giorni oltre 8 h): il grafico «Andamento» mostra la linea del suo andamento giorno per giorno, settimana per settimana o mese per mese, con la media del periodo e, per confronto, la linea del periodo precedente o dello stesso periodo dell'anno prima (sotto: media, massimo, minimo e differenza in %). Si può scegliere anche con i pulsanti sopra il grafico.",
+        "Nuovo pulsante «Presentazione PowerPoint»: scegli il periodo (questa settimana, mese scorso, trimestre… oppure dal–al) e scarichi un file .pptx con riepilogo, andamento delle ore, occupazione, carico per persona, dettaglio, progetti e daily task. Gli andamenti sono linee con la media del periodo e il periodo di confronto; i grafici si possono modificare in PowerPoint."
       ]
     },
     {

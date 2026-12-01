@@ -418,7 +418,8 @@ textarea { border-radius: 16px; }
 .cru-kpis .kpi .v { font-size: calc(30px * var(--zoom, 1)); }
 .cru-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .cru-met { flex-wrap: wrap; border-radius: 14px; }
-.cru-trend { display: flex; align-items: flex-end; gap: 3px; height: 170px; padding: 6px 0 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.cru-trend { display: block; min-height: 200px; padding: 6px 0 0; }
+.cru-trend svg text { font-variant-numeric: tabular-nums; }
 .cru-col { flex: 1 0 14px; max-width: 46px; display: flex; flex-direction: column-reverse; height: 100%; position: relative; }
 .cru-col i { display: block; width: 100%; }
 .cru-col i.p { background: var(--heat); border-radius: 0 0 3px 3px; } .cru-col i.d { background: var(--daily, #1f8a70); border-radius: 3px 3px 0 0; }
@@ -1411,6 +1412,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <div class="seg2" id="cruTr" role="group" aria-label="Quale andamento vedere" style="margin:4px 0 12px">
       <button type="button" data-tr="ore">Ore impegnate</button><button type="button" data-tr="occ">Occupazione</button><button type="button" data-tr="quota">Quota daily task</button><button type="button" data-tr="prj">Progetti attivi</button><button type="button" data-tr="dk">Daily task</button><button type="button" data-tr="diff">Difficoltà</button><button type="button" data-tr="over">Oltre 8 h</button>
     </div>
+    <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 10px"><label for="cruCf" class="hint" style="margin:0">Confronta con</label><select id="cruCf" style="width:auto;max-width:320px"><option value="prec">il periodo precedente</option><option value="anno">lo stesso periodo dell'anno prima</option><option value="no">nessun confronto</option></select></div>
     <div class="cru-trend" id="cruTrend" role="img"></div>
     <div class="cru-lab" id="cruTlab" aria-hidden="true"></div>
     <div class="legend" id="cruTleg" style="margin-top:8px"></div>
@@ -2678,8 +2680,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') : '<span class="empty">Nessuna persona ancora. Inserisci un progetto o aggiungi il team dalla sezione Persone.</span>';
   }
   // ---------- Cruscotto: pagina unica di condivisione del carico ----------
-  var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1, tr: 'ore' };
-  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; } } catch (e) {}
+  var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1, tr: 'ore', cf: 'prec' };
+  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; CRU.cf = cs0.cf || 'prec'; } } catch (e) {}
   function cruRange() {
     var r = CRU.ref, a, b, lab;
     if (CRU.per === 'w') { a = mondayOf(r); b = addDays(a, 6); lab = 'Sett. ' + fmtShort(a) + ' – ' + fmtShort(addDays(a, 4)) + ' ' + addDays(a, 4).getFullYear(); }
@@ -2693,7 +2695,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     CRU.ref = CRU.per === 'w' ? addDays(mondayOf(r), 7 * dir) : CRU.per === 'q' ? new Date(r.getFullYear(), r.getMonth() + 3 * dir, 1) : CRU.per === 'y' ? new Date(r.getFullYear() + dir, 0, 1) : new Date(r.getFullYear(), r.getMonth() + dir, 1);
     renderCru();
   }
-  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr })); } catch (e) {} }
+  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr, cf: CRU.cf })); } catch (e) {} }
   function stk(parts, max, title) { // barra impilata generica: parts = [[classe, valore], ...]
     var m = max || 1, h = parts.filter(function (x) { return x[1] > 0; }).map(function (x) { return '<div class="f ' + x[0] + '" style="width:' + (x[1] / m * 100) + '%"></div>'; }).join('');
     return '<div class="t stk" title="' + esc(title || '') + '">' + h + '</div>';
@@ -2705,6 +2707,108 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         dk: o.dk, mail: o.mail, tec: o.tec, com: o.mail - o.tec, diff: o.dk ? o.sd / o.dk : 0, da: o.dprio.Alta, dm: o.dprio.Media, db: o.dprio.Bassa };
     });
   }
+  // ---------- Andamento del team: colonne, misure, confronto, grafico a linee ----------
+  // per giorno (settimana, mese: solo giorni lavorativi), per settimana (trimestre), per mese (anno)
+  function cruColonne(a, b, per) {
+    var cols = [], d;
+    if (per === 'w' || per === 'm') { for (d = new Date(a); d <= b; d = addDays(d, 1)) if (isWork(d)) cols.push({ a: iso(d), b: iso(d), lab: String(d.getDate()), tit: d.getDate() + ' ' + MONTHS[d.getMonth()], wd: 1 }); }
+    else if (per === 'q') { for (d = mondayOf(a); d <= b; d = addDays(d, 7)) { var wdN = 0; for (var j = 0; j < 5; j++) { var dj = addDays(d, j); if (dj >= a && dj <= b) wdN++; } cols.push({ a: iso(d < a ? a : d), b: iso(addDays(d, 6) > b ? b : addDays(d, 6)), lab: fmtShort(d), tit: 'settimana del ' + fmtShort(d), wd: wdN }); } }
+    else for (var mi = 0; mi < 12; mi++) cols.push({ a: iso(new Date(a.getFullYear(), mi, 1)), b: iso(new Date(a.getFullYear(), mi + 1, 0)), lab: MONTHS[mi], tit: MONTHS_FULL[mi] + ' ' + a.getFullYear(), wd: wdays(a.getFullYear(), mi) });
+    return cols;
+  }
+  // ogni colonna = gli stessi conti dei riquadri, solo per quel giorno / settimana / mese
+  function cruMisura(cols, nPpl) {
+    cols.forEach(function (c) {
+      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
+      rc.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { pj[id] = 1; }); });
+      c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = c.wd * CAP * nPpl;
+      c.occ = c.cap ? c.t / c.cap * 100 : 0; c.quota = c.t ? c.d / c.t * 100 : 0; c.prj = Object.keys(pj).length;
+      c.dk = Sc('dk'); c.mail = Sc('mail'); c.sd = rc.reduce(function (a2, x) { return a2 + x.o.sd; }, 0); c.diff = c.dk ? c.sd / c.dk : null; c.over = Sc('over');
+    });
+    return cols;
+  }
+  // media del periodo: per occupazione, quota e difficoltà è il valore del periodo intero (non la media delle colonne)
+  function cruMedia(cols, tr) {
+    var S = function (k2) { return cols.reduce(function (a2, c) { return a2 + (c[k2] || 0); }, 0); };
+    if (!cols.length) return 0;
+    if (tr === 'occ') return S('cap') ? S('t') / S('cap') * 100 : 0;
+    if (tr === 'quota') return S('t') ? S('d') / S('t') * 100 : 0;
+    if (tr === 'diff') return S('dk') ? S('sd') / S('dk') : null;
+    return S(tr === 'ore' ? 't' : tr) / cols.length;
+  }
+  function cruConfronto(r) {
+    var cf = CRU.cf || 'prec', a, b, lab;
+    if (cf === 'no') return null;
+    if (cf === 'anno') { a = new Date(r.a.getFullYear() - 1, r.a.getMonth(), r.a.getDate()); b = new Date(r.b.getFullYear() - 1, r.b.getMonth(), r.b.getDate()); }
+    else if (CRU.per === 'w') { a = addDays(r.a, -7); b = addDays(r.b, -7); }
+    else if (CRU.per === 'q') { a = new Date(r.a.getFullYear(), r.a.getMonth() - 3, 1); b = new Date(r.a.getFullYear(), r.a.getMonth(), 0); }
+    else if (CRU.per === 'y') { a = new Date(r.a.getFullYear() - 1, 0, 1); b = new Date(r.a.getFullYear() - 1, 11, 31); }
+    else { a = new Date(r.a.getFullYear(), r.a.getMonth() - 1, 1); b = new Date(r.a.getFullYear(), r.a.getMonth(), 0); }
+    if (CRU.per === 'w') lab = 'settimana del ' + fmtShort(mondayOf(a)) + (cf === 'anno' ? ' ' + a.getFullYear() : '');
+    else if (CRU.per === 'q') lab = (Math.floor(a.getMonth() / 3) + 1) + '° trimestre ' + a.getFullYear();
+    else if (CRU.per === 'y') lab = 'anno ' + a.getFullYear();
+    else lab = MONTHS_FULL[a.getMonth()] + ' ' + a.getFullYear();
+    return { a: a, b: b, lab: lab };
+  }
+  var CRU_NOMI = { ore: 'Ore impegnate', occ: 'Occupazione del team', quota: 'Quota delle ore per i daily task', prj: 'Progetti attivi', dk: 'Daily task registrati', diff: 'Difficoltà media dei daily task', over: 'Giorni-persona oltre 8 h' };
+  // grafico SVG a linee: serie [{v:[], col, w, tratto, area, punti, nome}], linee orizzontali [{v, col, nome, tratto}]
+  function cruSvg(el, o) {
+    var W = Math.max(280, el.clientWidth || 800), H = W < 560 ? 200 : 250, ml = 42, mr = W < 560 ? 12 : 92, mt = 14, mb = 26, iw = W - ml - mr, ih = H - mt - mb, n = o.lab.length;
+    var ymax = o.ymax || 1, x = function (i) { return ml + (n <= 1 ? iw / 2 : i * iw / (n - 1)); }, y = function (v) { return mt + ih - Math.max(0, Math.min(v, ymax)) / ymax * ih; };
+    var h = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.aria) + '" style="display:block;overflow:visible;font-family:inherit">';
+    for (var gi = 0; gi <= 4; gi++) { var gv = ymax * gi / 4, gy = y(gv); h += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + gy + '" y2="' + gy + '" stroke="var(--g-griglia, var(--line))" stroke-width="1"/><text x="' + (ml - 6) + '" y="' + (gy + 3.5) + '" text-anchor="end" font-size="10" fill="var(--muted)">' + o.fy(gv) + '</text>'; }
+    var passo = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 38))));
+    o.lab.forEach(function (l, i) { if (i % passo === 0 || i === n - 1 && n - 1 - (Math.floor((n - 1) / passo) * passo) > passo / 2) h += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--muted)">' + esc(l) + '</text>'; });
+    (o.linee || []).forEach(function (L) { if (L.v == null) return; var ly = y(L.v); h += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + ly + '" y2="' + ly + '" stroke="' + L.col + '" stroke-width="' + (L.w || 1.5) + '" stroke-dasharray="' + (L.tratto || '5 4') + '"/>'; if (mr > 40) h += '<text x="' + (W - mr + 6) + '" y="' + (ly + 3.5) + '" font-size="11" font-weight="600" fill="' + L.col + '">' + esc(L.nome) + '</text>'; });
+    o.serie.forEach(function (S) {
+      var pts = []; S.v.forEach(function (v, i) { if (v != null && i < n) pts.push([x(i), y(v)]); });
+      if (!pts.length) return;
+      var d = pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
+      if (S.area && pts.length > 1) h += '<path d="' + d + ' L' + pts[pts.length - 1][0].toFixed(1) + ' ' + (mt + ih) + ' L' + pts[0][0].toFixed(1) + ' ' + (mt + ih) + ' Z" fill="' + S.col + '" opacity=".12"/>';
+      h += '<path d="' + d + '" fill="none" stroke="' + S.col + '" stroke-width="' + (S.w || 2) + '" stroke-linejoin="round" stroke-linecap="round"' + (S.tratto ? ' stroke-dasharray="' + S.tratto + '"' : '') + '/>';
+      if (S.punti) pts.forEach(function (q) { h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (n > 40 ? 2 : 3) + '" fill="var(--surface, #fff)" stroke="' + S.col + '" stroke-width="2"/>'; });
+    });
+    // zone invisibili per il fumetto con tutti i valori di quella colonna
+    o.lab.forEach(function (l, i) { var x0 = n <= 1 ? ml : x(i) - iw / (n - 1) / 2; h += '<rect x="' + Math.max(ml, x0) + '" y="' + mt + '" width="' + (n <= 1 ? iw : iw / (n - 1)) + '" height="' + ih + '" fill="transparent"><title>' + esc(o.tit(i)) + '</title></rect>'; });
+    el.innerHTML = h + '</svg>';
+  }
+  function cruDisegna() {
+    var U = CRU.ultimo; if (!U) return;
+    if (!$('cruTrend').clientWidth) { if (!$('pg-cru').hidden) requestAnimationFrame(cruDisegna); }
+    var TR = U.tr, cols = U.cols, colsP = U.colsP, nd = (TR === 'dk' || TR === 'diff') && (!DSTAT || !U.dailyOk);
+    var per = CRU.per === 'q' ? 'settimana' : CRU.per === 'y' ? 'mese' : 'giorno lavorativo', alPer = CRU.per === 'q' ? 'a settimana' : CRU.per === 'y' ? 'al mese' : 'al giorno';
+    var un = { ore: ' h', occ: '%', quota: '%', prj: '', dk: '', diff: '', over: '' }[TR];
+    var fv = function (v) { return v == null ? '–' : (TR === 'ore' || TR === 'diff' ? fmtH(Math.round(v * 10) / 10) : String(Math.round(v))) + un; };
+    var fm = function (v) { return v == null ? '–' : (TR === 'occ' || TR === 'quota' ? String(Math.round(v)) : fmtH(Math.round(v * 10) / 10)) + un; }; // medie: un decimale anche per i conteggi
+    var val = function (c) { return TR === 'ore' ? c.t : c[TR]; };
+    var nomeTr = CRU_NOMI[TR].replace('8 h', CAP + ' h');
+    $('h-cruT').textContent = 'Andamento: ' + nomeTr.charAt(0).toLowerCase() + nomeTr.slice(1);
+    $('cruTsub').textContent = 'per ' + per;
+    $('cruTlab').innerHTML = '';
+    if (nd || !cols.length) { $('cruTrend').innerHTML = '<p class="empty" style="padding:30px 0;text-align:center">' + (nd ? (DSTAT ? 'Con un filtro di progetto, priorità o stato i daily task non si contano.' : 'Numero e difficoltà dei daily task compaiono dopo lo script 7 in Supabase.') : 'Nessun giorno lavorativo nel periodo.') + '</p>'; $('cruTleg').innerHTML = ''; $('cruTnote').textContent = ''; return; }
+    var v = cols.map(val), vP = colsP ? colsP.map(val) : [], media = cruMedia(cols, TR), mediaP = colsP ? cruMedia(colsP, TR) : null;
+    var tutti = v.concat(vP).concat(TR === 'ore' ? cols.map(function (c) { return c.cap; }) : []).filter(function (q) { return q != null; });
+    var ymax = TR === 'quota' ? 100 : TR === 'diff' ? 5 : Math.max.apply(null, [TR === 'occ' ? 100 : 1].concat(tutti));
+    if (TR !== 'quota' && TR !== 'diff') { var pot = Math.pow(10, Math.floor(Math.log(ymax / 4) / Math.LN10)), st = [1, 2, 2.5, 3, 4, 5, 10]; for (var si = 0; si < st.length; si++) if (st[si] * pot * 4 >= ymax) { ymax = st[si] * pot * 4; break; } }
+    var COL = { main: 'var(--g-p, var(--heat))', prec: 'var(--muted)', media: 'var(--fg, #282A31)', cap: 'var(--g-over, var(--over))', d: 'var(--g-d, var(--daily))' };
+    var serie = [], linee = [];
+    if (colsP) serie.push({ v: vP, col: COL.prec, w: 1.5, tratto: '2 3', nome: 'prec' });
+    if (TR === 'ore') { serie.push({ v: cols.map(function (c) { return c.cap; }), col: COL.cap, w: 1.25, tratto: '6 4' }); serie.push({ v: cols.map(function (c) { return c.d; }), col: COL.d, w: 1.5 }); }
+    if (TR === 'occ') linee.push({ v: 100, col: COL.cap, nome: '100%', tratto: '6 4', w: 1.25 });
+    serie.push({ v: v, col: COL.main, w: 2.75, area: true, punti: cols.length <= 31 });
+    linee.push({ v: media, col: COL.media, nome: 'media ' + fm(media), tratto: '1 0', w: 1.5 });
+    cruSvg($('cruTrend'), { lab: cols.map(function (c) { return c.lab; }), serie: serie, linee: linee, ymax: ymax, aria: nomeTr + ' per ' + per + ', media ' + fm(media), fy: function (q) { return TR === 'ore' || TR === 'diff' ? fmtH(Math.round(q * 10) / 10) : String(Math.round(q)); },
+      tit: function (i) { var c = cols[i], t = c.tit + ': ' + fv(val(c)); if (TR === 'ore') t += ' (progetti ' + fmtH(c.p) + ' h, daily task ' + fmtH(c.d) + ' h, disponibili ' + fmtH(c.cap) + ' h)'; if (TR === 'occ') t += ' (' + fmtH(c.t) + ' h su ' + fmtH(c.cap) + ' h)'; if (TR === 'dk') t += ' · ' + c.mail + ' mail'; if (colsP && colsP[i]) t += '\n' + colsP[i].tit + ': ' + fv(val(colsP[i])); return t; } });
+    var sw = function (col, t, tr2, sp) { return '<span><i style="display:inline-block;width:18px;height:0;border-top:' + (sp || 2) + 'px ' + (tr2 || 'solid') + ' ' + col + ';vertical-align:middle;margin-right:5px;border-radius:0;background:none"></i>' + t + '</span>'; };
+    $('cruTleg').innerHTML = sw(COL.main, nomeTr.toLowerCase(), 'solid', 3) + (TR === 'ore' ? sw(COL.d, 'di cui daily task') + sw(COL.cap, 'ore disponibili', 'dashed') : '') + (TR === 'occ' ? sw(COL.cap, '100% = tutte le ore disponibili', 'dashed') : '') + sw(COL.media, 'media del periodo') + (colsP ? sw(COL.prec, U.pr.lab, 'dotted') : '');
+    // sintesi confrontabile: media, massimo, minimo e differenza con il periodo di confronto
+    var mx = -1, mn = -1; v.forEach(function (q, i) { if (q == null) return; if (mx < 0 || q > v[mx]) mx = i; if (mn < 0 || q < v[mn]) mn = i; });
+    var t = 'Media ' + fm(media) + (TR === 'ore' || TR === 'prj' || TR === 'dk' || TR === 'over' ? ' ' + alPer : '') + (mx >= 0 ? ' · massimo ' + fv(v[mx]) + ' (' + cols[mx].tit + ') · minimo ' + fv(v[mn]) + ' (' + cols[mn].tit + ')' : '');
+    if (colsP) { var vuoto = !colsP.some(function (c) { return c.t || c.dk; }); t += ' · ' + U.pr.lab + ': ' + (vuoto ? 'nessun dato' : 'media ' + fm(mediaP)); if (!vuoto && mediaP && media != null) { var dlt = (media - mediaP) / mediaP * 100; t += ' (' + (dlt >= 0 ? '+' : '') + Math.round(dlt) + '%)'; } }
+    $('cruTnote').textContent = t + '.';
+  }
+  window.addEventListener('resize', function () { clearTimeout(cruDisegna.t); cruDisegna.t = setTimeout(cruDisegna, 150); });
+
   function renderCru() {
     if (!$('pg-cru') || $('pg-cru').hidden) return;
     var r = cruRange(), g = aggrega(iso(r.a), iso(r.b)), righe = cruRighe(g);
@@ -2754,42 +2858,12 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       else { val = stk([['fo', x.over]], max); etich = x.over + (x.over === 1 ? ' giorno' : ' giorni') + '<small>su ' + x.gg + ' impegnati</small>'; }
       return '<div class="bar-row wide"><span class="n" title="' + nm(x.n) + '">' + nm(x.n) + '</span>' + val + '<span class="p split">' + etich + '</span></div>';
     }).join('') : '<span class="empty">Nessuna persona nei carichi per i filtri scelti.</span>';
-    // andamento: per giorno (settimana, mese), per settimana (trimestre), per mese (anno)
-    var cols = [], d;
-    if (CRU.per === 'w' || CRU.per === 'm') for (d = new Date(r.a); d <= r.b; d = addDays(d, 1)) cols.push({ a: iso(d), b: iso(d), lab: String(d.getDate()), we: !isWork(d), wd: isWork(d) ? 1 : 0 });
-    else if (CRU.per === 'q') for (d = mondayOf(r.a); d <= r.b; d = addDays(d, 7)) { var wdN = 0; for (var j = 0; j < 5; j++) { var dj = addDays(d, j); if (dj >= r.a && dj <= r.b) wdN++; } cols.push({ a: iso(d), b: iso(addDays(d, 6)), lab: fmtShort(d), wd: wdN }); }
-    else for (var mi = 0; mi < 12; mi++) cols.push({ a: iso(new Date(r.a.getFullYear(), mi, 1)), b: iso(new Date(r.a.getFullYear(), mi + 1, 0)), lab: MONTHS[mi], wd: wdays(r.a.getFullYear(), mi) });
-    // ogni colonna = gli stessi conti dei riquadri, solo per quel giorno / settimana / mese
-    cols.forEach(function (c) {
-      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
-      rc.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { pj[id] = 1; }); });
-      c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = c.wd * CAP * g.ppl.length;
-      c.occ = c.cap ? c.t / c.cap * 100 : 0; c.quota = c.t ? c.d / c.t * 100 : 0; c.prj = Object.keys(pj).length;
-      c.dk = Sc('dk'); c.mail = Sc('mail'); var sdc = rc.reduce(function (a2, x) { return a2 + x.o.sd; }, 0); c.diff = c.dk ? sdc / c.dk : 0; c.over = Sc('over');
-    });
-    var TR = CRU.tr, unita = { ore: 'h', occ: '%', quota: '%', prj: '', dk: '', diff: '', over: '' }[TR];
-    var nomeTr = { ore: 'Ore impegnate', occ: 'Occupazione del team', quota: 'Quota delle ore per i daily task', prj: 'Progetti attivi', dk: 'Daily task registrati', diff: 'Difficoltà media dei daily task', over: 'Giorni-persona oltre ' + CAP + ' h' }[TR];
+    // andamento: linee (non barre) con la media del periodo e il confronto con un altro periodo
+    var TR = CRU.tr, cols = cruColonne(r.a, r.b, CRU.per), pr = cruConfronto(r), colsP = pr ? cruColonne(pr.a, pr.b, CRU.per) : null;
+    cruMisura(cols, g.ppl.length); if (colsP) cruMisura(colsP, g.ppl.length);
     Array.prototype.forEach.call(document.querySelectorAll('#cruTr button'), function (b) { b.setAttribute('aria-pressed', b.dataset.tr === TR ? 'true' : 'false'); });
-    var fv = function (v) { return TR === 'ore' || TR === 'diff' ? fmtH(Math.round(v * 10) / 10) : String(Math.round(v)); };
-    var tmax = TR === 'ore' ? Math.max.apply(null, [1].concat(cols.map(function (c) { return Math.max(c.t, c.cap); })))
-      : TR === 'occ' ? Math.max.apply(null, [100].concat(cols.map(function (c) { return c.occ; }))) : TR === 'quota' ? 100 : TR === 'diff' ? 5
-      : Math.max.apply(null, [1].concat(cols.map(function (c) { return c[TR]; })));
-    var pochi = cols.length <= 31, nd = (TR === 'dk' || TR === 'diff') && (!DSTAT || !dailyOk);
-    $('cruTrend').innerHTML = cols.map(function (c) {
-      var tit = esc(c.lab) + ': ', corpo = '', v = TR === 'ore' ? c.t : c[TR];
-      if (TR === 'ore') { tit += 'progetti ' + fmtH(c.p) + ' h · daily task ' + fmtH(c.d) + ' h · disponibili ' + fmtH(c.cap) + ' h'; corpo = (c.p ? '<i class="p" style="height:' + (c.p / tmax * 100) + '%"></i>' : '') + (c.d ? '<i class="d" style="height:' + (c.d / tmax * 100) + '%"></i>' : '') + (c.cap ? '<span class="cap" style="bottom:' + (c.cap / tmax * 100) + '%"></span>' : ''); }
-      else { tit += nd ? 'dato non disponibile' : fv(v) + (unita ? ' ' + unita : '') + (TR === 'occ' ? ' (' + fmtH(c.t) + ' / ' + fmtH(c.cap) + ' h)' : TR === 'dk' ? ' · ' + c.mail + ' mail' : TR === 'quota' ? ' (' + fmtH(c.d) + ' h su ' + fmtH(c.t) + ' h)' : ''); corpo = !nd && v ? '<i class="v' + (TR === 'occ' && v > 100 ? ' oltre' : TR === 'over' ? ' oltre' : '') + '" style="height:' + (v / tmax * 100) + '%"></i>' : ''; if (TR === 'occ') corpo += '<span class="cap" style="bottom:' + (100 / tmax * 100) + '%"></span>'; }
-      var lab = !nd && v && pochi && cols.length <= 16 ? '<span class="tt" style="bottom:calc(' + Math.min(100, v / tmax * 100) + '% + 2px)">' + fv(v) + '</span>' : '';
-      return '<div class="cru-col' + (c.we ? ' we' : '') + '" title="' + tit + '">' + corpo + lab + '</div>'; }).join('');
-    $('cruTrend').setAttribute('aria-label', nomeTr + ' per ' + (CRU.per === 'q' ? 'settimana' : CRU.per === 'y' ? 'mese' : 'giorno'));
-    $('h-cruT').textContent = 'Andamento: ' + nomeTr.charAt(0).toLowerCase() + nomeTr.slice(1);
-    var sw = function (c2, t2, tr2) { return '<span><i style="' + (tr2 ? 'border:1px dashed var(--g-over, var(--muted));background:transparent' : 'background:' + c2) + '"></i>' + t2 + '</span>'; };
-    $('cruTleg').innerHTML = TR === 'ore' ? sw('var(--g-p, var(--heat))', 'progetti') + sw('var(--g-d, var(--daily))', 'daily task') + sw('', 'ore disponibili del team', 1)
-      : TR === 'occ' ? sw('var(--g-p, var(--heat))', 'occupazione') + sw('var(--g-over, var(--over))', 'oltre il 100%') + sw('', '100% (tutte le ore disponibili)', 1)
-      : sw(TR === 'over' ? 'var(--g-over, var(--over))' : 'var(--g-p, var(--heat))', nomeTr.toLowerCase());
-    $('cruTnote').textContent = nd ? (DSTAT ? 'Con un filtro di progetto, priorità o stato i daily task non si contano.' : 'Numero e difficoltà dei daily task compaiono dopo lo script 7 in Supabase.') : TR === 'diff' ? 'Media da 1 (molto facile) a 5 (molto difficile); colonna vuota = nessun daily task.' : TR === 'prj' ? 'Progetti con ore pianificate in quel ' + (CRU.per === 'q' ? 'periodo di una settimana' : CRU.per === 'y' ? 'mese' : 'giorno') + '.' : 'Tocca un riquadro in alto o un pulsante qui sopra per cambiare andamento.';
-    $('cruTlab').innerHTML = cols.map(function (c) { return '<span>' + esc(c.lab) + '</span>'; }).join('');
-    $('cruTsub').textContent = CRU.per === 'q' ? 'per settimana' : CRU.per === 'y' ? 'per mese' : 'per giorno';
+    CRU.ultimo = { tr: TR, cols: cols, colsP: colsP, pr: pr, r: r, dailyOk: dailyOk };
+    cruDisegna();
     // tabella
     var C = [['n', 'Persona'], ['p', 'Ore progetti'], ['d', 'Ore daily task'], ['tot', 'Totale'], ['occ', 'Occupazione'], ['gg', 'Giorni impegnati'], ['over', 'Giorni > ' + CAP + ' h'], ['np', 'Progetti'], ['pa', 'Prog. alta'], ['dk', 'Daily task'], ['mail', 'Mail (tec / comm)'], ['diff', 'Difficoltà media']];
     var tr = righe.slice().sort(function (a, b) { var va = a[CRU.sort], vb = b[CRU.sort]; return (typeof va === 'string' ? va.localeCompare(vb, 'it') : va - vb) * CRU.dir || a.n.localeCompare(b.n, 'it'); });
@@ -2803,18 +2877,27 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   $('cruPer').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-p]'); if (!b) return; CRU.per = b.dataset.p; cruSave(); renderCru(); });
   $('cruMet').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-m]'); if (!b) return; CRU.met = b.dataset.m; cruSave(); renderCru(); });
   // ---------- Presentazione PowerPoint del carico (presentazione.js + ../pptxgen.bundle.js) ----------
+  function cruColonneDa(da, a, passo) {
+    var cols = [], d;
+    if (passo === 'giorno') { for (d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) cols.push({ a: iso(d), b: iso(d), lab: d.getDate() + ' ' + MONTHS[d.getMonth()], wd: 1 }); }
+    else if (passo === 'settimana') { for (d = mondayOf(parse(da)); iso(d) <= a; d = addDays(d, 7)) { var a0 = iso(d) < da ? da : iso(d), b0 = iso(addDays(d, 6)) > a ? a : iso(addDays(d, 6)), w = 0; for (var dd = parse(a0); iso(dd) <= b0; dd = addDays(dd, 1)) if (isWork(dd)) w++; cols.push({ a: a0, b: b0, lab: fmtShort(parse(a0)), wd: w }); } }
+    else { for (d = new Date(parse(da).getFullYear(), parse(da).getMonth(), 1); iso(d) <= a; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { var am = iso(d) < da ? da : iso(d), fm = new Date(d.getFullYear(), d.getMonth() + 1, 0), bm = iso(fm) > a ? a : iso(fm), wm = 0; for (var dm = parse(am); iso(dm) <= bm; dm = addDays(dm, 1)) if (isWork(dm)) wm++; cols.push({ a: am, b: bm, lab: MONTHS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2), wd: wm }); } }
+    return cols;
+  }
   function cruDatiPeriodo(da, a) {
     var g = aggrega(da, a), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
     var P = S('p'), D = S('d'), T = P + D, capT = g.cap * g.ppl.length, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prj[id] = 1; }); });
     var giorni = Math.round((parse(a) - parse(da)) / 864e5) + 1, cols = [], passo, d;
-    if (giorni <= 31) { passo = 'giorno'; for (d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) cols.push({ a: iso(d), b: iso(d), lab: d.getDate() + ' ' + MONTHS[d.getMonth()], wd: 1 }); }
-    else if (giorni <= 120) { passo = 'settimana'; for (d = mondayOf(parse(da)); iso(d) <= a; d = addDays(d, 7)) { var a0 = iso(d) < da ? da : iso(d), b0 = iso(addDays(d, 6)) > a ? a : iso(addDays(d, 6)), w = 0; for (var dd = parse(a0); iso(dd) <= b0; dd = addDays(dd, 1)) if (isWork(dd)) w++; cols.push({ a: a0, b: b0, lab: fmtShort(parse(a0)), wd: w }); } }
-    else { passo = 'mese'; for (d = new Date(parse(da).getFullYear(), parse(da).getMonth(), 1); iso(d) <= a; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) { var am = iso(d) < da ? da : iso(d), fm = new Date(d.getFullYear(), d.getMonth() + 1, 0), bm = iso(fm) > a ? a : iso(fm), wm = 0; for (var dm = parse(am); iso(dm) <= bm; dm = addDays(dm, 1)) if (isWork(dm)) wm++; cols.push({ a: am, b: bm, lab: MONTHS[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2), wd: wm }); } }
-    cols.forEach(function (c) {
-      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
-      c.p = Sc('p'); c.d = Sc('d'); c.cap = c.wd * CAP * g.ppl.length; c.occ = c.cap ? (c.p + c.d) / c.cap * 100 : 0; c.quota = c.p + c.d ? c.d / (c.p + c.d) * 100 : 0; c.dk = Sc('dk');
-    });
+    // periodo di confronto: mese / anno precedente se il periodo è un mese o un anno intero, altrimenti gli stessi giorni subito prima
+    var interoMese = da.slice(8) === '01' && iso(addDays(parse(a), 1)).slice(8) === '01' && da.slice(0, 7) === a.slice(0, 7), interoAnno = da.slice(5) === '01-01' && a.slice(5) === '12-31' && da.slice(0, 4) === a.slice(0, 4);
+    var pa, pb; if (interoMese) { pa = new Date(parse(da).getFullYear(), parse(da).getMonth() - 1, 1); pb = new Date(parse(da).getFullYear(), parse(da).getMonth(), 0); } else if (interoAnno) { pa = new Date(+da.slice(0, 4) - 1, 0, 1); pb = new Date(+da.slice(0, 4) - 1, 11, 31); } else { pb = addDays(parse(da), -1); pa = addDays(pb, -(giorni - 1)); }
+    passo = giorni <= 31 ? 'giorno' : giorni <= 120 ? 'settimana' : 'mese'; cols = cruColonneDa(da, a, passo);
+    cruMisura(cols, g.ppl.length);
+    var colsP = cruColonneDa(iso(pa), iso(pb), passo); cruMisura(colsP, g.ppl.length);
+    var vuotoP = !colsP.some(function (c) { return c.t || c.dk; });
+    var medie = {}; ['ore', 'occ', 'quota', 'prj', 'dk'].forEach(function (k2) { medie[k2] = cruMedia(cols, k2); medie[k2 + 'P'] = vuotoP ? null : cruMedia(colsP, k2); });
+    var pdA = pa, pdB = pb, labP = interoMese ? MONTHS_FULL[pa.getMonth()] + ' ' + pa.getFullYear() : interoAnno ? 'anno ' + pa.getFullYear() : pdA.toLocaleDateString('it-IT') + ' – ' + pdB.toLocaleDateString('it-IT');
     // progetti con ore nel periodo (stesso progetto su più persone = una riga)
     var L = loads(), PR = {};
     Object.keys(L).forEach(function (k2) { var i = k2.lastIndexOf('|'), per = k2.slice(0, i), ds = k2.slice(i + 1); if (ds < da || ds > a || g.ppl.indexOf(per) < 0) return;
@@ -2828,7 +2911,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     return {
       libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
       periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
-      filtri: filtri.join(', '), passo: passo, cols: cols, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
+      filtri: filtri.join(', '), passo: passo, cols: cols, colsP: vuotoP ? null : colsP, labP: labP, medie: medie, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
       kpi: { T: T, P: P, D: D, cap: capT, capPersona: g.cap, giorni: g.wd, oreGiorno: CAP, occ: capT ? T / capT * 100 : 0, quota: T ? D / T * 100 : 0, prj: Object.keys(prj).length,
         dk: DSTAT && dailyOk ? dk : null, mail: S('mail'), tec: S('tec'), diff: DSTAT && dailyOk && dk ? sd / dk : null, over: S('over'), gg: S('gg'), dailyOk: dailyOk },
       persone: righe.map(function (x) { return { nome: (window.oboNome || String)(x.n), p: x.p, d: x.d, tot: x.tot, occ: x.occ, gg: x.gg, over: x.over, np: x.np, dk: x.dk, mail: x.mail, tec: x.tec, diff: x.diff }; })
@@ -2864,6 +2947,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).catch(function (e) { btn.disabled = false; msg.textContent = 'Presentazione non creata: ' + (e && e.message || e) + '. Controlla la connessione e riprova.'; });
   });
   function cruTr(tr, scorri) { CRU.tr = tr; cruSave(); renderCru(); if (scorri && $('h-cruT').getBoundingClientRect().top > innerHeight - 120) $('h-cruT').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  $('cruCf').value = CRU.cf; $('cruCf').addEventListener('change', function () { CRU.cf = this.value; cruSave(); renderCru(); });
   $('cruTr').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-tr]'); if (b) cruTr(b.dataset.tr); });
   $('cruKpi').addEventListener('click', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t) cruTr(t.dataset.tr, true); });
   $('cruKpi').addEventListener('keydown', function (ev) { var t = ev.target.closest('.kpi[data-tr]'); if (t && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); cruTr(t.dataset.tr, true); } });

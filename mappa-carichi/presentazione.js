@@ -40,6 +40,26 @@
     for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) o[k] = extra[k];
     return o;
   }
+  // grafico a linee: valore del periodo, media del periodo (linea piatta), periodo di confronto allineato per posizione
+  function serieLinee(D, chiave, nome, colore, extra) {
+    var labs = D.cols.map(function (c) { return c.lab; }), arr = function (cc) { return D.cols.map(function (c, i) { var x = cc[i]; if (!x) return null; var v = chiave === 'ore' ? x.t : x[chiave]; return v == null ? null : Math.round(v * 10) / 10; }); };
+    var ser = [{ name: nome, labels: labs, values: arr(D.cols) }], col = [colore], sz = [3], dash = ['solid'];
+    (extra || []).forEach(function (e) { ser.push({ name: e.nome, labels: labs, values: e.valori }); col.push(e.colore); sz.push(e.spessore || 1.5); dash.push(e.tratto || 'solid'); });
+    var m = D.medie[chiave]; if (m != null) { ser.push({ name: 'Media del periodo: ' + (chiave === 'occ' || chiave === 'quota' ? Math.round(m) + '%' : n1(m) + (chiave === 'ore' ? ' h' : '')), labels: labs, values: labs.map(function () { return Math.round(m * 10) / 10; }) }); col.push(C.scuro); sz.push(1.5); dash.push('solid'); }
+    if (D.colsP) { ser.push({ name: D.labP, labels: labs, values: arr(D.colsP) }); col.push(C.grigio); sz.push(1.5); dash.push('sysDot'); }
+    return { ser: ser, col: col, sz: sz, dash: dash };
+  }
+  function grafLinee(P, s, R, pos) {
+    // PptxGenJS: un grafico a linee per serie, sovrapposti nello stesso riquadro tramite «combo» per avere spessori e tratti diversi
+    var tipi = R.ser.map(function (serie, i) { return { type: P.ChartType.line, data: [serie], options: { chartColors: [R.col[i]], lineSize: R.sz[i], lineDash: R.dash[i], lineDataSymbol: i === 0 && serie.values.length <= 31 ? 'circle' : 'none', lineDataSymbolSize: 6 } }; });
+    s.addChart(tipi, asse(pos));
+  }
+  function confronto(D, chiave) {
+    var m = D.medie[chiave], mp = D.medie[chiave + 'P'], f = function (v) { return chiave === 'occ' || chiave === 'quota' ? Math.round(v) + '%' : n1(v) + (chiave === 'ore' ? ' h' : ''); };
+    if (m == null) return '';
+    var t = 'Media ' + f(m); if (mp != null) { t += ' · ' + D.labP + ': ' + f(mp); if (mp) { var d = (m - mp) / mp * 100; t += ' (' + (d >= 0 ? '+' : '') + Math.round(d) + '%)'; } }
+    return t;
+  }
   function nota(s, testo, y) { s.addText(testo, { x: 0.5, y: y || 6.5, w: 12.33, h: 0.4, fontFace: F, fontSize: 10, color: C.grigio, italic: true, margin: 0 }); }
 
   function crea(D) {
@@ -83,24 +103,23 @@
       });
       if (!K.dailyOk) nota(s, 'Con un filtro di progetto, priorità o stato i daily task non si contano.', 6.55);
 
-      // 3 · andamento delle ore
-      s = P.addSlide(); testata(s, 'Andamento delle ore', 'Ore del team per ' + D.passo + ': progetti e daily task, con le ore disponibili', D);
-      s.addChart([
-        { type: P.ChartType.bar, data: [{ name: 'Progetti', labels: labs, values: cols.map(function (c) { return Math.round(c.p * 10) / 10; }) }, { name: 'Daily task', labels: labs, values: cols.map(function (c) { return Math.round(c.d * 10) / 10; }) }],
-          options: { barGrouping: 'stacked', chartColors: [C.arancio, C.daily], barGapWidthPct: 40 } },
-        { type: P.ChartType.line, data: [{ name: 'Ore disponibili', labels: labs, values: cols.map(function (c) { return Math.round(c.cap * 10) / 10; }) }],
-          options: { chartColors: [C.ardesia], lineSize: 2, lineDash: 'dash', lineDataSymbol: 'none' } }
-      ], asse({ x: 0.5, y: 1.45, w: 12.33, h: 5.0, valAxisTitle: 'ore', showValAxisTitle: true, valAxisTitleFontSize: 10, valAxisTitleColor: C.ardesia, valAxisMinVal: 0 }));
+      // 3 · andamento delle ore (linee: totale, di cui daily task, ore disponibili, media, periodo di confronto)
+      s = P.addSlide(); testata(s, 'Andamento delle ore', 'Ore del team per ' + D.passo + ' · ' + confronto(D, 'ore'), D);
+      grafLinee(P, s, serieLinee(D, 'ore', 'Ore impegnate', C.arancio, [
+        { nome: 'di cui daily task', valori: cols.map(function (c) { return Math.round(c.d * 10) / 10; }), colore: C.daily },
+        { nome: 'Ore disponibili', valori: cols.map(function (c) { return Math.round(c.cap * 10) / 10; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }
+      ]), { x: 0.5, y: 1.45, w: 12.33, h: 5.0, valAxisTitle: 'ore', showValAxisTitle: true, valAxisTitleFontSize: 10, valAxisTitleColor: C.ardesia, valAxisMinVal: 0 });
 
-      // 4 · occupazione e quota daily task
-      s = P.addSlide(); testata(s, 'Occupazione e daily task', 'Per ' + D.passo + ': quanto delle ore disponibili è impegnato, e quanto vale il tempo dei daily task', D);
-      s.addText('Occupazione del team (%)', { x: 0.5, y: 1.45, w: 6, h: 0.35, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
-      s.addChart(P.ChartType.bar, [{ name: 'Occupazione %', labels: labs, values: cols.map(function (c) { return Math.round(c.occ); }) }],
-        asse({ x: 0.5, y: 1.85, w: 6.0, h: 4.6, chartColors: [C.arancio], showLegend: false, valAxisMinVal: 0, valAxisMaxVal: Math.max(100, Math.ceil(Math.max.apply(null, [0].concat(cols.map(function (c) { return c.occ; }))) / 10) * 10), barGapWidthPct: 40 }));
-      s.addText('Quota delle ore per i daily task (%)', { x: 6.83, y: 1.45, w: 6, h: 0.35, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
-      s.addChart(P.ChartType.bar, [{ name: 'Quota daily task %', labels: labs, values: cols.map(function (c) { return Math.round(c.quota); }) }],
-        asse({ x: 6.83, y: 1.85, w: 6.0, h: 4.6, chartColors: [C.daily], showLegend: false, valAxisMinVal: 0, valAxisMaxVal: 100, barGapWidthPct: 40 }));
-      nota(s, 'Occupazione = ore impegnate (progetti + daily task) ÷ ore disponibili (giorni lavorativi × ' + K.oreGiorno + ' h × persone). Oltre 100% = più ore del previsto.');
+      // 4 · occupazione e quota daily task (linee con media e confronto, stessa scala 0–100% o più)
+      s = P.addSlide(); testata(s, 'Occupazione e daily task', 'Per ' + D.passo + ': quanto delle ore disponibili è impegnato e quanto vale il tempo dei daily task', D);
+      var occMax = Math.max(100, Math.ceil(Math.max.apply(null, [0].concat(cols.map(function (c) { return c.occ; }), (D.colsP || []).map(function (c) { return c.occ; }))) / 20) * 20);
+      s.addText('Occupazione del team (%)', { x: 0.5, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+      s.addText(confronto(D, 'occ'), { x: 0.5, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+      grafLinee(P, s, serieLinee(D, 'occ', 'Occupazione %', C.arancio, [{ nome: '100% = tutte le ore', valori: labs.map(function () { return 100; }), colore: C.rosso, tratto: 'dash', spessore: 1.25 }]), { x: 0.5, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: occMax, legendFontSize: 9 });
+      s.addText('Quota delle ore per i daily task (%)', { x: 6.83, y: 1.45, w: 6, h: 0.3, fontFace: F, fontSize: 13, bold: true, color: C.scuro, margin: 0 });
+      s.addText(confronto(D, 'quota'), { x: 6.83, y: 1.75, w: 6, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+      grafLinee(P, s, serieLinee(D, 'quota', 'Quota daily task %', C.daily), { x: 6.83, y: 2.1, w: 6.0, h: 4.35, valAxisMinVal: 0, valAxisMaxVal: 100, legendFontSize: 9 });
+      nota(s, 'Occupazione = ore impegnate (progetti + daily task) ÷ ore disponibili (giorni lavorativi × ' + K.oreGiorno + ' h × persone). La media è quella dell\'intero periodo.');
 
       // 5 · per persona (grafico)
       var pp = D.persone.slice().sort(function (a, b) { return b.tot - a.tot; });
@@ -141,8 +160,8 @@
       // 8 · daily task (solo se ci sono i dati)
       if (K.dk != null && K.dk > 0) {
         s = P.addSlide(); testata(s, 'Daily task', 'Attività registrate per ' + D.passo + ' e mail per persona', D);
-        s.addChart(P.ChartType.bar, [{ name: 'Daily task', labels: labs, values: cols.map(function (c) { return c.dk; }) }],
-          asse({ x: 0.5, y: 1.45, w: 6.4, h: 5.0, chartColors: [C.daily], showLegend: false, valAxisMinVal: 0, barGapWidthPct: 40 }));
+        s.addText(confronto(D, 'dk'), { x: 0.5, y: 1.45, w: 6.4, h: 0.3, fontFace: F, fontSize: 10, color: C.ardesia, margin: 0 });
+        grafLinee(P, s, serieLinee(D, 'dk', 'Daily task', C.daily), { x: 0.5, y: 1.8, w: 6.4, h: 4.65, valAxisMinVal: 0, legendFontSize: 9 });
         var pm = pp.filter(function (x) { return x.mail; });
         if (pm.length) s.addChart(P.ChartType.bar, [{ name: 'Tecniche', labels: pm.map(function (x) { return x.nome; }), values: pm.map(function (x) { return x.tec; }) }, { name: 'Commerciali', labels: pm.map(function (x) { return x.nome; }), values: pm.map(function (x) { return x.mail - x.tec; }) }],
           asse({ x: 7.1, y: 1.45, w: 5.73, h: 5.0, barDir: 'bar', barGrouping: 'stacked', chartColors: [C.ardesia, C.arancio], catAxisOrientation: 'maxMin', valAxisMinVal: 0, barGapWidthPct: 35 }));

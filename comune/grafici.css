@@ -42,7 +42,7 @@
 .sw-p { color: var(--g-p) !important; } .sw-d { color: var(--g-d) !important; }
 
 /* ---------- colonne verticali (Mappa: andamento del team nel Cruscotto) ---------- */
-.cru-trend { border-bottom: 0 !important; background-image: repeating-linear-gradient(0deg, var(--g-griglia) 0 1px, transparent 1px 25%); background-position: bottom; }
+.cru-trend { border-bottom: 0 !important; } /* l'andamento del Cruscotto è un grafico a linee SVG con la sua griglia */
 .cru-col i { border-radius: 0 !important; }
 .cru-col i.p { background: var(--g-p) !important; } .cru-col i.d { background: var(--g-d) !important; }
 .cru-col i:first-of-type { border-radius: 0 0 7px 7px !important; }
