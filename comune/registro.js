@@ -76,6 +76,10 @@
       var fx = document.createElement("link"); fx.rel = "stylesheet"; fx.href = new URL("futuro.css", tag && tag.src ? tag.src : location.href).href;
       var mettiFx = function () { (document.head || document.documentElement).appendChild(fx); var js = document.createElement("script"); js.src = new URL("futuro.js", tag && tag.src ? tag.src : location.href).href; js.defer = true; document.head.appendChild(js); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mettiFx); else mettiFx();
+      // struttura come il CRM (barra scura, fondo grigio, blocchi bianchi, titoli e campi): per ultimo, vale su tutto
+      var crm = document.createElement("link"); crm.rel = "stylesheet"; crm.href = new URL("crm.css", tag && tag.src ? tag.src : location.href).href;
+      var mettiCrm = function () { (document.head || document.documentElement).appendChild(crm); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(mettiCrm, 0); }); else mettiCrm();
     } catch (e) { /* senza stile comune l'app resta com'è */ }
     // sigla d'apertura di 2-3 secondi (una volta per sessione per app), poi sparisce
     try { var sg = document.createElement("script"); sg.src = new URL("splash.js", tag && tag.src ? tag.src : location.href).href; sg.setAttribute("data-sigla", (tag && tag.getAttribute("data-app")) || "hub"); (document.head || document.documentElement).appendChild(sg); } catch (e) {}

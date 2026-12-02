@@ -1,0 +1,118 @@
+/*
+ * Struttura come il CRM (Dynamics), uguale in tutte le app di OBO Hub e in Progettazione LPS
+ * (regola di Marco, 02/12/2026): barra scura in alto, fondo grigio, blocchi bianchi squadrati con ombra leggera,
+ * titolo di pagina 20 px, titoli delle sezioni 12 px in maiuscolo, testo 14 px, campi grigi senza bordo,
+ * pulsanti squadrati, linguette sottolineate, carattere Segoe UI.
+ * Caricato per ultimo da registro.js: vale sugli stili delle pagine. In LPS le stesse regole stanno in src/styles.css.
+ */
+:root {
+  --font: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font);
+  --r: 4px;
+  --crm-ombra: 0 1px 2px rgba(0, 0, 0, .10), 0 0 2px rgba(0, 0, 0, .08);
+  --crm-barra: #41525d;
+}
+/* colori chiari: fondo grigio, blocchi bianchi (nel tema scuro restano quelli di ogni app) */
+:root[data-theme="light"], :root[data-tema="chiaro"] { --sfondo: #eef0f2; --carta: #ffffff; --grigio: #f3f4f5; --bordo: #d6dbdf; --testo: #242424; --tenue: #5c6670; --bg: #eef0f2; --surface: #ffffff; --line: #d6dbdf; --fg: #242424; --muted: #5c6670; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]):not([data-tema="scuro"]) { --sfondo: #eef0f2; --carta: #ffffff; --grigio: #f3f4f5; --bordo: #d6dbdf; --testo: #242424; --tenue: #5c6670; --bg: #eef0f2; --surface: #ffffff; --line: #d6dbdf; --fg: #242424; --muted: #5c6670; }
+}
+:root[data-theme="dark"], :root[data-tema="scuro"] { --crm-ombra: none; --crm-barra: #1b2126; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-tema="chiaro"]) { --crm-ombra: none; --crm-barra: #1b2126; } }
+
+body { font-family: var(--font); font-size: calc(14px * var(--zoom, 1)); line-height: 1.43; }
+
+/* ---- barra in alto scura e bassa ---- */
+header.barra { background: var(--crm-barra) !important; color: #fff; box-shadow: none !important; }
+header.barra .contenitore { height: 48px; min-height: 48px; max-width: none; padding-left: 12px; padding-right: 12px; }
+header.barra :where(a, button, span, strong, b, small, h1, div) { color: inherit; }
+header.barra .ib { color: #fff; font-weight: 400; background: transparent; }
+header.barra .ib:hover, header.barra .ib[aria-pressed="true"] { color: #f39b00; background: transparent; }
+header.barra a.ib.hubtorna { color: #f39b00; }
+header.barra h1, header.barra .marchio, header.barra .titolo { font-size: calc(16px * var(--zoom, 1)); font-weight: 600; }
+
+/* ---- titolo di pagina semplice al posto della fascia scura ---- */
+.eroe { background: transparent !important; color: var(--testo, inherit) !important; padding: 0 !important; overflow: visible; }
+.eroe::before, .eroe::after { display: none !important; }
+.eroe canvas { display: none !important; }
+.eroe .contenitore { padding-top: 10px !important; padding-bottom: 4px !important; }
+.eroe h1 { font-size: calc(20px * var(--zoom, 1)) !important; line-height: 1.3; font-weight: 600; letter-spacing: 0; color: inherit; }
+.eroe p { color: var(--tenue, #5c6670) !important; font-size: calc(14px * var(--zoom, 1)) !important; opacity: 1; max-width: 110ch; margin-top: 2px; }
+.eroe .btn-chiaro { color: var(--testo, #242424); border-color: var(--bordo, #d6dbdf); background: var(--carta, #fff); }
+
+/* ---- contenuto a tutta larghezza ---- */
+.contenitore { max-width: 1600px; padding-left: 12px; padding-right: 12px; }
+
+/* ---- titoli ---- */
+h1 { font-size: calc(20px * var(--zoom, 1)); line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+h2 { font-size: calc(12px * var(--zoom, 1)); line-height: 1.34; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--testo, var(--fg, inherit)); }
+h3 { font-size: calc(14px * var(--zoom, 1)); line-height: 1.43; font-weight: 600; letter-spacing: 0; }
+.hd h1 { font-size: calc(20px * var(--zoom, 1)); letter-spacing: 0; font-weight: 600; }
+.sub { font-size: calc(14px * var(--zoom, 1)); }
+
+/* ---- blocchi bianchi squadrati ---- */
+.panel, .pannello, .riquadro, .app, .np, .scheda-prodotto, .carta, .card, .dlcard, .team-card, .gpanel, .progetto, .pannello-progetto, .kpis, .scroll, .detail, .example {
+  border-radius: 4px !important;
+}
+.panel, .pannello, .riquadro, a.app, button.app, .dlcard, .gpanel, .pannello-progetto { border-color: transparent; box-shadow: var(--crm-ombra); background: var(--carta, var(--surface, #fff)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="dark"] :is(.panel, .pannello, .riquadro, a.app, button.app, .dlcard, .gpanel, .pannello-progetto) { border-color: var(--bordo, var(--line, #3a4046)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.panel, .pannello, .riquadro, a.app, button.app, .dlcard, .gpanel, .pannello-progetto) { border-color: var(--bordo, var(--line, #3a4046)); } }
+.panel { padding: 12px 16px 16px; gap: 12px; }
+.page { gap: 8px; }
+
+/* ---- pulsanti squadrati ---- */
+button, .btn, a.btn, input[type="button"], input[type="submit"] { border-radius: 4px !important; }
+.btn, a.btn { padding: 6px 12px; min-height: 32px; font-weight: 400; font-size: calc(14px * var(--zoom, 1)); }
+button { font-weight: 400; }
+button:active { transform: none; }
+.pill { border-radius: 4px; }
+
+/* ---- campi grigi senza bordo ---- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]), select, textarea { border-radius: 4px !important; font-size: calc(14px * var(--zoom, 1)); }
+@media (max-width: 640px) { input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px; } }
+label { font-weight: 400; }
+
+/* ---- linguette sottolineate (prima erano pastiglie) ---- */
+.scheda { border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: none !important; color: inherit !important; font-weight: 400; padding: 8px 8px 7px; }
+.scheda:hover { color: #f39b00 !important; }
+.scheda[aria-selected="true"] { border-bottom-color: #f39b00 !important; font-weight: 600; }
+.nav button { border-radius: 0 !important; }
+
+/* ---- tabelle come gli elenchi del CRM ---- */
+table { font-size: calc(14px * var(--zoom, 1)); }
+thead th { font-weight: 600; }
+
+/* titoli dentro le schede a nastro e nei riquadri di benvenuto: restano titoli normali */
+.z-carta h2, .guida h2, .hero h2, .ns-scheda h2, [role="dialog"] h2, dialog h2 { text-transform: none; letter-spacing: 0; }
+.hero h2 { font-size: calc(18px * var(--zoom, 1)); font-weight: 600; }
+
+/* piè di pagina discreto */
+.obo-piede { background: transparent !important; color: var(--tenue, var(--muted, #5c6670)) !important; }
+.obo-piede a { color: inherit !important; }
+.obo-piede .contenitore { max-width: none; }
+
+/* ---- Mappa carichi: stessa struttura (barra scura, titolo semplice, tutta larghezza) ---- */
+.rail { height: 48px !important; padding: 0 12px !important; background: var(--crm-barra) !important; box-shadow: none !important; color: #fff; }
+.rmark .mark { width: 30px !important; height: 30px !important; border-radius: 6px; }
+.rmark::after { color: #fff !important; font: 600 16px/1 var(--font) !important; letter-spacing: 0 !important; }
+.rail .nav button, .rail .nav a.hubnav { color: #fff; height: 44px !important; min-width: 56px; padding: 3px 6px; gap: 2px; border-radius: 0 !important; }
+.rail .nav a.hubnav { color: #f39b00; }
+.rail .nav button svg, .rail .nav a.hubnav svg { width: 20px; height: 20px; }
+.rail .nav button .lab, .rail .nav a.hubnav .lab { font: 400 10px/1.1 var(--font); }
+.rail .nav button:hover, .rail .nav button[aria-current="page"] { color: #f39b00; }
+.rail .nav button[aria-current="page"]::after { bottom: 0; left: 8px; right: 8px; }
+.rail .nav .bdg { top: 0; right: 6px; }
+.main { max-width: 1600px !important; padding-left: 12px !important; padding-right: 12px !important; gap: 8px !important; }
+.main > .hd { margin: 0 !important; padding: 10px 0 2px !important; background: transparent !important; color: var(--fg) !important; align-items: center; }
+.main > .hd h1 { color: var(--fg) !important; font-size: calc(20px * var(--zoom, 1)) !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+.main > .hd .sub { color: var(--muted) !important; font-size: calc(14px * var(--zoom, 1)) !important; margin-top: 2px !important; }
+.tb-act { border-radius: 4px !important; padding: 2px !important; }
+.tb-act button, .tb-act .me { border-radius: 4px !important; }
+.panel, .kpi, .kpi:first-child, .kpi:nth-child(3), .kpi:nth-child(n+3) { border-color: transparent; box-shadow: var(--crm-ombra); border-radius: 4px !important; }
+.kpi { background: var(--surface); }
+.kpi .v { font-size: calc(24px * var(--zoom, 1)) !important; }
+.seg, .seg2, .seg button, .seg2 button, .modeseg { border-radius: 4px !important; }
+#filtri { border-radius: 4px !important; box-shadow: var(--crm-ombra); border-color: transparent !important; }
+@media (max-width: 700px) { .rail { padding: 0 4px !important; } .rail .nav button, .rail .nav a.hubnav { min-width: 46px; } }
+.field input, .field select, .field textarea, .panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .panel select, .panel textarea { padding: 6px 10px; min-height: 32px; }
+.hint { font-family: var(--font) !important; }
