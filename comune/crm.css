@@ -116,3 +116,46 @@ thead th { font-weight: 600; }
 @media (max-width: 700px) { .rail { padding: 0 4px !important; } .rail .nav button, .rail .nav a.hubnav { min-width: 46px; } }
 .field input, .field select, .field textarea, .panel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), .panel select, .panel textarea { padding: 6px 10px; min-height: 32px; }
 .hint { font-family: var(--font) !important; }
+
+/* ---- tutto squadrato: riquadri, schede, etichette, campi e pulsanti di ogni app (raggio 4 px) ---- */
+.prodotto, .carta, .voce, .radice, .pannello-impost, .seg, .nuovo, .zavlink, .opz, .riepilogo, .tipo, .unita, .progetto, .chip, .callout,
+.etichette span, .mini button, .btn-piccolo, .mini-btn, .cr-voce, .cr-pezzi, .cr-stanza, .cr-tab, .cr-ds, .cr-btn, .ufs-frutti button, .ufs-scelta, .ufs-uscita,
+.ufs-attr button, .ufs-variante, .bx, .bx-telaio, .bx-avviso, .bx-info, .bx-invito, .ufs-scheda-btn, .g-scheda, .sa-comandi, .sa-btn, .g-tavola, .g-carta,
+.telaio, .result, .luoghi, .luogo-scelto, .z-opz, .z-carta, .lista button, .filtri button, .tag, .app li, .finestra-app > div, .etichetta, .qr, .cerca-ris, .cerca-ris a.cr,
+.etichetta-manutenzione, .cerca-hub input, .box, .tipi button, .foto, .progetti, .cancello img, .simbolo, .cerca input, .ufs-radice button, .ufs-radice input, .ufs-radice select,
+.ufs-radice textarea, .zwrr .btn, .zwrr section.panel, .zwrr .seg, .disegno svg {
+  border-radius: 4px !important;
+}
+h2 { border-bottom: 0 !important; padding-bottom: 0 !important; }
+
+/* schede a nastro delle guide (Torrette, Zavorra): blocchi bianchi come le sezioni del CRM */
+.guida .g-carta, .zwrr section.panel.z-carta { background: #fff !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .10), 0 0 2px rgba(0, 0, 0, .08) !important; padding: 14px 16px 16px !important; }
+.guida .g-carta.ora, .zwrr section.panel.z-carta.ora { box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 0 0 1px #f39b00 !important; }
+.guida .g-carta h2, .zwrr .z-carta h2 { font-size: calc(18px * var(--zoom, 1)) !important; line-height: 1.3 !important; font-weight: 600 !important; margin-top: 0 !important; }
+.guida .g-carta p, .zwrr .z-carta p { font-size: calc(14px * var(--zoom, 1)); }
+.ufs-barra { box-shadow: var(--crm-ombra); }
+
+/* Progetti dell'hub: a tutta larghezza, elenco a sinistra e scheda a destra */
+body > main, main.contenitore { max-width: 1600px; }
+.griglia { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 8px; }
+@media (max-width: 860px) { .griglia { grid-template-columns: minmax(0, 1fr); } }
+.lista button { border-color: transparent !important; border-bottom: 1px solid var(--bordo, #d6dbdf) !important; border-radius: 0 !important; padding: 8px 6px; }
+.lista button[aria-pressed="true"] { box-shadow: inset 3px 0 0 #f39b00 !important; background: var(--grigio, #f3f4f5) !important; }
+.lista button b, .lista button strong { color: #115ea3; font-weight: 400; }
+.filtri button { font-weight: 400 !important; }
+body > main { width: 100%; }
+
+/* Torrette e Zavorra: tutto squadrato (i tondi veri restano tondi) */
+#ufs *, .ufs-barra *, .ufs-radice *, .guida *, .zwrr *, .g-piede *, .z-piede *, .cr-pannello * { border-radius: 4px !important; }
+.cr-num, .cr-x, .guida .g-passi span, .guida .g-spunta, .ufs-gal-x, .ufs-gal-fr, .ufs-radice .ufs-passo::before, .ufs-radio, .ufs-sw, .zwrr .z-passi span,
+#ufs input[type="radio"], .zwrr input[type="radio"], .guida input[type="radio"] { border-radius: 50% !important; }
+.guida .g-passi button, .zwrr .z-passi button { border-radius: 0 !important; }
+
+/* barra in alto da telefono: etichette su una riga, titolo che non spinge fuori le icone */
+header.barra .ib small, header.barra .ib span { white-space: nowrap; }
+@media (max-width: 640px) {
+  header.barra .contenitore { padding-left: 6px; padding-right: 6px; gap: 4px; }
+  header.barra .ib { min-width: 40px; padding: 4px 3px; }
+  header.barra .ib small { font-size: 10px; }
+}
+#ufs h2, .ufs-radice h2 { text-transform: none !important; letter-spacing: 0 !important; font-size: calc(18px * var(--zoom, 1)) !important; font-weight: 600 !important; }

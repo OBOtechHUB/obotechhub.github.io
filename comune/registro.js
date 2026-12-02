@@ -76,6 +76,8 @@
       var fx = document.createElement("link"); fx.rel = "stylesheet"; fx.href = new URL("futuro.css", tag && tag.src ? tag.src : location.href).href;
       var mettiFx = function () { (document.head || document.documentElement).appendChild(fx); var js = document.createElement("script"); js.src = new URL("futuro.js", tag && tag.src ? tag.src : location.href).href; js.defer = true; document.head.appendChild(js); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mettiFx); else mettiFx();
+      // intestazione del progetto come nel CRM (le app la riempiono con oboFascia)
+      try { var fp = document.createElement("script"); fp.src = new URL("fascia-progetto.js", tag && tag.src ? tag.src : location.href).href; (document.head || document.documentElement).appendChild(fp); } catch (e2) {}
       // struttura come il CRM (barra scura, fondo grigio, blocchi bianchi, titoli e campi): per ultimo, vale su tutto
       var crm = document.createElement("link"); crm.rel = "stylesheet"; crm.href = new URL("crm.css", tag && tag.src ? tag.src : location.href).href;
       var mettiCrm = function () { (document.head || document.documentElement).appendChild(crm); };

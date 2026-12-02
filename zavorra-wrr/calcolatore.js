@@ -609,6 +609,11 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
     const nomeLps = (id) => { const p = lps.find((x) => x.id === id); return p ? [p.codice, p.nome].filter(Boolean).join(' · ') + (p.condiviso ? ' (condiviso)' : '') : ''; };
     const mostraAperto = (testo) => {
       const r = righe.find((x) => x.id === aperto);
+      // intestazione del progetto come nel CRM (comune/fascia-progetto.js)
+      { const pl = lps.find((x) => x.id === q('lps').value), nomeF = q('progetto').value || (pl && pl.nome) || '', codF = q('codice').value || (pl && pl.codice) || '';
+        const dF = (nomeF || codF) ? { id: (pl && pl.id) || aperto || nomeF, nome: nomeF, codice: codF, tipo: 'Zavorra telai WRR', stato: aperto ? (testo || 'Salvato') : 'Non salvato', tono: aperto ? (/corso|…/.test(testo || '') ? 'attesa' : 'ok') : 'errore', dati: [[(pl && pl.comune) || '---', 'Comune'], [q('cliente').value || '---', 'Cliente']], cambia: '../progetti.html' }
+          : { vuoto: 'Calcolo non ancora salvato in un progetto.', sotto: 'Al passo «Progetto» scrivi numero CRM e nome, poi «Salva nel progetto».', cambia: '../progetti.html', testoCambia: 'Tutti i progetti' };
+        window.oboFasciaDati = dF; if (window.oboFascia) window.oboFascia(dF); }
       q('aperto').innerHTML = aperto
         ? `<strong>Calcolo aperto:</strong> ${esc([q('codice').value, q('progetto').value].filter(Boolean).join(' · ') || 'senza nome')}${q('lps').value ? ` · collegato a LPS ${esc(nomeLps(q('lps').value))}` : ''} — ${esc(testo || (r ? 'salvato il ' + new Date(r.aggiornato_il || r.created_at).toLocaleString('it-IT') : 'salvato'))}. Le modifiche si salvano da sole.`
         : '<strong>Calcolo nuovo, non ancora salvato.</strong> Scrivi numero CRM e nome (o collega un progetto LPS) e premi «Salva nel progetto»: da lì in poi si salva da solo.';

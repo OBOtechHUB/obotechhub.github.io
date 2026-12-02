@@ -64,6 +64,8 @@ function mostraSalvataggio() {
   const chip = $("chipSalvato"), ap = $("aperto"); if (!chip) return;
   const p = C.progetti.find((x) => x.id === S.progettoId), nomeP = p ? [p.codice, p.nome].filter(Boolean).join(" · ") : "";
   const ok = !!S.sol && !C.inAttesa && !C.inSalvataggio;
+  // intestazione del progetto come nel CRM (comune/fascia-progetto.js)
+  { const d = p ? { id: p.id, nome: p.nome, codice: p.codice, tipo: T("Configuratore torrette", "Floor box configurator"), stato: ok ? T("Salvato", "Saved") : S.sol ? T("Salvataggio…", "Saving…") : S.carrello.length ? T("Non salvato", "Not saved") : T("Carrello vuoto", "Empty cart"), tono: ok ? "ok" : S.sol ? "attesa" : S.carrello.length ? "errore" : "avviso", dati: [[p.comune || "---", T("Comune", "Town")], [String(S.carrello.length), T("Configurazioni nel carrello", "Configurations in cart")]], cambia: "../progetti.html" } : { vuoto: T("Nessun progetto scelto.", "No project selected."), sotto: T("Scegli il progetto in fondo alla pagina: le configurazioni si salvano lì.", "Choose the project at the bottom of the page."), cambia: "../progetti.html", testoCambia: T("Tutti i progetti", "All projects") }; window.oboFasciaDati = d; if (window.oboFascia) window.oboFascia(d); }
   chip.className = "chip " + (ok || !S.carrello.length ? "ok" : "no");
   chip.textContent = !S.carrello.length && !S.sol ? T("Carrello vuoto", "Empty cart")
     : ok ? T("✓ Salvato nel progetto ", "✓ Saved to project ") + nomeP
