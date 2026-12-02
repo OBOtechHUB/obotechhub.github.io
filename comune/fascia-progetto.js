@@ -21,13 +21,13 @@
       "#obo-fascia .of-testo{min-width:0;flex:1}" +
       "#obo-fascia .of-nome{display:flex;align-items:baseline;gap:8px;min-width:0}" +
       "#obo-fascia .of-nome b{font-size:20px;line-height:26px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-      "#obo-fascia .of-nome span{font-size:12px;color:var(--tenue,var(--muted,#5c6670));white-space:nowrap}" +
-      "#obo-fascia .of-sotto{font-size:12px;line-height:16px;color:var(--tenue,var(--muted,#5c6670));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-      "#obo-fascia .of-dato{display:none;min-width:0;border-left:1px solid var(--bordo,var(--line,#d6dbdf));padding-left:12px}" +
+      "#obo-fascia .of-nome span{font-size:12px;color:var(--tenue,var(--muted,#616161));white-space:nowrap}" +
+      "#obo-fascia .of-sotto{font-size:12px;line-height:16px;color:var(--tenue,var(--muted,#616161));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      "#obo-fascia .of-dato{display:none;min-width:0;border-left:1px solid var(--bordo,var(--line,#d1d1d1));padding-left:12px}" +
       "#obo-fascia .of-dato b{display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:20px;font-weight:400}" +
-      "#obo-fascia .of-dato span{display:block;font-size:12px;line-height:16px;color:var(--tenue,var(--muted,#5c6670));white-space:nowrap}" +
+      "#obo-fascia .of-dato span{display:block;font-size:12px;line-height:16px;color:var(--tenue,var(--muted,#616161));white-space:nowrap}" +
       "#obo-fascia .of-punto{flex:none;width:12px;height:12px;border-radius:50%;display:none}" +
-      "#obo-fascia a.of-cambia{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bordo,var(--line,#d6dbdf));border-radius:4px;padding:6px 10px;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}" +
+      "#obo-fascia a.of-cambia{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bordo,var(--line,#d1d1d1));border-radius:4px;padding:6px 10px;font-size:14px;color:inherit;text-decoration:none;white-space:nowrap}" +
       "#obo-fascia a.of-cambia:hover{border-color:#f39b00;color:#f39b00}" +
       "#obo-fascia.of-vuota{border-left:4px solid #c0392b}#obo-fascia.of-vuota .of-riga{font-size:14px}" +
       "@media(min-width:1024px){#obo-fascia .of-dato{display:block}#obo-fascia .of-punto{display:block}}" +
@@ -45,7 +45,7 @@
     var cambia = d.cambia ? '<a class="of-cambia" href="' + esc(d.cambia) + '">' + esc(d.testoCambia || "Cambia progetto") + "</a>" : "";
     if (!d.nome && !d.codice) {
       el.className = "of-vuota";
-      el.innerHTML = '<div class="of-riga"><div class="of-testo"><strong>' + esc(d.vuoto || "Nessun progetto aperto.") + "</strong> <span style=\"color:var(--tenue,var(--muted,#5c6670))\">" + esc(d.sotto || "Quello che fai non è ancora salvato in un progetto.") + "</span></div>" + cambia + "</div>";
+      el.innerHTML = '<div class="of-riga"><div class="of-testo"><strong>' + esc(d.vuoto || "Nessun progetto aperto.") + "</strong> <span style=\"color:var(--tenue,var(--muted,#616161))\">" + esc(d.sotto || "Quello che fai non è ancora salvato in un progetto.") + "</span></div>" + cambia + "</div>";
       return;
     }
     el.className = "";

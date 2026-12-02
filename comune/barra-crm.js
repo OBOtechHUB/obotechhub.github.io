@@ -72,6 +72,8 @@
     var hub = document.getElementById("cercaHub");
     if (hub) {                       // pagina iniziale: la ricerca di OBO Hub sta nella barra
       hub.classList.add("crm-cerca");
+      // la casella dell'hub non è un'etichetta: il tocco sulla lente (telefono) deve portare nel campo
+      hub.addEventListener("click", function (e) { var c2 = hub.querySelector("input"); if (c2 && e.target !== c2 && !(e.target.closest && e.target.closest(".cerca-ris"))) c2.focus(); });
       c.insertBefore(hub, dopo);
       var q = hub.querySelector("input");
       if (q) q.placeholder = en ? "Search" : "Cerca";
