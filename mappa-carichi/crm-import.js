@@ -113,6 +113,9 @@
   function cognome(owner) { var o = String(owner || '').trim(); if (!o) return ''; var c = o.indexOf(',') >= 0 ? o.split(',')[0] : o.split(' ').slice(-1)[0]; c = c.trim(); return c.charAt(0).toUpperCase() + c.slice(1).toLowerCase(); }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
+  /** Activity id del CRM sempre nella stessa forma (minuscolo, senza spazi né graffe): due scritture dello stesso id = stessa attività. */
+  function idPulito(v) { return String(v == null ? '' : v).replace(/[\s{}]/g, '').toLowerCase(); }
+
   /** Righe dell'export → conversazioni da importare. */
   function conversazioni(righe) {
     var h = (righe[0] || []).map(function (x) { return String(x).trim().toLowerCase(); });
@@ -123,12 +126,12 @@
     for (var r = 1; r < righe.length; r++) {
       var x = righe[r]; if (!x || !x.length) continue;
       // export incrementale: la stessa attività (Activity id) ripetuta nel file si conta una volta sola
-      if (cId >= 0 && x[cId]) { var aid = String(x[cId]).trim().toLowerCase(); if (visti[aid]) { ripetute++; continue; } visti[aid] = 1; }
+      var aid = cId >= 0 ? idPulito(x[cId]) : ''; if (aid) { if (visti[aid]) { ripetute++; continue; } visti[aid] = 1; }
       var sub = String(x[cSub] || ''), ogg = pulisci(sub);
       if (cStato >= 0 && x[cStato] && /cancel/i.test(x[cStato])) { saltate++; continue; }
       // ogni attività (anche senza oggetto) va nel report attività CRM
       var fineA = String(x[cEnd] || ''); if (/^\d+(\.\d+)?$/.test(fineA)) { var dA = new Date(Date.UTC(1899, 11, 30) + parseFloat(fineA) * 864e5); fineA = dA.toISOString().slice(0, 19).replace('T', ' '); }
-      if (cId >= 0 && x[cId] && /^\d{4}-\d{2}-\d{2}/.test(fineA)) elenco.push({ id: String(x[cId]).slice(0, 60), quando: fineA.slice(0, 19), owner: String(x[cOwn] || '').slice(0, 120), persona: cognome(x[cOwn]), oggetto: sub.slice(0, 500), tipo: tipoAttivita(sub, cTipo >= 0 ? x[cTipo] : ''), tema: tema(sub + ' ' + (cReg >= 0 ? x[cReg] || '' : '')), pratica: (ogg || sub).toLowerCase().slice(0, 300), regarding: cReg >= 0 ? String(x[cReg] || '').slice(0, 300) : '', crm_id: ogg ? 'crm-' + hash(ogg.toLowerCase()) : null });
+      if (aid && /^\d{4}-\d{2}-\d{2}/.test(fineA)) elenco.push({ id: aid.slice(0, 60), quando: fineA.slice(0, 19), owner: String(x[cOwn] || '').slice(0, 120), persona: cognome(x[cOwn]), oggetto: sub.slice(0, 500), tipo: tipoAttivita(sub, cTipo >= 0 ? x[cTipo] : ''), tema: tema(sub + ' ' + (cReg >= 0 ? x[cReg] || '' : '')), pratica: (ogg || sub).toLowerCase().slice(0, 300), regarding: cReg >= 0 ? String(x[cReg] || '').slice(0, 300) : '', crm_id: ogg ? 'crm-' + hash(ogg.toLowerCase()) : null });
       if (!ogg) { saltate++; continue; }
       var fine = String(x[cEnd] || ''); if (/^\d+(\.\d+)?$/.test(fine)) { var d0 = new Date(Date.UTC(1899, 11, 30) + parseFloat(fine) * 864e5); fine = d0.toISOString().slice(0, 19).replace('T', ' '); }
       var giorno = /^\d{4}-\d{2}-\d{2}/.test(fine) ? fine.slice(0, 10) : null;
@@ -140,7 +143,7 @@
       if (giorno && (!c.primo || giorno < c.primo)) c.primo = giorno;
       if (/^\s*(re|r|risposta)\s*[:：]/i.test(sub)) c.risposta = true;
       if (cReg >= 0 && x[cReg] && !c.regarding) c.regarding = String(x[cReg]);
-      if (cId >= 0 && x[cId]) c.ids.push(String(x[cId]));
+      if (aid) c.ids.push(aid);
       if (cTipo >= 0 && /task/i.test(x[cTipo] || '')) c.task = true;
     }
     var out = Object.keys(g).map(function (k) {
@@ -150,6 +153,6 @@
     return { righe: out, attivita: attivita, saltate: saltate, elenco: elenco, ripetute: ripetute };
   }
 
-  var api = { leggiXlsx: leggiXlsx, conversazioni: conversazioni, famiglia: famiglia, tipo: tipo, tema: tema, tipoAttivita: tipoAttivita, pulisci: pulisci, cognome: cognome };
+  var api = { leggiXlsx: leggiXlsx, conversazioni: conversazioni, famiglia: famiglia, tipo: tipo, tema: tema, tipoAttivita: tipoAttivita, pulisci: pulisci, cognome: cognome, idPulito: idPulito };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CrmImport = api;
 })(this);
