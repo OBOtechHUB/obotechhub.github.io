@@ -1276,6 +1276,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       { id: 'ufficio', titolo: 'Ufficio tecnico', icona: "<svg viewBox=\"0 0 24 24\"><path d=\"M4 21V5a2 2 0 0 1 2-2h8l6 6v12z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/></svg>", voci: [
         { chiave: 'ric', go: 'ric', id: 'navRic', etichetta: 'Richieste', titolo: "Richieste all'ufficio tecnico", icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16v12H8l-4 4z\"/><path d=\"M8 9h8M8 12h5\"/></svg>" },
         { chiave: 'team', go: 'team', etichetta: 'Persone', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6\"/></svg>", badge: 'bdgTeam' },
+        { chiave: 'resp', go: 'resp', id: 'navResp', etichetta: 'Resoconti persone', titolo: 'Resoconto mensile di ogni persona', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>" },
         { chiave: 'offerte', go: 'offerte', id: 'navOfferte', etichetta: 'Offerte old (pre-CRM)', titolo: 'Offerte – versione old (pre-CRM): la versione nuova è Report CRM', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", nascosta: true },
         { chiave: 'crm', go: 'crm', id: 'navCrm', etichetta: 'Report CRM', titolo: 'Report attività CRM', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4h16v16H4z\"/><path d=\"M8 16v-4M12 16V8M16 16v-6\"/></svg>", nascosta: true },
         { chiave: 'data', go: 'data', etichetta: 'Download', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7 11l5 5 5-5M4 20h16\"/></svg>" } ] },
@@ -1825,6 +1826,28 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </section>
   </div>
 
+  <div class="page" id="pg-resp" hidden>
+  <p class="panel" id="respErr" role="status" hidden style="border-left:4px solid var(--accent)"></p>
+  <section class="panel" id="respBox" aria-labelledby="h-resp">
+    <h2 id="h-resp">Resoconto mensile della persona</h2>
+    <p class="sub" style="margin:0 0 10px">Scegli la persona e il mese, controlla il testo e mandalo: l'email parte dal sistema all'indirizzo della persona e le risposte tornano a te. Vedi solo le persone di cui sei il riferimento (l'admin le vede tutte).</p>
+    <div class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div class="field"><label for="respPersona">Persona</label><select id="respPersona"></select></div>
+      <div class="field"><label for="respMese">Mese</label><select id="respMese"></select></div>
+      <button type="button" id="respVedi">Vedi il resoconto</button>
+    </div>
+    <p class="hint" id="respInfo" role="status" style="margin:8px 0 0"></p>
+    <div id="respAnt" hidden style="margin-top:12px">
+      <p style="margin:0 0 6px"><b>A:</b> <span id="respA"></span><br><b>Oggetto:</b> <span id="respOgg"></span></p>
+      <textarea id="respTxt" rows="14" readonly aria-label="Testo del resoconto" style="width:100%;white-space:pre-wrap"></textarea>
+      <div class="row" style="margin-top:10px;gap:10px;flex-wrap:wrap"><button class="primary" type="button" id="respManda">Manda il resoconto</button><span class="hint" id="respMsg" role="status"></span></div>
+    </div>
+    <h3 class="dh3">Le tue persone</h3>
+    <div class="scroll"><table class="list" id="respTab"></table></div>
+    <p class="hint" style="margin:0;flex:none">L'email della persona e il suo riferimento si scrivono in Amministrazione OBO Hub → Mappa carichi → Persone. Ogni invio resta registrato (chi, a chi, quando): niente si cancella.</p>
+  </section>
+  </div>
+
   <div class="page" id="pg-team" hidden>
   <section class="panel" id="compBox" aria-labelledby="h-comp">
     <h2 id="h-comp">Competenze</h2>
@@ -2178,6 +2201,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function passa(p) { return (!FLT.persone.length || FLT.persone.indexOf(p.person) >= 0) && fProgetto(p); }
   function visibleProjects() { var q = qry.trim().toLowerCase(); return projects.filter(function (p) { return passa(p) && (!q || p.name.toLowerCase().indexOf(q) >= 0 || (p.crm || '').toLowerCase().indexOf(q) >= 0 || p.person.toLowerCase().indexOf(q) >= 0); }); }
   var me = '', isAdmin = false, isVisitor = false, visName = '', team = [], visitors = [];
+  var RESP = { ok: null, items: [], tok: '', ant: null };
   if (!CLOUD) { try { team = JSON.parse(localStorage.getItem(KEY + '-team') || '[]'); } catch (e) { team = []; } }
   function saveTeam() { if (CLOUD) { cloudSave(); return; } try { localStorage.setItem(KEY + '-team', JSON.stringify(team)); } catch (e) {} }
   function addPerson(n) { n = n.trim(); if (!n) return false; if (team.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) return false; team.push(n); saveTeam(); return true; }
@@ -2225,7 +2249,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       lastState = sig;
       setAdmins((r.people || []).filter(function (x) { return x.is_admin; }).map(function (x) { return x.name; }));
       projects = r.projects || []; team = (r.people || []).filter(function (x) { return !x.is_admin && !x.is_visitor; }).map(function (x) { return x.name; }); visitors = (r.people || []).filter(function (x) { return x.is_visitor; }).map(function (x) { return x.name; });
-      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad(); if (!quiet || SQL13.ok === null) sql13Load(); if (!quiet || TEAM.ok === null) teamLoad();
+      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad(); if (!quiet || SQL13.ok === null) sql13Load(); if (!quiet || TEAM.ok === null) teamLoad(); respLoad();
     });
   }
   function startSession(r) {
@@ -2636,7 +2660,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('teamAdd').disabled = !isAdmin; $('t-name').disabled = !isAdmin;
     $('t-name').placeholder = isAdmin ? 'Es. Mario Rossi' : 'Solo l\'admin aggiunge persone';
     $('loadCsv').disabled = !isAdmin;
-    if ($('navAdmin')) $('navAdmin').hidden = !isAdmin; if ($('navRic')) $('navRic').hidden = isVisitor; if ($('navOfferte')) $('navOfferte').hidden = false; if ($('navCrm')) $('navCrm').hidden = false;
+    if ($('navResp')) $('navResp').hidden = isVisitor || !((RESP.items && RESP.items.length) || (isAdmin && RESP.ok === false)); if ($('navAdmin')) $('navAdmin').hidden = !isAdmin; if ($('navRic')) $('navRic').hidden = isVisitor; if ($('navOfferte')) $('navOfferte').hidden = false; if ($('navCrm')) $('navCrm').hidden = false;
     // dati di Offerte / Report CRM: si ricaricano solo quando cambia la sessione (accesso, uscita, altro utente)
     if (OF_TOK !== (logged ? token : '')) { OF_TOK = logged ? token : ''; ofClear(); if (OF) OF.loading = false; HCRM = null; if (CRM) { CRM.all = null; CRM.loading = false; }
       if (logged && token) { if (!$('pg-offerte').hidden) ofOpen(); if (!$('pg-crm').hidden) crmOpen(); } }
@@ -3832,7 +3856,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') + '</tbody>';
     $('of-more').hidden = rows.length <= OF.limit;
   }
-  var PAGES = ['home', 'cru', 'ins', 'map', 'pian', 'prj', 'daily', 'ore', 'ass', 'ric', 'team', 'admin', 'offerte', 'crm', 'data'];
+  var PAGES = ['home', 'cru', 'ins', 'map', 'pian', 'prj', 'daily', 'ore', 'ass', 'ric', 'team', 'resp', 'admin', 'offerte', 'crm', 'data'];
   var TITLES = {
     home: ['Dashboard', 'Il mese in corso a colpo d\'occhio.'],
     cru: ['Cruscotto', 'Carico del team in un\'unica pagina: ore di progetti e daily task, attività, difficoltà e priorità, per il periodo scelto.'],
@@ -3845,16 +3869,18 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     ass: ['Assenze', 'Ferie, permessi, trasferte e formazione: abbassano le ore disponibili di quei giorni.'],
     daily: ['Daily task', 'Le mail tecniche e commerciali a cui hai risposto, giorno per giorno, e il report della settimana.'],
     team: ['Persone', 'Il team dell\'ufficio tecnico.'],
+    resp: ['Resoconti persone', 'Il resoconto mensile di ogni persona: lo controlli e lo mandi con un tasto.'],
     admin: ['Admin', 'Cambia le password di accesso.'],
     offerte: ['Offerte – versione old (pre-CRM)', 'Offerte, posta Tecnico e dichiarazioni per persona, stato e macro famiglia.'],
     crm: ['Report attività CRM', 'Le attività chiuse del CRM (email e task) per responsabile, giorno, settimana e tema.'],
     data: ['Download', 'Scarica i progetti e gli appuntamenti per Outlook.']
   };
   function showPage(id) {
-    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore'))) id = 'home';
+    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore' || id === 'resp'))) id = 'home';
     if (id === 'daily') dOpen();
     if (id === 'ass') assOpen();
     if (id === 'ore') oreOpen();
+    if (id === 'resp') respOpen();
     if (id === 'pian') pianRender();
     if (id === 'ric') ricOpen();
     if (id === 'offerte') ofOpen();
@@ -4704,6 +4730,62 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       .catch(function (e) { SQL13.ok = manca13(e) ? false : SQL13.ok; FEST_CACHE = {}; renderAll(); });
   }
   function consegnaDi(p) { var x = EXTRA[p.id]; return x && x.consegna ? x.consegna : ''; }
+
+  // --- Resoconto mensile della singola persona (SQL 19): admin e responsabile (Riferimento) lo controllano e lo mandano ---
+  var MESI_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  function manca19(e) { return /app_resoconto_persone|app_resoconto_persona|schema cache|HTTP 404|does not exist/i.test((e && e.message) || ''); }
+  function respLoad() {
+    if (!CLOUD || !token || isVisitor) { RESP.items = []; RESP.ok = null; return; }
+    rpc('app_resoconto_persone', { token: token }).then(function (r) { RESP.items = (r && r.items) || []; RESP.ok = true; renderAll(); respRender(); })
+      .catch(function (e) { RESP.items = []; RESP.ok = manca19(e) ? false : RESP.ok; renderAll(); respRender(); });
+  }
+  function respOpen() { respLoad(); respRender(); }
+  function respRender() {
+    if (!$('respBox')) return;
+    $('respErr').hidden = RESP.ok !== false; $('respErr').textContent = RESP.ok === false ? 'Per mandare i resoconti l\'amministratore deve eseguire in Supabase l\'SQL 19 (19-resoconto-persona.sql).' : '';
+    var sel = $('respPersona'), prev = sel.value;
+    sel.innerHTML = RESP.items.map(function (x) { return '<option value="' + esc(x.persona) + '">' + nm(x.persona) + '</option>'; }).join('') || '<option value="">Nessuna persona</option>';
+    if (prev && RESP.items.some(function (x) { return x.persona === prev; })) sel.value = prev;
+    var ms = $('respMese'), pm = ms.value;
+    if (!ms.options.length) {
+      var o = new Date(), h = '';
+      o = new Date(o.getFullYear(), o.getMonth(), 1);
+      for (var i = 0; i < 13; i++) { var d = new Date(o.getFullYear(), o.getMonth() - i, 1), v = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); h += '<option value="' + v + '"' + (i === 1 ? ' selected' : '') + '>' + MESI_IT[d.getMonth()] + ' ' + d.getFullYear() + (i === 0 ? ' (in corso)' : '') + '</option>'; }
+      ms.innerHTML = h; if (pm) ms.value = pm;
+    }
+    $('respVedi').disabled = !RESP.items.length;
+    $('respTab').innerHTML = RESP.items.length
+      ? '<thead><tr><th>Persona</th><th>Riferimento</th><th>Email</th><th>Ultimo invio</th><th></th></tr></thead><tbody>' + RESP.items.map(function (x) {
+          return '<tr><td><strong>' + nm(x.persona) + '</strong></td><td>' + (x.riferimento ? nm(x.riferimento) : '–') + '</td><td>' + (x.email ? 'sì' : '<span style="color:var(--danger,#c0392b)">manca</span>') + '</td><td>' + esc(x.ultimo || '–') + '</td>' +
+          '<td class="act"><button type="button" class="small" data-resp="' + encodeURIComponent(x.persona) + '">Apri</button></td></tr>'; }).join('') + '</tbody>'
+      : '<tbody><tr><td>Nessuna persona: serve essere «Riferimento» di qualcuno (lo imposta l\'admin) oppure essere admin.</td></tr></tbody>';
+  }
+  function respVedi() {
+    var k = $('respPersona').value, m = $('respMese').value; if (!k) return;
+    $('respInfo').textContent = 'Preparo il resoconto…'; $('respMsg').textContent = ''; $('respAnt').hidden = true;
+    rpc('app_resoconto_persona_anteprima', { token: token, persona: k, mese: m }).then(function (r) {
+      if (r && r.error) { $('respInfo').textContent = r.error; return; }
+      RESP.ant = { persona: k, mese: m, dest: r.destinatario || '' };
+      $('respInfo').textContent = '';
+      $('respA').textContent = r.destinatario || 'manca l\'email: scrivila in Amministrazione OBO Hub → Mappa carichi → Persone';
+      $('respOgg').textContent = r.oggetto || ''; $('respTxt').value = r.testo || ''; $('respAnt').hidden = false;
+      $('respManda').disabled = !r.destinatario; $('respManda').textContent = 'Manda a ' + (window.oboNome ? oboNome(k).split(' ')[0] : k);
+    }).catch(function (e) { $('respInfo').textContent = manca19(e) ? 'Prima l\'amministratore deve eseguire in Supabase l\'SQL 19.' : errTxt(e); });
+  }
+  function respManda() {
+    var a = RESP.ant; if (!a || !a.dest) return;
+    if (!window.confirm('Mandare il resoconto di ' + $('respMese').selectedOptions[0].textContent + ' a ' + a.dest + '?')) return;
+    $('respManda').disabled = true; $('respMsg').textContent = 'Invio…';
+    rpc('app_resoconto_persona_invia', { token: token, persona: a.persona, mese: a.mese }).then(function (r) {
+      $('respMsg').textContent = r && r.ok ? 'Inviato a ' + r.destinatario + '. Le risposte arrivano a te.' : ((r && r.error) || 'Invio non riuscito.');
+      $('respManda').disabled = false; if (r && r.ok) respLoad();
+    }).catch(function (e) { $('respMsg').textContent = errTxt(e); $('respManda').disabled = false; });
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-resp]'); if (!b) return;
+    $('respPersona').value = decodeURIComponent(b.dataset.resp); respVedi();
+  });
+  if ($('respVedi')) { $('respVedi').addEventListener('click', respVedi); $('respManda').addEventListener('click', respManda); $('respPersona').addEventListener('change', function () { $('respAnt').hidden = true; }); $('respMese').addEventListener('change', function () { $('respAnt').hidden = true; }); }
 
   // --- Team (SQL 17): Admin li crea, il Cruscotto li filtra, il resoconto del lunedì e del mese ne fa uno per team ---
   var TEAM = { ok: null, list: [], email: {}, msg: '' };

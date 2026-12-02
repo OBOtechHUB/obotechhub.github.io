@@ -2,6 +2,17 @@
    La lingua si sceglie in alto (EN / IT) ed è condivisa con OBO Hub e Progettazione LPS (chiave "obo-lingua"). */
 (function () {
   var EN = {
+    "Resoconti persone": "People reports",
+    "Resoconto mensile di ogni persona": "Monthly report of each person",
+    "Il resoconto mensile di ogni persona: lo controlli e lo mandi con un tasto.": "The monthly report of each person: check it and send it with one button.",
+    "Resoconto mensile della persona": "Monthly report of the person",
+    "Vedi il resoconto": "See the report",
+    "Manda il resoconto": "Send the report",
+    "Le tue persone": "Your people",
+    "Riferimento": "Reference manager",
+    "Ultimo invio": "Last sent",
+    "Oggetto:": "Subject:",
+    "A:": "To:",
     "Nessuna persona ancora.": "No people yet.",
     "Vedi progetti": "See projects",
     ". Puoi creare progetti e impegni e modificarli o eliminarli solo se li hai creati tu.": ". You can create projects and commitments, and edit or delete only the ones you created.",
