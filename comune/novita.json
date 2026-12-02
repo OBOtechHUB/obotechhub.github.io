@@ -2,6 +2,19 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-02-mappa-1",
+      "data": "2026-12-02",
+      "app": "mappa",
+      "titolo": "Cruscotto: singole persone, classifica e dati fino al giorno in cui ci sono",
+      "voci": [
+        "Nel Carico del team, con «Persona», si vedono riquadri e andamento di una sola persona, confrontati con il team. Anche un tocco su una persona nel confronto la sceglie.",
+        "«Confronto e classifica tra persone»: posizione 1°, 2°, 3°…, nuova misura «Email CRM» (al giorno) e la riga «In evidenza nel periodo» con chi ha più ore, più mail, più email nel CRM e l'occupazione più alta entro il 100%.",
+        "Il periodo in corso si conta fino a oggi: i giorni che devono ancora arrivare non abbassano più occupazione e medie («Mostra anche i giorni pianificati» per vederli).",
+        "Nuova sezione «Email del CRM e daily task»: avvisa se mancano giorni nell'export del CRM, conta le email solo nei giorni con i dati e segnala i giorni con email nel CRM ma senza daily task. Lo stesso avviso è in Report CRM.",
+        "Le stesse informazioni sono nella presentazione PowerPoint."
+      ]
+    },
+    {
       "id": "2026-12-01-mappa-4",
       "data": "2026-12-01",
       "app": "mappa",

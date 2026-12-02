@@ -244,6 +244,18 @@ button.crm-kpi:hover{border-color:var(--c,var(--accent))}
 button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(--c,var(--accent)) inset}
 .crm-kpis.filtro button.crm-kpi:not(.on){opacity:.55}
 #crm-rap button.on{background:var(--accent);color:#1d1f24;border-color:var(--accent)}
+.cru-chi{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.cru-chi select{min-width:150px}
+.cru-top{margin:0 0 10px;font-size:13px;line-height:1.7;flex:none}
+.cru-top button{font-size:12px;padding:2px 9px;margin:0 2px}
+.bar-row .pos{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;margin-right:6px;background:var(--line,#C5D9DE);color:inherit;vertical-align:1px}
+.bar-row .pos.p1{background:#F39B00;color:#fff}.bar-row .pos.p2{background:#7694A4;color:#fff}.bar-row .pos.p3{background:#41525D;color:#fff}
+.bar-row.cliccabile{cursor:pointer;border-radius:8px}.bar-row.cliccabile:hover{background:rgba(243,155,0,.08)}.bar-row.sel{background:rgba(243,155,0,.16);outline:1px solid #F39B00}
+.cru-chinota{font-size:12px;color:var(--muted);margin:0;flex:none}
+.avviso-dati{border-left:4px solid #F39B00;background:rgba(243,155,0,.12);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.avviso-dati button{font-size:12px;padding:3px 10px;margin-left:6px}
+.dati-fino{font-size:12px;color:var(--muted);margin:0;flex:none;align-self:flex-start}
+.dati-fino button{font-size:12px;padding:3px 10px;margin-left:6px}
 .crm-filtro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:13px;color:var(--muted)}
 .crm-filtro button{font-size:12px;padding:4px 10px}
 .crm-kpi .l{font-size:12px;color:var(--muted)}.crm-kpi b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.crm-kpi small{display:block;font-size:12px;color:var(--muted)}
@@ -1494,8 +1506,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <button type="button" data-p="q" aria-pressed="false">Trimestre</button>
         <button type="button" data-p="y" aria-pressed="false">Anno</button>
       </div>
-      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button></div>
+      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button><label class="cru-chi">Persona <select id="cruChi" aria-label="Vedi il carico di una persona"><option value="">Tutto il team</option></select></label></div>
+    <p class="cru-chinota" id="cruChiNota" hidden></p>
     </div>
+    <p class="dati-fino" id="cruFino" role="status" hidden></p>
     <div class="kpis cru-kpis" id="cruKpi" aria-label="Riepilogo del periodo"></div>
     <p class="hint" style="margin:0;flex:none;align-self:flex-start">Tocca un riquadro per vedere il suo andamento nel grafico «Andamento» qui sotto.</p>
   </section>
@@ -1515,6 +1529,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   <section class="panel" aria-labelledby="h-cruA">
     <div class="cru-ctl"><h2 id="h-cruA" style="margin:0">Sovraccarichi e spazio libero</h2></div>
     <div id="cruAll"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cruCrm">
+    <div class="cru-ctl"><h2 id="h-cruCrm" style="margin:0">Email del CRM e daily task</h2></div>
+    <div id="cruCrm"><p class="empty" style="margin:0">Caricamento delle attività del CRM…</p></div>
   </section>
 
   <section class="panel" aria-labelledby="h-cal">
@@ -1542,18 +1561,20 @@ body.visitatore .nav a.hubnav { display: flex !important; }
 
   <section class="panel" aria-labelledby="h-cruP">
     <div class="cru-ctl">
-      <h2 id="h-cruP" style="margin:0">Confronto tra persone</h2>
+      <h2 id="h-cruP" style="margin:0">Confronto e classifica tra persone</h2>
       <div class="seg2 cru-met" id="cruMet" role="group" aria-label="Cosa confrontare">
         <button type="button" data-m="ore" aria-pressed="true">Ore</button>
         <button type="button" data-m="occ" aria-pressed="false">Occupazione</button>
         <button type="button" data-m="prj" aria-pressed="false">Progetti</button>
         <button type="button" data-m="dt" aria-pressed="false">N. daily task</button>
         <button type="button" data-m="mail" aria-pressed="false">Mail</button>
+        <button type="button" data-m="crm" aria-pressed="false">Email CRM</button>
         <button type="button" data-m="diff" aria-pressed="false">Difficoltà</button>
         <button type="button" data-m="prio" aria-pressed="false">Priorità</button>
         <button type="button" data-m="over" aria-pressed="false">Giorni oltre 8 h</button>
       </div>
     </div>
+    <p class="cru-top" id="cruTop"></p>
     <div class="legend" id="cruLeg" style="margin:0 0 10px"></div>
     <div class="bars" id="cruBars"></div>
     <p class="hint" id="cruNote" style="margin:10px 0 0"></p>
@@ -1978,7 +1999,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <div class="crm-head"><div><h2 id="crm-tit" style="margin:0">Report attività CRM</h2><p class="sub" id="crm-sub" style="margin:4px 0 0"></p></div>
           <div class="crm-per"><div class="field"><label for="crm-da">Dal</label><input type="date" id="crm-da"></div><div class="field"><label for="crm-a">Al</label><input type="date" id="crm-a"></div><div class="of-chips" id="crm-rap"><button type="button" data-r="tutto">Tutto</button><button type="button" data-r="m">Ultimo mese</button><button type="button" data-r="4s">Ultime 4 settimane</button><button type="button" data-r="7g">Ultima settimana</button></div><button type="button" id="crm-csv">Scarica CSV</button></div></div>
       </section>
-      <div class="crm-kpis" id="crm-kpis"></div>
+      <div class="avviso-dati" id="crm-manca" hidden></div><div class="crm-kpis" id="crm-kpis"></div>
       <p class="crm-filtro" id="crm-filtro"></p>
       <section class="panel"><h3>Per responsabile</h3><div class="scroll"><table class="list crm-t" id="crm-resp"></table></div>
         <div class="crm-g2"><div><h4>Attività per responsabile</h4><div id="crm-bresp"></div></div><div><h4>Email e pratiche per responsabile</h4><div id="crm-bprat"></div></div></div></section>
@@ -2367,8 +2388,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   /** Riepilogo per persona in un periodo [da, a] (date ISO): ore progetti e daily task, giorni, sovraccarichi,
    *  progetti attivi e priorità, attività daily task, mail, difficoltà (se il server le fornisce). Segue i filtri in alto. */
-  function aggrega(da, a) {
-    var L = loads(), out = {}, ppl = carichi();
+  function aggrega(da, a, chi) {
+    var L = loads(), out = {}, ppl = carichi(); if (chi && ppl.indexOf(chi) >= 0) ppl = [chi];
     ppl.forEach(function (n) { out[n] = { p: 0, d: 0, gg: 0, over: 0, prj: {}, prio: { Alta: 0, Media: 0, Bassa: 0 }, dk: 0, mail: 0, tec: 0, sd: 0, dprio: { Alta: 0, Media: 0, Bassa: 0 }, perGiorno: {} }; });
     Object.keys(L).forEach(function (k) {
       var i = k.lastIndexOf('|'), per = k.slice(0, i), dk = k.slice(i + 1);
@@ -2891,7 +2912,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   // ---------- Cruscotto: pagina unica di condivisione del carico ----------
   var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1, tr: 'ore', cf: 'prec' };
-  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; CRU.cf = cs0.cf || 'prec'; } } catch (e) {}
+  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; CRU.cf = cs0.cf || 'prec'; CRU.fino = cs0.fino || 'oggi'; } } catch (e) {}
   function cruRange() {
     var r = CRU.ref, a, b, lab;
     if (CRU.per === 'w') { a = mondayOf(r); b = addDays(a, 6); lab = 'Sett. ' + fmtShort(a) + ' – ' + fmtShort(addDays(a, 4)) + ' ' + addDays(a, 4).getFullYear(); }
@@ -2905,7 +2926,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     CRU.ref = CRU.per === 'w' ? addDays(mondayOf(r), 7 * dir) : CRU.per === 'q' ? new Date(r.getFullYear(), r.getMonth() + 3 * dir, 1) : CRU.per === 'y' ? new Date(r.getFullYear() + dir, 0, 1) : new Date(r.getFullYear(), r.getMonth() + dir, 1);
     renderCru();
   }
-  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr, cf: CRU.cf })); } catch (e) {} }
+  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr, cf: CRU.cf, fino: CRU.fino })); } catch (e) {} }
   function stk(parts, max, title) { // barra impilata generica: parts = [[classe, valore], ...]
     var m = max || 1, h = parts.filter(function (x) { return x[1] > 0; }).map(function (x) { return '<div class="f ' + x[0] + '" style="width:' + (x[1] / m * 100) + '%"></div>'; }).join('');
     return '<div class="t stk" title="' + esc(title || '') + '">' + h + '</div>';
@@ -2927,9 +2948,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     return cols;
   }
   // ogni colonna = gli stessi conti dei riquadri, solo per quel giorno / settimana / mese
-  function cruMisura(cols, nPpl) {
+  function cruMisura(cols, nPpl, chi) {
     cols.forEach(function (c) {
-      var gc = aggrega(c.a, c.b), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
+      var gc = aggrega(c.a, c.b, chi), rc = cruRighe(gc), Sc = function (k2) { return rc.reduce(function (a2, x) { return a2 + x[k2]; }, 0); }, pj = {};
       rc.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { pj[id] = 1; }); });
       c.p = Sc('p'); c.d = Sc('d'); c.t = c.p + c.d; c.cap = gc.capT;
       c.occ = c.cap ? c.t / c.cap * 100 : 0; c.quota = c.t ? c.d / c.t * 100 : 0; c.prj = Object.keys(pj).length;
@@ -3019,9 +3040,115 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   window.addEventListener('resize', function () { clearTimeout(cruDisegna.t); cruDisegna.t = setTimeout(cruDisegna, 150); });
 
+  // ---------- dati fino al giorno in cui ci sono (02/12/2026, Marco: «i dati devono essere al giorno che hai i dati») ----------
+  // Il periodo in corso si conta fino a oggi: i giorni dopo hanno solo ore pianificate, daily task e CRM non ci sono ancora.
+  function cruFino(a, b) {
+    if (CRU.fino === 'tutto' || !(a <= today && b > today)) return { b: b, taglio: false, inCorso: a <= today && b > today };
+    return { b: new Date(today), taglio: true, inCorso: true };
+  }
+  function cruConfrontoFino(r, fn) {
+    var pr = cruConfronto(r); if (!pr || !fn.taglio) return pr;
+    var b = addDays(pr.a, Math.round((fn.b - r.a) / 864e5)); if (b < pr.b) pr.b = b;
+    return pr;
+  }
+  function giorniLav(da, a) { var n = 0; for (var d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) n++; return n; }
+  function giornoLungo(ds) { var d = parse(ds); return ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'][d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function cruFinoNota(r, fn, cc) {
+    var el = $('cruFino'), t = '', da = iso(r.a);
+    if (fn.taglio) t = 'Dati fino a oggi, ' + giornoLungo(iso(today)) + ': ' + giorniLav(da, iso(today)) + ' giorni lavorativi su ' + giorniLav(da, iso(r.b)) + '. Indicatori, andamento e confronto non contano i giorni che devono ancora arrivare.<button type="button" data-fino="tutto">Mostra anche i giorni pianificati</button>';
+    else if (fn.inCorso) t = 'Stai vedendo tutto il periodo: dopo oggi ci sono solo le ore pianificate (daily task e CRM non ci sono ancora).<button type="button" data-fino="oggi">Solo fino a oggi</button>';
+    else if (r.a > today) t = 'Periodo futuro: solo ore pianificate.';
+    if (cc && cc.manca.length) t += (t ? ' · ' : '') + '<b>Dati CRM fino a ' + giornoLungo(cc.ultimo) + '</b>: mancano ' + cc.manca.length + (cc.manca.length === 1 ? ' giorno lavorativo' : ' giorni lavorativi') + ' (vedi «Email del CRM e daily task»).';
+    el.innerHTML = t; el.hidden = !t;
+  }
+  $('cruCrm').addEventListener('click', function (e) { var l = e.target.closest('a[data-go]'); if (!l) return; e.preventDefault(); showPage(l.dataset.go); });
+  $('cruFino').addEventListener('click', function (e) { var b = e.target.closest('button[data-fino]'); if (!b) return; CRU.fino = b.dataset.fino; cruSave(); renderCru(); });
+
+  // ---------- CRM e daily task: dove mancano dati (02/12/2026) ----------
+  var CRMC = { carico: false, attesa: [] };
+  function crmMappa(items) {
+    CRM.all = (items || []).map(function (x) { return { q: x[0], d: x[0].slice(0, 10), p: x[1] || '—', o: x[2], s: x[3], t: x[4], tm: x[5], pr: x[6], rg: x[7] }; });
+    if (CRM.all.length) { var ds = CRM.all.map(function (x) { return x.d; }).sort(); CRM.min = ds[0]; CRM.max = ds[ds.length - 1]; if (!CRM.da) CRM.da = CRM.min; if (!CRM.a) CRM.a = CRM.max; }
+  }
+  function crmTutte(cb) { // le attività del Report CRM, caricate una volta sola per tutte le pagine
+    if (CRM.all) return cb();
+    if (!CLOUD || !token) { CRMC.no = true; return cb(); }
+    CRMC.attesa.push(cb); if (CRMC.carico) return; CRMC.carico = true;
+    rpc('app_crm_attivita', { token: token }).then(function (r) { crmMappa(r.items); }).catch(function () { CRMC.no = true; }).then(function () {
+      CRMC.carico = false; var a = CRMC.attesa; CRMC.attesa = []; a.forEach(function (f) { try { f(); } catch (e) {} }); });
+  }
+  // persona della Mappa ↔ responsabile del CRM (cognome)
+  function crmDi(n) { var w = String(n).toLowerCase().split(/[\s,]+/); return function (p) { return p && w.indexOf(String(p).toLowerCase()) >= 0; }; }
+  function crmCopertura(da, a, ppl) {
+    if (!CRM.all || !CRM.all.length) return null;
+    var ultimo = CRM.max, ieri = iso(addDays(today, -1)), fine = a < ieri ? a : ieri, manca = [], d;
+    var inizio = da > ultimo ? da : iso(addDays(parse(ultimo), 1));
+    for (d = parse(inizio); iso(d) <= fine; d = addDays(d, 1)) if (isWork(d)) manca.push(iso(d));
+    var fd = a < ultimo ? a : ultimo, gg = fd >= da ? giorniLav(da, fd) : 0, per = {}, usati = {};
+    CRM.all.forEach(function (x) { if (x.d < da || x.d > fd) return; var g2 = per[x.p] = per[x.p] || {}; g2[x.d] = (g2[x.d] || 0) + 1; });
+    var dore = (typeof DORE === 'object' && DORE) || {};
+    var persone = (ppl || []).map(function (n) {
+      var f = crmDi(n), giorni = {};
+      Object.keys(per).forEach(function (p) { if (!f(p)) return; usati[p] = 1; Object.keys(per[p]).forEach(function (ds) { giorni[ds] = (giorni[ds] || 0) + per[p][ds]; }); });
+      var crm = 0, senza = [], mail = 0;
+      Object.keys(giorni).sort().forEach(function (ds) { crm += giorni[ds]; var o = dore[n + '|' + ds]; if (!o || !(o.n > 0 || o.ore > 0)) senza.push(ds); });
+      for (d = parse(da); iso(d) <= fd; d = addDays(d, 1)) { var o2 = dore[n + '|' + iso(d)]; if (o2) mail += o2.n || 0; }
+      return { n: n, crm: crm, alGiorno: gg ? crm / gg : 0, mail: mail, senza: senza, collegato: Object.keys(giorni).length > 0 || Object.keys(per).some(f) };
+    });
+    var fuori = Object.keys(per).filter(function (p) { return !usati[p] && p !== '—'; });
+    return { ultimo: ultimo, manca: manca, fd: fd, giorni: gg, persone: persone, fuori: fuori, da: da, a: a };
+  }
+  function crmCruHtml(cc) {
+    if (CRMC.no && !CRM.all) return '<p class="empty" style="margin:0">Attività del CRM non disponibili (serve il database collegato e l\'SQL 9).</p>';
+    if (!cc) return '<p class="empty" style="margin:0">Nessuna attività del CRM caricata: importa l\'export «Closed Activities» in <a href="#crm" data-go="crm">Report CRM</a>.</p>';
+    var h = '';
+    if (cc.manca.length) h += '<div class="avviso-dati"><b>Dati del CRM fino a ' + giornoLungo(cc.ultimo) + '.</b> Mancano ' + cc.manca.length + (cc.manca.length === 1 ? ' giorno lavorativo' : ' giorni lavorativi') + ': ' + cc.manca.slice(0, 10).map(giornoLungo).join(', ') + (cc.manca.length > 10 ? '…' : '') + '. Importa l\'ultimo export «Closed Activities» in <a href="#crm" data-go="crm">Report CRM</a>. I numeri qui sotto contano solo i giorni con i dati' + (cc.fd >= cc.da ? ' (fino a ' + giornoLungo(cc.fd) + ', ' + cc.giorni + ' giorni lavorativi)' : '') + '.</div>';
+    else h += '<p class="hint" style="margin:0 0 8px;flex:none">Dati del CRM completi fino a ' + giornoLungo(cc.ultimo) + '.</p>';
+    if (cc.fd < cc.da) return h + '<p class="empty" style="margin:0">Nel periodo non ci sono ancora dati del CRM.</p>';
+    var tot = 0, totM = 0, ns = 0;
+    h += '<div class="scroll"><table class="list"><thead><tr><th>Persona</th><th class="num">Email nel CRM</th><th class="num">Al giorno</th><th class="num">Mail nei daily task</th><th>Giorni con email nel CRM ma senza daily task</th></tr></thead><tbody>'
+      + cc.persone.map(function (x) { tot += x.crm; totM += x.mail; ns += x.senza.length;
+        return '<tr><td><strong>' + nm(x.n) + '</strong></td><td class="num">' + (x.collegato ? x.crm : '–') + '</td><td class="num">' + (x.collegato ? fmtH(x.alGiorno) : '–') + '</td><td class="num">' + x.mail + '</td><td>'
+          + (x.senza.length ? '<span class="pill a">' + x.senza.length + '</span> ' + x.senza.map(giornoLungo).join(', ') : x.collegato ? '<span class="pill b">nessuno</span>' : '<span class="muted">non nel CRM</span>') + '</td></tr>'; }).join('')
+      + '<tr class="sum"><td><strong>Team</strong></td><td class="num"><strong>' + tot + '</strong></td><td class="num">' + (cc.giorni ? fmtH(tot / cc.giorni) : '–') + '</td><td class="num">' + totM + '</td><td>' + (ns ? ns + ' giorni-persona da completare' : '') + '</td></tr></tbody></table></div>';
+    if (ns) h += '<p class="hint" style="margin:8px 0 0;flex:none">Nei giorni segnati il CRM ha email della persona ma nella Mappa non c\'è il daily task: il carico di quei giorni è più basso del vero finché non si inserisce.</p>';
+    if (cc.fuori.length) h += '<p class="hint" style="margin:6px 0 0;flex:none">Responsabili del CRM senza una persona nella Mappa: ' + cc.fuori.map(esc).join(', ') + '.</p>';
+    return h;
+  }
+  // persona scelta nel Carico del team (solo per riquadri, andamento e confronto; non cambia i filtri in alto)
+  function cruChiSel(ppl) {
+    var sel = $('cruChi'), firma = ppl.join('|');
+    if (sel.dataset.firma !== firma) { sel.dataset.firma = firma; sel.innerHTML = '<option value="">Tutto il team</option>' + ppl.slice().sort(function (a, b) { return (window.oboNome || String)(a).localeCompare((window.oboNome || String)(b), 'it'); }).map(function (n) { return '<option value="' + esc(n) + '">' + nm(n) + '</option>'; }).join(''); }
+    sel.value = CRU.chi || '';
+  }
+  function cruScegli(n) { CRU.chi = CRU.chi === n ? '' : n || ''; renderCru(); var el = $('h-cru'); if (el && CRU.chi && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // «chi performa meglio»: i primi del periodo per le misure in cui di più è meglio
+  function cruEvidenzaDati(rr, cc) {
+    var top = function (f, ok) { var b = null; rr.forEach(function (x) { var v = f(x); if (v > 0 && (!ok || ok(x)) && (!b || v > b.v)) b = { x: x, v: v }; }); return b; }, out = [], b;
+    if ((b = top(function (x) { return x.tot; }))) out.push(['Più ore impegnate', b.x, fmtH(b.v) + ' h']);
+    if ((b = top(function (x) { return x.cap ? x.occ : 0; }, function (x) { return x.occ <= 1.0001; }))) out.push(['Occupazione più alta entro il 100%', b.x, Math.round(b.v * 100) + '%']);
+    if ((b = top(function (x) { return x.mail; }))) out.push(['Più mail nei daily task', b.x, b.v]);
+    if (DSTAT && (b = top(function (x) { return x.dk; }))) out.push(['Più daily task registrati', b.x, b.v]);
+    if (cc && (b = top(function (x) { return x.crmG; }))) out.push(['Più email nel CRM al giorno', b.x, fmtH(b.v)]);
+    return out;
+  }
+  function cruEvidenza(rr, cc) {
+    var out = cruEvidenzaDati(rr, cc); if (!out.length) return '';
+    return '<b>In evidenza nel periodo</b> · ' + out.map(function (o) { return o[0] + ': <button type="button" data-chi="' + esc(o[1].n) + '">' + nm(o[1].n) + '</button> ' + o[2]; }).join(' · ');
+  }
+  $('cruChi').addEventListener('change', function () { CRU.chi = this.value; renderCru(); });
+  ['cruBars', 'cruTop', 'cruChiNota'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { var b = e.target.closest('[data-chi]'); if (b) cruScegli(b.dataset.chi); });
+    $(id).addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var b = e.target.closest('.bar-row[data-chi]'); if (b) { e.preventDefault(); cruScegli(b.dataset.chi); } });
+  });
   function renderCru() {
     if (!$('pg-cru') || $('pg-cru').hidden) return;
-    var r = cruRange(), g = aggrega(iso(r.a), iso(r.b)), righe = cruRighe(g);
+    var r = cruRange(), fn = cruFino(r.a, r.b), rb = fn.b, gT = aggrega(iso(r.a), iso(rb)), righeT = cruRighe(gT);
+    cruFinoNota(r, fn);
+    if (CRU.chi && gT.ppl.indexOf(CRU.chi) < 0) CRU.chi = '';
+    cruChiSel(gT.ppl);
+    var g = CRU.chi ? aggrega(iso(r.a), iso(rb), CRU.chi) : gT, righe = CRU.chi ? cruRighe(g) : righeT;
+    $('h-cru').textContent = CRU.chi ? 'Carico di ' + (window.oboNome || String)(CRU.chi) : 'Carico del team';
     $('cruLabel').textContent = r.lab;
     Array.prototype.forEach.call(document.querySelectorAll('#cruPer button'), function (b) { b.setAttribute('aria-pressed', b.dataset.p === CRU.per ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('#cruMet button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === CRU.met ? 'true' : 'false'); });
@@ -3036,7 +3163,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     function k(v, l, sub, n, dec) { var num = typeof n === 'number' && isFinite(n) ? ' data-nf="' + (nKpi) + '" data-raw="' + n + '" data-dec="' + (dec ? 1 : 0) + '"' : '', tr = TRK[nKpi]; nKpi++; return '<div class="kpi' + (CRU.tr === tr ? ' on' : '') + '" data-tr="' + tr + '" role="button" tabindex="0" aria-pressed="' + (CRU.tr === tr) + '" title="Mostra l\'andamento nel grafico qui sotto"><span class="v"><span' + num + '>' + v + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="l">' + l + '</span><span class="kh">Andamento</span></div>'; }
     $('cruKpi').innerHTML =
       k(fmtH(T), 'Ore impegnate · progetti ' + fmtH(P) + ' h, daily task ' + fmtH(D) + ' h', 'h', Math.round(T * 10) / 10, 1) +
-      k(capT ? Math.round(T / capT * 100) : 0, 'Occupazione del team su ' + fmtH(capT) + ' h disponibili', '%', capT ? Math.round(T / capT * 100) : 0) +
+      k(capT ? Math.round(T / capT * 100) : 0, (CRU.chi ? 'Occupazione' : 'Occupazione del team') + ' su ' + fmtH(capT) + ' h disponibili', '%', capT ? Math.round(T / capT * 100) : 0) +
       k(T ? Math.round(D / T * 100) : 0, 'Quota delle ore per i daily task', '%', T ? Math.round(D / T * 100) : 0) +
       k(Object.keys(prjAll).length, 'Progetti attivi nel periodo', '', Object.keys(prjAll).length) +
       k(dailyOk ? (DSTAT ? dk : '–') : '–', DSTAT ? 'Daily task registrati · ' + S('mail') + ' mail' : 'Daily task: numero disponibile dopo lo script 7', '', dailyOk && DSTAT ? dk : null) +
@@ -3045,16 +3172,30 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (window.oboAnimazioni) Array.prototype.forEach.call($('cruKpi').querySelectorAll('[data-nf]'), function (el) {
       window.oboAnimazioni.numero(el, Number(el.dataset.raw), { formato: { minimumFractionDigits: 0, maximumFractionDigits: el.dataset.dec === '1' ? 1 : 0, useGrouping: false }, chiave: 'cru-' + el.dataset.nf });
     });
+    // persona scelta: confronto con il team nello stesso periodo; poi da qui in giù si torna ai numeri di tutto il team
+    var ordOre = righeT.slice().sort(function (a2, b2) { return b2.tot - a2.tot; }), nT = righeT.length || 1, totT = righeT.reduce(function (a2, x) { return a2 + x.tot; }, 0);
+    if (CRU.chi) {
+      var xs = righeT.filter(function (x) { return x.n === CRU.chi; })[0], posO = ordOre.indexOf(xs) + 1;
+      $('cruChiNota').innerHTML = xs ? 'Rispetto al team nello stesso periodo: <b>' + fmtH(xs.tot) + ' h</b> impegnate (media per persona ' + fmtH(totT / nT) + ' h) · occupazione <b>' + (xs.cap ? Math.round(xs.occ * 100) + '%' : 'assente') + '</b> (team ' + (gT.capT ? Math.round(totT / gT.capT * 100) : 0) + '%) · ' + posO + '° su ' + righeT.length + ' per ore impegnate.<button type="button" data-chi="">Torna a tutto il team</button>' : '';
+      $('cruChiNota').hidden = !xs;
+    } else $('cruChiNota').hidden = true;
+    g = gT; righe = righeT; P = S('p'); D = S('d'); T = P + D; capT = g.capT; dk = S('dk'); sd = righe.reduce(function (a2, x) { return a2 + x.o.sd; }, 0);
+    prjAll = {}; righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prjAll[id] = 1; }); });
+    // email del CRM per persona (solo i giorni con i dati), per la classifica
+    var ccR = CRM.all ? crmCopertura(iso(r.a), iso(rb), gT.ppl) : null;
+    righe.forEach(function (x) { var c = ccR && ccR.persone.filter(function (y) { return y.n === x.n; })[0]; x.crm = c ? c.crm : 0; x.crmG = c ? c.alGiorno : 0; x.crmOk = !!(c && c.collegato); });
+    $('cruTop').innerHTML = cruEvidenza(righe, ccR);
     // confronto tra persone
     var M = CRU.met, leg = '', note = '', max = 0, val, parti, etich;
     var L = { ore: [['fp', 'progetti'], ['fd', 'daily task'], ['fo', 'oltre le ore disponibili']], occ: [['fp', 'occupazione'], ['fo', 'oltre il 100%']], prj: [['pA', 'priorità alta'], ['pM', 'media'], ['pB', 'bassa']], dt: [['pA', 'priorità alta'], ['pM', 'media'], ['pB', 'bassa']], mail: [['mt', 'tecniche'], ['mc', 'commerciali']], diff: [['df', 'difficoltà media (1 molto facile – 5 molto difficile)']], prio: [['pA', 'alta'], ['pM', 'media'], ['pB', 'bassa']], over: [['fo', 'giorni oltre ' + CAP + ' h']] };
     $('cruLeg').innerHTML = (L[M] || []).map(function (x) { var c = { fp: 'var(--g-p, var(--heat))', fd: 'var(--g-d, var(--daily))', fo: 'var(--g-over, var(--over))', pA: 'var(--g-over, var(--over))', pM: 'var(--g-p, var(--heat))', pB: 'var(--g-p2, var(--heat))', mt: 'var(--g-s, var(--accent))', mc: 'var(--g-d, var(--accent))', df: 'var(--g-p, var(--daily))' }[x[0]]; return '<span><i style="background:' + c + '"></i>' + x[1] + '</span>'; }).join('');
-    var key = { ore: 'tot', occ: 'occ', prj: 'np', dt: 'dk', mail: 'mail', diff: 'diff', prio: 'np', over: 'over' }[M];
+    var key = { ore: 'tot', occ: 'occ', prj: 'np', dt: 'dk', mail: 'mail', crm: 'crmG', diff: 'diff', prio: 'np', over: 'over' }[M];
     var ord = righe.slice().sort(function (a, b) { return (M === 'prio' ? (b.pa + b.pm + b.pb + b.da + b.dm + b.db) - (a.pa + a.pm + a.pb + a.da + a.dm + a.db) : b[key] - a[key]) || a.n.localeCompare(b.n, 'it'); });
     ord.forEach(function (x) { var v = M === 'ore' ? Math.max(x.tot, x.cap) : M === 'occ' ? Math.max(1, x.occ) : M === 'prio' ? x.pa + x.pm + x.pb + x.da + x.dm + x.db : M === 'diff' ? 5 : x[key]; if (v > max) max = v; });
     if ((M === 'dt' || M === 'diff') && !DSTAT) note = 'Numero, difficoltà e priorità dei daily task di tutto il team compaiono dopo che l\'amministratore esegue database/7-daily-statistiche.sql in Supabase (solo lettura, nessun dato cambia).';
     else if (!dailyOk && (M === 'dt' || M === 'mail' || M === 'diff')) note = 'Con un filtro di progetto, priorità o stato i daily task non si contano.';
     else if (M === 'prio') note = 'Conta i progetti attivi nel periodo e i daily task registrati, per priorità.';
+    else if (M === 'crm') note = !CRM.all ? (CRMC.no ? 'Attività del CRM non disponibili.' : 'Caricamento delle attività del CRM…') : !ccR || ccR.fd < ccR.da ? 'Nel periodo non ci sono ancora dati del CRM.' : 'Email nel CRM al giorno, contando solo i giorni con i dati (fino a ' + giornoLungo(ccR.fd) + ', ' + ccR.giorni + ' giorni lavorativi)' + (ccR.manca.length ? ': mancano ' + ccR.manca.length + (ccR.manca.length === 1 ? ' giorno' : ' giorni') + ', vedi «Email del CRM e daily task»' : '') + '.';
     else if (M === 'ore' || M === 'occ') note = 'Ore disponibili per persona nel periodo: ' + fmtH(g.cap) + ' h (' + g.wd + ' giorni lavorativi × ' + CAP + ' h), meno le assenze segnate.';
     $('cruNote').textContent = note;
     $('cruBars').innerHTML = ord.length ? ord.map(function (x) {
@@ -3065,16 +3206,20 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       else if (M === 'mail') { val = stk([['mt', x.tec], ['mc', x.com]], max); etich = x.mail + ' mail<small>tec ' + x.tec + ' · comm ' + x.com + '</small>'; }
       else if (M === 'diff') { val = stk([['df', x.diff]], 5); etich = (x.dk ? fmtH(x.diff) + ' / 5' : '–') + '<small>' + (x.dk ? DIFF[Math.round(x.diff)] || '' : 'nessun dato') + '</small>'; }
       else if (M === 'prio') { val = stk([['pA', x.pa + x.da], ['pM', x.pm + x.dm], ['pB', x.pb + x.db]], max); etich = 'A ' + (x.pa + x.da) + ' · M ' + (x.pm + x.dm) + ' · B ' + (x.pb + x.db) + '<small>progetti + daily task</small>'; }
+      else if (M === 'crm') { val = stk([['fp', x.crmG]], max); etich = (x.crmOk ? fmtH(x.crmG) + ' al giorno' : '–') + '<small>' + (x.crmOk ? x.crm + ' email nel periodo' : 'non nel CRM') + '</small>'; }
       else { val = stk([['fo', x.over]], max); etich = x.over + (x.over === 1 ? ' giorno' : ' giorni') + '<small>su ' + x.gg + ' impegnati</small>'; }
-      return '<div class="bar-row wide"><span class="n" title="' + nm(x.n) + '">' + nm(x.n) + '</span>' + val + '<span class="p split">' + etich + '</span></div>';
+      var posN = ['ore', 'occ', 'prj', 'dt', 'mail', 'crm'].indexOf(M) >= 0 && x[key] > 0 ? ord.indexOf(x) + 1 : 0;
+      return '<div class="bar-row wide cliccabile' + (x.n === CRU.chi ? ' sel' : '') + '" data-chi="' + esc(x.n) + '" role="button" tabindex="0" title="' + (x.n === CRU.chi ? 'Torna a tutto il team' : 'Vedi il carico di ' + nm(x.n)) + '"><span class="n">' + (posN ? '<b class="pos' + (posN <= 3 ? ' p' + posN : '') + '">' + posN + '</b>' : '') + nm(x.n) + '</span>' + val + '<span class="p split">' + etich + '</span></div>';
     }).join('') : '<span class="empty">Nessuna persona nei carichi per i filtri scelti.</span>';
     // andamento: linee (non barre) con la media del periodo e il confronto con un altro periodo
-    var TR = CRU.tr, cols = cruColonne(r.a, r.b, CRU.per), pr = cruConfronto(r), colsP = pr ? cruColonne(pr.a, pr.b, CRU.per) : null;
-    cruMisura(cols, g.ppl.length); if (colsP) cruMisura(colsP, g.ppl.length);
+    var TR = CRU.tr, cols = cruColonne(r.a, rb, CRU.per), pr = cruConfrontoFino(r, fn), colsP = pr ? cruColonne(pr.a, pr.b, CRU.per) : null;
+    cruMisura(cols, g.ppl.length, CRU.chi); if (colsP) cruMisura(colsP, g.ppl.length, CRU.chi);
     Array.prototype.forEach.call(document.querySelectorAll('#cruTr button'), function (b) { b.setAttribute('aria-pressed', b.dataset.tr === TR ? 'true' : 'false'); });
     CRU.ultimo = { tr: TR, cols: cols, colsP: colsP, pr: pr, r: r, dailyOk: dailyOk };
     cruDisegna();
     $('cruAll').innerHTML = allarmiHtml(false).html;
+    var primoCrm = !CRM.all;
+    crmTutte(function () { if (primoCrm && CRM.all) return renderCru(); var cc = crmCopertura(iso(r.a), iso(rb), gT.ppl); $('cruCrm').innerHTML = crmCruHtml(cc); cruFinoNota(r, fn, cc); });
     renderCalAnno();
     $('cruCons').innerHTML = consegneHtml(iso(r.a), iso(r.b)).html;
     ganttSvg($('cruGantt'), iso(r.a), iso(r.b));
@@ -3100,6 +3245,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     return cols;
   }
   function cruDatiPeriodo(da, a) {
+    // come il Cruscotto: un periodo in corso si conta fino a oggi (i giorni dopo hanno solo ore pianificate)
+    var aPer = a, tagliato = false; if (CRU.fino !== 'tutto' && da <= iso(today) && a > iso(today)) { a = iso(today); tagliato = true; }
+    var ccP = crmCopertura(da, a, aggrega(da, a).ppl);
     var g = aggrega(da, a), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
     var P = S('p'), D = S('d'), T = P + D, capT = g.capT, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prj[id] = 1; }); });
@@ -3146,6 +3294,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     return {
       consegne: consP, gantt: gantt, oreFatte: SQL13.ok ? oreF : null, festivi: festP, da: da, a: a,
       assenze: assP, calendario: cal, stato: stato, assOk: ASS.ok === true,
+      evidenza: (function () { righe.forEach(function (x) { var c = ccP && ccP.persone.filter(function (y) { return y.n === x.n; })[0]; x.crmG = c ? c.alGiorno : 0; }); return cruEvidenzaDati(righe, ccP).map(function (o) { return o[0] + ': ' + (window.oboNome || String)(o[1].n) + ' (' + o[2] + ')'; }); })(),
+      fino: tagliato ? { aPer: aPer, testo: 'Dati fino a oggi, ' + giornoLungo(a) + ': ' + giorniLav(da, a) + ' giorni lavorativi su ' + giorniLav(da, aPer) + ' del periodo scelto (i giorni dopo hanno solo ore pianificate).' } : null,
+      crm: ccP ? { ultimo: giornoLungo(ccP.ultimo), manca: ccP.manca.map(giornoLungo), fino: ccP.fd >= ccP.da ? giornoLungo(ccP.fd) : '', giorni: ccP.giorni, fuori: ccP.fuori,
+        persone: ccP.persone.map(function (x) { return { nome: (window.oboNome || String)(x.n), crm: x.crm, alGiorno: x.alGiorno, mail: x.mail, senza: x.senza.map(giornoLungo), collegato: x.collegato }; }) } : null,
       libreria: '../pptxgen.bundle.js', logoUrl: 'logo-obo.png', autore: isAdmin ? adminName : isVisitor ? visName : me,
       periodo: periodo, intervallo: dA.toLocaleDateString('it-IT') + ' – ' + dB.toLocaleDateString('it-IT'), generato: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }),
       primo: CRU.tr, filtri: filtri.join(', '), passo: passo, cols: cols, colsP: vuotoP ? null : colsP, labP: labP, medie: medie, progetti: progetti, nomeFile: 'Carico-team_' + da + '_' + a + '.pptx',
@@ -3308,7 +3460,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('crm-imp').hidden = !(CLOUD && !isVisitor);
     if (!$('crm-file').dataset.ok) { $('crm-file').dataset.ok = '1'; $('crm-file').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; ofImporta(f, $('crm-impmsg')); }); }
     if (!CLOUD) { $('crm-app').hidden = true; $('crm-msg').hidden = false; $('crm-msg').textContent = 'Il report CRM è disponibile solo con il database collegato.'; return; }
-    if (CRM.all) { crmRender(); return; }
+    if (CRM.all && CRM.all.length) { crmWire(); crmRender(); return; }
     crmLoad();
   }
   function crmLoad() {
@@ -3316,10 +3468,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('crm-msg').hidden = false; $('crm-msg').textContent = 'Caricamento attività del CRM…'; $('crm-app').hidden = true;
     rpc('app_crm_attivita', { token: token }).then(function (r) {
       CRM.loading = false;
-      CRM.all = (r.items || []).map(function (x) { return { q: x[0], d: x[0].slice(0, 10), p: x[1] || '—', o: x[2], s: x[3], t: x[4], tm: x[5], pr: x[6], rg: x[7] }; });
+      crmMappa(r.items);
       if (!CRM.all.length) { $('crm-msg').textContent = !isVisitor ? 'Nessuna attività ancora: importa l\'export «Closed Activities» del CRM con il pulsante qui sopra.' : 'Nessuna attività del CRM ancora.'; return; }
-      var ds = CRM.all.map(function (x) { return x.d; }).sort(); CRM.min = ds[0]; CRM.max = ds[ds.length - 1];
-      if (!CRM.da) CRM.da = CRM.min; if (!CRM.a) CRM.a = CRM.max;
       crmWire(); crmRender();
     }).catch(function (e) { CRM.loading = false; $('crm-msg').textContent = /NON_AUTORIZZATO/.test(String(e && e.message)) ? 'Il report CRM sarà visibile a tutti appena l\'amministratore esegue in Supabase l\'SQL 9-offerte-crm-per-tutti.sql.' : /app_crm_attivita|does not exist|404/i.test(String(e && e.message)) ? 'Per il report serve l\'SQL 8-offerte-crm.sql in Supabase, poi l\'importazione dell\'export CRM nella sezione Offerte.' : 'Impossibile caricare il report: ' + errTxt(e); });
   }
@@ -3350,6 +3500,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function crmFmtD(d) { return d.slice(8, 10) + '/' + d.slice(5, 7); }
   function crmRender() {
     $('crm-msg').hidden = true; $('crm-app').hidden = false;
+    var ccM = crmCopertura(CRM.max, iso(today), []); $('crm-manca').hidden = !(ccM && ccM.manca.length);
+    if (ccM && ccM.manca.length) $('crm-manca').innerHTML = '<b>Ultimo dato del CRM: ' + giornoLungo(CRM.max) + '.</b> Mancano ' + ccM.manca.length + (ccM.manca.length === 1 ? ' giorno lavorativo' : ' giorni lavorativi') + ' fino a ieri (' + ccM.manca.slice(0, 10).map(giornoLungo).join(', ') + (ccM.manca.length > 10 ? '…' : '') + ')' + (isVisitor ? '.' : ': importa l\'ultimo export «Closed Activities».') + ' Report, Cruscotto ed email del lunedì contano solo i giorni con i dati.';
     $('crm-da').value = CRM.da; $('crm-a').value = CRM.a; $('crm-da').min = $('crm-a').min = CRM.min; $('crm-da').max = $('crm-a').max = CRM.max;
     var V0 = crmSel(false);
     // riquadri dei responsabili sempre calcolati su tutto il periodo (per poter cambiare persona)

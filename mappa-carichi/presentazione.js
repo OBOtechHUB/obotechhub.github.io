@@ -101,6 +101,7 @@
         s.addText(t[1], { x: x + 0.25, y: y + 1.2, w: 2.5, h: 0.35, fontFace: F, fontSize: 13, bold: true, color: i === 1 ? C.arancio : C.ardesia, margin: 0 });
         s.addText(t[2], { x: x + 0.25, y: y + 1.55, w: 2.5, h: 0.5, fontFace: F, fontSize: 10, color: i === 1 ? C.chiaro : C.grigio, margin: 0, valign: 'top' });
       });
+      if (D.fino || (D.crm && D.crm.manca.length)) nota(s, [D.fino ? D.fino.testo : '', D.crm && D.crm.manca.length ? 'Dati del CRM fino a ' + D.crm.ultimo + ': mancano ' + D.crm.manca.length + ' giorni lavorativi.' : ''].filter(Boolean).join(' '), 6.15);
       if (!K.dailyOk) nota(s, 'Con un filtro di progetto, priorità o stato i daily task non si contano.', 6.55);
       else if (D.festivi && D.festivi.length) nota(s, 'Festivi e chiusure del periodo (non contano come giorni lavorativi): ' + D.festivi.slice(0, 8).join(', ') + (D.festivi.length > 8 ? '…' : '') + '.', 6.55);
 
@@ -180,6 +181,22 @@
       })();
 
       // consegne e ritardi
+      // email del CRM e daily task: giorni senza dati e daily task mancanti (02/12/2026)
+      if (D.crm) (function () {
+        var cc = D.crm, ns = cc.persone.reduce(function (a, x) { return a + x.senza.length; }, 0);
+        s = P.addSlide(); testata(s, 'Email del CRM e daily task', cc.manca.length ? 'Dati del CRM fino a ' + cc.ultimo + ' · mancano ' + cc.manca.length + ' giorni lavorativi: i numeri contano solo i giorni con i dati' : 'Dati del CRM completi fino a ' + cc.ultimo, D);
+        if (!cc.fino) { nota(s, 'Nel periodo non ci sono ancora dati del CRM.', 1.6); return; }
+        var tC = [['Persona', 'Email nel CRM', 'Al giorno', 'Mail nei daily task', 'Giorni con email nel CRM ma senza daily task'].map(function (t, i) { return { text: t, options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: i && i < 4 ? 'right' : 'left' } }; })];
+        cc.persone.slice(0, 14).forEach(function (x, i) { var f = { color: i % 2 ? C.velo : C.bianco };
+          tC.push([x.nome, x.collegato ? String(x.crm) : '–', x.collegato ? n1(x.alGiorno) : '–', String(x.mail), x.senza.length ? x.senza.length + ': ' + x.senza.slice(0, 8).join(', ') + (x.senza.length > 8 ? '…' : '') : x.collegato ? 'nessuno' : 'non nel CRM'].map(function (v, j) {
+            return { text: v, options: { fill: f, align: j && j < 4 ? 'right' : 'left', bold: j === 4 && x.senza.length > 0, color: j === 4 && x.senza.length ? C.rosso : C.scuro } }; })); });
+        s.addTable(tC, { x: 0.5, y: 1.45, w: 12.33, colW: [2.6, 1.5, 1.2, 1.7, 5.33], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.3 });
+        var t = 'Conteggio fino a ' + cc.fino + ' (' + cc.giorni + ' giorni lavorativi).';
+        if (cc.manca.length) t += ' Giorni senza dati del CRM: ' + cc.manca.slice(0, 10).join(', ') + (cc.manca.length > 10 ? '…' : '') + '.';
+        if (ns) t += ' ' + ns + ' giorni-persona hanno email nel CRM ma nessun daily task nella Mappa: il carico di quei giorni è più basso del vero.';
+        nota(s, t, 6.3);
+      })();
+
       if (D.consegne && D.consegne.length) (function () {
         s = P.addSlide(); var rit = D.consegne.filter(function (x) { return x.stato === 'ritardo'; }).length;
         testata(s, 'Consegne e ritardi', D.consegne.length + (D.consegne.length === 1 ? ' progetto' : ' progetti') + ' con consegna nel periodo o in ritardo' + (rit ? ' · ' + rit + ' in ritardo' : ''), D);
@@ -242,6 +259,7 @@
         var righe = [[{ text: 'Persona', options: { bold: true, color: C.bianco, fill: { color: C.ardesia } } }, { text: 'Ore', options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: 'right' } }, { text: 'Occup.', options: { bold: true, color: C.bianco, fill: { color: C.ardesia }, align: 'right' } }]];
         pp.slice(0, 14).forEach(function (x, i) { var f = { fill: { color: i % 2 ? C.velo : C.bianco } }; righe.push([{ text: x.nome, options: f }, { text: n1(x.tot) + ' h', options: { fill: f.fill, align: 'right' } }, { text: pct(x.occ * 100), options: { fill: f.fill, align: 'right', bold: x.occ > 1, color: x.occ > 1 ? C.rosso : C.scuro } }]); });
         s.addTable(righe, { x: 9.0, y: 1.45, w: 3.83, colW: [1.9, 0.98, 0.95], fontFace: F, fontSize: 10, color: C.scuro, border: { type: 'solid', pt: 0.5, color: C.chiaro }, rowH: 0.3 });
+        if (D.evidenza && D.evidenza.length) nota(s, 'In evidenza nel periodo: ' + D.evidenza.join(' · ') + '.', 6.55);
       } else nota(s, 'Nessuna persona nei carichi per i filtri scelti.', 2);
 
       // 6 · dettaglio per persona (tabella)
