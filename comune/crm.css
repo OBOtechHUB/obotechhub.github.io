@@ -159,3 +159,36 @@ header.barra .ib small, header.barra .ib span { white-space: nowrap; }
   header.barra .ib small { font-size: 10px; }
 }
 #ufs h2, .ufs-radice h2 { text-transform: none !important; letter-spacing: 0 !important; font-size: calc(18px * var(--zoom, 1)) !important; font-weight: 600 !important; }
+
+/* Mappa carichi, OBO Hub, Prodotti, Progetti, Novità: tutto squadrato (i tondi veri restano tondi) */
+.main *, #filtri *, .tb-act *, main.contenitore *, .contenitore > *, .finestra-app *, .pannello * { border-radius: 4px !important; }
+#pg-offerte .of-tlk span i, .av, .bar-row .pos, .cal .day.today .dn, .gfield2 .eye, .of-cr .l::before, .of-hr .l::before, .of-pp::before, .puntino, .wdd, .bdg, .dot, .legend i, .legend span > i,
+.main input[type="radio"], .main input[type="range"], .cod-i, [class*="pallino"], .seg i { border-radius: 50% !important; }
+.rail .nav button, .nav button { border-radius: 0 !important; }
+
+/* Pagine di testo (Privacy, Condizioni), Manutenzione, Sopralluogo: stessa struttura, a tutta larghezza */
+.contenitore.stretto { max-width: 1600px; }
+main.contenitore.testo { background: var(--carta, #fff); border: 1px solid var(--bordo, #e1e5e8); border-radius: 4px; box-shadow: var(--crm-ombra, 0 1px 2px rgba(0,0,0,.08));
+  width: auto; max-width: 1576px; margin: 8px 12px 16px; padding: 14px 16px 18px; }
+@media (min-width: 1624px) { main.contenitore.testo { margin-left: auto; margin-right: auto; } }
+main.testo > p, main.testo > ul, main.testo > ol, main.testo > h2, main.testo > h3 { max-width: 120ch; }
+main.testo h2 { margin: 22px 0 6px !important; padding-bottom: 6px; border-bottom: 1px solid var(--bordo, #e1e5e8); max-width: none !important; }
+main.testo h3 { font-size: calc(14px * var(--zoom, 1)) !important; font-weight: 600; }
+main.testo, main.testo p, main.testo li { font-size: calc(14px * var(--zoom, 1)); line-height: 1.5; }
+main.testo .bozza { border-radius: 4px !important; max-width: none; }
+main > section.scheda { background: var(--carta, #fff) !important; border: 1px solid var(--bordo, #e1e5e8) !important; border-radius: 4px !important; box-shadow: var(--crm-ombra, 0 1px 2px rgba(0,0,0,.08)); padding: 24px 20px !important; font-weight: 400; }
+main > section.scheda:hover { color: inherit !important; }
+main > section.scheda h1 { font-size: calc(20px * var(--zoom, 1)); font-weight: 600; }
+main > section.scheda .sezione, main > section.scheda .btn, main > section.scheda .nota, main > section.scheda .admin { border-radius: 4px !important; }
+.sop { max-width: 1600px !important; padding-left: 12px !important; padding-right: 12px !important; }
+.sop * { border-radius: 4px !important; }
+.sop input[type="radio"] { border-radius: 50% !important; }
+.cancello { background: var(--carta, #fff); border: 1px solid var(--bordo, #e1e5e8); border-radius: 4px; box-shadow: var(--crm-ombra, 0 1px 2px rgba(0,0,0,.08)); padding: 24px 20px !important; }
+.cancello h1, .cancello h2 { font-size: calc(20px * var(--zoom, 1)) !important; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.guida .g-dentro { max-width: 1600px; padding-left: 12px; padding-right: 12px; }
+/* Schermata di ingresso della Mappa carichi */
+.hubgate .card, .hubgate .card *, .gate .gcard, .gate .gcard * { border-radius: 4px !important; }
+.hubgate .card h1 { font-size: calc(20px * var(--zoom, 1)) !important; font-weight: 600; }
+.hubgate .card h2 { font-size: calc(12px * var(--zoom, 1)) !important; }
+.hubgate .card a, .hubgate .card button { min-height: 32px; font-weight: 600; }
+.cancello h1, .cancello h2, .cancello b { text-transform: none; }
