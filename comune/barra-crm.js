@@ -121,6 +121,112 @@
     }
   }
 
-  function avvia() { try { barraComune(); } catch (e) {} try { barraMappa(); } catch (e2) {} }
+  /* ---- Menu a sinistra uguale in tutte le app (come la colonna del CRM): OBO Hub, le tue app, sezioni della pagina ---- */
+  var IC = {
+    casa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    cartella: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    stella: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>',
+    app: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    pagina: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+    punto: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg>',
+    cerca: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    foto: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    scudo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+  };
+  /* le app dell'utente si leggono dalla griglia della pagina iniziale e si ricordano, così il menu è uguale nelle altre app */
+  function ricordaApp() {
+    var g = document.querySelectorAll("#griglia a.app"), l = [], k, h, sv;
+    for (k = 0; k < g.length; k++) {
+      h = g[k].querySelector("h3"); sv = g[k].querySelector(".simbolo svg");
+      if (h && g[k].href) l.push({ n: h.textContent, h: g[k].href, i: sv ? sv.outerHTML.slice(0, 1500) : "" });
+    }
+    if (l.length) { try { localStorage.setItem("obo-app-mie", JSON.stringify(l)); } catch (e) {} }
+    return l;
+  }
+  function leggiApp() {
+    try { var l = JSON.parse(localStorage.getItem("obo-app-mie") || "[]"); if (l && l.length) return l; } catch (e) {}
+    return [];
+  }
+  function pulisciIcona(i) { return /^<svg[\s\S]*<\/svg>$/.test(i || "") && !/<script|on\w+=/i.test(i) ? i : IC.app; }
+  function qui(h) { try { return new URL(h, location.href).pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, ""); } catch (e) { return false; } }
+  /* sezioni della pagina: pulsanti che esistono già, il menu li preme al posto dell'utente */
+  function sezioni() {
+    var v = [], p = location.pathname, k, el;
+    if (/\/prodotti\//.test(p)) {
+      el = document.querySelectorAll("header.barra .azioni button[data-vista]");
+      for (k = 0; k < el.length; k++) v.push({ chiave: "s" + k, go: "s" + k, etichetta: (el[k].title || el[k].textContent || "").trim() || "Sezione", icona: k ? IC.pagina : IC.casa, premi: 'header.barra .azioni button[data-vista="' + el[k].getAttribute("data-vista") + '"]' });
+    } else if (/\/zavorra-wrr\//.test(p)) {
+      ["Telaio", "Vento", "Apparecchiature", "Risultato", "Relazione", "Progetto"].forEach(function (n, i) { v.push({ chiave: "s" + i, go: "s" + i, etichetta: (i + 1) + " · " + n, icona: IC.punto, premi: '.z-passi button[data-i="' + i + '"]' }); });
+    } else if (/\/torrette\/(index\.html)?$/.test(p)) {
+      v.push({ chiave: "s0", go: "s0", etichetta: en ? "Find the right floor box" : "Trova la torretta giusta", icona: IC.cerca, testo: /trova la torretta/i });
+      v.push({ chiave: "s1", go: "s1", etichetta: en ? "Choose from the catalogue" : "Scegli dal catalogo", icona: IC.pagina, testo: /scegli dal catalogo/i });
+      v.push({ chiave: "s2", etichetta: "Sopralluogo", icona: IC.foto, href: "sopralluogo.html" });
+    } else if (/\/torrette\/sopralluogo/.test(p)) {
+      v.push({ chiave: "s0", etichetta: "Configuratore torrette", icona: IC.cerca, href: "./" });
+    }
+    return v;
+  }
+  function menuComune() {
+    if (!window.oboMenuLaterale || window.MENU_MAPPA || window.oboMenuComune) return;
+    var c = document.querySelector("header.barra .contenitore");
+    if (!c) return;
+    var casa = radice, app = leggiApp(), sez = sezioni(), gruppi = [], k;
+    var hubVoci = [
+      { chiave: "hub-app", etichetta: en ? "All apps" : "Tutte le app", icona: IC.casa, href: casa },
+      { chiave: "hub-prog", etichetta: en ? "Projects" : "Progetti", icona: IC.cartella, href: casa + "progetti.html" },
+      { chiave: "hub-nov", etichetta: en ? "What's new" : "Novità", icona: IC.stella, href: casa + "novita.html" }
+    ];
+    if (sez.length) gruppi.push({ id: "pagina", titolo: en ? "This app" : "In questa app", icona: IC.pagina, voci: sez });
+    if (app.length) {
+      var av = [];
+      for (k = 0; k < app.length && k < 12; k++) av.push({ chiave: "app" + k, etichetta: app[k].n, icona: pulisciIcona(app[k].i), href: app[k].h });
+      gruppi.push({ id: "app", titolo: en ? "Your apps" : "Le tue app", icona: IC.app, voci: av });
+    }
+    gruppi.push({ id: "hub", titolo: "OBO Hub", icona: IC.casa, voci: hubVoci });
+    gruppi.push({ id: "info", titolo: en ? "Information" : "Informazioni", icona: IC.doc, voci: [
+      { chiave: "priv", etichetta: "Privacy", icona: IC.scudo, href: casa + "privacy.html" },
+      { chiave: "cond", etichetta: en ? "Terms of use" : "Condizioni d'uso", icona: IC.doc, href: casa + "condizioni.html" } ] });
+    var attiva = "";
+    gruppi.forEach(function (g) { g.voci.forEach(function (x) { if (!attiva && x.href && qui(x.href)) attiva = x.chiave; }); });
+    var m = window.oboMenuLaterale.crea({
+      app: "hub-comune", hub: null, etichetta: en ? "Menu" : "Menu di OBO Hub", tuttiAperti: true, attiva: attiva || (sez.length ? "s0" : ""), gruppi: gruppi,
+      onVoce: function (voce) {
+        var x = null, j, t;
+        for (j = 0; j < sez.length; j++) if (sez[j].go === voce.go) x = sez[j];
+        if (!x) return;
+        if (x.premi) t = document.querySelector(x.premi);
+        else if (x.testo) { var bb = document.querySelectorAll("button"); for (j = 0; j < bb.length && !t; j++) if (x.testo.test(bb[j].textContent || "")) t = bb[j]; }
+        if (t) { t.click(); try { m.attiva(x.chiave); } catch (e) {} }
+        try { m.chiudi(); } catch (e2) {}
+      }
+    });
+    window.oboMenuComune = m;
+    // sotto 1024 px il menu si apre dal pulsante con le tre righe, a sinistra nella barra
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "crm-menu"; b.title = "Menu"; b.setAttribute("aria-label", "Menu"); b.innerHTML = IC.menu;
+    b.addEventListener("click", function (e) { e.stopPropagation(); try { m.commuta(); } catch (e3) {} });
+    c.insertBefore(b, c.firstChild);
+  }
+  function caricaMenu() {
+    if (!document.querySelector("header.barra .contenitore") || document.querySelector("aside.rail")) return;
+    if (/manutenzione\.html$/.test(location.pathname)) return;
+    var pronto = function () { try { menuComune(); } catch (e) {} };
+    if (window.oboMenuLaterale) return pronto();
+    var sc = document.createElement("script");
+    sc.src = radice + "menu-laterale.js"; sc.onload = pronto;
+    (document.head || document.documentElement).appendChild(sc);
+  }
+
+  function avvia() {
+    try { barraComune(); } catch (e) {} try { barraMappa(); } catch (e2) {}
+    // nella pagina iniziale la griglia delle app arriva dopo l'accesso: si aspetta un momento, poi il menu
+    var g = document.getElementById("griglia"), fatto = false;
+    var parti = function () { if (fatto) return; fatto = true; try { ricordaApp(); } catch (e3) {} caricaMenu(); };
+    if (g) {
+      var giri = 0, t = setInterval(function () { if (g.querySelector("a.app") || ++giri > 16) { clearInterval(t); parti(); } }, 250);
+    } else parti();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia); else avvia();
 })();

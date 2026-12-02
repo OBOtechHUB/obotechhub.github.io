@@ -255,3 +255,8 @@ header.barra .icona-barra svg { width: 18px; height: 18px; }
   .rail > .tb-act .login .av { width: 32px; height: 32px; background: #f39b00; color: #fff; }
   .rail > .tb-act .pop { top: 48px !important; color: var(--fg, #242424); }
 }
+/* Menu a sinistra in tutte le app: pulsante con le tre righe sotto 1024 px; barre fisse in basso dopo la colonna */
+.crm-menu { display: none; flex: none; width: 40px; height: 48px; margin-left: -6px; align-items: center; justify-content: center; border: 0; background: transparent; color: #fff; border-radius: 0 !important; }
+.crm-menu:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 1023px) { .crm-menu { display: inline-flex; } header.barra .crm-menu + .crm-waffle { margin-left: 0; } }
+html.ml-attivo .g-piede, html.ml-attivo .z-piede { left: var(--ml-spazio, 0) !important; }
