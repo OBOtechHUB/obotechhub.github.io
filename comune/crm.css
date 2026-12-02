@@ -192,3 +192,64 @@ main > section.scheda .sezione, main > section.scheda .btn, main > section.sched
 .hubgate .card h2 { font-size: calc(12px * var(--zoom, 1)) !important; }
 .hubgate .card a, .hubgate .card button { min-height: 32px; font-weight: 600; }
 .cancello h1, .cancello h2, .cancello b { text-transform: none; }
+
+/* ===== Barra in alto come il CRM: griglia delle app, nome, ricerca al centro, icone senza scritta, iniziali ===== */
+header.barra .contenitore, aside.rail { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 4px; position: relative; }
+.crm-waffle { flex: none; width: 48px; height: 48px; margin-left: -12px; display: flex; align-items: center; justify-content: center; color: #fff !important; text-decoration: none; }
+.crm-waffle:hover { background: rgba(255,255,255,.12); }
+header.barra .marchio { flex: none; min-width: 0; gap: 8px; }
+header.barra .marchio img { display: none; }
+header.barra .marchio small { display: none !important; }
+header.barra .marchio b, .crm-nome { font: 600 calc(16px * var(--zoom, 1))/1.2 var(--font, "Segoe UI", sans-serif); color: #fff; white-space: nowrap; }
+header.barra a.ib.hubtorna, .rail a.hubnav, .rail .rmark { display: none !important; }
+header.barra .azioni { flex: none; margin-left: 0 !important; display: flex; align-items: center; gap: 0; }
+header.barra .ib { width: 44px; min-width: 44px !important; height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border-radius: 0 !important; }
+header.barra .ib:hover { background: rgba(255,255,255,.12); }
+header.barra .ib small, header.barra .ib > span:not(.bdg):not(.badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+header.barra .ib svg { width: 18px; height: 18px; }
+.crm-cerca { flex: 1 1 auto; max-width: 468px; min-width: 0; height: 32px; margin: 0 auto !important; position: relative; display: flex !important; align-items: center; gap: 8px; padding: 0 10px;
+  background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.22) !important; border-radius: 4px !important; color: #fff !important; cursor: text; }
+.crm-cerca.nascosto { display: none !important; }
+.crm-cerca > svg { position: static !important; transform: none !important; flex: none; width: 16px !important; height: 16px !important; color: #fff !important; opacity: .9; }
+.crm-cerca input { flex: 1; min-width: 0; width: auto !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
+  color: inherit !important; font: 400 calc(14px * var(--zoom, 1)) var(--font, "Segoe UI", sans-serif) !important; border-radius: 0 !important; }
+.crm-cerca input::placeholder { color: rgba(255,255,255,.8); opacity: 1; }
+.crm-cerca input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.crm-cerca kbd { display: none !important; }
+.crm-cerca:focus-within { background: #fff !important; color: #242424 !important; border-color: #fff !important; }
+.crm-cerca:focus-within > svg { color: #242424 !important; }
+.crm-cerca:focus-within input::placeholder { color: #616161; }
+.crm-cerca .cerca-ris { top: 38px !important; color: var(--testo, #242424); border-radius: 4px !important; min-width: min(360px, 92vw); text-align: left; }
+.crm-avatar { flex: none; width: 32px; height: 32px; margin: 0 4px 0 8px; border-radius: 50% !important; background: #f39b00; color: #fff; font: 600 12px/32px var(--font, "Segoe UI", sans-serif); text-align: center; letter-spacing: .02em; }
+/* Mappa carichi: da computer le sezioni stanno nel menu laterale, in alto restano nome e ricerca */
+.rail .crm-waffle { margin-left: -12px; }
+.rail .crm-nome { margin-right: 8px; }
+.rail .nav { flex: none !important; margin-left: 0 !important; }
+@media (min-width: 1024px) { html.crm-mappa .rail .nav > button:not(.navmore) { display: none !important; } html.crm-mappa #srchbox { display: none !important; } }
+@media (max-width: 1023px) { .rail .crm-cerca, .rail .crm-nome { display: none !important; } .rail .nav { margin-left: auto !important; } }
+/* telefono: la ricerca è una lente che si apre su tutta la barra */
+@media (max-width: 700px) {
+  .crm-waffle { width: 40px; margin-left: -6px; }
+  header.barra .marchio b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; display: block; }
+  header.barra .ib { width: 38px; min-width: 38px !important; }
+  header.barra .crm-cerca { flex: none; width: 36px; margin: 0 0 0 auto !important; padding: 0 9px; background: transparent !important; border-color: transparent !important; }
+  header.barra .crm-cerca input { width: 0 !important; flex: 0 0 0; }
+  header.barra .crm-cerca:focus-within { position: absolute; left: 6px; right: 6px; top: 8px; width: auto; z-index: 6; padding: 0 10px; background: #fff !important; }
+  header.barra .crm-cerca:focus-within input { width: auto !important; flex: 1; font-size: 16px !important; }
+  .crm-avatar { width: 28px; height: 28px; line-height: 28px; font-size: 11px; margin-left: 4px; }
+}
+header.barra .icona-barra { width: 44px; min-width: 44px !important; height: 48px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; border-radius: 0 !important; color: #fff; background: transparent; position: relative; }
+header.barra .icona-barra:hover { background: rgba(255,255,255,.12); color: #fff; }
+header.barra .icona-barra > span:not(.bdg):not(.badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+header.barra .icona-barra svg { width: 18px; height: 18px; }
+@media (max-width: 700px) { header.barra .icona-barra { width: 38px; min-width: 38px !important; } }
+@media (min-width: 1024px) {
+  html.crm-mappa .rail { overflow: visible !important; }
+  .rail > .tb-act { flex: none; margin-left: 0; padding: 0 !important; gap: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .rail > .tb-act .ibtn { width: 44px; height: 48px; color: #fff !important; border-radius: 0 !important; }
+  .rail > .tb-act .ibtn:hover { background: rgba(255,255,255,.12) !important; }
+  .rail > .tb-act .login { height: 48px; padding: 0 4px 0 8px !important; background: transparent !important; max-width: none; }
+  .rail > .tb-act .login #pName { display: none; }
+  .rail > .tb-act .login .av { width: 32px; height: 32px; background: #f39b00; color: #fff; }
+  .rail > .tb-act .pop { top: 48px !important; color: var(--fg, #242424); }
+}
