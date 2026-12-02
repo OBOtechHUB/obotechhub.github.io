@@ -244,6 +244,7 @@ button.crm-kpi:hover{border-color:var(--c,var(--accent))}
 button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(--c,var(--accent)) inset}
 .crm-kpis.filtro button.crm-kpi:not(.on){opacity:.55}
 #crm-rap button.on{background:var(--accent);color:#1d1f24;border-color:var(--accent)}
+.team-lista{display:grid;gap:10px;margin:10px 0}.team-card{border:1px solid var(--line,#C5D9DE);border-radius:12px;padding:10px 12px}.team-card .tt{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.team-card .tt input[type=text]{flex:1 1 180px;font-weight:600}.team-card .pp{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}.team-card .pp label{display:inline-flex;gap:6px;align-items:center}.team-card input[type=checkbox]{width:auto;min-width:0;height:auto;flex:none;margin:0}.team-card .tt label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 .cru-chi{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .cru-chi select{min-width:150px}
 .cru-top{margin:0 0 10px;font-size:13px;line-height:1.7;flex:none}
@@ -1506,7 +1507,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <button type="button" data-p="q" aria-pressed="false">Trimestre</button>
         <button type="button" data-p="y" aria-pressed="false">Anno</button>
       </div>
-      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button><label class="cru-chi">Persona <select id="cruChi" aria-label="Vedi il carico di una persona"><option value="">Tutto il team</option></select></label></div>
+      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button><label class="cru-chi" id="cruTeamL" hidden>Team <select id="cruTeam" aria-label="Team"><option value="">Tutti</option></select></label><label class="cru-chi">Persona <select id="cruChi" aria-label="Vedi il carico di una persona"><option value="">Tutto il team</option></select></label></div>
     <p class="cru-chinota" id="cruChiNota" hidden></p>
     </div>
     <p class="dati-fino" id="cruFino" role="status" hidden></p>
@@ -1876,6 +1877,20 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <p class="hint" style="margin:0;flex:none">Festivi e chiusure non sono giorni lavorativi: le ore disponibili si abbassano e i progetti «a periodo» saltano quei giorni (finiscono un giorno dopo). «Togli» non cancella: resta nello storico.</p>
   </section>
 
+  <section class="panel" id="teamAdm" aria-labelledby="h-teamadm">
+    <h2 id="h-teamadm">Team</h2>
+    <p class="sub" style="margin:0">Crea i team e scegli chi c'è dentro (una persona può stare in più team). Ogni team «nel resoconto» riceve la sua email del lunedì e del primo del mese, con solo le sue persone; nel Cruscotto c'è il filtro Team. Se non ci sono team, l'email comprende tutti.</p>
+    <form id="teamForm" class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap" autocomplete="off">
+      <div class="field wide"><label for="teamNome">Nuovo team</label><input id="teamNome" maxlength="60" placeholder="Es. Ufficio tecnico"></div>
+      <button class="primary" type="submit">Crea team</button>
+    </form>
+    <div id="teamLista" class="team-lista"></div>
+    <h3 class="dh3">Email delle persone</h3>
+    <p class="hint" style="margin:0;flex:none">Servono per le email già scritte del resoconto mensile («Scrivi a …»). Se manca, il destinatario lo scegli tu quando la apri.</p>
+    <div class="scroll"><table class="list" id="teamEmail"></table></div>
+    <p class="hint" id="teamMsg" role="status" style="margin:0;flex:none"></p>
+  </section>
+
   <section class="panel" aria-labelledby="h-pw">
     <h2 id="h-pw">Password di accesso</h2>
     <p class="sub" style="margin:0">Le password sono sempre due: una per l'Admin e una per tutti i Guest. La password Guest è quella standard, valida solo al primo accesso: ogni Guest deve poi sceglierne una personale (vedi sotto).</p>
@@ -2205,7 +2220,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       lastState = sig;
       setAdmins((r.people || []).filter(function (x) { return x.is_admin; }).map(function (x) { return x.name; }));
       projects = r.projects || []; team = (r.people || []).filter(function (x) { return !x.is_admin && !x.is_visitor; }).map(function (x) { return x.name; }); visitors = (r.people || []).filter(function (x) { return x.is_visitor; }).map(function (x) { return x.name; });
-      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad(); if (!quiet || SQL13.ok === null) sql13Load();
+      secrets = r.secrets || null; snap(); renderAll(); accLoad(!quiet); carLoad(); doreLoad(); if (!quiet || ASS.ok === null) assLoad(); if (!quiet || SQL13.ok === null) sql13Load(); if (!quiet || TEAM.ok === null) teamLoad();
     });
   }
   function startSession(r) {
@@ -2389,7 +2404,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   /** Riepilogo per persona in un periodo [da, a] (date ISO): ore progetti e daily task, giorni, sovraccarichi,
    *  progetti attivi e priorità, attività daily task, mail, difficoltà (se il server le fornisce). Segue i filtri in alto. */
   function aggrega(da, a, chi) {
-    var L = loads(), out = {}, ppl = carichi(); if (chi && ppl.indexOf(chi) >= 0) ppl = [chi];
+    var L = loads(), out = {}, ppl = carichi(); if (chi) { var selP = [].concat(chi); ppl = ppl.filter(function (n) { return selP.indexOf(n) >= 0; }); }
     ppl.forEach(function (n) { out[n] = { p: 0, d: 0, gg: 0, over: 0, prj: {}, prio: { Alta: 0, Media: 0, Bassa: 0 }, dk: 0, mail: 0, tec: 0, sd: 0, dprio: { Alta: 0, Media: 0, Bassa: 0 }, perGiorno: {} }; });
     Object.keys(L).forEach(function (k) {
       var i = k.lastIndexOf('|'), per = k.slice(0, i), dk = k.slice(i + 1);
@@ -2912,7 +2927,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }
   // ---------- Cruscotto: pagina unica di condivisione del carico ----------
   var CRU = { per: 'm', ref: new Date(today.getFullYear(), today.getMonth(), 1), met: 'ore', sort: 'tot', dir: -1, tr: 'ore', cf: 'prec' };
-  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; CRU.cf = cs0.cf || 'prec'; CRU.fino = cs0.fino || 'oggi'; } } catch (e) {}
+  try { var cs0 = JSON.parse(localStorage.getItem('mc-cru') || 'null'); if (cs0) { CRU.per = cs0.per || 'm'; CRU.met = cs0.met || 'ore'; CRU.sort = cs0.sort || 'tot'; CRU.dir = cs0.dir || -1; CRU.tr = cs0.tr || 'ore'; CRU.cf = cs0.cf || 'prec'; CRU.fino = cs0.fino || 'oggi'; CRU.team = cs0.team || ''; } } catch (e) {}
   function cruRange() {
     var r = CRU.ref, a, b, lab;
     if (CRU.per === 'w') { a = mondayOf(r); b = addDays(a, 6); lab = 'Sett. ' + fmtShort(a) + ' – ' + fmtShort(addDays(a, 4)) + ' ' + addDays(a, 4).getFullYear(); }
@@ -2926,7 +2941,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     CRU.ref = CRU.per === 'w' ? addDays(mondayOf(r), 7 * dir) : CRU.per === 'q' ? new Date(r.getFullYear(), r.getMonth() + 3 * dir, 1) : CRU.per === 'y' ? new Date(r.getFullYear() + dir, 0, 1) : new Date(r.getFullYear(), r.getMonth() + dir, 1);
     renderCru();
   }
-  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr, cf: CRU.cf, fino: CRU.fino })); } catch (e) {} }
+  function cruSave() { try { localStorage.setItem('mc-cru', JSON.stringify({ per: CRU.per, met: CRU.met, sort: CRU.sort, dir: CRU.dir, tr: CRU.tr, cf: CRU.cf, fino: CRU.fino, team: CRU.team })); } catch (e) {} }
   function stk(parts, max, title) { // barra impilata generica: parts = [[classe, valore], ...]
     var m = max || 1, h = parts.filter(function (x) { return x[1] > 0; }).map(function (x) { return '<div class="f ' + x[0] + '" style="width:' + (x[1] / m * 100) + '%"></div>'; }).join('');
     return '<div class="t stk" title="' + esc(title || '') + '">' + h + '</div>';
@@ -3143,12 +3158,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   });
   function renderCru() {
     if (!$('pg-cru') || $('pg-cru').hidden) return;
-    var r = cruRange(), fn = cruFino(r.a, r.b), rb = fn.b, gT = aggrega(iso(r.a), iso(rb)), righeT = cruRighe(gT);
+    var r = cruRange(), fn = cruFino(r.a, r.b), rb = fn.b, tSel = teamPersone(CRU.team), gT = aggrega(iso(r.a), iso(rb), tSel), righeT = cruRighe(gT);
+    teamSelCru();
     cruFinoNota(r, fn);
     if (CRU.chi && gT.ppl.indexOf(CRU.chi) < 0) CRU.chi = '';
     cruChiSel(gT.ppl);
     var g = CRU.chi ? aggrega(iso(r.a), iso(rb), CRU.chi) : gT, righe = CRU.chi ? cruRighe(g) : righeT;
-    $('h-cru').textContent = CRU.chi ? 'Carico di ' + (window.oboNome || String)(CRU.chi) : 'Carico del team';
+    $('h-cru').textContent = CRU.chi ? 'Carico di ' + (window.oboNome || String)(CRU.chi) : tSel ? 'Carico del team ' + teamNome(CRU.team) : 'Carico del team';
     $('cruLabel').textContent = r.lab;
     Array.prototype.forEach.call(document.querySelectorAll('#cruPer button'), function (b) { b.setAttribute('aria-pressed', b.dataset.p === CRU.per ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('#cruMet button'), function (b) { b.setAttribute('aria-pressed', b.dataset.m === CRU.met ? 'true' : 'false'); });
@@ -3213,7 +3229,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') : '<span class="empty">Nessuna persona nei carichi per i filtri scelti.</span>';
     // andamento: linee (non barre) con la media del periodo e il confronto con un altro periodo
     var TR = CRU.tr, cols = cruColonne(r.a, rb, CRU.per), pr = cruConfrontoFino(r, fn), colsP = pr ? cruColonne(pr.a, pr.b, CRU.per) : null;
-    cruMisura(cols, g.ppl.length, CRU.chi); if (colsP) cruMisura(colsP, g.ppl.length, CRU.chi);
+    cruMisura(cols, g.ppl.length, CRU.chi || tSel); if (colsP) cruMisura(colsP, g.ppl.length, CRU.chi || tSel);
     Array.prototype.forEach.call(document.querySelectorAll('#cruTr button'), function (b) { b.setAttribute('aria-pressed', b.dataset.tr === TR ? 'true' : 'false'); });
     CRU.ultimo = { tr: TR, cols: cols, colsP: colsP, pr: pr, r: r, dailyOk: dailyOk };
     cruDisegna();
@@ -3247,8 +3263,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function cruDatiPeriodo(da, a) {
     // come il Cruscotto: un periodo in corso si conta fino a oggi (i giorni dopo hanno solo ore pianificate)
     var aPer = a, tagliato = false; if (CRU.fino !== 'tutto' && da <= iso(today) && a > iso(today)) { a = iso(today); tagliato = true; }
-    var ccP = crmCopertura(da, a, aggrega(da, a).ppl);
-    var g = aggrega(da, a), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
+    var tSelP = teamPersone(CRU.team), ccP = crmCopertura(da, a, aggrega(da, a, tSelP).ppl);
+    var g = aggrega(da, a, tSelP), righe = cruRighe(g), S = function (k2) { return righe.reduce(function (s2, x) { return s2 + x[k2]; }, 0); };
     var P = S('p'), D = S('d'), T = P + D, capT = g.capT, prj = {}, dk = S('dk'), sd = righe.reduce(function (s2, x) { return s2 + x.o.sd; }, 0), dailyOk = !FLT.prj && !FLT.prio && !FLT.stato;
     righe.forEach(function (x) { Object.keys(x.o.prj).forEach(function (id) { prj[id] = 1; }); });
     var giorni = Math.round((parse(a) - parse(da)) / 864e5) + 1, cols = [], passo, d;
@@ -3256,8 +3272,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var interoMese = da.slice(8) === '01' && iso(addDays(parse(a), 1)).slice(8) === '01' && da.slice(0, 7) === a.slice(0, 7), interoAnno = da.slice(5) === '01-01' && a.slice(5) === '12-31' && da.slice(0, 4) === a.slice(0, 4);
     var pa, pb; if (interoMese) { pa = new Date(parse(da).getFullYear(), parse(da).getMonth() - 1, 1); pb = new Date(parse(da).getFullYear(), parse(da).getMonth(), 0); } else if (interoAnno) { pa = new Date(+da.slice(0, 4) - 1, 0, 1); pb = new Date(+da.slice(0, 4) - 1, 11, 31); } else { pb = addDays(parse(da), -1); pa = addDays(pb, -(giorni - 1)); }
     passo = giorni <= 31 ? 'giorno' : giorni <= 120 ? 'settimana' : 'mese'; cols = cruColonneDa(da, a, passo);
-    cruMisura(cols, g.ppl.length);
-    var colsP = cruColonneDa(iso(pa), iso(pb), passo); cruMisura(colsP, g.ppl.length);
+    cruMisura(cols, g.ppl.length, tSelP);
+    var colsP = cruColonneDa(iso(pa), iso(pb), passo); cruMisura(colsP, g.ppl.length, tSelP);
     var vuotoP = !colsP.some(function (c) { return c.t || c.dk; });
     var medie = {}; ['ore', 'occ', 'quota', 'prj', 'dk', 'over', 'diff'].forEach(function (k2) { medie[k2] = cruMedia(cols, k2); medie[k2 + 'P'] = vuotoP ? null : cruMedia(colsP, k2); });
     var pdA = pa, pdB = pb, labP = interoMese ? MONTHS_FULL[pa.getMonth()] + ' ' + pa.getFullYear() : interoAnno ? 'anno ' + pa.getFullYear() : pdA.toLocaleDateString('it-IT') + ' – ' + pdB.toLocaleDateString('it-IT');
@@ -3266,7 +3282,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     Object.keys(L).forEach(function (k2) { var i = k2.lastIndexOf('|'), per = k2.slice(0, i), ds = k2.slice(i + 1); if (ds < da || ds > a || g.ppl.indexOf(per) < 0) return;
       L[k2].items.forEach(function (x) { if (x._daily) return; var ch = (x.crm || '') + '|' + x.name, o = PR[ch] = PR[ch] || { crm: x.crm || '', nome: x.name, persone: {}, prio: x.prio, h: 0 }; o.h += x.dates ? Number(x.dates[ds] || 0) : Number(x.hpd || 0); o.persone[(window.oboNome || String)(per)] = 1; if (x.prio === 'Alta') o.prio = 'Alta'; }); });
     var progetti = Object.keys(PR).map(function (k2) { var o = PR[k2]; o.persone = Object.keys(o.persone).join(', '); return o; }).sort(function (x, y) { return y.h - x.h; });
-    var filtri = []; if (FLT.persone.length) filtri.push(FLT.persone.length + (FLT.persone.length === 1 ? ' persona scelta' : ' persone scelte')); if (FLT.prj) filtri.push('un solo progetto'); if (FLT.prio) filtri.push('priorità ' + FLT.prio.toLowerCase()); if (FLT.stato) filtri.push('stato: ' + FLT.stato);
+    var filtri = []; if (tSelP) filtri.push('team ' + teamNome(CRU.team)); if (FLT.persone.length) filtri.push(FLT.persone.length + (FLT.persone.length === 1 ? ' persona scelta' : ' persone scelte')); if (FLT.prj) filtri.push('un solo progetto'); if (FLT.prio) filtri.push('priorità ' + FLT.prio.toLowerCase()); if (FLT.stato) filtri.push('stato: ' + FLT.stato);
     var dA = parse(da), dB = parse(a), periodo;
     if (da.slice(8) === '01' && iso(addDays(dB, 1)).slice(8) === '01' && da.slice(0, 7) === a.slice(0, 7)) periodo = MONTHS_FULL[dA.getMonth()] + ' ' + dA.getFullYear();
     else if (da.slice(5) === '01-01' && a.slice(5) === '12-31' && da.slice(0, 4) === a.slice(0, 4)) periodo = 'anno ' + da.slice(0, 4);
@@ -3905,7 +3921,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var b = e.target.closest('#acc-chart .acc-b'); if (b) { ACC.sel = b.dataset.d; accRender(); return; }
     var p = e.target.closest('#acc-per button'); if (p) { ACC.n = +p.dataset.n; accRender(); }
   });
-  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); calAdmRender(); compRender(); if ($('compSpazio')) $('compSpazio').innerHTML = spazioHtml(''); ricChiRender(); if (!$('pg-ore').hidden) oreRender(); if (!$('pg-pian').hidden) pianRender(); }
+  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); calAdmRender(); teamAdmRender(); compRender(); if ($('compSpazio')) $('compSpazio').innerHTML = spazioHtml(''); ricChiRender(); if (!$('pg-ore').hidden) oreRender(); if (!$('pg-pian').hidden) pianRender(); }
   function setPrio(id, pr) {
     var p = projects.filter(function (x) { return x.id === id; })[0];
     if (!p || !canEdit(p) || PRIOS.indexOf(pr) < 0 || p.prio === pr) return;
@@ -4683,6 +4699,65 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       .catch(function (e) { SQL13.ok = manca13(e) ? false : SQL13.ok; FEST_CACHE = {}; renderAll(); });
   }
   function consegnaDi(p) { var x = EXTRA[p.id]; return x && x.consegna ? x.consegna : ''; }
+
+  // --- Team (SQL 17): Admin li crea, il Cruscotto li filtra, il resoconto del lunedì e del mese ne fa uno per team ---
+  var TEAM = { ok: null, list: [], email: {}, msg: '' };
+  function manca17(e) { return /app_team|schema cache|HTTP 404|does not exist/i.test((e && e.message) || ''); }
+  function teamLoad() {
+    if (!CLOUD) { try { var t0 = JSON.parse(localStorage.getItem(KEY + '-team') || 'null'); if (t0) { TEAM.list = t0.team || []; TEAM.email = t0.email || {}; } } catch (e) {} TEAM.ok = true; renderAll(); return; }
+    if (!token) return;
+    rpc('app_team_get', { token: token }).then(function (r) { TEAM.list = (r && r.team) || []; TEAM.email = (r && r.email) || {}; TEAM.ok = true; renderAll(); })
+      .catch(function (e) { TEAM.ok = manca17(e) ? false : TEAM.ok; TEAM.msg = TEAM.ok === false ? 'I team saranno disponibili dopo che l\'amministratore esegue in Supabase l\'SQL 17 (17-team-resoconto-mensile.sql).' : ''; renderAll(); });
+  }
+  function teamAttivi() { return TEAM.list.filter(function (t) { return !t.annullato; }); }
+  function teamPersone(id) { if (!id) return null; var t = teamAttivi().filter(function (x) { return x.id === id; })[0]; return t ? (t.persone || []).slice() : null; }
+  function teamNome(id) { var t = TEAM.list.filter(function (x) { return x.id === id; })[0]; return t ? t.nome : ''; }
+  function teamSelCru() {
+    var at = teamAttivi(), sel = $('cruTeam'), firma = at.map(function (t) { return t.id + ':' + t.nome; }).join('|');
+    $('cruTeamL').hidden = !at.length;
+    if (CRU.team && !teamPersone(CRU.team)) CRU.team = '';
+    if (sel.dataset.firma !== firma) { sel.dataset.firma = firma; sel.innerHTML = '<option value="">Tutti</option>' + at.map(function (t) { return '<option value="' + esc(t.id) + '">' + esc(t.nome) + '</option>'; }).join(''); }
+    sel.value = CRU.team || '';
+  }
+  $('cruTeam').addEventListener('change', function () { CRU.team = this.value; CRU.chi = ''; cruSave(); renderCru(); });
+  function teamCandidati() { return people().filter(function (n) { return !isVisitorName(n); }).sort(function (a, b) { return (window.oboNome || String)(a).localeCompare((window.oboNome || String)(b), 'it'); }); }
+  function teamAdmRender() {
+    if (!$('teamAdm')) return;
+    var at = teamAttivi(), cand = teamCandidati();
+    $('teamLista').innerHTML = at.length ? at.map(function (t) {
+      return '<div class="team-card" data-team="' + esc(t.id) + '"><div class="tt"><input type="text" data-tnome maxlength="60" value="' + esc(t.nome) + '" aria-label="Nome del team">'
+        + '<label><input type="checkbox" data-tres' + (t.resoconto !== false ? ' checked' : '') + '> Nel resoconto (email del lunedì e del mese)</label>'
+        + '<button type="button" class="small" data-ttogli>Togli team</button></div>'
+        + '<div class="pp">' + cand.map(function (n) { return '<label><input type="checkbox" data-tp="' + esc(n) + '"' + ((t.persone || []).indexOf(n) >= 0 ? ' checked' : '') + '> ' + nm(n) + '</label>'; }).join('') + '</div>'
+        + '<p class="hint" style="margin:6px 0 0;flex:none">' + (t.persone || []).length + ((t.persone || []).length === 1 ? ' persona' : ' persone') + '</p></div>';
+    }).join('') : '<p class="empty" style="margin:0">Nessun team: l\'email del lunedì e del mese comprende tutti.</p>';
+    $('teamEmail').innerHTML = '<thead><tr><th>Persona</th><th>Email</th></tr></thead><tbody>' + cand.map(function (n) { return '<tr><td>' + nm(n) + '</td><td><input type="email" data-tem="' + esc(n) + '" value="' + esc(TEAM.email[n] || '') + '" placeholder="nome.cognome@obo.it" style="min-width:220px"></td></tr>'; }).join('') + '</tbody>';
+    if (TEAM.ok === false) $('teamMsg').textContent = TEAM.msg;
+  }
+  function teamSalva(lista, email, msg) {
+    var dopo = function () { TEAM.list = lista; TEAM.email = email; renderAll(); $('teamMsg').textContent = msg; };
+    if (!CLOUD) { try { localStorage.setItem(KEY + '-team', JSON.stringify({ team: lista, email: email })); } catch (e) {} dopo(); return; }
+    $('teamMsg').textContent = 'Salvataggio…';
+    rpc('app_team_set', { token: token, team: lista, email: email }).then(function (r) {
+      if (r && r.error) { $('teamMsg').textContent = r.error; return; }
+      rpc('app_team_get', { token: token }).then(function (r2) { lista = (r2 && r2.team) || lista; email = (r2 && r2.email) || email; dopo(); }).catch(dopo);
+    }).catch(function (e) { $('teamMsg').textContent = manca17(e) ? TEAM.msg || 'Serve l\'SQL 17.' : errTxt(e); });
+  }
+  function teamCopia() { return TEAM.list.map(function (t) { return { id: t.id, nome: t.nome, persone: (t.persone || []).slice(), resoconto: t.resoconto !== false, annullato: !!t.annullato }; }); }
+  $('teamForm').addEventListener('submit', function (e) { e.preventDefault(); var n = $('teamNome').value.trim(); if (!n) { $('teamMsg').textContent = 'Scrivi il nome del team.'; return; }
+    if (teamAttivi().some(function (t) { return t.nome.toLowerCase() === n.toLowerCase(); })) { $('teamMsg').textContent = 'C\'è già un team con questo nome.'; return; }
+    var l = teamCopia(); l.push({ id: 't' + Date.now().toString(36), nome: n, persone: [], resoconto: true, annullato: false }); $('teamNome').value = ''; teamSalva(l, TEAM.email, 'Team «' + n + '» creato: ora scegli le persone.'); });
+  $('teamLista').addEventListener('change', function (e) {
+    var card = e.target.closest('[data-team]'); if (!card) return; var l = teamCopia(), t = l.filter(function (x) { return x.id === card.dataset.team; })[0]; if (!t) return;
+    if (e.target.matches('[data-tnome]')) { var v = e.target.value.trim(); if (!v) { e.target.value = t.nome; return; } t.nome = v; }
+    else if (e.target.matches('[data-tres]')) t.resoconto = e.target.checked;
+    else if (e.target.matches('[data-tp]')) { var n = e.target.dataset.tp, i = t.persone.indexOf(n); if (e.target.checked && i < 0) t.persone.push(n); if (!e.target.checked && i >= 0) t.persone.splice(i, 1); }
+    teamSalva(l, TEAM.email, 'Team salvato.');
+  });
+  $('teamLista').addEventListener('click', function (e) { var b = e.target.closest('[data-ttogli]'); if (!b) return; var card = b.closest('[data-team]'), l = teamCopia(), t = l.filter(function (x) { return x.id === card.dataset.team; })[0]; if (!t) return;
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Conferma: togli «' + t.nome + '»'; $('teamMsg').textContent = 'Le persone e i loro dati restano; il team non compare più (resta nello storico).'; setTimeout(function () { if (b.isConnected) { b.dataset.armed = '0'; b.textContent = 'Togli team'; } }, 4000); return; }
+    t.annullato = true; teamSalva(l, TEAM.email, 'Team tolto.'); });
+  $('teamEmail').addEventListener('change', function (e) { var inp = e.target.closest('[data-tem]'); if (!inp) return; var em = Object.assign({}, TEAM.email), v = inp.value.trim(); if (v) em[inp.dataset.tem] = v; else delete em[inp.dataset.tem]; teamSalva(teamCopia(), em, 'Email salvata.'); });
 
   // --- Admin: calendario aziendale ---
   function calAdmRender() {
