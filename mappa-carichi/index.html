@@ -1858,7 +1858,12 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   </div>
 
   <div class="page" id="pg-admin" hidden>
-  <section class="panel" id="calAdm" aria-labelledby="h-caladm">
+  <section class="panel" aria-labelledby="h-admgen">
+    <h2 id="h-admgen">Team, persone, calendario e resoconti</h2>
+    <p class="sub" style="margin:0">Si gestiscono in <b>Amministrazione OBO Hub → Mappa carichi</b>: team con riferimento gerarchico ed email, persone nei carichi, calendario aziendale (patrono e chiusure) e resoconti email del lunedì e del mese.</p>
+    <p style="margin:6px 0 0"><a class="btn primary" href="/appOBOtechHUB/admin#mappa" style="display:inline-block;padding:9px 16px;border-radius:999px;background:#f39b00;color:#fff;font-weight:600;text-decoration:none">Apri Amministrazione → Mappa carichi</a></p>
+  </section>
+  <section class="panel" id="calAdm" aria-labelledby="h-caladm" hidden>
     <h2 id="h-caladm">Calendario aziendale</h2>
     <p class="sub" id="calAdmNaz" style="margin:0"></p>
     <div class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap">
@@ -1877,7 +1882,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <p class="hint" style="margin:0;flex:none">Festivi e chiusure non sono giorni lavorativi: le ore disponibili si abbassano e i progetti «a periodo» saltano quei giorni (finiscono un giorno dopo). «Togli» non cancella: resta nello storico.</p>
   </section>
 
-  <section class="panel" id="teamAdm" aria-labelledby="h-teamadm">
+  <section class="panel" id="teamAdm" aria-labelledby="h-teamadm" hidden>
     <h2 id="h-teamadm">Team</h2>
     <p class="sub" style="margin:0">Crea i team e scegli chi c'è dentro (una persona può stare in più team). Ogni team «nel resoconto» riceve la sua email del lunedì e del primo del mese, con solo le sue persone; nel Cruscotto c'è il filtro Team. Se non ci sono team, l'email comprende tutti.</p>
     <form id="teamForm" class="row" style="align-items:flex-end;gap:12px;flex-wrap:wrap" autocomplete="off">
@@ -1935,7 +1940,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     </form>
   </section>
 
-  <section class="panel" aria-labelledby="h-car">
+  <section class="panel" aria-labelledby="h-car" hidden>
     <h2 id="h-car">Persone nei carichi</h2>
     <p class="sub" style="margin:0 0 10px">Scegli chi compare nella mappa dei carichi, nel calendario, nella dashboard e nello storico, Admin compresi. Chi è su "No" resta nell'elenco delle persone e i suoi progetti restano salvati: semplicemente non viene conteggiato nei carichi.</p>
     <div class="scroll"><table class="list" id="carList"></table></div>
