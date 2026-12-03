@@ -137,8 +137,8 @@ h2 { border-bottom: 0 !important; padding-bottom: 0 !important; }
 
 /* Progetti dell'hub: a tutta larghezza, elenco a sinistra e scheda a destra */
 body > main, main.contenitore { max-width: 1600px; }
-.griglia { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 8px; }
-@media (max-width: 860px) { .griglia { grid-template-columns: minmax(0, 1fr); } }
+.griglia:has(> .riquadro) { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 8px; }
+@media (max-width: 860px) { .griglia:has(> .riquadro) { grid-template-columns: minmax(0, 1fr); } }
 .lista button { border-color: transparent !important; border-bottom: 1px solid var(--bordo, #d1d1d1) !important; border-radius: 0 !important; padding: 8px 6px; }
 .lista button[aria-pressed="true"] { box-shadow: inset 3px 0 0 #f39b00 !important; background: var(--grigio, #f5f5f5) !important; }
 .lista button b, .lista button strong { color: #115ea3; font-weight: 400; }
@@ -341,3 +341,15 @@ header.barra .crm-sei { margin-right: -12px; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { zoom: .8; } }
 body > main { max-width: none !important; }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .leaflet-container { zoom: 1.25; } }
+
+/* Pagina iniziale: le app sono riquadri piccoli e tutti uguali (icona a sinistra, nome e due righe di descrizione), come l'elenco delle app del CRM */
+#griglia { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 8px !important; }
+#griglia .app { display: grid !important; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; row-gap: 2px; align-items: start; padding: 12px !important; min-height: 0; transform: none !important; }
+#griglia .app .simbolo { grid-row: 1 / span 2; width: 32px !important; height: 32px !important; }
+#griglia .app .simbolo svg { width: 18px !important; height: 18px !important; }
+#griglia .app h3 { margin: 0 !important; font-size: calc(14px * var(--zoom, 1)) !important; line-height: 20px !important; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#griglia .app p { grid-column: 2; font-size: calc(12px * var(--zoom, 1)) !important; line-height: 16px !important; -webkit-line-clamp: 2 !important; }
+#griglia .app .piede { display: none !important; }
+#griglia .app.bloccata .piede { display: flex !important; grid-column: 2; font-size: 12px; padding-top: 2px; }
+#griglia .app .lucchetto { top: 8px; right: 8px; }
+@media (max-width: 700px) { #griglia { grid-template-columns: minmax(0, 1fr) !important; } }
