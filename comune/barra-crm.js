@@ -74,7 +74,7 @@
     var d = document.createElement("div"); d.className = "crm-sei";
     ["assistente", "nuovo", "notifiche", "impostazioni", "aiuto"].forEach(function (k) {
       var b = document.createElement("button"); b.type = "button"; b.className = "crm-ic crm-ic-" + k;
-      b.title = (en ? NOMI[k][2] : NOMI[k][0] + ": " + NOMI[k][1]); b.setAttribute("aria-label", en ? NOMI[k][2] : NOMI[k][0]); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+      b.setAttribute("data-st", en ? NOMI[k][2] : NOMI[k][0]); if (!en) b.setAttribute("data-sd", NOMI[k][1]); b.setAttribute("aria-label", en ? NOMI[k][2] : NOMI[k][0]); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
       b.innerHTML = ICO[k] + (k === "notifiche" ? '<span class="crm-punto" hidden></span>' : "");
       b.addEventListener("click", function () { pannello(k, b); });
       d.appendChild(b);
@@ -85,7 +85,8 @@
     var aggiorna = function () {
       if (!window.oboPannelli) return;
       var u = window.oboPannelli.utente();
-      av.textContent = u.sigla; av.title = (en ? "Account manager for " : "Account di ") + (u.nome || u.email || "OBO Hub"); av.setAttribute("aria-label", av.title);
+      var chi = (en ? "Account manager for " : "Account di ") + (u.nome || u.email || "OBO Hub");
+      av.textContent = u.sigla; av.setAttribute("data-st", chi); av.setAttribute("aria-label", chi);
       window.oboPannelli.nonLette(function (n) { var p = d.querySelector(".crm-punto"); if (p) p.hidden = !n; });
     };
     document.addEventListener("obo-notifiche", aggiorna); window.addEventListener("storage", aggiorna);

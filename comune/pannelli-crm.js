@@ -87,6 +87,7 @@
     ".obp-chi{display:flex;align-items:center;gap:16px}.obp-tondo{flex:none;width:88px;height:88px;border-radius:50%;border:1px solid #616161;display:flex;align-items:center;justify-content:center;font-size:32px;color:#242424}" +
     ".obp-chi b{display:block;font-size:18px;line-height:24px;font-weight:600}.obp-chi span{display:block;font-size:13px;color:#424242;margin:2px 0 4px;word-break:break-all}" +
     ".obp-vuoto{color:#616161;margin:6px 0}" +
+    ".obp-sugg{position:fixed;z-index:2147483002;display:none;max-width:300px;box-sizing:border-box;padding:8px 10px;background:#fff;color:#242424;border-radius:4px;box-shadow:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);font:400 12px/16px 'Segoe UI','Segoe UI Web (West European)',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',sans-serif;pointer-events:none;text-align:left}.obp-sugg b{display:block;font-weight:600;font-size:13px;line-height:18px}.obp-sugg span{display:block;margin-top:4px;color:#424242}" +
     "@media (max-width:480px){.obp,.obp.obp-largo,.obp.obp-menu{width:100vw;left:0;right:0}}";
   function stili() { if (document.getElementById("obp-stili")) return; var s = document.createElement("style"); s.id = "obp-stili"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
@@ -233,6 +234,37 @@
         : '<p class="obp-vuoto">' + t("Non hai fatto l'accesso.", "You are not signed in.") + '</p><a href="' + radice + '">' + t("Accedi a OBO Hub", "Sign in to OBO Hub") + "</a>");
     el.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-esci]")) { chiudi(); esci(); } });
   }
+
+  /* ---------- suggerimenti al passaggio del mouse, come nel CRM: riquadro bianco con titolo e spiegazione ----------
+     Vale per gli elementi con data-st (titolo) e data-sd (spiegazione) e per i riquadri delle app della pagina iniziale,
+     dove la descrizione è tagliata a due righe: passando sopra si legge tutta. */
+  var sugg = null, suggT = null, suggEl = null;
+  function zoomPagina() { try { return Number(getComputedStyle(document.documentElement).zoom) || 1; } catch (e) { return 1; } }
+  function nascondiSugg() { clearTimeout(suggT); suggEl = null; if (sugg) sugg.style.display = "none"; }
+  function datiSugg(el) {
+    if (el.hasAttribute("data-st")) return { t: el.getAttribute("data-st"), d: el.getAttribute("data-sd") || "" };
+    var h = el.querySelector("h3"), p = el.querySelector("p");
+    return h ? { t: h.textContent, d: p ? p.textContent : "" } : null;
+  }
+  function mostraSugg(el) {
+    var d = datiSugg(el); if (!d || !d.t || aperto && el === ancoraAperta) return;
+    stili();
+    if (!sugg) { sugg = document.createElement("div"); sugg.className = "obp-sugg"; sugg.setAttribute("role", "tooltip"); document.body.appendChild(sugg); }
+    sugg.innerHTML = "<b>" + esc(d.t) + "</b>" + (d.d ? "<span>" + esc(d.d) + "</span>" : "");
+    sugg.style.display = "block"; sugg.style.left = "0px"; sugg.style.top = "0px";
+    var z = zoomPagina(), r = el.getBoundingClientRect(), w = sugg.offsetWidth, h2 = sugg.offsetHeight, vw = window.innerWidth / z, vh = window.innerHeight / z;
+    var x = Math.max(4, Math.min(r.left / z, vw - w - 4)), y = r.bottom / z + 4;
+    if (y + h2 > vh - 4) y = Math.max(4, r.top / z - h2 - 4);
+    sugg.style.left = Math.round(x) + "px"; sugg.style.top = Math.round(y) + "px";
+  }
+  function cercaSugg(t) { return t && t.closest ? t.closest("[data-st], #griglia .app") : null; }
+  document.addEventListener("mouseover", function (e) {
+    var el = cercaSugg(e.target); if (el === suggEl) return;
+    nascondiSugg(); if (!el) return;
+    suggEl = el; suggT = setTimeout(function () { if (suggEl === el) mostraSugg(el); }, 350);
+  });
+  document.addEventListener("mouseout", function (e) { var el = cercaSugg(e.target); if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) nascondiSugg(); });
+  ["mousedown", "keydown", "scroll", "touchstart"].forEach(function (n) { document.addEventListener(n, nascondiSugg, true); });
 
   window.oboPannelli = { apri: apri, chiudi: chiudi, utente: utente, nonLette: nonLette, configura: function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) conf[k] = o[k]; } };
   try { document.dispatchEvent(new CustomEvent("obo-pannelli-pronti")); } catch (e) {}
