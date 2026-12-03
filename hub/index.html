@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>OBO Hub</title>
 <meta name="description" content="Accesso riservato agli strumenti dell'ufficio tecnico.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <script>try{var z=Number(localStorage.getItem("obo-zoom"));if(z)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}</script>
 <script>try{var t=localStorage.getItem("obo-tema");document.documentElement.dataset.theme=(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -97,6 +97,7 @@
   .finestra-app .azioni-f { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
   .finestra-app .esito { margin: 10px 0 0; font-size: calc(13px * var(--zoom, 1)); }
   .etichetta { font-size: calc(12px * var(--zoom, 1)); font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--grigio); color: var(--tenue); }
+  .vantaggi[hidden] { display: none !important; }
   .vantaggi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 40px; }
   .vantaggi div { padding: 16px; border-top: 3px solid var(--arancio); background: var(--grigio); border-radius: 0 0 10px 10px; }
   .vantaggi b { display: block; margin-bottom: 4px; }
@@ -234,7 +235,7 @@
     <h2 id="titolo-app" class="nascosto">Le tue app</h2>
     <div class="griglia" id="griglia"><p class="caricamento">Caricamento…</p></div>
     <section id="novitaProdotti" class="novita-prodotti nascosto" aria-label="Novità prodotti OBO"></section>
-    <div class="vantaggi" id="vantaggi">
+    <div class="vantaggi" id="vantaggi" hidden>
       <div><b>Un solo accesso</b><span>Email, password e codice dell'app Authenticator: entri una volta e trovi tutte le tue app.</span></div>
       <div><b>Su ogni dispositivo</b><span>Installa OBO Hub su PC, iPhone, iPad e Android come una normale app.</span></div>
       <div><b>Accessi su misura</b><span>Ognuno vede solo gli strumenti che gli sono stati abilitati.</span></div>
@@ -442,7 +443,7 @@
   function applicaTema() {
     const t = leggiTema(), scuro = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = scuro ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", scuro ? "#1b1f23" : "#ffffff");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
   }
   function bottoneTema() {
     const t = leggiTema();

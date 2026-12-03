@@ -40,6 +40,7 @@
     stile();
     var el = document.getElementById("obo-fascia");
     if (!el) { el = document.createElement("div"); el.id = "obo-fascia"; el.setAttribute("role", "status"); el.setAttribute("aria-label", "Progetto aperto"); barra.parentNode.insertBefore(el, barra.nextSibling); }
+    window.oboProgettoAperto = d || null; // lo legge il titolo della finestra (barra-crm.js)
     if (!d) { el.hidden = true; return; }
     el.hidden = false;
     var cambia = d.cambia ? '<a class="of-cambia" href="' + esc(d.cambia) + '">' + esc(d.testoCambia || "Cambia progetto") + "</a>" : "";

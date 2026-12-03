@@ -267,7 +267,30 @@
     (document.head || document.documentElement).appendChild(sc);
   }
 
+
+  /* Come la finestra del CRM: fascia del titolo nera e titolo che dice dove sei
+     («Mappa carichi: Cruscotto - OBO Hub», «Prodotti OBO: P-2026-0142 · Arese - OBO Hub»). */
+  function titoloFinestra() {
+    var m = document.querySelector('meta[name="theme-color"]'), tutti = document.querySelectorAll('meta[name="theme-color"]'), i;
+    if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    var nero = function () { for (i = 0, tutti = document.querySelectorAll('meta[name="theme-color"]'); i < tutti.length; i++) if (tutti[i].getAttribute("content") !== "#000000") tutti[i].setAttribute("content", "#000000"); };
+    nero();
+    try { new MutationObserver(nero).observe(document.head, { subtree: true, attributes: true, attributeFilter: ["content"] }); } catch (e) {}
+    var base = String(document.title || "").replace(/\s*[·|–-]\s*OBO Hub\s*$/, "").trim(), scritto = "";
+    if (!base || base === "OBO Hub") base = /progetti\.html/.test(location.pathname) ? "Progetti" : "Tutte le app";
+    if (/^Mappa Carichi/i.test(base)) base = "Mappa carichi";
+    var fai = function () {
+      if (document.title !== scritto) { var b = String(document.title || "").replace(/\s*[·|–-]\s*OBO Hub\s*$/, "").trim(); if (b && b !== "OBO Hub" && !/^Mappa Carichi/i.test(b)) base = b; }
+      var parti = [base], pg = document.getElementById("pgTitle"), t = pg && (pg.textContent || "").trim(), d = window.oboProgettoAperto;
+      if (t && t !== base) parti.push(t);
+      if (d && (d.nome || d.codice)) parti.push((d.codice ? d.codice + " · " : "") + (d.nome || ""));
+      var v = parti.join(": ").replace(/ · $/, "") + " - OBO Hub";
+      if (document.title !== v) document.title = v; scritto = v;
+    };
+    fai(); setInterval(fai, 700);
+  }
   function avvia() {
+    try { titoloFinestra(); } catch (e0) {}
     try { barraComune(); } catch (e) {} try { barraMappa(); } catch (e2) {}
     // nella pagina iniziale la griglia delle app arriva dopo l'accesso: si aspetta un momento, poi il menu
     var g = document.getElementById("griglia"), fatto = false;
