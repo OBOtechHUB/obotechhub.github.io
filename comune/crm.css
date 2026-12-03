@@ -353,3 +353,8 @@ body > main { max-width: none !important; }
 #griglia .app.bloccata .piede { display: flex !important; grid-column: 2; font-size: 12px; padding-top: 2px; }
 #griglia .app .lucchetto { top: 8px; right: 8px; }
 @media (max-width: 700px) { #griglia { grid-template-columns: minmax(0, 1fr) !important; } }
+/* con la scala all'80 % le altezze «a schermo intero» vanno riportate alla finestra: introduzione della pagina iniziale */
+@media (hover: hover) and (pointer: fine) {
+  .intro-hub { height: calc(340svh / .8) !important; }
+  .intro-hub .scena { top: 48px !important; height: calc(100svh / .8 - 48px) !important; }
+}
