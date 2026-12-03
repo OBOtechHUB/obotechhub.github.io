@@ -194,7 +194,7 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
     if (id === "pavimento") return (
               <div className="g-griglia tre">
                 <Scelta attiva={filtri.pavimento === "massetto"} onClick={() => set("pavimento", "massetto")} titolo="Massetto" testo="Il pavimento è posato su un getto pieno: la scatola resta annegata nel massetto."><DisegnoPavimento tipo="massetto" compatto /></Scelta>
-                <Scelta attiva={filtri.pavimento === "flottante"} onClick={() => set("pavimento", "flottante")} titolo="Flottante (sopraelevato)" testo="Pannelli appoggiati su piedini, con il vuoto sotto per i cavi."><DisegnoPavimento tipo="flottante" compatto /></Scelta>
+                <Scelta attiva={filtri.pavimento === "flottante"} onClick={() => set("pavimento", "flottante")} titolo="Flottante (sospeso)" testo="Pannelli appoggiati su piedini, con il vuoto sotto per i cavi."><DisegnoPavimento tipo="flottante" compatto /></Scelta>
                 <Scelta attiva={filtri.pavimento === "seminato"} onClick={() => set("pavimento", "seminato")} titolo="Seminato o resina colata" testo="Pavimento colato e levigato in opera sopra il massetto."><DisegnoPavimento tipo="seminato" compatto /></Scelta>
               </div>
     );

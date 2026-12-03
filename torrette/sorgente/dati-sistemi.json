@@ -2493,6 +2493,23 @@
    "flottante"
   ],
   "tipo": "gruppi",
+  "box_fisso_globale": {
+   "codice": "7408838",
+   "tipo": "MT R2 1-1",
+   "desc": "Supporto di montaggio per 2 Modul45"
+  },
+  "accessori_interni": [
+   {
+    "codice": "7408806",
+    "tipo": "MP R2 2C",
+    "desc": "Piastra di montaggio per 2 prese dati tipo C (keystone)"
+   }
+  ],
+  "scatola_massetto": {
+   "codice": "7428526",
+   "tipo": "Scatola massetto GES R2",
+   "desc": "Regolabile in altezza 85–130 mm, per l'installazione nel massetto"
+  },
   "gruppi": [
    {
     "id": "LAT",
@@ -2627,7 +2644,7 @@
       "label": "Nero grafite RAL 9011 – Uscita laterale",
       "finitura": "nero",
       "uscita": "laterale",
-      "codice": "7408084"
+      "codice": "7405084"
      },
      {
       "label": "Grigio ferro RAL 7011 – Cieco",

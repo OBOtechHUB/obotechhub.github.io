@@ -207,14 +207,20 @@ const scarica = (blob, nome) => {
 };
 $("csv").onclick = () => {
   if (!S.carrello.length) { stato(T("Il carrello è vuoto: aggiungi almeno una configurazione.", "The cart is empty: add at least one configuration.")); return; }
+  distintaExcel(S.carrello);
+};
+// la stessa distinta si scarica anche dal riepilogo di una configurazione, senza passare dal carrello
+window.oboDistintaExcel = (voci) => distintaExcel(voci);
+function distintaExcel(voci) {
   const righe = [], somma = new Map(), stanze = [];
+  const quanti = (v, r) => pz(v) * (parseInt(r.qty, 10) || 1);
   const pz = (v) => Math.max(1, parseInt(v.qta, 10) || 1);
-  S.carrello.forEach((v, i) => {
+  voci.forEach((v, i) => {
     stanze.push([v.stanza || T("(non indicata)", "(not given)"), `${i + 1}. ${v.label ?? ""}`, v.altezza ?? "", pz(v)]);
     (v.righe || []).forEach((r) => {
       const cod = pulito(r.codice); if (!cod || cod === "—" || cod === "N/D") return;
-      righe.push([`${i + 1}. ${v.label ?? ""}`, v.stanza || "", pz(v), v.altezza ?? "", cod, r.label ?? "", r.nota ?? "", String(r.codice ?? "").startsWith("⚠") ? T("sì", "yes") : "", paginaObo(cod)]);
-      const x = somma.get(cod) || { cod, label: r.label ?? "", n: 0 }; x.n += pz(v); somma.set(cod, x);
+      righe.push([`${i + 1}. ${v.label ?? ""}`, v.stanza || "", quanti(v, r), v.altezza ?? "", cod, r.label ?? "", r.nota ?? "", String(r.codice ?? "").startsWith("⚠") ? T("sì", "yes") : "", paginaObo(cod)]);
+      const x = somma.get(cod) || { cod, label: r.label ?? "", n: 0 }; x.n += quanti(v, r); somma.set(cod, x);
     });
   });
   stanze.sort((a, b) => String(a[0]).localeCompare(String(b[0]), "it"));
@@ -226,7 +232,7 @@ $("csv").onclick = () => {
   ]);
   const nome = ($("nomeConf").value || "").trim().replace(/[^\w\- àèéìòù]+/gi, "").replace(/\s+/g, "-").slice(0, 60) || "torrette";
   scarica(blob, `distinta-${nome}-${new Date().toISOString().slice(0, 10)}.xlsx`);
-};
+}
 
 // ---------- condividi: link della configurazione salvata e email con un commento ----------
 const linkSoluzione = () => (S.sol ? `${location.origin}${location.pathname}?soluzione=${encodeURIComponent(S.sol)}` : "");

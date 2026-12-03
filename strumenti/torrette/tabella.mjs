@@ -25,7 +25,7 @@ export const COMPONENTI = [['ID', null], ['Sistema', null], ['Gruppo', null], ['
   ['Pavimenti ammessi', 'pavimenti_ok'], ['Quantità', 'qty'], ['Dimensione', 'dim'], ['Nota', 'nota'], ['Da non proporre (sì)', 'escluso']];
 const NUMERI = new Set(['riv', 'riv_max', 'qty', 'MIN', 'MAX']);
 const CHIAVI_MIN = ['altezza_min', 'h_min', 'hMin'], CHIAVI_MAX = ['h_max', 'hMax'];
-const RUOLI = { box: 'Box portafrutti da premontare', box_fisso: 'Box fisso (già compreso)', scatola_massetto: 'Scatola da massetto', scatole_massetto: 'Scatola da massetto', piedini: 'Piedini',
+const RUOLI = { box: 'Box portafrutti da premontare', box_fisso: 'Box fisso (già compreso)', box_fisso_globale: 'Box fisso del sistema (già compreso)', scatola_massetto: 'Scatola da massetto', scatole_massetto: 'Scatola da massetto', piedini: 'Piedini',
   estensioni: 'Estensione in altezza', accessori_interni: 'Accessorio interno', accessorio_h: 'Accessorio per l\'altezza', accessorio_obbligatorio: 'Accessorio obbligatorio', accessorio_sempre: 'Accessorio sempre compreso',
   accessorio_obbligatorio_per_box: 'Accessorio obbligatorio con il box', accessorio_obbligatorio_per_uscita: 'Accessorio obbligatorio con l\'uscita' };
 // elenchi a cui si possono aggiungere righe nuove (Ruolo → nome dell'elenco nei dati)

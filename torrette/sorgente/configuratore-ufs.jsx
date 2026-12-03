@@ -1756,7 +1756,7 @@ const GALLERIA = {
 };
 
 // ---------- scelte del passo 3 con le icone comuni ----------
-const NOMI_PAV = { massetto: ["Massetto", "Nel massetto, sul solaio"], flottante: ["Pavimento flottante", "Sopraelevato su piedini"], seminato: ["Seminato", "Pavimento alla veneziana"] };
+const NOMI_PAV = { massetto: ["Massetto", "Nel massetto, sul solaio"], flottante: ["Pavimento flottante", "Sospeso"], seminato: ["Seminato", "Pavimento alla veneziana"] };
 function SceltaPavimento({ pavimenti, sel, onSel }) {
   return (
     <div className="ufs-scelte due">
@@ -1788,8 +1788,10 @@ function SceltaUscita({ uscite, sel, onSel, etichette, righe }) {
 }
 // elenco delle torrette: se sono tante si sceglie per forma, finitura e rivestimento, e si vede solo quella che serve
 const ATTR = [["forma", "Forma"], ["finitura", "Finitura"], ["riv", "Rivestimento"], ["colore", "Colore"]];
-const nomeAttr = (k, v) => k === "riv" ? `${v} mm` : String(v).charAt(0).toUpperCase() + String(v).slice(1);
-const SWATCH = { inox: "linear-gradient(135deg,#e9edf0,#aab4bb)", ottone: "linear-gradient(135deg,#f3dc9a,#b8913a)", nero: "#282a31", grigio: "#8a949b" };
+const NOMI_FINITURA = { "ni-o": "Nichel ossidato", nero: "Nero", nichel: "Nichel", ottone: "Ottone", rame: "Rame", cromo: "Cromo" };
+const nomeAttr = (k, v) => k === "riv" ? `${v} mm` : (k === "finitura" && NOMI_FINITURA[String(v).toLowerCase()]) || String(v).charAt(0).toUpperCase() + String(v).slice(1);
+// colori dei quadratini delle finiture (indicazione di Marco, 03/12/2026): nichel chiaro, ottone giallo, cromo grigio, rame arancio, nichel ossidato grigio scuro, nero RAL 9005
+const SWATCH = { inox: "linear-gradient(135deg,#e9edf0,#aab4bb)", nichel: "#c9cdd0", ottone: "#e8c400", cromo: "#8c8c8c", rame: "#d2622a", "ni-o": "#7d7d7d", nero: "#0a0a0d", grigio: "#8a949b" };
 function ElencoTorrette({ righe, sel, onSel }) {
   const attivi = ATTR.filter(([k]) => new Set(righe.map(r => r[k]).filter(v => v != null && v !== "")).size > 1);
   const [f, setF] = useState({});
@@ -1808,7 +1810,7 @@ function ElencoTorrette({ righe, sel, onSel }) {
             {valori.map(v => (
               <button key={String(v)} type="button" aria-pressed={String(f[k]) === String(v)} onClick={() => setF(o => ({ ...o, [k]: String(o[k]) === String(v) ? undefined : v }))}>
                 {k === "forma" && <Icona nome={/rotond/i.test(v) ? "rotonda" : "quadrata"} size={15} />}
-                {k === "finitura" && <i className="ufs-sw" style={{ background: SWATCH[String(v).toLowerCase()] || "#c5d9de" }} />}
+                {k === "finitura" && <i className="ufs-sw" style={{ background: SWATCH[String(v).toLowerCase()] || "#c5d9de", ...(String(v).toLowerCase() === "nero" ? { boxShadow: "0 0 0 1px #fff, 0 0 0 2px #605e5c" } : null) }} />}
                 {k === "riv" && <Icona nome="rivestimento" size={15} />}
                 {nomeAttr(k, v)}
               </button>
@@ -2048,20 +2050,22 @@ function StepSistema({ famigliaId, onSelect, onBack }) {
   );
 }
 
-function RigaTabella({ label, codice, nota, bg }) {
+function RigaTabella({ label, codice, nota, bg, qta }) {
   const { isMobile } = useM();
   return isMobile ? (
     <div style={{ padding:"10px 12px", borderTop:"1px solid #f0f0f0", background: bg||"white" }}>
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:4 }}>
         <span style={{ fontSize:12, fontWeight:700, color:"#282a31", flex:1, paddingRight:8 }}>{label}</span>
+        {qta != null && <b style={{ fontSize:13, color:"#282a31", marginRight:8, whiteSpace:"nowrap" }}>{qta} pz</b>}
         <CodicePill codice={codice} />
       </div>
       {nota && <div style={{ fontSize:11, color:"#888" }}>{nota}</div>}
     </div>
   ) : (
-    <div style={{ display:"grid", gridTemplateColumns:"1fr 150px 1fr", padding:"10px 16px", borderTop:"1px solid #f0f0f0", background: bg||"white" }}>
+    <div style={{ display:"grid", gridTemplateColumns: qta != null ? "1fr 150px 64px 1fr" : "1fr 150px 1fr", padding:"10px 16px", borderTop:"1px solid #f0f0f0", background: bg||"white" }}>
       <span style={{ fontSize:13, fontWeight:600, color:"#282a31" }}>{label}</span>
       <span style={{ textAlign:"center" }}><CodicePill codice={codice} /></span>
+      {qta != null && <b style={{ fontSize:13, color:"#282a31", textAlign:"center" }}>{qta}</b>}
       <span style={{ fontSize:12, color:"#555" }}>{nota}</span>
     </div>
   );
@@ -2350,7 +2354,12 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
   const [statoBox, setStatoBox] = useState("idle");
   const [righeDispositivi, setRigheDispositivi] = useState([]);
   const [piediniAperti, setPiediniAperti] = useState(false);
+  const [quante, setQuante] = useState(1);
+  const [copiata, setCopiata] = useState(false);
   const { isMobile } = useM();
+  const nTorrette = Math.max(1, parseInt(quante, 10) || 1);
+  const conCodice = (r) => { const c = cleanCode(r.codice); return c && c !== "—" && c !== "N/D"; };
+  const qtaRiga = (r) => (conCodice(r) ? nTorrette * (parseInt(r.qty, 10) || 1) : null);
 
   const handleConfermaDispositivi = (rd) => { setRigheDispositivi(rd); setStatoBox("done"); };
   const righeFinali = statoBox === "done" && righeDispositivi.length > 0 ? [...righe, ...righeDispositivi] : righe;
@@ -2362,17 +2371,18 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
       <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
         <div style={{ width:4, height:20, background:"#f39b00", borderRadius:2 }} />
         <div style={{ fontSize: isMobile ? 11 : 13, fontWeight:800, color:"#282a31", letterSpacing:1, textTransform:"uppercase" }}>Riepilogo articoli</div>
-        {!isMobile && <div style={{ fontSize:11, color:"#666" }}>— premi «Aggiungi al carrello» per salvare</div>}
+        <label style={{ marginLeft:"auto", display:"flex", alignItems:"center", gap:6, fontSize:13, color:"#41525d" }}>Quante torrette così?
+          <input type="number" min="1" max="999" inputMode="numeric" value={quante} onChange={e => setQuante(e.target.value)} onBlur={() => setQuante(nTorrette)} style={{ width:64, padding:"5px 8px", border:"1px solid #c5d9de", borderRadius:2, fontSize:14, background:"#fff", color:"#282a31" }} /></label>
       </div>
 
       {/* Tabella — intestazione solo su desktop */}
       <div style={{ border:"1px solid #e0e0e0", borderRadius:2, overflow:"hidden" }}>
         {!isMobile && (
-          <div style={{ background:"#f5f5f5", display:"grid", gridTemplateColumns:"1fr 150px 1fr", padding:"8px 16px", fontSize:11, fontWeight:700, color:"#888", letterSpacing:1, textTransform:"uppercase" }}>
-            <span>Componente</span><span style={{textAlign:"center"}}>Codice</span><span>Note</span>
+          <div style={{ background:"#f5f5f5", display:"grid", gridTemplateColumns:"1fr 150px 64px 1fr", padding:"8px 16px", fontSize:11, fontWeight:700, color:"#888", letterSpacing:1, textTransform:"uppercase" }}>
+            <span>Componente</span><span style={{textAlign:"center"}}>Codice</span><span style={{textAlign:"center"}}>Q.tà</span><span>Note</span>
           </div>
         )}
-        {righeFinali.map((r, i) => <RigaTabella key={i} label={r.label} codice={r.codice} nota={r.nota} bg={r.bg} />)}
+        {righeFinali.map((r, i) => <RigaTabella key={i} label={r.label} codice={r.codice} nota={r.nota} bg={r.bg} qta={qtaRiga(r)} />)}
       </div>
 
       {altezza && (
@@ -2456,8 +2466,18 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
       {typeof location !== "undefined" && /[?&]dev\b/.test(location.search) && <DevLegenda righe={righe} sistemaKey={sistemaKey} />}
 
       <div className="bx-azioni grandi">
+        {/* la distinta con le quantità si scarica o si copia subito, senza passare dal carrello */}
+        {typeof window !== "undefined" && window.oboDistintaExcel && (
+          <button type="button" className="bx-btn primario" onClick={() => window.oboDistintaExcel([{ label: sistemaLabel, righe: righeFinali, altezza, qta: nTorrette, stanza: "" }])}>Scarica distinta Excel</button>
+        )}
+        <button type="button" className="bx-btn" onClick={() => {
+          const testo = righeFinali.filter(conCodice).map(r => `${cleanCode(r.codice)}\t${qtaRiga(r)}\t${r.label}`).join("\n");
+          const fatto = () => { setCopiata(true); setTimeout(() => setCopiata(false), 2000); };
+          if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(testo).then(fatto).catch(() => {});
+          else { const ta = document.createElement("textarea"); ta.value = testo; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); fatto(); } catch (e) { /* niente */ } ta.remove(); }
+        }}>{copiata ? "✓ Copiata" : "Copia codici e quantità"}</button>
         {onAddToCart && (
-          <button type="button" className="bx-btn primario" onClick={() => onAddToCart(righeFinali, sistemaLabel, altezza)}><Icona nome="carrello" size={18} />Aggiungi al carrello</button>
+          <button type="button" className="bx-btn" onClick={() => onAddToCart(righeFinali, sistemaLabel, altezza, nTorrette)}><Icona nome="carrello" size={18} />Aggiungi al carrello</button>
         )}
         <button type="button" className="bx-btn" onClick={onReset}>Ricomincia questa configurazione</button>
       </div>
@@ -2610,7 +2630,7 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
 
     // Accessorio obbligatorio per tipo uscita (es. coperchio tubo seminato)
     if (accPerUscita) {
-      rows.push({ label: `${accPerUscita.tipo}${accPerUscita.qty > 1 ? ` ×${accPerUscita.qty}` : ""} (obbligatorio)`, codice: accPerUscita.codice, nota: accPerUscita.desc, bg: "#FFF8E1" });
+      rows.push({ label: `${accPerUscita.tipo}${accPerUscita.qty > 1 ? ` ×${accPerUscita.qty}` : ""} (obbligatorio)`, codice: accPerUscita.codice, nota: accPerUscita.desc, bg: "#FFF8E1", qty: accPerUscita.qty || 1 });
     }
 
     // Box fisso a livello sistema (comune a tutti i gruppi, es. GES R2)
@@ -2637,13 +2657,13 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
     }
     if (gruppo.accessorio_obbligatorio) {
       const a = gruppo.accessorio_obbligatorio;
-      rows.push({ label: `${a.tipo}${a.qty > 1 ? ` ×${a.qty}` : ""} (obbligatorio)`, codice: a.codice, nota: a.nota, bg: "#FFF8E1" });
+      rows.push({ label: `${a.tipo}${a.qty > 1 ? ` ×${a.qty}` : ""} (obbligatorio)`, codice: a.codice, nota: a.nota, bg: "#FFF8E1", qty: a.qty || 1 });
     }
     if (boxScelto) {
       rows.push({ label: "Box portafrutti", codice: boxScelto.codice, nota: `${boxScelto.tipo} – ${boxScelto.desc}`, bg: "#f0f5f6" });
       const accPerBox = gruppo.accessorio_obbligatorio_per_box?.[boxScelto.codice];
       if (accPerBox) {
-        rows.push({ label: `${accPerBox.tipo} ×${accPerBox.qty} (obbligatorio)`, codice: accPerBox.codice, nota: accPerBox.desc, bg: "#FFF8E1" });
+        rows.push({ label: `${accPerBox.tipo} ×${accPerBox.qty} (obbligatorio)`, codice: accPerBox.codice, nota: accPerBox.desc, bg: "#FFF8E1", qty: accPerBox.qty || 1 });
       }
     }
     if (scatolaFissa) {
@@ -3239,7 +3259,7 @@ function Carrello({ voci, onRimuovi, onModifica, onSvuota, onChiudi, onSalva, on
     const cod = cleanCode(r.codice);
     if (!cod || cod === "—" || cod === "N/D") return;
     if (!distinta[cod]) distinta[cod] = { codice: r.codice, label: r.label, nota: r.nota, qty: 0 };
-    distinta[cod].qty += pezzi(voce);
+    distinta[cod].qty += pezzi(voce) * (parseInt(r.qty, 10) || 1);
   }));
   const righe = Object.values(distinta);
   const totPezzi = voci.reduce((a, v) => a + pezzi(v), 0);
@@ -3755,9 +3775,9 @@ export default function Configuratore({ carrelloIniziale = [], onCarrello } = {}
     setModalita("wizard");
   };
 
-  const addToCart = (righe, label, altezza) => {
+  const addToCart = (righe, label, altezza, qta = 1) => {
     const id = Date.now();
-    setCarrello(prev => [...prev, { id, label, righe, altezza, qta: 1, stanza: "" }]);
+    setCarrello(prev => [...prev, { id, label, righe, altezza, qta, stanza: "" }]);
     setCarrelloAperto(true);
   };
 

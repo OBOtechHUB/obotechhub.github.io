@@ -2,6 +2,18 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-03-torrette-1",
+      "data": "2026-12-03",
+      "app": "torrette",
+      "titolo": "Torrette: distinta con le quantità subito, GES R2 completa",
+      "voci": [
+        "Nel riepilogo di ogni configurazione c'è «Quante torrette così?»: la tabella mostra le quantità e la distinta si scarica in Excel o si copia subito, senza passare dal carrello.",
+        "GES R2: nella distinta ora ci sono anche il supporto MT R2 per 2 Modul45, la scatola da massetto (su massetto) e, se serve, la piastra per 2 prese dati; si possono scegliere le prese nel box.",
+        "GES R2: colori delle finiture corretti (nichel, ottone, cromo, rame, nichel ossidato, nero RAL 9005) e pavimento flottante descritto come «sospeso».",
+        "Nel carrello e nell'Excel le quantità contano anche i pezzi multipli dentro una configurazione (es. 2 prese nello stesso box)."
+      ]
+    },
+    {
       "id": "2026-12-03-tutte-1",
       "data": "2026-12-03",
       "app": "tutte",
