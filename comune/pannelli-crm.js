@@ -258,7 +258,18 @@
     sugg.style.left = Math.round(x) + "px"; sugg.style.top = Math.round(y) + "px";
   }
   function cercaSugg(t) { return t && t.closest ? t.closest("[data-st], #griglia .app") : null; }
+  /* I suggerimenti scuri del browser (attributo title) diventano i nostri, uguali dappertutto:
+     «Titolo: spiegazione» → titolo in grassetto e spiegazione sotto. */
+  function titoloNostro(t) {
+    var ct = t && t.closest ? t.closest("[title]") : null; if (!ct || !ct.getAttribute) return;
+    var tt = (ct.getAttribute("title") || "").trim(), i = tt.indexOf(": ");
+    ct.removeAttribute("title"); if (!tt) return;
+    if (!ct.getAttribute("aria-label") && !(ct.textContent || "").trim()) ct.setAttribute("aria-label", tt);
+    ct.setAttribute("data-st", i > 0 ? tt.slice(0, i) : tt);
+    if (i > 0) ct.setAttribute("data-sd", tt.slice(i + 2)); else ct.removeAttribute("data-sd");
+  }
   document.addEventListener("mouseover", function (e) {
+    try { titoloNostro(e.target); } catch (e0) {}
     var el = cercaSugg(e.target); if (el === suggEl) return;
     nascondiSugg(); if (!el) return;
     suggEl = el; suggT = setTimeout(function () { if (suggEl === el) mostraSugg(el); }, 350);
