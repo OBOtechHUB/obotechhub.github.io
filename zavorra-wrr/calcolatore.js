@@ -16,7 +16,7 @@ const INVERTER = (DATI.inverter || []).slice().sort((a, b) => a.marca.localeComp
 const escO = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const INVERTER_OPZIONI = [...new Set(INVERTER.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${INVERTER.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.kw ? ` · ${String(x.kw).replace('.', ',')} kW` : ''} · ${x.w}×${x.h} mm · ${String(x.kg).replace('.', ',')} kg</option>` : '')).join('')}</optgroup>`).join('');
 const QUADRI = (DATI.quadri || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || a.w * a.h - b.w * b.h);
-const QUADRI_OPZIONI = [...new Set(QUADRI.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${QUADRI.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.ingressi ? ` · ${escO(x.ingressi)}` : ''} · ${x.w}×${x.h} mm · ${String(x.kg).replace('.', ',')} kg</option>` : '')).join('')}</optgroup>`).join('');
+const QUADRI_OPZIONI = [...new Set(QUADRI.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${QUADRI.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.ingressi ? ` · ${escO(x.ingressi)}` : ''} · ${x.w}×${x.h} mm · ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : 'peso da inserire'}</option>` : '')).join('')}</optgroup>`).join('');
 
 /** SVG → PNG (per il Word), larghezza in px dell'immagine nel documento */
 function svgPng(v, larghezzaPx) {
@@ -561,9 +561,9 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   q('mode').onchange = (e) => { state.calcMode = e.target.value; update(); };
   const daElenco = (elenco, prefisso) => (e) => {
     const x = elenco[Number(e.target.value)]; e.target.value = ''; if (!x) return;
-    state.devs.push({ d: `${prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg, q: 1 }); renderDevs(); update();
+    state.devs.push({ d: `${prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg || 0, q: 1 }); renderDevs(); update();
     const f = q('fonteInv'); f.hidden = false;
-    f.innerHTML = `${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${String(x.kg).replace('.', ',')} kg dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
+    f.innerHTML = `${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : '<strong>peso non indicato dal costruttore</strong> (con 0 kg la zavorra risulta più alta, a favore di sicurezza: scrivilo se lo conosci)'} dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
   };
   q('sceltaInv').onchange = daElenco(INVERTER, '');
   q('sceltaQuadro').onchange = daElenco(QUADRI, 'Quadro di stringa ');

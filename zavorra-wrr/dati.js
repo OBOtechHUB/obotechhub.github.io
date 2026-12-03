@@ -822,6 +822,116 @@ export const DATI = {
    "fonte": "https://shop.krannich-solar.com/ch-it/accessori/giunzioni/6900/gak-2inx2-2mppt-2ues-mc4",
    "verificato": "2026-12-03",
    "nota": "la pagina dà lunghezza 256 × altezza 250 × profondità 140"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QCM1601 / QCM1801 / QCM1101",
+   "ingressi": "1 stringa",
+   "w": 340,
+   "h": 282,
+   "p": 141,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QCM1602 / QCM1802 / QCM1102",
+   "ingressi": "2 stringhe",
+   "w": 340,
+   "h": 282,
+   "p": 141,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QCM1603…QCM1606 (e serie 18/11)",
+   "ingressi": "da 3 a 6 stringhe",
+   "w": 340,
+   "h": 432,
+   "p": 161,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QCM2602 / QCM2802 / QCM2102",
+   "ingressi": "2 stringhe indipendenti",
+   "w": 340,
+   "h": 432,
+   "p": 161,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QSB16",
+   "ingressi": "16 stringhe indipendenti",
+   "w": 850,
+   "h": 550,
+   "p": 300,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Contact Italia",
+   "modello": "QSB24",
+   "ingressi": "24 stringhe indipendenti",
+   "w": 850,
+   "h": 550,
+   "p": 300,
+   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISB0101CA10",
+   "ingressi": "1 stringa, 1 MPPT",
+   "w": 275,
+   "h": 200,
+   "p": 111,
+   "fonte": "https://astat.pl/pliki/Kable_i_osprzet/Rozdzielnice/karta-katalogowa-isb0101ca10.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; la scheda dà 275 x 200 x 111 mm con i connettori senza dire quale è la larghezza"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISB0402CA10",
+   "ingressi": "4 stringhe, 2 MPPT",
+   "w": 295,
+   "h": 495,
+   "p": 130,
+   "fonte": "https://www.cabur.it/en/prodotto/isb0402ca10/",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISL0201CA10",
+   "ingressi": "2 stringhe, 1 MPPT",
+   "w": 460,
+   "h": 340,
+   "p": 143,
+   "fonte": "https://astat.pl/pliki/Kable_i_osprzet/Rozdzielnice/karta-katalogowa-isl0201ca10.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISL0202CA10",
+   "ingressi": "2 stringhe, 2 MPPT",
+   "w": 460,
+   "h": 340,
+   "p": 143,
+   "fonte": "https://www.cabur.it/en/prodotto/isl0202ca10",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza"
   }
  ]
 };

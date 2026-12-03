@@ -15,7 +15,7 @@ const COLONNE_COMUNI = ['Larghezza mm', 'Altezza mm', 'Profondità mm', 'Peso kg
 // elenchi di apparecchiature proposte al passo «Apparecchiature»: stessa forma, cambia solo la terza colonna
 const ELENCHI = [
   { foglio: 'wrr_inverter', chiave: 'inverter', titolo: 'WRR inverter', terza: 'kw', intestazione: ['Marca', 'Modello', 'Potenza AC kW', ...COLONNE_COMUNI] },
-  { foglio: 'wrr_quadri_di_stringa', chiave: 'quadri', titolo: 'WRR quadri di stringa', terza: 'ingressi', intestazione: ['Marca', 'Modello', 'Stringhe e MPPT', ...COLONNE_COMUNI] },
+  { foglio: 'wrr_quadri_di_stringa', chiave: 'quadri', titolo: 'WRR quadri di stringa', terza: 'ingressi', pesoFacoltativo: true, intestazione: ['Marca', 'Modello', 'Stringhe e MPPT', ...COLONNE_COMUNI] },
 ];
 const num = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t === '' ? undefined : Number(t); };
 export function esporta(D) {
@@ -26,7 +26,7 @@ export function esporta(D) {
   const out = { wrr_telai: telai, wrr_zavorra: zav };
   for (const L of ELENCHI) {
     const t = [L.intestazione];
-    for (const x of D[L.chiave] || []) t.push([x.marca, x.modello, x[L.terza] ?? '', x.w, x.h, x.p ?? '', x.kg, x.fonte || '', x.verificato || '', x.nota || '']);
+    for (const x of D[L.chiave] || []) t.push([x.marca, x.modello, x[L.terza] ?? '', x.w, x.h, x.p ?? '', x.kg ?? '', x.fonte || '', x.verificato || '', x.nota || '']);
     out[L.foglio] = t;
   }
   return out;
@@ -67,7 +67,7 @@ export function importa(base, F) {
       const [w, h, p, kg] = [3, 4, 5, 6].map((c) => num(r[c])), fonte = String(r[7] ?? '').trim();
       const terza = L.terza === 'kw' ? num(r[2]) : String(r[2] ?? '').trim() || undefined;
       if (!marca || !modello) { errori.push(`${dove}: mancano marca o modello`); return; }
-      if (!(w > 0 && h > 0 && kg > 0) || (p !== undefined && !(p > 0)) || (L.terza === 'kw' && terza !== undefined && !(terza > 0))) { errori.push(`${dove} (${marca} ${modello}): larghezza, altezza e peso devono essere numeri maggiori di zero`); return; }
+      if (!(w > 0 && h > 0 && (kg > 0 || (L.pesoFacoltativo && kg === undefined))) || (p !== undefined && !(p > 0)) || (L.terza === 'kw' && terza !== undefined && !(terza > 0))) { errori.push(`${dove} (${marca} ${modello}): larghezza, altezza e peso devono essere numeri maggiori di zero${L.pesoFacoltativo ? ' (il peso si può lasciare vuoto se la scheda non lo dice)' : ''}`); return; }
       if (!/^https:\/\//.test(fonte)) { errori.push(`${dove} (${marca} ${modello}): manca il link alla scheda tecnica (https://…)`); return; }
       const chiave = `${marca}|${modello}`.toLowerCase(); if (visti.has(chiave)) { errori.push(`${dove}: ${marca} ${modello} è già nell'elenco`); return; } visti.add(chiave);
       const v = r[8], verificato = v && typeof v === 'object' && v.date ? v.date : String(v ?? '').trim();
@@ -78,7 +78,7 @@ export function importa(base, F) {
     const prima = new Map((D[L.chiave] || []).map((x) => [`${x.marca}|${x.modello}`.toLowerCase(), x]));
     for (const x of nuovi) {
       const k = `${x.marca}|${x.modello}`.toLowerCase(), v = prima.get(k);
-      if (!v) diff.push(`${nome}: nuovo ${x.marca} ${x.modello} (${x.w}×${x.h} mm, ${x.kg} kg)`);
+      if (!v) diff.push(`${nome}: nuovo ${x.marca} ${x.modello} (${x.w}×${x.h} mm, ${x.kg ?? 'peso non indicato'}${x.kg ? ' kg' : ''})`);
       else for (const c of [L.terza, 'w', 'h', 'p', 'kg', 'fonte', 'nota']) if (String(v[c] ?? '') !== String(x[c] ?? '')) diff.push(`${nome} ${x.marca} ${x.modello} · ${c}: «${v[c] ?? ''}» → «${x[c] ?? ''}»`);
       prima.delete(k);
     }
