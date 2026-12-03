@@ -57,10 +57,10 @@
     if (mostrata) return; mostrata = true;
     var vecchio = document.getElementById("obo-novita"); if (vecchio) vecchio.remove(); // le novità sono già nella barra
     var b = document.createElement("div"); b.setAttribute("role", "status");
-    b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:2147483647;max-height:70vh;overflow:auto;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:#f39b00;color:#fff;font:600 14px -apple-system,system-ui,Helvetica,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2)";
+    b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:2147483647;max-height:70vh;overflow:auto;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:#242424;color:#fff;font:600 14px -apple-system,system-ui,Helvetica,Arial,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2)";
     var riga = '<div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap"><span>' + (en() ? "A new version of the app is available." : "È disponibile una nuova versione dell’app.") + '</span>' +
       (voci.length ? '<button type="button" data-novita style="' + BOTTONE + ';background:transparent;color:#fff;border:1px solid rgba(255,255,255,.8)">' + (en() ? "What's new" : "Cosa cambia") + "</button>" : "") +
-      '<button type="button" data-aggiorna style="' + BOTTONE + ';background:#fff;color:#c47c00">' + (en() ? "Update app" : "Aggiorna app") + "</button></div>";
+      '<button type="button" data-aggiorna style="' + BOTTONE + ';background:#f39b00;color:#fff">' + (en() ? "Update app" : "Aggiorna app") + "</button></div>";
     b.innerHTML = riga + (voci.length ? '<div data-elenco hidden style="max-width:720px;margin:6px auto 0">' + elenco(voci) + "</div>" : "");
     var bn = b.querySelector("[data-novita]");
     if (bn) bn.addEventListener("click", function () { var e = b.querySelector("[data-elenco]"); e.hidden = !e.hidden; });
@@ -98,7 +98,8 @@
         caricaNovita().then(function (l) { mostraBarra(nonViste(l)); });
       }).catch(function () {});
   }
-  function avvio() { controlla(); caricaNovita().then(function (l) { mostraNovita(nonViste(l)); }); }
+  // il riquadro «Novità dell'app» dopo l'aggiornamento è stato tolto su richiesta di Marco (03/12/2026): le novità stanno nella campanella
+  function avvio() { controlla(); void mostraNovita; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvio); else avvio();
   setInterval(controlla, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") controlla(); });
