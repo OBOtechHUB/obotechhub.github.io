@@ -20,8 +20,7 @@
     ".cod-chip.warn{background:#fff6e5;border-color:#f5d08a}.cod-chip.warn svg:first-child{color:#c47a00}" +
     ".cod-chip.na{background:#fdecec;border-color:#f2b8b5;color:#b3261e;cursor:default}" +
     ".cod-chip mark{background:rgba(243,155,0,.3);color:inherit;border-radius:3px}" +
-    ".cod.piccolo .cod-chip{padding:3px 7px 3px 6px;border-radius:7px}.cod.piccolo .cod-chip b{font-size:12px!important}.cod.piccolo .cod-chip small{font-size:9px!important}" +
-    ".cod-ds{display:inline-flex;color:#7694a4}.cod-ds:hover{color:#a45f00}" +
+    ".cod-ds{display:inline-flex;color:#7694a4;cursor:pointer}.cod-ds:hover{color:#a45f00}" +
     ".cod-vuoto{color:#9aa5ab;font-size:12px}" +
     /* tema scuro delle pagine che non invertono i colori */
     ":root[data-theme=dark] .cod-chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#f1f4f5}" +
@@ -47,7 +46,7 @@
     var titolo = nd ? (en ? "Code not available" : "Codice non disponibile") : (o.avviso ? (en ? "To be checked on the OBO price list before ordering · " : "Da verificare sul listino OBO prima di ordinare · ") : "") + (en ? "Tap to copy the code" : "Tocca per copiare il codice");
     return '<span class="cod' + (o.piccolo ? " piccolo" : "") + '"><span role="button" tabindex="0" class="cod-chip' + (nd ? " na" : o.avviso ? " warn" : "") + '"' + (nd ? "" : ' data-codice="' + esc(c) + '"') + ' title="' + esc(titolo) + '">' +
       (o.avviso ? SVG(AVVISO, 12) : "") + "<small>" + esc(o.etichetta || (en ? "Item" : "Art.")) + "</small><b>" + (o.evidenzia || esc(c)) + "</b>" + (nd ? "" : SVG(COPIA, 12)) + "</span>" +
-      (o.pagina && /^https:\/\//.test(o.pagina) ? '<a class="cod-ds" href="' + esc(o.pagina) + '" target="_blank" rel="noopener noreferrer" title="' + (en ? "Product page on obo.it: data sheet, drawings and BIM" : "Pagina del prodotto su obo.it: scheda tecnica, disegni e BIM") + '">' + SVG(DOCUMENTO, 14) + "</a>" : "") + "</span>";
+      (o.pagina && /^https:\/\//.test(o.pagina) ? '<span class="cod-ds" role="link" tabindex="0" data-pagina="' + esc(o.pagina) + '" title="' + (en ? "Product page on obo.it: data sheet, drawings and BIM" : "Pagina del prodotto su obo.it: scheda tecnica, disegni e BIM") + '">' + SVG(DOCUMENTO, 14) + "</span>" : "") + "</span>";
   }
 
   function copia(chip) {
@@ -63,13 +62,22 @@
     } catch (e) {}
   }
   // in cattura: il tocco sul codice non deve aprire la scheda o il collegamento che lo contiene
+  // l'icona della pagina del prodotto è un finto collegamento: così sta anche dentro una scheda che è già un collegamento
+  function apriPagina(e) {
+    var ds = e.target && e.target.closest ? e.target.closest(".cod-ds[data-pagina]") : null; if (!ds) return false;
+    e.preventDefault(); e.stopPropagation();
+    var u = ds.getAttribute("data-pagina"); if (/^https:\/\//.test(u)) window.open(u, "_blank", "noopener,noreferrer");
+    return true;
+  }
   document.addEventListener("click", function (e) {
+    if (apriPagina(e)) return;
     var chip = e.target && e.target.closest ? e.target.closest(".cod-chip[data-codice]") : null;
     if (!chip) return;
     e.preventDefault(); e.stopPropagation(); copia(chip);
   }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
+    if (apriPagina(e)) return;
     var chip = e.target && e.target.closest ? e.target.closest(".cod-chip[data-codice]") : null;
     if (!chip) return;
     e.preventDefault(); e.stopPropagation(); copia(chip);
