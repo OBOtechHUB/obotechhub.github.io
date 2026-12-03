@@ -956,7 +956,7 @@
 
     vista = ""; togliVisitatore();
     const esci = async () => {
-      try { localStorage.removeItem("obo-nome"); } catch {} // il saluto non deve usare il nome di chi è uscito
+      try { localStorage.removeItem("obo-nome"); localStorage.removeItem("obo-utente"); } catch {} // il saluto non deve usare il nome di chi è uscito
       try { await supabase.rpc("registra_accesso", { evento: "uscita" }); } catch {}
       try { await supabase.auth.signOut(); } catch {}
       try { await supabase.auth.signOut({ scope: "local" }); } catch {} // esce comunque da questo dispositivo anche senza rete
@@ -985,6 +985,7 @@
     let primo = validi.length ? (window.oboSoloNome ? window.oboSoloNome(validi[0], session.user.email).split(" ")[0] : validi[0].split(/\s+/)[0]) : "";
     if (!primo) { const parti = (session.user.email || "").split("@")[0].split(/[._-]/).filter(Boolean); primo = maiuscola(parti.length > 1 ? parti[parti.length - 1] : parti[0] || ""); }
     try { if (primo) localStorage.setItem("obo-nome", primo); } catch {} // per il saluto dell'animazione di apertura in tutte le app
+    try { localStorage.setItem("obo-utente", JSON.stringify({ nome: validi[0] || "", email: session.user.email || "" })); } catch {} // nome completo ed email per il cerchio con le iniziali e il pannello dell'account
     const nome1 = primo ? " " + primo : "";
     const ora = new Date().getHours();
     const saluto = lingua === "en" ? (ora < 12 ? "Good morning" : ora < 18 ? "Good afternoon" : "Good evening") : (ora < 13 ? "Buongiorno" : ora < 18 ? "Buon pomeriggio" : "Buonasera");

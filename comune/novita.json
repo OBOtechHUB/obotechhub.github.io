@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-03-tutte-1",
+      "data": "2026-12-03",
+      "app": "tutte",
+      "titolo": "Barra e menu come nel CRM: icone che funzionano, Recenti e Fissati",
+      "voci": [
+        "In alto a destra, in tutte le app, le stesse icone del CRM: Assistente (novità da leggere, pagine fissate e recenti), Nuovo (crea un progetto, un calcolo zavorra, una configurazione torrette, un daily task, un'assenza), Notifiche (le novità delle app, da segnare come lette), Impostazioni (aspetto chiaro o scuro, dimensione del testo, lingua), Aiuto e il cerchio con le tue iniziali (nome, email, «Vedi account», «Esci»).",
+        "Nel menu a sinistra, in cima, ci sono «Recenti» (le ultime pagine aperte dal menu) e «Fissati»: passa su una voce e tocca la puntina per tenerla sempre a portata di mano. Valgono per tutte le app.",
+        "Sul computer le app hanno le stesse proporzioni del CRM (barra, testi e icone più piccoli). La dimensione del testo si cambia da Impostazioni."
+      ]
+    },
+    {
       "id": "2026-12-02-mappa-2",
       "data": "2026-12-02",
       "app": "mappa",

@@ -199,6 +199,8 @@ async function dettaglioLettura(p, box) {
     <div class="app"><h3>${icona("mappa")}Mappa carichi ufficio tecnico</h3>${(car.data || []).length ? `<ul>${car.data.map((c) => `<li><span><b>${esc(c.nome)}</b> · ${esc(c.persona)}</span><span class="nota">${esc(c.priorita)} · dal ${esc(c.inizio || "–")} · ${fmt(c.giorni)} gg × ${fmt(c.ore_giorno)} h</span></li>`).join("")}</ul>` : `<p class="nota" style="margin:4px 0 0">${p.codice ? `Nessun carico in Mappa con il CRM ${esc(p.codice)}.` : "Senza numero CRM la Mappa non si collega."}</p>`}</div>`;
 }
 
+// «+ Nuovo → Progetto» dalla barra in alto: apre subito il riquadro del nuovo progetto
+try { if (new URLSearchParams(location.search).has("nuovo")) { const d = $("nuovo").closest("details"); if (d) { d.open = true; setTimeout(() => { try { d.scrollIntoView({ block: "center" }); d.querySelector("input")?.focus(); } catch {} }, 600); } } } catch {}
 $("nuovo").onsubmit = async (e) => {
   e.preventDefault();
   const codice = $("nCrm").value.trim(), nome = $("nNome").value.trim(), comune = $("nComune").value.trim();

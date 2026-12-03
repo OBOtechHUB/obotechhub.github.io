@@ -59,15 +59,43 @@
     if (scrive) i.addEventListener("input", function () { scrive(i.value); });
     return l;
   }
-  function iniziali() {
-    var n = "";
-    try { n = (localStorage.getItem("obo-nome") || "").trim(); } catch (e) {}
-    if (!n) return null;
-    var p = n.split(/[\s.]+/).filter(Boolean);
-    var s = document.createElement("span");
-    s.className = "crm-avatar"; s.title = n;
-    s.textContent = ((p[0] || "").charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : "")).toUpperCase();
-    return s;
+  /* Le sei icone a destra, come nel CRM: Assistente, Nuovo, Notifiche, Impostazioni, Aiuto, Account.
+     Ognuna apre il suo pannello (comune/pannelli-crm.js, caricato qui). */
+  var ICO = {
+    assistente: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.2h6c0-.4.2-.9.6-1.2A6 6 0 0 0 12 3z"/></svg>',
+    nuovo: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    notifiche: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>',
+    impostazioni: '<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+    aiuto: '<svg viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>'
+  };
+  var NOMI = { assistente: ["Assistente", "Novità da leggere, pagine fissate e recenti", "Assistant"], nuovo: ["Nuovo", "Crea un nuovo progetto, calcolo o attività", "New"], notifiche: ["Notifiche", "Vedi le notifiche", "Notifications"], impostazioni: ["Impostazioni", "Aspetto, testo, lingua e informazioni", "Settings"], aiuto: ["Aiuto", "Istruzioni e guide", "Help"] };
+  function pannello(tipo, el) { if (window.oboPannelli) window.oboPannelli.apri(tipo, el); }
+  function sei() {
+    var d = document.createElement("div"); d.className = "crm-sei";
+    ["assistente", "nuovo", "notifiche", "impostazioni", "aiuto"].forEach(function (k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "crm-ic crm-ic-" + k;
+      b.title = (en ? NOMI[k][2] : NOMI[k][0] + ": " + NOMI[k][1]); b.setAttribute("aria-label", en ? NOMI[k][2] : NOMI[k][0]); b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false");
+      b.innerHTML = ICO[k] + (k === "notifiche" ? '<span class="crm-punto" hidden></span>' : "");
+      b.addEventListener("click", function () { pannello(k, b); });
+      d.appendChild(b);
+    });
+    var av = document.createElement("button"); av.type = "button"; av.className = "crm-ic crm-avatar"; av.setAttribute("aria-haspopup", "dialog"); av.setAttribute("aria-expanded", "false");
+    av.addEventListener("click", function () { pannello("account", av); });
+    d.appendChild(av);
+    var aggiorna = function () {
+      if (!window.oboPannelli) return;
+      var u = window.oboPannelli.utente();
+      av.textContent = u.sigla; av.title = (en ? "Account manager for " : "Account di ") + (u.nome || u.email || "OBO Hub"); av.setAttribute("aria-label", av.title);
+      window.oboPannelli.nonLette(function (n) { var p = d.querySelector(".crm-punto"); if (p) p.hidden = !n; });
+    };
+    document.addEventListener("obo-notifiche", aggiorna); window.addEventListener("storage", aggiorna);
+    var pronto = function () { aggiorna(); setTimeout(aggiorna, 2500); };
+    if (window.oboPannelli) pronto();
+    else {
+      document.addEventListener("obo-pannelli-pronti", pronto);
+      var sc = document.createElement("script"); sc.src = radice + "pannelli-crm.js"; (document.head || document.documentElement).appendChild(sc);
+    }
+    return d;
   }
   function vaiHub(v) { location.href = radice + "?cerca=" + encodeURIComponent(v); }
 
@@ -88,15 +116,8 @@
       for (k = 0; k < ib.length; k++) { sm = ib[k].querySelector("small, span"); if (sm && !ib[k].title && sm.textContent) { ib[k].title = sm.textContent; if (!ib[k].getAttribute("aria-label")) ib[k].setAttribute("aria-label", sm.textContent); } }
     };
     etichette();
-    if (azioni && window.MutationObserver) new MutationObserver(function () { etichette(); avatar(); }).observe(azioni, { childList: true, subtree: true, characterData: true });
-    var avatar = function () {
-      if (!azioni) return;
-      var v = azioni.querySelector(".crm-avatar"), n = iniziali();
-      if (v && (!n || v.title !== n.title)) { v.parentNode.removeChild(v); v = null; }
-      if (!v && n) azioni.appendChild(n);
-      else if (v && azioni.lastChild !== v) azioni.appendChild(v);
-    };
-    avatar();
+    // le icone di prima restano nella pagina ma nascoste (l'uscita vera dell'app passa ancora dal loro «Esci»): al loro posto le sei del CRM
+    c.appendChild(sei()); c.classList.add("crm-fatto");
     var dopo = marchio ? marchio.nextSibling : c.firstChild.nextSibling;
     var hub = document.getElementById("cercaHub");
     if (hub) {                       // pagina iniziale: la ricerca di OBO Hub sta nella barra
@@ -143,14 +164,8 @@
     su.className = "crm-suite"; su.href = radice; su.textContent = "OBO Hub";
     r.insertBefore(box, nav); r.insertBefore(nome, box); r.insertBefore(su, nome); r.insertBefore(waffle(), su);
     document.documentElement.classList.add("crm-mappa");
-    // da computer anche Aspetto e profilo stanno nella barra (a destra); sotto 1024 px tornano nel titolo della pagina
-    var tb = document.getElementById("topbar"), casa = tb && tb.parentNode;
-    if (tb && window.matchMedia) {
-      var mq = window.matchMedia("(min-width: 1024px)");
-      var posto = function () { if (mq.matches) { if (tb.parentNode !== r) r.appendChild(tb); } else if (tb.parentNode !== casa) casa.appendChild(tb); };
-      posto();
-      if (mq.addEventListener) mq.addEventListener("change", posto); else if (mq.addListener) mq.addListener(posto);
-    }
+    // a destra le sei icone del CRM; la barretta di prima (cerca, Aa, tema, profilo) resta nella pagina ma nascosta
+    r.appendChild(sei());
   }
 
   /* ---- Menu a sinistra uguale in tutte le app (come la colonna del CRM): OBO Hub, le tue app, sezioni della pagina ---- */

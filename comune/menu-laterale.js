@@ -49,6 +49,25 @@
     var hoverMq = window.matchMedia ? matchMedia("(hover: hover)") : { matches: true };
     var voci = {}, attiva = o.attiva || null, aperto = false, fisso = leggi("obo-menu-fisso") !== "0", timer = null;
 
+    var OROLOGIO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    var PUNTINA2 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5M9 3h6l-1 6 3 4H7l3-4z"/></svg>';
+    /* Recenti e Fissati, come nel CRM: valgono per tutte le app (localStorage obo-menu-recenti / obo-menu-fissati,
+       elenco di { e: nome, h: indirizzo, i: icona, a: app }). */
+    var ancore = !!o.ancore || o.app === "mappa";
+    function rapide(k) { try { var l = JSON.parse(leggi(k) || "[]"); return l && l.length ? l : []; } catch (e) { return []; } }
+    function indirizzo(d) { try { return d.href ? new URL(d.href, location.href).href : (d.go && ancore ? location.origin + location.pathname + "#" + d.go : ""); } catch (e) { return ""; } }
+    function voceRapida(d) { var i = typeof d.icona === "string" && /^<svg/.test(d.icona) ? d.icona.slice(0, 1500) : ""; return { e: d.etichetta, h: indirizzo(d), i: i, a: o.nomeApp || document.title.split(/[·|–-]/)[0].trim().slice(0, 40) }; }
+    function ricorda(d) {
+      var v = voceRapida(d); if (!v.h || /privacy|condizioni/.test(v.h)) return;
+      var l = rapide("obo-menu-recenti").filter(function (x) { return x.h !== v.h; }); l.unshift(v); scrivi("obo-menu-recenti", JSON.stringify(l.slice(0, 8)));
+    }
+    function fissato(h) { return rapide("obo-menu-fissati").some(function (x) { return x.h === h; }); }
+    function fissa(d) {
+      var v = d.h ? d : voceRapida(d); if (!v.h) return;
+      var l = rapide("obo-menu-fissati"), c = l.filter(function (x) { return x.h !== v.h; });
+      if (c.length === l.length) c.push(v);
+      scrivi("obo-menu-fissati", JSON.stringify(c.slice(0, 20))); disegnaRapide();
+    }
     var RIGHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var radice = document.createElement("div");
     radice.className = "ml";
@@ -59,6 +78,8 @@
     h += '<button type="button" class="ml-tasto ml-fissa" aria-pressed="false" title="Apri o chiudi il menu">' + RIGHE + "</button>";
     h += '<button type="button" class="ml-tasto ml-chiudi" aria-label="Chiudi il menu">' + CHIUDI + "</button></div>";
     h += '<div class="ml-corpo">';
+    h += '<div class="ml-gruppo ml-speciale" data-gruppo="recenti"><button type="button" class="ml-titolo" aria-expanded="false" title="Recenti">' + OROLOGIO + '<span class="ml-nome">Recenti</span>' + FRECCIA + '</button><div class="ml-voci"><ul class="ml-dentro" data-rapide="recenti"></ul></div></div>';
+    h += '<div class="ml-gruppo ml-speciale" data-gruppo="fissati"><button type="button" class="ml-titolo" aria-expanded="false" title="Fissati">' + PUNTINA2 + '<span class="ml-nome">Fissati</span>' + FRECCIA + '</button><div class="ml-voci"><ul class="ml-dentro" data-rapide="fissati"></ul></div></div>';
     (o.gruppi || []).forEach(function (g) {
       h += '<div class="ml-gruppo" data-gruppo="' + esc(g.id) + '"><button type="button" class="ml-titolo" aria-expanded="false" title="' + esc(g.titolo) + '">' + icona(g.icona) + '<span class="ml-nome">' + esc(g.titolo) + "</span>" + FRECCIA + "</button>";
       h += '<div class="ml-voci"><ul class="ml-dentro">' + (g.voci || []).map(function (v) { return '<li class="ml-li">' + htmlVoce(v) + "</li>"; }).join("") + "</ul></div></div>";
@@ -70,7 +91,7 @@
 
     function htmlVoce(v) {
       var attr = ' class="ml-voce" data-chiave="' + esc(v.chiave) + '"' + (v.id ? ' id="' + esc(v.id) + '"' : "") + (v.nascosta ? " hidden" : "") + ' title="' + esc(v.titolo || v.etichetta) + '"';
-      var dentro = icona(v.icona) + '<span class="ml-nome">' + esc(v.etichetta) + "</span>" + (v.dettaglio ? '<span class="ml-dett">' + esc(v.dettaglio) + "</span>" : "") + (v.badge ? '<span class="ml-bdg" id="' + esc(v.badge) + '"></span>' : "");
+      var dentro = icona(v.icona) + '<span class="ml-nome">' + esc(v.etichetta) + "</span>" + (v.dettaglio ? '<span class="ml-dett">' + esc(v.dettaglio) + "</span>" : "") + (v.badge ? '<span class="ml-bdg" id="' + esc(v.badge) + '"></span>' : "") + (indirizzo(v) ? '<span class="ml-pin" role="button" tabindex="-1" title="Fissa nel menu" aria-label="Fissa ' + esc(v.etichetta) + ' nel menu">' + PUNTINA2 + "</span>" : "");
       var el = v.href ? "<a" + attr + ' href="' + esc(v.href) + '">' + dentro + "</a>" : '<button type="button"' + attr + (v.go ? ' data-go="' + esc(v.go) + '"' : "") + ">" + dentro + "</button>";
       return el;
     }
@@ -81,6 +102,19 @@
     document.body.insertBefore(radice, document.body.firstChild);
     document.documentElement.classList.add("ml-attivo");
 
+    function disegnaRapide() {
+      ["recenti", "fissati"].forEach(function (k) {
+        var ul = radice.querySelector('[data-rapide="' + k + '"]'), l = rapide("obo-menu-" + k);
+        ul.innerHTML = l.length ? l.map(function (x) {
+          return '<li class="ml-li"><a class="ml-voce ml-rapida" href="' + esc(x.h) + '" title="' + esc(x.e + (x.a ? " · " + x.a : "")) + '">' + icona(/^<svg[\s\S]*<\/svg>$/.test(x.i || "") && !/<script|on\w+=/i.test(x.i) ? x.i : OROLOGIO) + '<span class="ml-nome">' + esc(x.e) + "</span>" +
+            '<span class="ml-pin' + (fissato(x.h) ? " ml-pin-si" : "") + '" role="button" tabindex="-1" data-h="' + esc(x.h) + '" title="' + (fissato(x.h) ? "Togli dai fissati" : "Fissa nel menu") + '">' + PUNTINA2 + "</span></a></li>";
+        }).join("") : '<li class="ml-li ml-vuoto">' + (k === "recenti" ? "Le pagine aperte dal menu compaiono qui." : "Passa su una voce e tocca la puntina per fissarla qui.") + "</li>";
+      });
+      Array.prototype.forEach.call(radice.querySelectorAll(".ml-voce[data-chiave] .ml-pin"), function (p) {
+        var d = voci[p.parentNode.getAttribute("data-chiave")], si = d && fissato(indirizzo(d));
+        p.classList.toggle("ml-pin-si", !!si); p.title = si ? "Togli dai fissati" : "Fissa nel menu";
+      });
+    }
     function largo(si) { radice.classList.toggle("ml-largo", !!si || fisso || (aperto && !largoMq.matches)); }
     function impostaFisso(si) {
       fisso = !!si; scrivi("obo-menu-fisso", fisso ? "1" : "0");
@@ -105,6 +139,7 @@
     }
     function aggiorna() {
       Array.prototype.forEach.call(radice.querySelectorAll(".ml-gruppo"), function (g) {
+        if (g.classList.contains("ml-speciale")) return; // Recenti e Fissati restano sempre, anche vuoti
         var vis = Array.prototype.some.call(g.querySelectorAll(".ml-voce"), function (v) { return !v.hidden; });
         if (vis === g.hasAttribute("hidden")) { if (vis) g.removeAttribute("hidden"); else g.setAttribute("hidden", ""); } // solo se cambia: l'osservatore non deve ripartire
         var conAttiva = !!g.querySelector('.ml-voce[aria-current="page"]');
@@ -125,8 +160,10 @@
     // gruppi aperti: quelli ricordati, altrimenti il primo; sempre quello della voce attiva
     Array.prototype.forEach.call(radice.querySelectorAll(".ml-gruppo"), function (g, i) {
       var id = g.getAttribute("data-gruppo");
-      gruppoAperto(g, statoGruppi.hasOwnProperty(id) ? statoGruppi[id] : (o.tuttiAperti || i === 0), false);
+      gruppoAperto(g, statoGruppi.hasOwnProperty(id) ? statoGruppi[id] : !g.classList.contains("ml-speciale") && (o.tuttiAperti || i === 2), false);
     });
+    disegnaRapide();
+    window.addEventListener("storage", function (e) { if (e.key === "obo-menu-recenti" || e.key === "obo-menu-fissati") disegnaRapide(); });
     if (attiva) attivaVoce(attiva); else aggiorna();
     impostaFisso(fisso); inerte();
 
@@ -136,9 +173,24 @@
       if (t.closest(".ml-fissa")) { impostaFisso(!fisso); return; }
       var tit = t.closest(".ml-titolo");
       if (tit) { var g = tit.parentNode; gruppoAperto(g, !g.classList.contains("aperto"), true); return; }
+      var pin = t.closest(".ml-pin");
+      if (pin) {
+        ev.preventDefault(); ev.stopPropagation();
+        var vp = pin.parentNode, h = pin.getAttribute("data-h");
+        if (h) { var tutteR = rapide("obo-menu-fissati").concat(rapide("obo-menu-recenti")), tr = null; tutteR.forEach(function (x) { if (!tr && x.h === h) tr = x; }); if (tr) fissa(tr); }
+        else if (voci[vp.getAttribute("data-chiave")]) fissa(voci[vp.getAttribute("data-chiave")]);
+        return;
+      }
+      var rap = t.closest(".ml-rapida");
+      if (rap) {
+        // stessa pagina, altra sezione (Mappa carichi): si preme la voce vera del menu
+        try { var u = new URL(rap.href); if (u.pathname === location.pathname && u.hash && voci) { for (var kk in voci) if (voci[kk].go === u.hash.slice(1)) { ev.preventDefault(); var vera = radice.querySelector('.ml-voce[data-chiave="' + kk + '"]'); if (vera) vera.click(); return; } } } catch (e) {}
+        chiudi(); return;
+      }
       var v = t.closest(".ml-voce[data-chiave]");
       if (v) {
         var d = voci[v.getAttribute("data-chiave")];
+        if (d) { ricorda(d); disegnaRapide(); }
         if (d && (d.go || d.azione) && o.onVoce) o.onVoce(d, v, ev);
         if (d && typeof d.azione === "function") d.azione(v, ev);
         if (!d || !d.resta) chiudi();
