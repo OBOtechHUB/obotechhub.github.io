@@ -7,8 +7,8 @@
       "app": "zavorra",
       "titolo": "Zavorra WRR: inverter e quadri di stringa delle marche più diffuse",
       "voci": [
-        "Al passo «Apparecchiature» c'è «+ Inverter dall'elenco…»: 25 modelli di Huawei, SMA, Sungrow, Fronius, Solis, GoodWe e Growatt con larghezza, altezza e peso presi dalle schede tecniche (link alla scheda sotto la tabella).",
-        "Anche «+ Quadro di stringa dall'elenco…»: modelli Weidmüller, Phoenix Contact, Taru, Contact Italia e Cabur con misure (e peso, dove il costruttore lo indica) dalle schede tecniche. Se il peso non è indicato resta 0, a favore di sicurezza.",
+        "Al passo «Apparecchiature» c'è «Aggiungi dall'elenco»: scegli Inverter o Quadro di stringa, poi la marca e poi il prodotto; la riga si aggiunge da sola. Inverter: 25 modelli di Huawei, SMA, Sungrow, Fronius, Solis, GoodWe e Growatt con larghezza, altezza e peso presi dalle schede tecniche (link alla scheda sotto la tabella).",
+        "Quadri di stringa: modelli Weidmüller, Phoenix Contact, Taru, Contact Italia, Cabur e Italweber con misure (e peso, dove il costruttore lo indica) dalle schede tecniche. Se il peso non è indicato resta 0, a favore di sicurezza.",
         "I numeri restano modificabili; per un modello che non c'è restano «+ Inverter (dati a mano)» e «+ Altra apparecchiatura»."
       ]
     },

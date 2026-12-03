@@ -176,3 +176,14 @@ main.contenitore { padding-top: 8px; padding-bottom: 48px; overflow-x: clip; }
 .zwrr .z-opz b { display: block; } .zwrr .z-opz small { display: block; color: var(--muted); font-size: calc(13px * var(--zoom, 1)); }
 .zwrr fieldset.z-blocco { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; transition: opacity .2s; }
 .zwrr fieldset.z-blocco.spento { opacity: .35; filter: grayscale(1); pointer-events: none; user-select: none; }
+
+/* Aggiungi dall'elenco: tipo → marca → prodotto */
+.zwrr .z-elenco { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 12px; margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px 12px; align-items: end; min-width: 0; }
+.zwrr .z-elenco legend { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 0 4px; color: var(--muted, #605e5c); }
+.zwrr .z-elenco-tipo { display: flex; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; align-self: end; }
+.zwrr .z-elenco-tipo button { font: inherit; font-size: 14px; border: 0; background: var(--panel); color: var(--ink); padding: 0 12px; height: 36px; cursor: pointer; white-space: nowrap; }
+.zwrr .z-elenco-tipo button + button { border-left: 1px solid var(--line); }
+.zwrr .z-elenco-tipo button[aria-pressed="true"] { background: var(--arancio, #f39b00); color: #fff; font-weight: 600; }
+.zwrr .z-elenco-campo { display: grid; gap: 4px; min-width: 0; font-size: 13px; font-weight: 600; }
+.zwrr .z-elenco-campo select { height: 36px; padding-top: 0; padding-bottom: 0; text-overflow: ellipsis; }
+@media (max-width: 700px) { .zwrr .z-elenco { grid-template-columns: 1fr; } .zwrr .z-elenco-tipo button { flex: 1; } }

@@ -14,9 +14,7 @@ import { cercaLuoghi, altitudine, zonaDa, stemmaComune } from './luogo.js';
 // Inverter delle marche più diffuse (foglio «WRR inverter» della tabella condivisa): misure e peso dalle schede tecniche
 const INVERTER = (DATI.inverter || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || (a.kw || 0) - (b.kw || 0));
 const escO = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const INVERTER_OPZIONI = [...new Set(INVERTER.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${INVERTER.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.kw ? ` · ${String(x.kw).replace('.', ',')} kW` : ''} · ${x.w}×${x.h} mm · ${String(x.kg).replace('.', ',')} kg</option>` : '')).join('')}</optgroup>`).join('');
 const QUADRI = (DATI.quadri || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || a.w * a.h - b.w * b.h);
-const QUADRI_OPZIONI = [...new Set(QUADRI.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${QUADRI.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.ingressi ? ` · ${escO(x.ingressi)}` : ''} · ${x.w}×${x.h} mm · ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : 'peso da inserire'}</option>` : '')).join('')}</optgroup>`).join('');
 
 /** SVG → PNG (per il Word), larghezza in px dell'immagine nel documento */
 function svgPng(v, larghezzaPx) {
@@ -187,11 +185,18 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
           </table>
         </div>
         <div class="tools">
-          <select class="btn" id="${u}-sceltaInv" aria-label="Aggiungi un inverter dall'elenco"><option value="">+ Inverter dall'elenco…</option>${INVERTER_OPZIONI}</select>
           <button type="button" class="btn" id="${u}-addInv">+ Inverter (dati a mano)</button>
-          <select class="btn" id="${u}-sceltaQuadro" aria-label="Aggiungi un quadro di stringa dall'elenco"><option value="">+ Quadro di stringa dall'elenco…</option>${QUADRI_OPZIONI}</select>
           <button type="button" class="btn" id="${u}-addDev">+ Altra apparecchiatura</button>
         </div>
+        <fieldset class="z-elenco" id="${u}-elenco">
+          <legend>Aggiungi dall'elenco</legend>
+          <div class="z-elenco-tipo" role="group" aria-label="Che cosa aggiungi">
+            <button type="button" data-tipo="inverter" aria-pressed="true">Inverter</button>
+            <button type="button" data-tipo="quadri" aria-pressed="false">Quadro di stringa</button>
+          </div>
+          <label class="z-elenco-campo"><span>1. Marca</span><select id="${u}-elMarca"></select></label>
+          <label class="z-elenco-campo"><span>2. Prodotto</span><select id="${u}-elProdotto" disabled><option value="">Prima scegli la marca</option></select></label>
+        </fieldset>
         <p class="hint" id="${u}-fonteInv" hidden></p>
         <p class="hint">Per ogni apparecchiatura bastano larghezza, altezza e peso dalla scheda tecnica; la descrizione è facoltativa. Inserisci tutto ciò che viene fissato al telaio (inverter, quadri di stringa, quadri AC). Per più apparecchi sullo stesso lato le aree si sommano.</p>
         <details class="adv"><summary>Da verificare a parte (non entra nel calcolo)</summary><div class="adv-body">
@@ -559,14 +564,34 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   q('sZ').oninput = (e) => { sito().z = parseFloat(e.target.value) || 0; renderSito(); update(); };
   renderSito();
   q('mode').onchange = (e) => { state.calcMode = e.target.value; update(); };
-  const daElenco = (elenco, prefisso) => (e) => {
-    const x = elenco[Number(e.target.value)]; e.target.value = ''; if (!x) return;
-    state.devs.push({ d: `${prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg || 0, q: 1 }); renderDevs(); update();
-    const f = q('fonteInv'); f.hidden = false;
-    f.innerHTML = `${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : '<strong>peso non indicato dal costruttore</strong> (con 0 kg la zavorra risulta più alta, a favore di sicurezza: scrivilo se lo conosci)'} dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
+  // Aggiungi dall'elenco: tipo → marca → prodotto (come sui siti dei costruttori); scelto il prodotto la riga si aggiunge da sola
+  const ELENCHI_APP = { inverter: { lista: INVERTER, prefisso: '' }, quadri: { lista: QUADRI, prefisso: 'Quadro di stringa ' } };
+  let tipoElenco = 'inverter';
+  const kgTesto = (x) => (x.kg ? `${String(x.kg).replace('.', ',')} kg` : 'peso da inserire');
+  const riempiMarche = () => {
+    const L = ELENCHI_APP[tipoElenco].lista, marche = [...new Set(L.map((x) => x.marca))];
+    q('elMarca').innerHTML = `<option value="">Scegli la marca (${marche.length})</option>` + marche.map((m) => `<option>${esc(m)}</option>`).join('');
+    q('elProdotto').innerHTML = '<option value="">Prima scegli la marca</option>'; q('elProdotto').disabled = true;
   };
-  q('sceltaInv').onchange = daElenco(INVERTER, '');
-  q('sceltaQuadro').onchange = daElenco(QUADRI, 'Quadro di stringa ');
+  root.querySelectorAll(`#${u}-elenco [data-tipo]`).forEach((b) => (b.onclick = () => {
+    tipoElenco = b.dataset.tipo;
+    root.querySelectorAll(`#${u}-elenco [data-tipo]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    riempiMarche();
+  }));
+  q('elMarca').onchange = (e) => {
+    const L = ELENCHI_APP[tipoElenco].lista, m = e.target.value, sel = q('elProdotto');
+    if (!m) { riempiMarche(); return; }
+    const voci = L.map((x, i) => [x, i]).filter(([x]) => x.marca === m);
+    sel.innerHTML = `<option value="">Scegli il prodotto (${voci.length})</option>` + voci.map(([x, i]) => `<option value="${i}">${[x.modello, tipoElenco === 'inverter' ? (x.kw ? `${String(x.kw).replace('.', ',')} kW` : '') : (x.ingressi && !x.modello.startsWith(x.ingressi) ? x.ingressi : ''), `${x.w}×${x.h} mm, ${kgTesto(x)}`].filter(Boolean).map(esc).join(' – ')}</option>`).join('');
+    sel.disabled = false; sel.focus();
+  };
+  q('elProdotto').onchange = (e) => {
+    const E = ELENCHI_APP[tipoElenco], x = E.lista[Number(e.target.value)]; e.target.value = ''; if (!x) return;
+    state.devs.push({ d: `${E.prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg || 0, q: 1 }); renderDevs(); update();
+    const f = q('fonteInv'); f.hidden = false;
+    f.innerHTML = `Aggiunto ${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : '<strong>peso non indicato dal costruttore</strong> (con 0 kg la zavorra risulta più alta, a favore di sicurezza: scrivilo se lo conosci)'} dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
+  };
+  riempiMarche();
   q('addInv').onclick = () => { state.devs.push({ d: 'Inverter', side: 'A', w: 0, h: 0, kg: 0, q: 1 }); renderDevs(); update(); };
   q('addDev').onclick = () => { state.devs.push({ d: 'Quadro di stringa', side: 'A', w: 0, h: 0, kg: 0, q: 1 }); renderDevs(); update(); };
   q('copy').onclick = () => {

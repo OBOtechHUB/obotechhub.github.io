@@ -932,6 +932,116 @@ export const DATI = {
    "fonte": "https://www.cabur.it/en/prodotto/isl0202ca10",
    "verificato": "2026-12-03",
    "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "1 stringa, 1 uscita (7851006S, 7851013S, 7851014, 7851017…, 7851018…)",
+   "ingressi": "1 stringa",
+   "w": 217,
+   "h": 235,
+   "p": 105,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo; misure H x L x P nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "2 stringhe, 1 uscita (7852007, 7852011…, 7852013…, 7852015, 7852016, 7852017…)",
+   "ingressi": "2 stringhe, 1 uscita",
+   "w": 217,
+   "h": 307,
+   "p": 105,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "2 stringhe, 2 uscite (7852009F, 7852014F)",
+   "ingressi": "2 stringhe, 2 uscite",
+   "w": 409,
+   "h": 307,
+   "p": 150,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "2 stringhe, 2 uscite (7852009FC, 7852014FC, 7852014R1, 7852014P1)",
+   "ingressi": "2 stringhe, 2 uscite",
+   "w": 400,
+   "h": 300,
+   "p": 140,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "3 stringhe, 1 uscita (7853108…, 7853110…, 7853111…, 7853116, 7853117, 7853118)",
+   "ingressi": "3 stringhe, 1 uscita",
+   "w": 217,
+   "h": 307,
+   "p": 105,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "3 stringhe, 3 uscite (7853112, 7853112A, 7853106SR)",
+   "ingressi": "3 stringhe, 3 uscite",
+   "w": 400,
+   "h": 300,
+   "p": 140,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "3 stringhe, 3 uscite (7853106A, 7853106E, 7853106P)",
+   "ingressi": "3 stringhe, 3 uscite",
+   "w": 409,
+   "h": 307,
+   "p": 150,
+   "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato nel catalogo"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "4 stringhe (7853069PBM)",
+   "ingressi": "4 stringhe, 4 uscite",
+   "w": 650,
+   "h": 550,
+   "p": 260,
+   "fonte": "https://www.italweber.it/static/upload/products_schede_tecniche/4%20stringhe%20-%207853069PBM.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; la scheda non dice quale misura è la larghezza"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "5 stringhe (7854157E)",
+   "ingressi": "5 stringhe, 5 uscite",
+   "w": 450,
+   "h": 550,
+   "p": 230,
+   "fonte": "https://www.italweber.it/static/upload/products_schede_tecniche/5%20stringhe%20-%207854157E.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato; la scheda non dice quale misura è la larghezza"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "12 stringhe (7856052)",
+   "ingressi": "12 stringhe",
+   "w": 600,
+   "h": 400,
+   "p": 185,
+   "fonte": "https://www.sonepar.it/catalog/it-it/products/italweber-spa-itw7856052-quadro-di-campo-12-stringhe-vers-32-000000000000472986",
+   "verificato": "2026-12-03",
+   "nota": "peso non indicato"
   }
  ]
 };
