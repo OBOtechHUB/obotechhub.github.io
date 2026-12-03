@@ -2630,7 +2630,8 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
 
   // hasBoxLibero = gruppo con box a scelta (id VUOTA oppure qualsiasi gruppo con .box e senza .box_fisso)
   const hasBoxLibero    = !!(gruppo?.box && !gruppo?.box_fisso);
-  const hasScatola      = selPav === "massetto";
+  // con un solo pavimento (seminato: solo massetto) selPav resta vuoto: conta il pavimento effettivo, altrimenti la scatola scelta non entra nella distinta
+  const hasScatola      = (selPav ?? (s.pavimenti?.length === 1 ? s.pavimenti[0] : null)) === "massetto";
   const boxScelto       = hasBoxLibero ? gruppo?.box?.find(b => b.codice === selBox) : null;
 
   // Box per configuratore dispositivi
@@ -2698,6 +2699,7 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
     if (!pavEffettivo) return null;
     // Per sistemi con dim (seminato): serve la scatola per completare
     const needsScatolaDim = hasDimRiga && pavEffettivo === "massetto" && scatoleFiltrate.length > 0;
+    if (hasDimRiga && hasBoxLibero && !selBox) return null;
     if (needsScatolaDim && !selScatola) return null;
     // Per sistemi con box libero classico: serve box + scatola
     const needsScatola = hasBoxLibero && !hasDimRiga && pavEffettivo === "massetto" && scatoleFiltrate.length > 0;
@@ -2946,7 +2948,7 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
 
       {/* RIEPILOGO */}
       {righeRiepilogo && (
-        <Riepilogo righe={righeRiepilogo} altezza={getAltezza()} estensioni={s.estensioni} colore={colore} onReset={onReset} onAddToCart={onAddToCart} sistemaLabel={s.label} sistemaKey={sistemaKey} boxScelto={boxPerConf} />
+        <Riepilogo key={`r-${boxPerConf?.codice || boxPerConf?.tipo || "nessun-box"}`} righe={righeRiepilogo} altezza={getAltezza()} estensioni={s.estensioni} colore={colore} onReset={onReset} onAddToCart={onAddToCart} sistemaLabel={s.label} sistemaKey={sistemaKey} boxScelto={boxPerConf} />
       )}
     </div>
   );
@@ -3300,7 +3302,7 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
         </div>
       )}
 
-      {showRiepilogo && <Riepilogo righe={getRigheRiepilogo()} altezza={getAltezza()} estensioni={s.estensioni} piedini={s.piedini} colore={colore} onReset={onReset} onAddToCart={onAddToCart} sistemaLabel={s.label} sistemaKey={sistemaKey} boxScelto={boxPerConf} />}
+      {showRiepilogo && <Riepilogo key={`r-${boxPerConf?.codice || boxPerConf?.tipo || "nessun-box"}`} righe={getRigheRiepilogo()} altezza={getAltezza()} estensioni={s.estensioni} piedini={s.piedini} colore={colore} onReset={onReset} onAddToCart={onAddToCart} sistemaLabel={s.label} sistemaKey={sistemaKey} boxScelto={boxPerConf} />}
     </div>
   );
 }
