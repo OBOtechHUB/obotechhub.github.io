@@ -8,6 +8,22 @@
   if (window.oboBarraCrm) return;
   window.oboBarraCrm = true;
   var tag = document.currentScript;
+
+  /* Pagine ferme come un'app: niente ingrandimento con due dita o doppio tocco (touch-action; Safari su iPhone ignora «user-scalable=no»
+     nella pagina, quindi si blocca anche qui). La dimensione del testo si cambia dal pulsante «Aa» / A− A+. */
+  (function () {
+    try {
+      var vp = document.querySelector('meta[name="viewport"]');
+      if (!vp) { vp = document.createElement("meta"); vp.name = "viewport"; (document.head || document.documentElement).appendChild(vp); }
+      vp.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+      var st = document.createElement("style");
+      st.textContent = "html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}";
+      (document.head || document.documentElement).appendChild(st);
+      var ferma = function (e) { e.preventDefault(); };
+      ["gesturestart", "gesturechange", "gestureend"].forEach(function (n) { document.addEventListener(n, ferma, { passive: false }); });
+      document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    } catch (e) {}
+  })();
   var radice = "/";
   try { radice = new URL("./", tag && tag.src ? tag.src : location.href).href; } catch (e) {}
   var en = false;
