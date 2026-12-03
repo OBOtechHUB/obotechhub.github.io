@@ -2075,23 +2075,68 @@ function RigaTabella({ label, codice, nota, bg, qta }) {
 // CONFIGURATORE BOX PORTAFRUTTI — dispositivi Modul45
 // ─────────────────────────────────────────────────────────────────
 
+// Elenco completo dei dispositivi Modul45 (lista di Marco, 03/12/2026): tipo, descrizione e colore come da listino.
+// slot: 1 = un Modul45 (45×45), 0.5 = mezzo modulo (45×22,5), 0 = non occupa posto (moduli RJ45 che si montano nei supporti dati).
 const DISPOSITIVI_M45 = [
-  // ── ENERGIA ─────────────────────────────────────────────────────
-  { id: "unel_w",  cat: "energia", label: "UNEL bianca",    desc: "Presa UNEL 2P+T bianca",         codice: "6120760", slot: 1,   colore: "#1565C0", emoji: "presa" },
-  { id: "unel_r",  cat: "energia", label: "UNEL rossa",     desc: "Presa UNEL 2P+T rossa",          codice: "6120761", slot: 1,   colore: "#C62828", emoji: "presa" },
-  { id: "unel_b",  cat: "energia", label: "UNEL nera",      desc: "Presa UNEL 2P+T nera",           codice: "6120762", slot: 1,   colore: "#212121", emoji: "presa" },
-  { id: "unel_a",  cat: "energia", label: "UNEL alluminio", desc: "Presa UNEL 2P+T alluminio",      codice: "6120763", slot: 1,   colore: "#78909C", emoji: "presa" },
-  { id: "bip_w",   cat: "energia", label: "Bipasso bianca", desc: "Presa bipasso 2P+T bianca",      codice: "6120746", slot: 0.5, colore: "#0277BD", emoji: "presa" },
-  { id: "bip_r",   cat: "energia", label: "Bipasso rossa",  desc: "Presa bipasso 2P+T rossa",       codice: "6120747", slot: 0.5, colore: "#AD1457", emoji: "presa" },
-  // ── DATI / MULTIMEDIALE ─────────────────────────────────────────
-  { id: "rj45",    cat: "dati",    label: "2× RJ45",        desc: "Presa dati 2×RJ45 Cat.6A bianca",codice: "6119214", slot: 1,   colore: "#2E7D32", emoji: "dati" },
-  { id: "usbc",    cat: "dati",    label: "USB-A+C",        desc: "Presa USB-A + USB-C bianca",     codice: "6105306", slot: 0.5, colore: "#E65100", emoji: "usb" },
-  { id: "hdmi",    cat: "dati",    label: "HDMI",           desc: "Presa HDMI con cavo bianca",     codice: "6104826", slot: 1,   colore: "#37474F", emoji: "hdmi" },
-  { id: "tv",      cat: "dati",    label: "TV/Radio/SAT",   desc: "Presa TV/Radio/SAT bianca",      codice: "6105282", slot: 1,   colore: "#6A1EA0", emoji: "antenna" },
-  // ── CIECHI ──────────────────────────────────────────────────────
-  { id: "ciec1",   cat: "cieco",   label: "Cieco 1M",       desc: "Coperchio cieco 1 modulo bianco",codice: "6117406", slot: 1,   colore: "#90A4AE", emoji: "cieco" },
-  { id: "ciec05",  cat: "cieco",   label: "Cieco ½M",       desc: "Coperchio cieco ½ modulo bianco",codice: "6117414", slot: 0.5, colore: "#B0BEC5", emoji: "cieco" },
+  // ── ENERGIA ────────────────────────────────────────
+  { id: "m6105300", cat: "energia", label: "USB charger", tipo: "MTG-2UC2.1 RW1", desc: "USB Charger, con 2,1 A corrente di carica — bianco puro RAL 9010", codice: "6105300", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "usb" },
+  { id: "usbc", cat: "energia", label: "USB charger", tipo: "MTG-2UC2.1 RW0.5", desc: "USB Charger 2.1A Tipo A-C, con corrente di ricarica 2,1 A — bianco puro RAL 9010", codice: "6105306", slot: 0.5, fin: "bianco", colore: "#1565C0", emoji: "usb" },
+  { id: "m6105310", cat: "energia", label: "USB charger", tipo: "MTG-2UC QC RW1", desc: "Presa USB charger — bianco puro RAL 9010", codice: "6105310", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "usb" },
+  { id: "m6105312", cat: "energia", label: "USB charger", tipo: "MTG-2UC QC SWGR1", desc: "Presa USB charger — Nero-grigio RAL 7021", codice: "6105312", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
+  { id: "m6105314", cat: "energia", label: "USB charger", tipo: "MTG-2UC QC AL1", desc: "Presa USB charger — alluminio laccato", codice: "6105314", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "usb" },
+  { id: "m6117189", cat: "energia", label: "IMT 2P 16A", tipo: "FI/LS-IT", desc: "Interruttore IMT 2P 16A — bianco puro", codice: "6117189", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "energia" },
+  { id: "m6117199", cat: "energia", label: "IMTD 30 mA", tipo: "FILS-IT", desc: "Interruttore IMTD, 2P 16A, Idn 30mA — bianco puro RAL 9010", codice: "6117199", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "energia" },
+  { id: "m6120001", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 SWGR1", desc: "Presa equipotenziale — Nero-grigio RAL 7021", codice: "6120001", slot: 1, fin: "nero", colore: "#303236", emoji: "presa" },
+  { id: "m6120003", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 RW1", desc: "Presa equipotenziale — bianco puro RAL 9010", codice: "6120003", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "presa" },
+  { id: "m6120005", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 AL1", desc: "Presa equipotenziale — alluminio laccato", codice: "6120005", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "presa" },
+  { id: "bip_w", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 RW0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — bianco puro RAL 9010", codice: "6120746", slot: 0.5, fin: "bianco", colore: "#1565C0", emoji: "presa" },
+  { id: "bip_r", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 SRO0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — rosso segnale RAL 3001", codice: "6120747", slot: 0.5, fin: "rosso", colore: "#C62828", emoji: "presa" },
+  { id: "m6120758", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 SWGR0.5", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120758", slot: 0.5, fin: "nero", colore: "#303236", emoji: "presa" },
+  { id: "m6120759", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 AL0.5", desc: "Presa 0°, singola — alluminio laccato", codice: "6120759", slot: 0.5, fin: "alluminio", colore: "#78909C", emoji: "presa" },
+  { id: "unel_w", cat: "energia", label: "Presa P40", tipo: "STD-IT0 RW1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — bianco puro RAL 9010", codice: "6120760", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "presa" },
+  { id: "unel_r", cat: "energia", label: "Presa P40", tipo: "STD-IT0 SRO1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — rosso segnale RAL 3001", codice: "6120761", slot: 1, fin: "rosso", colore: "#C62828", emoji: "presa" },
+  { id: "unel_b", cat: "energia", label: "Presa P40", tipo: "STD-IT0 SWGR1", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120762", slot: 1, fin: "nero", colore: "#303236", emoji: "presa" },
+  { id: "unel_a", cat: "energia", label: "Presa P40", tipo: "STD-IT0 AL1", desc: "Presa 0°, singola — alluminio laccato", codice: "6120763", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "presa" },
+  // ── DATI / MULTIMEDIALE ────────────────────────────────────────
+  { id: "m6104805", cat: "dati", label: "HDMI", tipo: "MTG-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104805", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
+  { id: "m6104817", cat: "dati", label: "HDMI", tipo: "MTS-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104817", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
+  { id: "hdmi", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104826", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
+  { id: "m6104829", cat: "dati", label: "HDMI", tipo: "MTG-HD F SWGR1", desc: "Supporto multim., HDMI, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104829", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
+  { id: "m6104832", cat: "dati", label: "HDMI", tipo: "MTG-HD F AL1", desc: "Supporto multim., HDMI, con cavo, presa-presa — alluminio laccato", codice: "6104832", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "hdmi" },
+  { id: "m6104838", cat: "dati", label: "HDMI", tipo: "MTS-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104838", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
+  { id: "m6104841", cat: "dati", label: "HDMI", tipo: "MTS-HD F SWGR1", desc: "Supporto multim., HDMI, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104841", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
+  { id: "m6104844", cat: "dati", label: "HDMI", tipo: "MTS-HD F AL1", desc: "Supporto multim., HDMI, con cavo, presa-presa — alluminio laccato", codice: "6104844", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "hdmi" },
+  { id: "m6104848", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW0.5", desc: "Presa HDMI, presa-presa — bianco puro RAL 9010", codice: "6104848", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
+  { id: "m6104874", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S RW1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — bianco puro RAL 9010", codice: "6104874", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "usb" },
+  { id: "m6104877", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S SWGR1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — Nero-grigio RAL 7021", codice: "6104877", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
+  { id: "m6104880", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S AL1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — alluminio laccato", codice: "6104880", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "usb" },
+  { id: "m6104889", cat: "dati", label: "USB 3.0", tipo: "MTS-U3A S SWGR1", desc: "Supporto multimediale, USB 3.0 A, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104889", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
+  { id: "m6104922", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F RW1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104922", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "usb" },
+  { id: "m6104925", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F SWGR1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104925", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
+  { id: "m6104928", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F AL1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — alluminio laccato", codice: "6104928", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "usb" },
+  { id: "tv", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD RW1", desc: "Presa antenna, singola, Radio-TV-SAT — bianco puro RAL 9010", codice: "6105282", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "antenna" },
+  { id: "m6105284", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD SWGR1", desc: "Presa antenna, singola, Radio-TV-SAT — Nero-grigio RAL 7021", codice: "6105284", slot: 1, fin: "nero", colore: "#303236", emoji: "antenna" },
+  { id: "m6105286", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD AL1", desc: "Presa antenna, singola, Radio-TV-SAT — alluminio laccato", codice: "6105286", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "antenna" },
+  { id: "m6105288", cat: "dati", label: "TV/SAT", tipo: "ANT-2SD RW0.5", desc: "Presa antenna, singola, TV/SAT — bianco puro RAL 9010", codice: "6105288", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "antenna" },
+  { id: "m6105332", cat: "dati", label: "Dati 1× tipo C", tipo: "MTG-KC RW0.5", desc: "Supporto presa dati, 1x Tipo C — bianco puro RAL 9010", codice: "6105332", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "dati" },
+  { id: "m6117346", cat: "dati", label: "Modulo RJ45 Cat.6A schermato", tipo: "ASM-C6A G", desc: "Modulo connessione CAT 6A, schermato — grigio", codice: "6117346", slot: 0, fin: "grigio", colore: "#607D8B", emoji: "dati" },
+  { id: "m6117348", cat: "dati", label: "Modulo RJ45 Cat.6A non schermato", tipo: "ASM-C6A", desc: "Modulo connessione CAT 6A, non schermato — grigio", codice: "6117348", slot: 0, fin: "grigio", colore: "#607D8B", emoji: "dati" },
+  { id: "rj45", cat: "dati", label: "Dati 2× tipo C", tipo: "DTG-2C RW1", desc: "Supporto presa dati, 2x Tipo C — bianco puro RAL 9010", codice: "6119214", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "dati" },
+  { id: "m6119216", cat: "dati", label: "Dati 2× tipo C", tipo: "DTG-2C SWGR1", desc: "Supporto presa dati, 2x Tipo C — Nero-grigio RAL 7021", codice: "6119216", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
+  { id: "m6119282", cat: "dati", label: "Supporto RJ45", tipo: "DTG-02C SWGR1", desc: "Supporto per moduli RJ45 — Nero-grigio RAL 7021", codice: "6119282", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
+  { id: "m6119288", cat: "dati", label: "Supporto RJ45", tipo: "DTS-02C SWGR1", desc: "Supporto per moduli RJ45 — Nero-grigio RAL 7021", codice: "6119288", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
+  // ── CIECHI ────────────────────────────────────────
+  { id: "ciec1", cat: "cieco", label: "Cieco", tipo: "ADP-B RW1", desc: "Coperchio cieco 1 modulo — bianco puro RAL 9010", codice: "6117406", slot: 1, fin: "bianco", colore: "#90A4AE", emoji: "cieco" },
+  { id: "m6117407", cat: "cieco", label: "Cieco", tipo: "ADP-B SWGR1", desc: "Coperchio cieco 1 modulo — Nero-grigio RAL 7021", codice: "6117407", slot: 1, fin: "nero", colore: "#303236", emoji: "cieco" },
+  { id: "m6117408", cat: "cieco", label: "Cieco", tipo: "ADP-B AL1", desc: "Coperchio cieco 1 modulo — alluminio laccato", codice: "6117408", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "cieco" },
+  { id: "ciec05", cat: "cieco", label: "Cieco", tipo: "ADP-B RW0.5", desc: "Coperchio cieco 1/2 modulo — bianco puro RAL 9010", codice: "6117414", slot: 0.5, fin: "bianco", colore: "#90A4AE", emoji: "cieco" },
+  { id: "m6117415", cat: "cieco", label: "Cieco", tipo: "ADP-B SWGR0.5", desc: "Coperchio cieco 1/2 modulo — Nero-grigio RAL 7021", codice: "6117415", slot: 0.5, fin: "nero", colore: "#303236", emoji: "cieco" },
+  { id: "m6117416", cat: "cieco", label: "Cieco", tipo: "ADP-B AL0.5", desc: "Coperchio cieco 1/2 modulo — alluminio laccato", codice: "6117416", slot: 0.5, fin: "alluminio", colore: "#78909C", emoji: "cieco" },
 ];
+
+const CAT_DI = Object.fromEntries(DISPOSITIVI_M45.map(d => [d.id, d.cat]));
+const NOMI_FIN_M45 = { bianco: "Bianco puro", nero: "Nero-grigio", alluminio: "Alluminio", rosso: "Rosso segnale", grigio: "Grigio" };
+const COL_FIN_M45 = { bianco: "#ffffff", nero: "#303236", alluminio: "#b8c0c6", rosso: "#C62828", grigio: "#8a949b" };
 
 // Struttura box: file × mezzi slot (ogni mezzo = ½ Modul45)
 const BOX_LAYOUT = {
@@ -2150,10 +2195,13 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
   });
   const [selDispositivo, setSelDispositivo] = useState(null); // id dispositivo selezionato dalla palette
   const [catAperta, setCatAperta] = useState("energia"); // categoria palette aperta
+  const [finitura, setFinitura] = useState("tutti");      // colore dei frutti mostrati nell'elenco
+  const [extra, setExtra] = useState({});                  // articoli che non occupano posto (moduli RJ45): id → quantità
 
   const CAT_LABELS = { energia: "Energia", dati: "Dati / AV", cieco: "Ciechi" };
   const CAT_ICONE = { energia: "energia", dati: "dati", cieco: "cieco" };
-  const devPerCat = cat => DISPOSITIVI_M45.filter(d => d.cat === cat);
+  const devPerCat = cat => DISPOSITIVI_M45.filter(d => d.cat === cat && (finitura === "tutti" || d.fin === finitura || d.slot === 0));
+  const finDisponibili = [...new Set(DISPOSITIVI_M45.filter(d => d.cat === catAperta && d.slot !== 0).map(d => d.fin))];
 
   const assegna = (idx) => {
     if (!selDispositivo) return;
@@ -2187,6 +2235,7 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
 
   const svuota = () => {
     setSlots(prev => prev.map((v, i) => slotFissi.find(sf => sf.idx === i) ? "__fisso__" : null));
+    setExtra({});
   };
 
   const slotsLiberi = slots.filter(v => v === null).length;
@@ -2196,12 +2245,15 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
     slots.forEach(s => { if (s && s !== "__cont__" && s !== "__fisso__") cont[s] = (cont[s] || 0) + 1; });
     const righe = Object.entries(cont).map(([id, qty]) => {
       const dev = DISPOSITIVI_M45.find(d => d.id === id);
-      return { label: `${dev.label} ×${qty}`, codice: dev.codice, nota: `${dev.desc} — ${qty} pz`, bg: "#F8F0FF", qty };
+      return { label: `${dev.label} ×${qty}`, codice: dev.codice, nota: `${dev.tipo} – ${dev.desc} — ${qty} pz`, bg: "#F8F0FF", qty };
+    });
+    Object.entries(extra).forEach(([id, qty]) => {
+      const dev = DISPOSITIVI_M45.find(d => d.id === id);
+      if (dev && qty > 0) righe.push({ label: `${dev.label} ×${qty}`, codice: dev.codice, nota: `${dev.tipo} – ${dev.desc} — ${qty} pz`, bg: "#F8F0FF", qty });
     });
     // Setto separatore MT45 V0
     if (layout.richiede_setto) {
-      const ENERGIA = new Set(["unel_w","unel_r","unel_b","unel_a","bip_w","bip_r"]);
-      const DATI    = new Set(["rj45","usbc","hdmi","tv"]);
+      const ENERGIA = { has: (id) => CAT_DI[id] === "energia" }, DATI = { has: (id) => CAT_DI[id] === "dati" };
       let settiNecessari = 0;
       for (let fila = 0; fila < layout.file; fila++) {
         const start = fila * layout.mezziPerFila;
@@ -2269,8 +2321,7 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
   // Setto live check
   const settiVivi = (() => {
     if (!layout.richiede_setto) return 0;
-    const ENERGIA = new Set(["unel_w","unel_r","unel_b","unel_a","bip_w","bip_r"]);
-    const DATI    = new Set(["rj45","usbc","hdmi","tv"]);
+    const ENERGIA = { has: (id) => CAT_DI[id] === "energia" }, DATI = { has: (id) => CAT_DI[id] === "dati" };
     let n = 0;
     for (let fila = 0; fila < layout.file; fila++) {
       const start = fila * layout.mezziPerFila;
@@ -2315,8 +2366,35 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
               </button>
             ))}
           </div>
+          {finDisponibili.length > 1 && (
+            <div className="ufs-attr" role="group" aria-label="Colore dei frutti">
+              <span>Colore</span>
+              {["tutti", ...finDisponibili].map(v => (
+                <button key={v} type="button" aria-pressed={finitura === v} onClick={() => setFinitura(v)}>
+                  {v !== "tutti" && <i className="ufs-sw" style={{ background: COL_FIN_M45[v], boxShadow: "0 0 0 1px #8a949b" }} />}
+                  {v === "tutti" ? "Tutti" : NOMI_FIN_M45[v]}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="bx-dispositivi">
             {devPerCat(catAperta).map(d => {
+              if (d.slot === 0) {
+                const n = extra[d.id] || 0;
+                const cambia = (dn) => setExtra(o => ({ ...o, [d.id]: Math.max(0, Math.min(99, (o[d.id] || 0) + dn)) }));
+                return (
+                  <div key={d.id} className="ufs-scelta bx-disp" style={{ "--c": d.colore, display: "flex", alignItems: "center", gap: 8 }}>
+                    <span className="bx-campione" aria-hidden="true"><Icona nome={d.emoji} size={14} colore="currentColor" /></span>
+                    <span className="bx-disp-t"><b>{d.label}</b><small>{d.tipo} · non occupa posto: si monta nei supporti dati</small></span>
+                    <CodicePill codice={d.codice} piccolo />
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, marginLeft: "auto" }}>
+                      <button type="button" className="bx-btn piccolo" aria-label={`Togli un ${d.label}`} disabled={!n} onClick={() => cambia(-1)}>−</button>
+                      <b style={{ minWidth: 18, textAlign: "center" }}>{n}</b>
+                      <button type="button" className="bx-btn piccolo" aria-label={`Aggiungi un ${d.label}`} onClick={() => cambia(1)}>+</button>
+                    </span>
+                  </div>
+                );
+              }
               const nSlot = d.slot === 1 ? 2 : 1;
               const haSpazio = slots.some((v, i) => {
                 if (v !== null) return false;
@@ -2327,7 +2405,7 @@ function ConfiguratoreBox({ layout, onConferma, onAnnulla, colore }) {
               return (
                 <button type="button" key={d.id} className="ufs-scelta bx-disp" aria-pressed={isActive} disabled={!haSpazio} onClick={() => setSelDispositivo(isActive ? null : d.id)} style={{ "--c": d.colore }}>
                   <span className={"bx-campione" + (d.slot === 1 ? " doppio" : "")} aria-hidden="true"><Icona nome={d.emoji} size={14} colore="currentColor" /></span>
-                  <span className="bx-disp-t"><b>{d.label}</b><small>{d.slot === 1 ? "1 Modul45" : "½ Modul45"}{!haSpazio ? " · non c'è più posto" : ""}</small></span>
+                  <span className="bx-disp-t"><b>{d.label}</b><small>{d.tipo} · {NOMI_FIN_M45[d.fin]} · {d.slot === 1 ? "1 Modul45" : "½ Modul45"}{!haSpazio ? " · non c'è più posto" : ""}</small></span>
                   {d.codice ? <CodicePill codice={d.codice} piccolo /> : null}
                 </button>
               );
@@ -2449,7 +2527,7 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
 
       {haLayoutBox && statoBox === "idle" && (
         <div className="bx-invito">
-          <div><b>Vuoi scegliere i dispositivi nel box?</b><small>Facoltativo: prese UNEL e bipasso, RJ45, USB, HDMI, ciechi.</small></div>
+          <div><b>Vuoi scegliere i dispositivi nel box?</b><small>Facoltativo: prese, interruttori, USB, HDMI, antenna, dati RJ45, ciechi (tutti i frutti Modul45).</small></div>
           <button type="button" className="bx-btn primario" onClick={() => setStatoBox("configuring")}><Icona nome="configura" size={16} />Configura il box</button>
         </div>
       )}
