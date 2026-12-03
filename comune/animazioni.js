@@ -16,7 +16,8 @@
   var ridotto = false;
   try { ridotto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
   // come gli altri effetti: spente con ?nofx e nei controlli automatici (salvo ?fx)
-  var spente = ridotto || /[?&]nofx\b/.test(location.search) || (navigator.webdriver && !/[?&]fx\b/.test(location.search));
+  // regola di Marco 03/12/2026: niente animazioni nelle app, resta solo la sigla d'apertura
+  var spente = true || ridotto || /[?&]nofx\b/.test(location.search) || (navigator.webdriver && !/[?&]fx\b/.test(location.search));
   var ultimi = {}; // ultimo valore per «chiave»: serve quando la pagina ridisegna l'elemento da capo
 
   function lib() { return window.oboAnimazioniLib || null; }

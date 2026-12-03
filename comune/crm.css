@@ -358,3 +358,11 @@ body > main { max-width: none !important; }
   .intro-hub { height: calc(340svh / .8) !important; }
   .intro-hub .scena { top: 48px !important; height: calc(100svh / .8 - 48px) !important; }
 }
+
+/* ---- Niente animazioni (regola di Marco, 03/12/2026): resta solo l'inizio (sigla, saluto, introduzione).
+   Restano anche le rotelline di caricamento. ---- */
+*:not(#obo-sigla):not(#obo-sigla *):not(#obo-bv):not(#obo-bv *):not(.intro-hub):not(.intro-hub *):not(.animate-spin):not([class*="caric"]),
+*:not(#obo-sigla):not(#obo-sigla *):not(#obo-bv):not(#obo-bv *):not(.intro-hub):not(.intro-hub *)::before,
+*:not(#obo-sigla):not(#obo-sigla *):not(#obo-bv):not(#obo-bv *):not(.intro-hub):not(.intro-hub *)::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}

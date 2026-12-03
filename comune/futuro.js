@@ -4,6 +4,7 @@
 (function () {
   if (window.__oboFx) return; window.__oboFx = true;
   var ridotto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (true) return; // regola di Marco 03/12/2026: niente animazioni, resta solo la sigla d'apertura
   if (ridotto || /[?&]nofx\b/.test(location.search) || (navigator.webdriver && !/[?&]fx\b/.test(location.search))) return;
   var SCHEDE = ".app,.riquadro,.panel,.telaio,.np,.card,.scheda,.kpi,.stat,.box,section.panel,.lista button,.app-card,.tile";
   var COMPARSA = SCHEDE.replace(",.np", "") + ",main h2,.zwrr section.panel,table"; // le schede nei caroselli orizzontali (.np) non hanno la comparsa

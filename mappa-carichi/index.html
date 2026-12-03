@@ -2824,7 +2824,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function pickKpi(t) { var k = +t.dataset.k; kpiSel = kpiSel === k ? -1 : k; renderKpiDetail(); }
   var kpiPrev = [];
   function countUp() {
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = true; // regola di Marco 03/12/2026: niente animazioni, solo la sigla d'apertura
     Array.prototype.forEach.call(document.querySelectorAll('.kpi .v[data-n]'), function (el, i) {
       var to = Number(el.dataset.n), from = kpiPrev[i] === undefined ? 0 : kpiPrev[i], dec = el.dataset.dec === '1', node = el.firstChild;
       kpiPrev[i] = to;
