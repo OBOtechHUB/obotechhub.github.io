@@ -260,3 +260,50 @@ header.barra .icona-barra svg { width: 18px; height: 18px; }
 .crm-menu:hover { background: rgba(255,255,255,.12); }
 @media (max-width: 1023px) { .crm-menu { display: inline-flex; } header.barra .crm-menu + .crm-waffle { margin-left: 0; } }
 html.ml-attivo .g-piede, html.ml-attivo .z-piede { left: var(--ml-spazio, 0) !important; }
+
+
+/* ===== IDENTICO AL CRM AZIENDALE (misure e colori presi dalle schermate di Marco del 03/12/2026) =====
+   barra in alto #7694A4 alta 48 px a tutta larghezza; ricerca chiara al centro; menu grigio #F0F0F0 sotto la barra;
+   fondo pagina #FAFAFA; blocchi bianchi; collegamenti e voce scelta in blu. */
+:root { --crm-barra: #7694a4; --crm-blu: #115ea3; }
+:root:not([data-theme="dark"]):not([data-tema="scuro"]) { --sfondo: #fafafa; --bg: #fafafa; }
+header.barra, .rail { background: #7694a4 !important; z-index: 60 !important; }
+@media (min-width: 1024px) {
+  html.ml-attivo header.barra, html.ml-attivo .rail { margin-left: calc(-1 * var(--ml-spazio, 0px)) !important; width: auto !important; }
+  html.ml-attivo .rail { width: calc(100% + var(--ml-spazio, 0px)) !important; }
+}
+header.barra .contenitore { max-width: none !important; padding-left: 12px !important; padding-right: 12px !important; }
+.contenitore, main.contenitore, .main, .sop, .guida .g-dentro { max-width: none !important; }
+main.contenitore.testo { max-width: none; margin-left: 8px; margin-right: 8px; }
+.crm-waffle:hover { background: #f39b00; }
+.crm-suite { flex: none; color: #fff !important; text-decoration: none; font: 600 calc(16px * var(--zoom, 1))/48px var(--font, "Segoe UI", sans-serif); padding: 0 12px 0 4px; white-space: nowrap; }
+.crm-suite + .crm-app-nome { position: relative; padding-left: 13px; }
+.crm-suite + .crm-app-nome::before { content: ""; position: absolute; left: 0; top: 50%; height: 20px; margin-top: -10px; border-left: 1px solid rgba(255,255,255,.55); }
+header.barra .marchio.crm-app-nome b, .crm-nome.crm-app-nome { font-weight: 400; font-size: calc(14px * var(--zoom, 1)); }
+.crm-cerca { max-width: 468px; background: #e1e8eb !important; border: 1px solid #616161 !important; color: #242424 !important; }
+.crm-cerca > svg { color: #1e75c1 !important; opacity: 1; }
+.crm-cerca input::placeholder { color: #424242; }
+.crm-cerca:focus-within { background: #fff !important; border-color: #1e75c1 !important; }
+.crm-avatar, .rail > .tb-act .login .av { background: transparent !important; border: 1px solid #fff; color: #fff !important; font-weight: 400; line-height: 30px; }
+a.app h3, .lista button b, .crm-collega { color: inherit; }
+main a:not(.btn):not(.app):not(.ib):not([class*="cod"]) { color: var(--crm-blu); }
+:root[data-theme="dark"] main a:not(.btn):not(.app):not(.ib):not([class*="cod"]), :root[data-tema="scuro"] main a:not(.btn):not(.app):not(.ib):not([class*="cod"]) { color: #62abf5; }
+.eroe .contenitore { display: block !important; padding-left: 12px !important; }
+.eroe .contenitore > * { margin-left: 0 !important; }
+@media (max-width: 700px) {
+  .crm-suite { display: none; }
+  .crm-suite + .crm-app-nome { padding-left: 0; } .crm-suite + .crm-app-nome::before { display: none; }
+  header.barra .marchio.crm-app-nome b { font-weight: 600; font-size: 15px; }
+  header.barra .crm-cerca { background: transparent !important; border-color: transparent !important; }
+  header.barra .crm-cerca > svg { color: #fff !important; }
+  header.barra .crm-cerca:focus-within > svg { color: #1e75c1 !important; }
+}
+header.barra .contenitore > .azioni { order: 5; }
+header.barra .marchio b *, header.barra .marchio b { color: #fff !important; }
+/* Mappa carichi sotto 1024 px: come il CRM, in alto solo nome, e il menu dalle tre righette */
+@media (max-width: 1023px) {
+  html.crm-mappa .rail .nav > button:not(.navmore) { display: none !important; }
+  html.crm-mappa .rail .crm-suite, html.crm-mappa .rail .crm-nome { display: inline-block !important; }
+  html.crm-mappa .rail .navmore .lab { display: none; }
+}
+@media (max-width: 700px) { html.crm-mappa .rail .crm-suite { display: none !important; } html.crm-mappa .rail .crm-nome.crm-app-nome { font-weight: 600; font-size: 15px; padding-left: 0; } }

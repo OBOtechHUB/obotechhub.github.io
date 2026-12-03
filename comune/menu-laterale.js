@@ -47,15 +47,16 @@
     try { statoGruppi = JSON.parse(leggi(chiaveGruppi) || "{}") || {}; } catch (e) { statoGruppi = {}; }
     var largoMq = window.matchMedia ? matchMedia("(min-width: 1024px)") : { matches: true, addListener: function () {} };
     var hoverMq = window.matchMedia ? matchMedia("(hover: hover)") : { matches: true };
-    var voci = {}, attiva = o.attiva || null, aperto = false, fisso = leggi("obo-menu-fisso") === "1", timer = null;
+    var voci = {}, attiva = o.attiva || null, aperto = false, fisso = leggi("obo-menu-fisso") !== "0", timer = null;
 
+    var RIGHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     var radice = document.createElement("div");
     radice.className = "ml";
     var h = '<div class="ml-velo" aria-hidden="true"></div><nav class="ml-barra" aria-label="' + esc(o.etichetta || "Menu delle sezioni") + '">';
     h += '<div class="ml-testa">';
     if (o.hub) h += '<a class="ml-voce ml-hub" href="' + esc(o.hub.href) + '" title="Torna a OBO Hub (tutte le app)">' + icona(o.hub.icona || GRIGLIA) + '<span class="ml-nome">' + esc(o.hub.etichetta || "OBO Hub") + "</span></a>";
     else h += '<span class="ml-voce" aria-hidden="true"></span>';
-    h += '<button type="button" class="ml-tasto ml-fissa" aria-pressed="false" title="Tieni il menu aperto">' + PUNTINA + "</button>";
+    h += '<button type="button" class="ml-tasto ml-fissa" aria-pressed="false" title="Apri o chiudi il menu">' + RIGHE + "</button>";
     h += '<button type="button" class="ml-tasto ml-chiudi" aria-label="Chiudi il menu">' + CHIUDI + "</button></div>";
     h += '<div class="ml-corpo">';
     (o.gruppi || []).forEach(function (g) {
@@ -85,7 +86,7 @@
       fisso = !!si; scrivi("obo-menu-fisso", fisso ? "1" : "0");
       radice.classList.toggle("ml-fisso", fisso); document.documentElement.classList.toggle("ml-fissato", fisso);
       tastoFissa.setAttribute("aria-pressed", fisso ? "true" : "false");
-      tastoFissa.title = fisso ? "Rimpicciolisci il menu" : "Tieni il menu aperto"; largo(fisso);
+      tastoFissa.title = fisso ? "Chiudi il menu (restano le icone)" : "Apri il menu"; largo(fisso);
     }
     function inerte() {
       var chiuso = !largoMq.matches && !aperto;
@@ -143,10 +144,6 @@
         if (!d || !d.resta) chiudi();
       }
     });
-    barra.addEventListener("mouseenter", function () { if (!largoMq.matches || !hoverMq.matches) return; clearTimeout(timer); timer = setTimeout(function () { largo(true); }, 120); });
-    barra.addEventListener("mouseleave", function () { clearTimeout(timer); if (largoMq.matches) largo(false); });
-    barra.addEventListener("keyup", function (ev) { if (ev.key === "Tab" && largoMq.matches) largo(true); });
-    barra.addEventListener("focusout", function (ev) { if (largoMq.matches && !barra.contains(ev.relatedTarget) && !barra.matches(":hover")) largo(false); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && aperto) chiudi(); });
     var cambio = function () { if (largoMq.matches) { aperto = false; radice.classList.remove("ml-aperto"); } largo(false); inerte(); };
     if (largoMq.addEventListener) largoMq.addEventListener("change", cambio); else largoMq.addListener(cambio);

@@ -7,6 +7,13 @@
   "use strict";
   if (window.oboBarraCrm) return;
   window.oboBarraCrm = true;
+  /* Come il CRM: le app partono con il tema chiaro (una volta sola; chi vuole lo scuro lo rimette da «Aa») */
+  try {
+    if (localStorage.getItem("obo-tema-crm") !== "1") {
+      localStorage.setItem("obo-tema-crm", "1");
+      if (localStorage.getItem("obo-tema") !== "light") { localStorage.setItem("obo-tema", "light"); location.reload(); return; }
+    }
+  } catch (e) {}
   var tag = document.currentScript;
 
   /* Pagine ferme come un'app: niente ingrandimento con due dita o doppio tocco (touch-action; Safari su iPhone ignora «user-scalable=no»
@@ -69,6 +76,12 @@
     if (!c || c.querySelector(".crm-waffle")) return;
     var marchio = c.querySelector(".marchio"), azioni = c.querySelector(".azioni");
     c.insertBefore(waffle(), c.firstChild);
+    var nomeApp = marchio && marchio.querySelector("b");
+    if (marchio && nomeApp && !/^\s*OBO\s*Hub\s*$/i.test(nomeApp.textContent || "")) {
+      var su = document.createElement("a");
+      su.className = "crm-suite"; su.href = radice; su.textContent = "OBO Hub"; su.title = en ? "OBO Hub: all apps" : "OBO Hub: tutte le app";
+      c.insertBefore(su, marchio); marchio.classList.add("crm-app-nome");
+    }
     // le icone restano senza scritta: il nome va nel suggerimento
     var etichette = function () {
       var ib = c.querySelectorAll(".ib, .icona-barra"), k, sm;
@@ -125,7 +138,10 @@
     var box = casella(en ? "Search project, ID or person" : "Cerca progetto, ID o persona", null, function (v) {
       if (!q) return; q.value = v; try { q.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     });
-    r.insertBefore(box, nav); r.insertBefore(nome, box); r.insertBefore(waffle(), nome);
+    nome.className = "crm-nome crm-app-nome";
+    var su = document.createElement("a");
+    su.className = "crm-suite"; su.href = radice; su.textContent = "OBO Hub";
+    r.insertBefore(box, nav); r.insertBefore(nome, box); r.insertBefore(su, nome); r.insertBefore(waffle(), su);
     document.documentElement.classList.add("crm-mappa");
     // da computer anche Aspetto e profilo stanno nella barra (a destra); sotto 1024 px tornano nel titolo della pagina
     var tb = document.getElementById("topbar"), casa = tb && tb.parentNode;
