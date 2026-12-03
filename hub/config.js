@@ -73,8 +73,9 @@ export const APP = [
     descrizione_en: "OBO floor service outlets (GES R2, GESR9…): choose family, model and configuration and download the parts list with codes.",
     icona: "torretta",
     url: "torrette/",
-    // In preparazione: per ora la vede solo l'amministratore. Quando sarà pronta: abilitataSe: (s) => s.includes("app_torrette")
-    soloAdmin: true,
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Configuratore torrette); i visitatori non la vedono
+    visitatori: false,
+    abilitataSe: (sezioni) => sezioni.includes("app_torrette"),
   },
   {
     id: "zavorra",

@@ -97,8 +97,8 @@ function fuori(msg) { $("cancelloMsg").textContent = msg; $("cancelloBtn").hidde
       supabase.from("accessi_profili").select("ruolo, sezioni").eq("utente", session.user.id).maybeSingle(),
     ]);
     if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") return fuori(T("Completa l'accesso con Authenticator da OBO Hub.", "Complete the Authenticator sign-in from OBO Hub."));
-    // in preparazione: entra solo l'amministratore (come la versione precedente)
-    if (!profilo || profilo.ruolo !== "admin") return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
+    // entrano l'amministratore e chi ha la sezione "app_torrette" (Amministrazione → Utenti → Cambia sezioni)
+    if (!profilo || (profilo.ruolo !== "admin" && !(profilo.sezioni || []).some((s) => s === "app_torrette" || s === "tutte"))) return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
     $("cancello").hidden = true; $("app").hidden = false;
     await avviaCloud(session.user);
     monta();

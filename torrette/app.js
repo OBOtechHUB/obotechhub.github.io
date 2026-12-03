@@ -54,7 +54,7 @@ addEventListener("storage", (e) => { if (["obo-lingua", "obo-tema", "obo-zoom"].
 testiFissi();
 
 // ---------- accesso con la sessione di OBO Hub ----------
-// In preparazione: entra solo l'amministratore. Quando sarà pronta: anche chi ha la sezione "app_torrette".
+// Entrano l'amministratore e chi ha la sezione "app_torrette" (Amministrazione → Utenti → Cambia sezioni).
 const supabase = createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true } });
 function fuori(msg) { $("cancelloMsg").textContent = msg; $("cancelloBtn").hidden = false; }
 (async () => {
@@ -66,7 +66,7 @@ function fuori(msg) { $("cancelloMsg").textContent = msg; $("cancelloBtn").hidde
       supabase.from("accessi_profili").select("ruolo, sezioni").eq("utente", session.user.id).maybeSingle(),
     ]);
     if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") return fuori(T("Completa l'accesso con Authenticator da OBO Hub.", "Complete the Authenticator sign-in from OBO Hub."));
-    if (!profilo || profilo.ruolo !== "admin") return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
+    if (!profilo || (profilo.ruolo !== "admin" && !(profilo.sezioni || []).some((s) => s === "app_torrette" || s === "tutte"))) return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
     $("cancello").hidden = true; $("app").hidden = false; await avviaCloud(session.user); disegna();
   } catch { fuori(T("Accesso non riuscito: riprova da OBO Hub.", "Sign-in failed: try again from OBO Hub.")); }
 })();

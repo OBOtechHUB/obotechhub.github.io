@@ -108,9 +108,9 @@ function fuori(m) { $("cancelloMsg").textContent = m; $("cancelloBtn").hidden = 
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return fuori(T("Entra da OBO Hub per fare il sopralluogo.", "Sign in from OBO Hub to do the survey."));
-    const [{ data: aal }, { data: prof }] = await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(), supabase.from("accessi_profili").select("ruolo").eq("utente", session.user.id).maybeSingle()]);
+    const [{ data: aal }, { data: prof }] = await Promise.all([supabase.auth.mfa.getAuthenticatorAssuranceLevel(), supabase.from("accessi_profili").select("ruolo, sezioni").eq("utente", session.user.id).maybeSingle()]);
     if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") return fuori(T("Completa l'accesso con Authenticator da OBO Hub.", "Complete the Authenticator sign-in from OBO Hub."));
-    if (!prof || prof.ruolo !== "admin") return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
+    if (!prof || (prof.ruolo !== "admin" && !(prof.sezioni || []).some((s) => s === "app_torrette" || s === "tutte"))) return fuori(T("Non hai accesso a questa app.", "You don't have access to this app."));
     U = session.user; $("cancello").hidden = true; $("app").hidden = false;
     const [miei, cond] = await Promise.all([
       supabase.from("progetti").select("id, codice, nome, comune, data_modifica").eq("utente", U.id).order("data_modifica", { ascending: false }).limit(500),
