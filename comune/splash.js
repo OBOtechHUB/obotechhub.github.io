@@ -6,6 +6,7 @@
    Un tocco o un tasto la chiudono subito. Spenta con "riduci movimento", nei test (salvo ?fx) e con ?nofx.
    Se in quel momento c'è il saluto di benvenuto (benvenuto.js) la sigla non parte. Mai in Amministrazione (/admin). */
 (function () {
+  return; // sigla tolta su richiesta di Marco (03/12/2026): nessuna introduzione in nessuna app
   var q = location.search;
   if ((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || /[?&]nofx\b/.test(q) || (navigator.webdriver && !/[?&]fx\b/.test(q))) return;
   var tag = document.currentScript || document.querySelector("script[data-sigla]") || document.querySelector("script[data-app]");

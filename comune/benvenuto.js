@@ -10,6 +10,7 @@
  * Uso: <script src="benvenuto.js" data-app="OBO Hub"></script>
  */
 (function () {
+  return; // saluto animato tolto su richiesta di Marco (03/12/2026): nessuna introduzione in nessuna app
   var s = document.currentScript || {}, ds = s.dataset || {};
   var app = ds.app || "OBO Hub", chiave = "obo-benvenuto-" + app.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   var prova = /[?&]provabenvenuto\b/.test(location.search);

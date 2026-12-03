@@ -66,7 +66,7 @@
     nuovo: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
     notifiche: '<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>',
     impostazioni: '<svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
-    aiuto: '<svg viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>'
+    aiuto: '<svg viewBox="0 0 24 24"><path d="M8 8.6a4 4 0 1 1 6.3 3.3c-1.4 1-2.3 1.8-2.3 3.3M12 19.2h.01"/></svg>'
   };
   var NOMI = { assistente: ["Assistente", "Novità da leggere, pagine fissate e recenti", "Assistant"], nuovo: ["Nuovo", "Crea un nuovo progetto, calcolo o attività", "New"], notifiche: ["Notifiche", "Vedi le notifiche", "Notifications"], impostazioni: ["Impostazioni", "Aspetto, testo, lingua e informazioni", "Settings"], aiuto: ["Aiuto", "Istruzioni e guide", "Help"] };
   function pannello(tipo, el) { if (window.oboPannelli) window.oboPannelli.apri(tipo, el); }
