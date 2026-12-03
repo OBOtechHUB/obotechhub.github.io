@@ -1,5 +1,5 @@
 // Dati di Zavorra WRR (telai e tabelle OBO cap. 11, tab. 5-8): file generato da strumenti/zavorra/tabella.mjs
-// dalla tabella condivisa «Torrette OBO – Dati dei sistemi» (fogli WRR telai e WRR zavorra). Valori tra parentesi = pubblicati da OBO tra parentesi (da verificare).
+// dalla tabella condivisa «Torrette OBO – Dati dei sistemi» (fogli WRR telai, WRR zavorra e WRR inverter). Valori tra parentesi = pubblicati da OBO tra parentesi (da verificare).
 export const DATI = {
  "altezzaTelaio": 1554,
  "colonne": [
@@ -411,5 +411,307 @@ export const DATI = {
    "wall": true,
    "h": 1501
   }
- }
+ },
+ "inverter": [
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-30KTL-M3",
+   "kw": 30,
+   "w": 640,
+   "h": 530,
+   "p": 270,
+   "kg": 43,
+   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso con piastra di montaggio"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-36KTL-M3",
+   "kw": 36,
+   "w": 640,
+   "h": 530,
+   "p": 270,
+   "kg": 43,
+   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso con piastra di montaggio"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-40KTL-M3",
+   "kw": 40,
+   "w": 640,
+   "h": 530,
+   "p": 270,
+   "kg": 43,
+   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso con piastra di montaggio"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-50KTL-M3",
+   "kw": 50,
+   "w": 640,
+   "h": 530,
+   "p": 270,
+   "kg": 49,
+   "fonte": "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/SUN2000-50kTL-M3-Datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": "peso con piastra di montaggio"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-100KTL-M2",
+   "kw": 100,
+   "w": 1035,
+   "h": 700,
+   "p": 365,
+   "kg": 93,
+   "fonte": "https://cdn.shopify.com/s/files/1/0549/8073/9127/files/EN_Sheet_100KTL-M2.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-115KTL-M2",
+   "kw": 115,
+   "w": 1035,
+   "h": 700,
+   "p": 365,
+   "kg": 93,
+   "fonte": "https://cdn.estg.eu/p/6/1/5/e/615e0585cf37be26242b7b31d4b173faeca7fca3_sun2000_115ktl_m2_datasheet_20230301.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-150K-MG0",
+   "kw": 150,
+   "w": 1000,
+   "h": 710,
+   "p": 395,
+   "kg": 99,
+   "fonte": "https://solar.huawei.com/en/products/sun2000-150k-mg0/specs/",
+   "verificato": "2026-12-03",
+   "nota": "peso massimo (≤ 99 kg) con piastra di montaggio"
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower X 12 (STP 12-50)",
+   "kw": 12,
+   "w": 728,
+   "h": 762,
+   "p": 266,
+   "kg": 35,
+   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower X 15 (STP 15-50)",
+   "kw": 15,
+   "w": 728,
+   "h": 762,
+   "p": 266,
+   "kg": 35,
+   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower X 20 (STP 20-50)",
+   "kw": 20,
+   "w": 728,
+   "h": 762,
+   "p": 266,
+   "kg": 35,
+   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower X 25 (STP 25-50)",
+   "kw": 25,
+   "w": 728,
+   "h": 762,
+   "p": 266,
+   "kg": 35,
+   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower CORE1 (STP 50-41)",
+   "kw": 50,
+   "w": 569,
+   "h": 733,
+   "p": 621,
+   "kg": 84,
+   "fonte": "https://cdn.enf.com.cn/z/pp/2025/2/w9hea86642nk6j5e/stp50-41-ds-en-20.pdf",
+   "verificato": "2026-12-03",
+   "nota": "senza piedi né sezionatore DC"
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Tripower CORE2 (STP 110-60)",
+   "kw": 110,
+   "w": 1117,
+   "h": 682,
+   "p": 363,
+   "kg": 93.5,
+   "fonte": "https://files.sma.de/downloads/STP110-60-AFCI-DS-it-21.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG33CX",
+   "kw": 33,
+   "w": 702,
+   "h": 595,
+   "p": 310,
+   "kg": 50,
+   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
+   "verificato": "2026-12-03",
+   "nota": "potenza in kVA a 45 °C"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG40CX",
+   "kw": 40,
+   "w": 782,
+   "h": 645,
+   "p": 310,
+   "kg": 58,
+   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
+   "verificato": "2026-12-03",
+   "nota": "potenza in kVA a 45 °C"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG50CX",
+   "kw": 50,
+   "w": 782,
+   "h": 645,
+   "p": 310,
+   "kg": 62,
+   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
+   "verificato": "2026-12-03",
+   "nota": "potenza in kVA a 45 °C"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG110CX",
+   "kw": 110,
+   "w": 1051,
+   "h": 660,
+   "p": 362.5,
+   "kg": 85,
+   "fonte": "https://cdn.shopify.com/s/files/1/0017/8847/7489/files/sungrow_SG110CX-Datasheet.pdf",
+   "verificato": "2026-12-03",
+   "nota": "potenza in kVA a 45 °C"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG350HX",
+   "kw": 320,
+   "w": 1165,
+   "h": 870,
+   "p": 361,
+   "kg": 122,
+   "fonte": "https://info-support.sungrowpower.com/datasheet-materials/726ad188-2cca-4dde-8673-7e05c65dec80.pdf",
+   "verificato": "2026-12-03",
+   "nota": "scheda della versione US; potenza 320 kVA a 40 °C; peso massimo (≤ 122 kg)"
+  },
+  {
+   "marca": "Fronius",
+   "modello": "Tauro 50-3-P",
+   "kw": 50,
+   "w": 1109,
+   "h": 755,
+   "p": 346.2,
+   "kg": 98,
+   "fonte": "https://www.fronius.com/en-gb/uk/solar-energy/installers-partners/technical-data/all-products/inverters/fronius-tauro/tauro-50-3-p",
+   "verificato": "2026-12-03",
+   "nota": "la scheda dà lunghezza 1109 e larghezza 755: controllare il verso di montaggio"
+  },
+  {
+   "marca": "Solis",
+   "modello": "S5-GC50K",
+   "kw": 50,
+   "w": 691,
+   "h": 578,
+   "p": 338,
+   "kg": 54.5,
+   "fonte": "https://portal.segen.co.uk/reseller/docs/Datasheet_S5-GC(50-70)K.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Solis",
+   "modello": "S5-GC60K",
+   "kw": 60,
+   "w": 691,
+   "h": 578,
+   "p": 338,
+   "kg": 54.5,
+   "fonte": "https://portal.segen.co.uk/reseller/docs/Datasheet_S5-GC(50-70)K.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "GoodWe",
+   "modello": "GW25K-MT",
+   "kw": 25,
+   "w": 480,
+   "h": 590,
+   "p": 200,
+   "kg": 40,
+   "fonte": "https://www.vpsolar.com/download/catalog/Inverter/GoodWE/GWxxK-SMT/GoodWe_GWxxK-SMT_EN.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "GoodWe",
+   "modello": "GW30K-MT",
+   "kw": 30,
+   "w": 480,
+   "h": 590,
+   "p": 200,
+   "kg": 40,
+   "fonte": "https://www.vpsolar.com/download/catalog/Inverter/GoodWE/GWxxK-SMT/GoodWe_GWxxK-SMT_EN.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "GoodWe",
+   "modello": "GW80K-SMT",
+   "kw": 80,
+   "w": 700,
+   "h": 550,
+   "p": 260,
+   "kg": 64,
+   "fonte": "https://shop.krannich-solar.com/de-de/product-downloads/0159394/GW80K-SMT/Datasheet-EN.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Growatt",
+   "modello": "MAX 100KTL3 MV",
+   "kw": 100,
+   "w": 860,
+   "h": 600,
+   "p": 300,
+   "kg": 86,
+   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/9147/5d71d5df27221.pdf?locale=de",
+   "verificato": "2026-12-03",
+   "nota": ""
+  }
+ ]
 };

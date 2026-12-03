@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-03-zavorra-1",
+      "data": "2026-12-03",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: inverter delle marche più diffuse",
+      "voci": [
+        "Al passo «Apparecchiature» c'è «+ Inverter dall'elenco…»: 25 modelli di Huawei, SMA, Sungrow, Fronius, Solis, GoodWe e Growatt con larghezza, altezza e peso presi dalle schede tecniche (link alla scheda sotto la tabella).",
+        "I numeri restano modificabili; per un modello che non c'è resta «+ Inverter (dati a mano)»."
+      ]
+    },
+    {
       "id": "2026-12-03-torrette-1",
       "data": "2026-12-03",
       "app": "torrette",

@@ -7,8 +7,14 @@ import {
   defaultState, compute, windTable, frameFit, emailText,
 } from './calc.js';
 import { createStorage } from './storage.js';
+import { DATI } from './dati.js';
 import { documento, paginaHTML, docxBlob, disegni } from './relazione.js';
 import { cercaLuoghi, altitudine, zonaDa, stemmaComune } from './luogo.js';
+
+// Inverter delle marche più diffuse (foglio «WRR inverter» della tabella condivisa): misure e peso dalle schede tecniche
+const INVERTER = (DATI.inverter || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || (a.kw || 0) - (b.kw || 0));
+const escO = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const INVERTER_OPZIONI = [...new Set(INVERTER.map((x) => x.marca))].map((m) => `<optgroup label="${escO(m)}">${INVERTER.map((x, i) => (x.marca === m ? `<option value="${i}">${escO(x.modello)}${x.kw ? ` · ${String(x.kw).replace('.', ',')} kW` : ''} · ${x.w}×${x.h} mm · ${String(x.kg).replace('.', ',')} kg</option>` : '')).join('')}</optgroup>`).join('');
 
 /** SVG → PNG (per il Word), larghezza in px dell'immagine nel documento */
 function svgPng(v, larghezzaPx) {
@@ -179,9 +185,11 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
           </table>
         </div>
         <div class="tools">
-          <button type="button" class="btn" id="${u}-addInv">+ Inverter</button>
+          <select class="btn" id="${u}-sceltaInv" aria-label="Aggiungi un inverter dall'elenco"><option value="">+ Inverter dall'elenco…</option>${INVERTER_OPZIONI}</select>
+          <button type="button" class="btn" id="${u}-addInv">+ Inverter (dati a mano)</button>
           <button type="button" class="btn" id="${u}-addDev">+ Altra apparecchiatura</button>
         </div>
+        <p class="hint" id="${u}-fonteInv" hidden></p>
         <p class="hint">Per ogni apparecchiatura bastano larghezza, altezza e peso dalla scheda tecnica; la descrizione è facoltativa. Inserisci tutto ciò che viene fissato al telaio (inverter, quadri di stringa, quadri AC). Per più apparecchi sullo stesso lato le aree si sommano.</p>
         <details class="adv"><summary>Da verificare a parte (non entra nel calcolo)</summary><div class="adv-body">
         <p class="hint">Solo un promemoria: queste voci non entrano nel calcolo. Le tabelle OBO considerano solo vento, area frontale e peso.</p>
@@ -548,6 +556,12 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   q('sZ').oninput = (e) => { sito().z = parseFloat(e.target.value) || 0; renderSito(); update(); };
   renderSito();
   q('mode').onchange = (e) => { state.calcMode = e.target.value; update(); };
+  q('sceltaInv').onchange = (e) => {
+    const x = INVERTER[Number(e.target.value)]; e.target.value = ''; if (!x) return;
+    state.devs.push({ d: `${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg, q: 1 }); renderDevs(); update();
+    const f = q('fonteInv'); f.hidden = false;
+    f.innerHTML = `${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${String(x.kg).replace('.', ',')} kg dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
+  };
   q('addInv').onclick = () => { state.devs.push({ d: 'Inverter', side: 'A', w: 0, h: 0, kg: 0, q: 1 }); renderDevs(); update(); };
   q('addDev').onclick = () => { state.devs.push({ d: 'Quadro di stringa', side: 'A', w: 0, h: 0, kg: 0, q: 1 }); renderDevs(); update(); };
   q('copy').onclick = () => {
