@@ -6,7 +6,8 @@
 //  3. le pagine principali si aprono in Chromium senza errori JavaScript e senza file dello stesso sito mancanti
 //     (le chiamate esterne, Supabase compreso, vengono bloccate: si controlla solo il codice).
 // Uso: node strumenti/controllo/prima-di-pubblicare.mjs [cartella]   (predefinita: site)
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync, appendFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join, dirname, extname, resolve, relative } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
@@ -54,6 +55,41 @@ for (const f of files.filter((f) => extname(f) === ".html")) {
   }
 }
 
+
+// 4. Telefono (390 px) e accessibilità (axe-core, se installato): solo AVVISI, non fermano la pubblicazione.
+//    Lo stesso controllo è in scripts/prova-build.mjs di Progettazione LPS.
+const avvisi = [];
+let AXE = null;
+try { AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8"); } catch { /* axe-core non installato: solo il controllo dei 390 px */ }
+async function provaTelefono(b, origine, url, nome) {
+  const ctx = await b.newContext({ serviceWorkers: "block", viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage();
+  await p.route("**/*", (r) => (r.request().url().startsWith(origine) ? r.continue() : r.abort()));
+  try {
+    await p.goto(url, { waitUntil: "load", timeout: 30000 }); await p.waitForTimeout(1500);
+    const m = await p.evaluate(() => {
+      const w = window.innerWidth, sw = document.documentElement.scrollWidth;
+      const chi = [...document.querySelectorAll("body *")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > w + 1 && getComputedStyle(e).position !== "fixed"; })
+        .slice(0, 3).map((e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/)[0] : ""));
+      return { w, sw, chi };
+    });
+    if (m.sw > m.w + 1) avvisi.push(`${nome}: a 390 px la pagina è larga ${m.sw} px e scorre di lato (${m.chi.join(", ") || "elemento non trovato"})`);
+    if (AXE) {
+      await p.addScriptTag({ content: AXE });
+      const v = await p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] }, resultTypes: ["violations"] }))
+        .violations.filter((x) => x.impact === "serious" || x.impact === "critical").map((x) => `${x.id} (${x.nodes.length})`));
+      if (v.length) avvisi.push(`${nome}: accessibilità – ${v.slice(0, 6).join(", ")}`);
+    }
+  } catch (e) { avvisi.push(`${nome}: prova a 390 px non riuscita (${e.message.split("\n")[0]})`); }
+  await ctx.close();
+}
+function scriviAvvisi() {
+  if (!avvisi.length) { console.log(`\nTelefono (390 px)${AXE ? " e accessibilità" : ""}: nessun avviso.`); return; }
+  const testo = `Avvisi (non fermano la pubblicazione):\n- ` + avvisi.join("\n- ");
+  console.log("\n" + testo);
+  if (process.env.GITHUB_STEP_SUMMARY) { try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Telefono e accessibilità\n\n" + avvisi.map((a) => `- ${a}`).join("\n") + "\n"); } catch { /* niente riepilogo */ } }
+}
+
 // 3. pagine aperte nel browser
 let chromium = null;
 try { ({ chromium } = await import("playwright")); } catch { console.log("Playwright non disponibile: salto la prova nel browser."); }
@@ -85,8 +121,10 @@ if (chromium) {
     if (veri.length) problemi.push(`Pagina ${percorso}: ${veri.slice(0, 4).join(" · ")}`);
     else console.log(`ok  ${percorso}`);
     await ctx.close();
+    await provaTelefono(b, BASE, BASE + percorso + "?nofx", `Pagina ${percorso}`);
   }
   await b.close(); server.close();
+  scriviAvvisi();
 }
 
 if (problemi.length) {

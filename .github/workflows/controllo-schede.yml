@@ -1,0 +1,43 @@
+# Ogni mese controlla che i link alle schede tecniche di inverter e quadri di stringa (Zavorra WRR) funzionino ancora.
+# Se qualche link è rotto apre (o aggiorna) una issue; quando tornano tutti a posto la chiude. Non cambia nulla nell'app.
+name: Controllo dei link alle schede tecniche
+
+on:
+  schedule:
+    - cron: "27 5 2 * *"   # il 2 di ogni mese alle 06:27 in Italia (ora solare)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Elenco dei link
+        run: node strumenti/zavorra/link-schede.mjs > link-schede.md
+      - name: Controllo dei link (lychee)
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 403 e 429: alcuni siti respingono i controlli automatici anche se la pagina c'è
+          args: --no-progress --max-retries 3 --timeout 30 --accept "200..=299,403,429" link-schede.md
+          output: lychee.md
+          fail: false
+      - name: Segnalazione
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODICE: ${{ steps.lychee.outputs.exit_code }}
+        run: |
+          TITOLO="Zavorra WRR: link alle schede tecniche da sistemare"
+          N=$(gh issue list --state open --search "in:title \"$TITOLO\"" --json number -q '.[0].number' || true)
+          if [ "$CODICE" != "0" ]; then
+            { echo "Il controllo del $(date -u +'%d/%m/%Y') ha trovato link che non rispondono. Vanno corretti nella tabella condivisa (fogli «WRR inverter» e «WRR quadri di stringa», colonna Fonte)."; echo; cat lychee.md; echo; echo "Dettagli: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > corpo.md
+            if [ -n "$N" ]; then gh issue comment "$N" --body-file corpo.md; else gh issue create --title "$TITOLO" --body-file corpo.md; fi
+          elif [ -n "$N" ]; then
+            gh issue comment "$N" --body "Controllo del $(date -u +'%d/%m/%Y'): tutti i link funzionano." && gh issue close "$N"
+          fi
