@@ -1,5 +1,5 @@
 // Dati di Zavorra WRR (telai e tabelle OBO cap. 11, tab. 5-8): file generato da strumenti/zavorra/tabella.mjs
-// dalla tabella condivisa «Torrette OBO – Dati dei sistemi» (fogli WRR telai, WRR zavorra e WRR inverter). Valori tra parentesi = pubblicati da OBO tra parentesi (da verificare).
+// dalla tabella condivisa «Torrette OBO – Dati dei sistemi» (fogli WRR telai, WRR zavorra, WRR inverter e WRR quadri di stringa). Valori tra parentesi = pubblicati da OBO tra parentesi (da verificare).
 export const DATI = {
  "altezzaTelaio": 1554,
  "colonne": [
@@ -712,6 +712,116 @@ export const DATI = {
    "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/9147/5d71d5df27221.pdf?locale=de",
    "verificato": "2026-12-03",
    "nota": ""
+  }
+ ],
+ "quadri": [
+  {
+   "marca": "Weidmüller",
+   "modello": "PV Next PVN1M2I6S0FXV2O0TXPX10 (2683350000)",
+   "ingressi": "6 stringhe, 2 MPPT",
+   "w": 372,
+   "h": 330,
+   "p": 214,
+   "kg": 4.511,
+   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683350000_e4e01-157.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PV Next PVN1M2I6S0F3V2O1TXPX10 (2683300000)",
+   "ingressi": "6 stringhe, 2 MPPT",
+   "w": 558,
+   "h": 334,
+   "p": 249,
+   "kg": 6.981,
+   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683300000_e4e01-172.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PV Next PVN1M3I9S0FXV1O1TXPX10 (2683220000)",
+   "ingressi": "9 stringhe, 3 MPPT",
+   "w": 558,
+   "h": 334,
+   "p": 249,
+   "kg": 6.9,
+   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683220000_e4e01-173.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVN DC 3I 3O 2MPP SW SPD1R CG 11 (2890600000)",
+   "ingressi": "6 stringhe, 2 MPPT",
+   "w": 400,
+   "h": 235,
+   "p": 172,
+   "kg": 4.21,
+   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2890600000_e4e01-258.pdf",
+   "verificato": "2026-12-03",
+   "nota": "la descrizione della scheda dà larghezza 200 mm, la tabella 400 mm: verificare"
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVC DC 2I 1O 12MPP SPD1R EVO 11",
+   "ingressi": "24 stringhe, 12 MPPT",
+   "w": 600,
+   "h": 469.5,
+   "p": 248.9,
+   "kg": 19.1,
+   "fonte": "https://shop.krannich-solar.com/de-ch/product-downloads/6353860/GAK-PVC-DC-2INx12-12MPPT-SPD1R-EVO-1-1kV/Datasheet-IT.pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Phoenix Contact",
+   "modello": "SOL-SC-1ST-0-DC-2MPPT-2001 (2403337)",
+   "ingressi": "2 stringhe, 2 MPPT",
+   "w": 180,
+   "h": 180,
+   "p": 111,
+   "kg": 1.9,
+   "fonte": "https://www.phoenixcontact.com/it/prodotti/2403337/pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Phoenix Contact",
+   "modello": "SOL-SC-2ST-0-DC-2MPPT-1001EQ (1117754)",
+   "ingressi": "4 stringhe, 2 MPPT",
+   "w": 254,
+   "h": 180,
+   "p": 111,
+   "kg": 2.097,
+   "fonte": "https://www.phoenixcontact.com/it/prodotti/1117754/pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Phoenix Contact",
+   "modello": "SOL-SC-2ST-0-DC-2MPPT-1300FS (1137059)",
+   "ingressi": "4 stringhe, 2 MPPT",
+   "w": 400,
+   "h": 400,
+   "p": 200,
+   "kg": 9.046,
+   "fonte": "https://www.phoenixcontact.com/it/prodotti/1137059/pdf",
+   "verificato": "2026-12-03",
+   "nota": ""
+  },
+  {
+   "marca": "Taru",
+   "modello": "GAK 2INx2 2MPPT 2ÜS MC4",
+   "ingressi": "4 stringhe, 2 MPPT",
+   "w": 256,
+   "h": 250,
+   "p": 140,
+   "kg": 2.5,
+   "fonte": "https://shop.krannich-solar.com/ch-it/accessori/giunzioni/6900/gak-2inx2-2mppt-2ues-mc4",
+   "verificato": "2026-12-03",
+   "nota": "la pagina dà lunghezza 256 × altezza 250 × profondità 140"
   }
  ]
 };

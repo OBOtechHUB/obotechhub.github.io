@@ -5,10 +5,11 @@
       "id": "2026-12-03-zavorra-1",
       "data": "2026-12-03",
       "app": "zavorra",
-      "titolo": "Zavorra WRR: inverter delle marche più diffuse",
+      "titolo": "Zavorra WRR: inverter e quadri di stringa delle marche più diffuse",
       "voci": [
         "Al passo «Apparecchiature» c'è «+ Inverter dall'elenco…»: 25 modelli di Huawei, SMA, Sungrow, Fronius, Solis, GoodWe e Growatt con larghezza, altezza e peso presi dalle schede tecniche (link alla scheda sotto la tabella).",
-        "I numeri restano modificabili; per un modello che non c'è resta «+ Inverter (dati a mano)»."
+        "Anche «+ Quadro di stringa dall'elenco…»: modelli Weidmüller, Phoenix Contact e Taru con misure e peso dalle schede tecniche.",
+        "I numeri restano modificabili; per un modello che non c'è restano «+ Inverter (dati a mano)» e «+ Altra apparecchiatura»."
       ]
     },
     {
