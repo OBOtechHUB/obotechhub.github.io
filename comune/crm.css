@@ -337,10 +337,10 @@ header.barra .crm-sei { margin-right: -12px; }
 
 /* ===== Stesse proporzioni del CRM sul computer =====
    Il CRM in ufficio si usa all'80 %: barra alta 38 px, testo 11 px, righe 28 px. Le app si disegnano alla stessa scala
-   (solo con mouse e schermo largo: su iPad e iPhone restano al 100 %). Il testo si ingrandisce da Impostazioni. */
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { html { zoom: .8; } }
+   (su ogni computer con il mouse, a qualsiasi larghezza della finestra: stringendo la finestra il testo non cambia; su iPad e iPhone restano al 100 %). Il testo si ingrandisce da Impostazioni. */
+@media (hover: hover) and (pointer: fine) { html { zoom: .8; } }
 body > main { max-width: none !important; }
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .leaflet-container { zoom: 1.25; } }
+@media (hover: hover) and (pointer: fine) { .leaflet-container { zoom: 1.25; } }
 
 /* Pagina iniziale: le app sono riquadri piccoli e tutti uguali (icona a sinistra, nome e due righe di descrizione), come l'elenco delle app del CRM */
 #griglia { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 8px !important; }
