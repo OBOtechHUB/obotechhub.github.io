@@ -93,7 +93,7 @@
     if (window.oboPannelli) pronto();
     else {
       document.addEventListener("obo-pannelli-pronti", pronto);
-      var sc = document.createElement("script"); sc.src = radice + "pannelli-crm.js"; (document.head || document.documentElement).appendChild(sc);
+      var sc = document.createElement("script"); sc.src = radice + "pannelli-crm.js" + "?v=" + Math.floor(Date.now() / 300000); (document.head || document.documentElement).appendChild(sc);
     }
     return d;
   }
@@ -262,7 +262,7 @@
     var pronto = function () { try { menuComune(); } catch (e) {} };
     if (window.oboMenuLaterale) return pronto();
     var sc = document.createElement("script");
-    sc.src = radice + "menu-laterale.js"; sc.onload = pronto;
+    sc.src = radice + "menu-laterale.js" + "?v=" + Math.floor(Date.now() / 300000); sc.onload = pronto;
     (document.head || document.documentElement).appendChild(sc);
   }
 

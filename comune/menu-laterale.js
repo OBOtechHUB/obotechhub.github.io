@@ -25,7 +25,7 @@
   try {
     if (!document.querySelector('link[data-menu-laterale]')) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.setAttribute("data-menu-laterale", "");
-      l.href = new URL("menu-laterale.css", tag && tag.src ? tag.src : location.href).href;
+      l.href = new URL("menu-laterale.css", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000);
       (document.head || document.documentElement).appendChild(l);
     }
   } catch (e) { /* senza stile il menu resta un elenco */ }
