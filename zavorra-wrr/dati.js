@@ -553,7 +553,7 @@ export const DATI = {
    "h": 733,
    "p": 621,
    "kg": 84,
-   "fonte": "https://cdn.enf.com.cn/z/pp/2025/2/w9hea86642nk6j5e/stp50-41-ds-en-20.pdf",
+   "fonte": "https://files.sma.de/downloads/STP50-41-DS-it-16.pdf",
    "verificato": "2026-12-03",
    "nota": "senza piedi né sezionatore DC"
   },
@@ -723,7 +723,7 @@ export const DATI = {
    "h": 330,
    "p": 214,
    "kg": 4.511,
-   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683350000_e4e01-157.pdf",
+   "fonte": "https://www.mouser.es/datasheet/3/864/1/2683350000_PVN1M2I6S0FXV2O0TXPX10_en.pdf",
    "verificato": "2026-12-03",
    "nota": ""
   },

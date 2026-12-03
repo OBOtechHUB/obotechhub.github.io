@@ -27,7 +27,8 @@ jobs:
           # 403 e 429: alcuni siti respingono i controlli automatici anche se la pagina c'è.
           # Siti lenti con i computer di GitHub (shop.solexis.ch): attesa lunga e più tentativi.
           # --insecure: un distributore ha il certificato incompleto; qui si controlla solo che la pagina esista.
-          args: --no-progress --max-retries 5 --retry-wait-time 10 --timeout 90 --insecure --accept "200..=299,403,429" link-schede.md
+          # shop.solexis.ch non risponde ai computer di GitHub (dal browser funziona): i suoi link non si controllano qui.
+          args: --no-progress --max-retries 5 --retry-wait-time 10 --timeout 90 --insecure --accept "200..=299,403,429" --exclude "shop\\.solexis\\.ch" link-schede.md
           output: lychee.md
           fail: false
       - name: Segnalazione
