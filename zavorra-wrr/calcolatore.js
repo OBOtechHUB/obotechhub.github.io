@@ -12,7 +12,8 @@ import { documento, paginaHTML, docxBlob, disegni } from './relazione.js';
 import { cercaLuoghi, altitudine, zonaDa, stemmaComune } from './luogo.js';
 
 // Inverter delle marche più diffuse (foglio «WRR inverter» della tabella condivisa): misure e peso dalle schede tecniche
-const INVERTER = (DATI.inverter || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || (a.kw || 0) - (b.kw || 0));
+// solo le righe con la scheda del sito ufficiale del costruttore (le altre restano nella tabella, segnate «NON UFFICIALE»)
+const INVERTER = (DATI.inverter || []).filter((x) => x.ufficiale !== false).slice().sort((a, b) => a.marca.localeCompare(b.marca) || (a.kw || 0) - (b.kw || 0));
 const escO = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const QUADRI = (DATI.quadri || []).slice().sort((a, b) => a.marca.localeCompare(b.marca) || a.w * a.h - b.w * b.h);
 

@@ -11,10 +11,23 @@ export const FILE_DATI = path.join(QUI, '../../zavorra-wrr/dati.js');
 const INTESTAZIONE = "// Dati di Zavorra WRR (telai e tabelle OBO cap. 11, tab. 5-8): file generato da strumenti/zavorra/tabella.mjs\n// dalla tabella condivisa «Torrette OBO – Dati dei sistemi» (fogli WRR telai, WRR zavorra, WRR inverter e WRR quadri di stringa). Valori tra parentesi = pubblicati da OBO tra parentesi (da verificare).\n";
 const si = (v) => (v ? 'sì' : 'no'), eSi = (v) => /^s[iì]|^true|^x$/i.test(String(v).trim());
 
+// Inverter: valgono solo le schede dei siti ufficiali dei costruttori (regola di Marco, 04/12/2026).
+// Una riga con la scheda di un distributore resta nella tabella ma l'app non la propone.
+const SITI_UFFICIALI = {
+  huawei: ['huawei.com'], sma: ['sma.de', 'sma-italia.com', 'sma.it'], sungrow: ['sungrowpower.com'], fronius: ['fronius.com'],
+  solis: ['solisinverters.com', 'ginlong.com'], goodwe: ['goodwe.com'], growatt: ['growatt.com', 'ginverter.com'], solaredge: ['solaredge.com'],
+  kostal: ['kostal-solar-electric.com', 'kostal.com'], 'zcs azzurro': ['zcsazzurro.com'], zcs: ['zcsazzurro.com'], fimer: ['fimer.com'],
+  ingeteam: ['ingeteam.com'], delta: ['deltaww.com', 'delta-emea.com'],
+};
+export function sitoUfficiale(marca, url) {
+  const siti = SITI_UFFICIALI[String(marca).trim().toLowerCase()]; if (!siti) return false;
+  let host = ''; try { host = new URL(url).hostname.toLowerCase(); } catch { return false; }
+  return siti.some((d) => host === d || host.endsWith('.' + d));
+}
 const COLONNE_COMUNI = ['Larghezza mm', 'Altezza mm', 'Profondità mm', 'Peso kg', 'Fonte (scheda tecnica)', 'Verificato il', 'Nota'];
 // elenchi di apparecchiature proposte al passo «Apparecchiature»: stessa forma, cambia solo la terza colonna
 const ELENCHI = [
-  { foglio: 'wrr_inverter', chiave: 'inverter', titolo: 'WRR inverter', terza: 'kw', intestazione: ['Marca', 'Modello', 'Potenza AC kW', ...COLONNE_COMUNI] },
+  { foglio: 'wrr_inverter', chiave: 'inverter', titolo: 'WRR inverter', terza: 'kw', soloUfficiali: true, intestazione: ['Marca', 'Modello', 'Potenza AC kW', ...COLONNE_COMUNI] },
   { foglio: 'wrr_quadri_di_stringa', chiave: 'quadri', titolo: 'WRR quadri di stringa', terza: 'ingressi', pesoFacoltativo: true, intestazione: ['Marca', 'Modello', 'Stringhe e MPPT', ...COLONNE_COMUNI] },
 ];
 const num = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t === '' ? undefined : Number(t); };
@@ -72,6 +85,7 @@ export function importa(base, F) {
       const chiave = `${marca}|${modello}`.toLowerCase(); if (visti.has(chiave)) { errori.push(`${dove}: ${marca} ${modello} è già nell'elenco`); return; } visti.add(chiave);
       const v = r[8], verificato = v && typeof v === 'object' && v.date ? v.date : String(v ?? '').trim();
       const x = { marca, modello, [L.terza]: terza, w, h, p, kg, fonte, verificato, nota: String(r[9] ?? '').trim() };
+      if (L.soloUfficiali && !sitoUfficiale(marca, fonte)) x.ufficiale = false;
       Object.keys(x).forEach((k) => x[k] === undefined && delete x[k]);
       nuovi.push(x);
     });
@@ -79,7 +93,7 @@ export function importa(base, F) {
     for (const x of nuovi) {
       const k = `${x.marca}|${x.modello}`.toLowerCase(), v = prima.get(k);
       if (!v) diff.push(`${nome}: nuovo ${x.marca} ${x.modello} (${x.w}×${x.h} mm, ${x.kg ?? 'peso non indicato'}${x.kg ? ' kg' : ''})`);
-      else for (const c of [L.terza, 'w', 'h', 'p', 'kg', 'fonte', 'nota']) if (String(v[c] ?? '') !== String(x[c] ?? '')) diff.push(`${nome} ${x.marca} ${x.modello} · ${c}: «${v[c] ?? ''}» → «${x[c] ?? ''}»`);
+      else for (const c of [L.terza, 'w', 'h', 'p', 'kg', 'fonte', 'nota', 'ufficiale']) if (String(v[c] ?? '') !== String(x[c] ?? '')) diff.push(`${nome} ${x.marca} ${x.modello} · ${c}: «${v[c] ?? ''}» → «${x[c] ?? ''}»`);
       prima.delete(k);
     }
     for (const v of prima.values()) diff.push(`${nome}: tolto dall'elenco ${v.marca} ${v.modello}`);

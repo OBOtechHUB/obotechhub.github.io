@@ -421,8 +421,8 @@ export const DATI = {
    "h": 530,
    "p": 270,
    "kg": 43,
-   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/SUN2000-30-40KTL-M3-GR.pdf",
+   "verificato": "2026-12-04",
    "nota": "peso con piastra di montaggio"
   },
   {
@@ -433,8 +433,8 @@ export const DATI = {
    "h": 530,
    "p": 270,
    "kg": 43,
-   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/SUN2000-30-40KTL-M3-GR.pdf",
+   "verificato": "2026-12-04",
    "nota": "peso con piastra di montaggio"
   },
   {
@@ -445,8 +445,8 @@ export const DATI = {
    "h": 530,
    "p": 270,
    "kg": 43,
-   "fonte": "https://shop.solexis.ch/documents/file/onduleurs/huawei/ft_en_huawei_sun2000-30-36-40ktl-m3_spd-typ%20i-ii.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://solar.huawei.com/-/media/Solar/attachment/pdf/eu/datasheet/SUN2000-30-40KTL-M3-GR.pdf",
+   "verificato": "2026-12-04",
    "nota": "peso con piastra di montaggio"
   },
   {
@@ -469,9 +469,9 @@ export const DATI = {
    "h": 700,
    "p": 365,
    "kg": 93,
-   "fonte": "https://cdn.shopify.com/s/files/1/0549/8073/9127/files/EN_Sheet_100KTL-M2.pdf",
-   "verificato": "2026-12-03",
-   "nota": ""
+   "fonte": "https://solar.huawei.com/admin/asset/v1/pro/view/e40e432cf2bc4c60b76e1905ea67f324.pdf",
+   "verificato": "2026-12-04",
+   "nota": "peso con piastra di montaggio"
   },
   {
    "marca": "Huawei",
@@ -481,9 +481,9 @@ export const DATI = {
    "h": 700,
    "p": 365,
    "kg": 93,
-   "fonte": "https://cdn.estg.eu/p/6/1/5/e/615e0585cf37be26242b7b31d4b173faeca7fca3_sun2000_115ktl_m2_datasheet_20230301.pdf",
-   "verificato": "2026-12-03",
-   "nota": ""
+   "fonte": "https://solar.huawei.com/admin/asset/v1/pro/view/d139d301153e4d72a3b775ce835e4c48.pdf",
+   "verificato": "2026-12-04",
+   "nota": "peso massimo (≤ 93 kg) con piastra di montaggio"
   },
   {
    "marca": "Huawei",
@@ -505,8 +505,8 @@ export const DATI = {
    "h": 762,
    "p": 266,
    "kg": 35,
-   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://files.sma.de/downloads/STPxx-50-DS-de-22.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -517,8 +517,8 @@ export const DATI = {
    "h": 762,
    "p": 266,
    "kg": 35,
-   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://files.sma.de/downloads/STPxx-50-DS-de-22.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -529,8 +529,8 @@ export const DATI = {
    "h": 762,
    "p": 266,
    "kg": 35,
-   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://files.sma.de/downloads/STPxx-50-DS-de-22.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -541,8 +541,8 @@ export const DATI = {
    "h": 762,
    "p": 266,
    "kg": 35,
-   "fonte": "https://www.stralendgroen.nl/wp-content/uploads/2023/07/SMA-sunny-Tripower-X-12-X-15-X-20-X-25-datasheet.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://files.sma.de/downloads/STPxx-50-DS-de-22.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -579,7 +579,8 @@ export const DATI = {
    "kg": 50,
    "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
    "verificato": "2026-12-03",
-   "nota": "potenza in kVA a 45 °C"
+   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
+   "ufficiale": false
   },
   {
    "marca": "Sungrow",
@@ -591,7 +592,8 @@ export const DATI = {
    "kg": 58,
    "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
    "verificato": "2026-12-03",
-   "nota": "potenza in kVA a 45 °C"
+   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
+   "ufficiale": false
   },
   {
    "marca": "Sungrow",
@@ -603,7 +605,8 @@ export const DATI = {
    "kg": 62,
    "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
    "verificato": "2026-12-03",
-   "nota": "potenza in kVA a 45 °C"
+   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
+   "ufficiale": false
   },
   {
    "marca": "Sungrow",
@@ -612,10 +615,10 @@ export const DATI = {
    "w": 1051,
    "h": 660,
    "p": 362.5,
-   "kg": 85,
-   "fonte": "https://cdn.shopify.com/s/files/1/0017/8847/7489/files/sungrow_SG110CX-Datasheet.pdf",
-   "verificato": "2026-12-03",
-   "nota": "potenza in kVA a 45 °C"
+   "kg": 89,
+   "fonte": "https://uk.sungrowpower.com/upload/file/20230302/EN%20DS%20SG110CX%20V112%20Premium%20Datasheet.pdf",
+   "verificato": "2026-12-04",
+   "nota": "potenza in kVA a 45 °C; peso 89 kg sulla scheda ufficiale (85 kg su quella del distributore)"
   },
   {
    "marca": "Sungrow",
@@ -648,9 +651,9 @@ export const DATI = {
    "w": 691,
    "h": 578,
    "p": 338,
-   "kg": 54.5,
-   "fonte": "https://portal.segen.co.uk/reseller/docs/Datasheet_S5-GC(50-70)K.pdf",
-   "verificato": "2026-12-03",
+   "kg": 53.7,
+   "fonte": "https://solisinverters.com/uploads/file/Solis_datasheet_S5-GC(50-60)K_FRA_V2,1_202411.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -660,9 +663,9 @@ export const DATI = {
    "w": 691,
    "h": 578,
    "p": 338,
-   "kg": 54.5,
-   "fonte": "https://portal.segen.co.uk/reseller/docs/Datasheet_S5-GC(50-70)K.pdf",
-   "verificato": "2026-12-03",
+   "kg": 53.7,
+   "fonte": "https://solisinverters.com/uploads/file/Solis_datasheet_S5-GC(50-60)K_FRA_V2,1_202411.pdf",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -673,8 +676,8 @@ export const DATI = {
    "h": 590,
    "p": 200,
    "kg": 40,
-   "fonte": "https://www.vpsolar.com/download/catalog/Inverter/GoodWE/GWxxK-SMT/GoodWe_GWxxK-SMT_EN.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://en.goodwe.com/Skippower/downloadFileF?id=979&mid=60",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -685,8 +688,8 @@ export const DATI = {
    "h": 590,
    "p": 200,
    "kg": 40,
-   "fonte": "https://www.vpsolar.com/download/catalog/Inverter/GoodWE/GWxxK-SMT/GoodWe_GWxxK-SMT_EN.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://en.goodwe.com/Skippower/downloadFileF?id=979&mid=60",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -697,8 +700,8 @@ export const DATI = {
    "h": 550,
    "p": 260,
    "kg": 64,
-   "fonte": "https://shop.krannich-solar.com/de-de/product-downloads/0159394/GW80K-SMT/Datasheet-EN.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://en.goodwe.com/Skippower/downloadFileF?id=2657&mid=60",
+   "verificato": "2026-12-04",
    "nota": ""
   },
   {
@@ -711,7 +714,32 @@ export const DATI = {
    "kg": 86,
    "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/9147/5d71d5df27221.pdf?locale=de",
    "verificato": "2026-12-03",
-   "nota": ""
+   "nota": "NON UFFICIALE – non proposto: scheda tecnica non trovata sul sito Growatt (solo distributori)",
+   "ufficiale": false
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG33CX-P2",
+   "kw": 33,
+   "w": 645,
+   "h": 575,
+   "p": 245,
+   "kg": 38,
+   "fonte": "https://fra.sungrowpower.com/upload/file/20230428/FR_DS_SG33_50CX-P2_Fiche_Technique.pdf",
+   "verificato": "2026-12-04",
+   "nota": "potenza in kVA"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG50CX-P2",
+   "kw": 50,
+   "w": 645,
+   "h": 575,
+   "p": 245,
+   "kg": 41,
+   "fonte": "https://fra.sungrowpower.com/upload/file/20230428/FR_DS_SG33_50CX-P2_Fiche_Technique.pdf",
+   "verificato": "2026-12-04",
+   "nota": "potenza in kVA"
   }
  ],
  "quadri": [
