@@ -753,7 +753,8 @@ export const DATI = {
    "kg": 4.511,
    "fonte": "https://www.mouser.es/datasheet/3/864/1/2683350000_PVN1M2I6S0FXV2O0TXPX10_en.pdf",
    "verificato": "2026-12-03",
-   "nota": ""
+   "nota": "NON UFFICIALE – non proposto: scheda ufficiale Weidmüller non raggiungibile oggi (fonte distributore)",
+   "ufficiale": false
   },
   {
    "marca": "Weidmüller",
@@ -763,9 +764,9 @@ export const DATI = {
    "h": 334,
    "p": 249,
    "kg": 6.981,
-   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683300000_e4e01-172.pdf",
-   "verificato": "2026-12-03",
-   "nota": ""
+   "fonte": "https://datasheet.weidmueller.com/pdf/de/2683300000/scope/2",
+   "verificato": "2026-12-04",
+   "nota": "fuori produzione (consegne fino al 31/12/2024); alternativa Weidmüller: PVN DC 3IF 3O 2MPP SW SPD1R WM4 10"
   },
   {
    "marca": "Weidmüller",
@@ -775,9 +776,9 @@ export const DATI = {
    "h": 334,
    "p": 249,
    "kg": 6.9,
-   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2683220000_e4e01-173.pdf",
-   "verificato": "2026-12-03",
-   "nota": ""
+   "fonte": "https://datasheet.weidmueller.com/pdf/en/2683220000/scope/2",
+   "verificato": "2026-12-04",
+   "nota": "fuori produzione (ordini fino al 31/12/2025); alternativa Weidmüller: PVN DC 3I 3O 3MPP SW SPD1R WM4 11"
   },
   {
    "marca": "Weidmüller",
@@ -789,7 +790,8 @@ export const DATI = {
    "kg": 4.21,
    "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2890600000_e4e01-258.pdf",
    "verificato": "2026-12-03",
-   "nota": "la descrizione della scheda dà larghezza 200 mm, la tabella 400 mm: verificare"
+   "nota": "NON UFFICIALE – non proposto: scheda ufficiale Weidmüller non raggiungibile oggi (fonte distributore); la descrizione della scheda dà larghezza 200 mm, la tabella 400 mm: verificare",
+   "ufficiale": false
   },
   {
    "marca": "Weidmüller",
@@ -801,7 +803,8 @@ export const DATI = {
    "kg": 19.1,
    "fonte": "https://shop.krannich-solar.com/de-ch/product-downloads/6353860/GAK-PVC-DC-2INx12-12MPPT-SPD1R-EVO-1-1kV/Datasheet-IT.pdf",
    "verificato": "2026-12-03",
-   "nota": ""
+   "nota": "NON UFFICIALE – non proposto: scheda del distributore; sul sito Weidmüller c'è la versione 2I 2O (riga in fondo)",
+   "ufficiale": false
   },
   {
    "marca": "Phoenix Contact",
@@ -849,7 +852,8 @@ export const DATI = {
    "kg": 2.5,
    "fonte": "https://shop.krannich-solar.com/ch-it/accessori/giunzioni/6900/gak-2inx2-2mppt-2ues-mc4",
    "verificato": "2026-12-03",
-   "nota": "la pagina dà lunghezza 256 × altezza 250 × profondità 140"
+   "nota": "NON UFFICIALE – non proposto: scheda solo del distributore Krannich; la pagina dà lunghezza 256 × altezza 250 × profondità 140",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -860,7 +864,8 @@ export const DATI = {
    "p": 141,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -871,7 +876,8 @@ export const DATI = {
    "p": 141,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -882,7 +888,8 @@ export const DATI = {
    "p": 161,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -893,7 +900,8 @@ export const DATI = {
    "p": 161,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -904,7 +912,8 @@ export const DATI = {
    "p": 300,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Contact Italia",
@@ -915,7 +924,8 @@ export const DATI = {
    "p": 300,
    "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Cabur",
@@ -924,8 +934,8 @@ export const DATI = {
    "w": 275,
    "h": 200,
    "p": 111,
-   "fonte": "https://astat.pl/pliki/Kable_i_osprzet/Rozdzielnice/karta-katalogowa-isb0101ca10.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://www.cabur.it/en/prodotto/isb0101ca10",
+   "verificato": "2026-12-04",
    "nota": "peso non indicato; la scheda dà 275 x 200 x 111 mm con i connettori senza dire quale è la larghezza"
   },
   {
@@ -946,8 +956,8 @@ export const DATI = {
    "w": 460,
    "h": 340,
    "p": 143,
-   "fonte": "https://astat.pl/pliki/Kable_i_osprzet/Rozdzielnice/karta-katalogowa-isl0201ca10.pdf",
-   "verificato": "2026-12-03",
+   "fonte": "https://cabur.it/en/prodotto/isl0201ca10",
+   "verificato": "2026-12-04",
    "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza"
   },
   {
@@ -970,7 +980,8 @@ export const DATI = {
    "p": 105,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo; misure H x L x P nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo; misure H x L x P nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -981,7 +992,8 @@ export const DATI = {
    "p": 105,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -992,7 +1004,8 @@ export const DATI = {
    "p": 150,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -1003,7 +1016,8 @@ export const DATI = {
    "p": 140,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -1014,7 +1028,8 @@ export const DATI = {
    "p": 105,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -1025,7 +1040,8 @@ export const DATI = {
    "p": 140,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -1036,7 +1052,8 @@ export const DATI = {
    "p": 150,
    "fonte": "https://cdn.haitex.it/IT02435300591/img/511495.pdf",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato nel catalogo"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato nel catalogo",
+   "ufficiale": false
   },
   {
    "marca": "Italweber",
@@ -1069,7 +1086,20 @@ export const DATI = {
    "p": 185,
    "fonte": "https://www.sonepar.it/catalog/it-it/products/italweber-spa-itw7856052-quadro-di-campo-12-stringhe-vers-32-000000000000472986",
    "verificato": "2026-12-03",
-   "nota": "peso non indicato"
+   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso distributori; peso non indicato",
+   "ufficiale": false
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVC DC 2I 2O 12MPP SPD1R EVO 11 (8000107558)",
+   "ingressi": "24 stringhe, 12 MPPT",
+   "w": 600,
+   "h": 485,
+   "p": 257,
+   "kg": 19.25,
+   "fonte": "https://datasheet.weidmueller.com/pdf/en/8000107558/scope/2",
+   "verificato": "2026-12-04",
+   "nota": "la scheda per i capitolati riporta 600 x 469,5 x 248,9 mm (L x H x P) per il solo contenitore"
   }
  ]
 };
