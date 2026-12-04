@@ -251,6 +251,17 @@
        "massetto"
       ],
       "nota": "Altezza min. installazione: 95mm"
+     },
+     {
+      "codice": "7429196",
+      "tipo": "GTI 14I",
+      "desc": "Fino a 14 dispositivi standard Italia: 2 supporti 506, uno per lato, 6 o 7 per lato secondo la serie",
+      "altezza_min": 110,
+      "pavimenti_ok": [
+       "flottante",
+       "massetto"
+      ],
+      "nota": "Altezza min. installazione: 110mm"
      }
     ],
     "scatole_massetto": [
@@ -274,6 +285,14 @@
       "desc": "Regolazione h 160–205mm",
       "h_min": 160,
       "h_max": 205
+     },
+     {
+      "codice": "7410026",
+      "tipo": "UZD 250-4 R 80–160",
+      "desc": "Regolazione h 80–160mm, pareti in acciaio",
+      "h_min": 80,
+      "h_max": 160,
+      "nota": "⚠ Completare con 1× art. 7400467 (coperchio di montaggio 250)"
      }
     ],
     "altezze": {
@@ -672,7 +691,7 @@
     ]
    },
    {
-    "label": "Inox – Non rivestibile – Uscita laterale VT2 (IP superiore)",
+    "label": "Inox – Non rivestibile – Tubo telescopico centrale VT2 (IP superiore)",
     "finitura": "inox",
     "riv": 0,
     "uscita": "laterale-vt2",

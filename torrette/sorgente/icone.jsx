@@ -66,7 +66,8 @@ export function Icona({ nome, size = 18, colore = "currentColor", spessore = 1.7
 const PAV = "#c5d9de", COP = "#41525d", CAVO = "#f39b00";
 export function FiguraUscita({ tipo, size = 120 }) {
   const t = String(tipo || "");
-  const cieca = /ciec/.test(t), tubo = /tubo/.test(t), spazzola = /angel|spazzol/.test(t);
+  // VT2 = tubo telescopico al centro del coperchio (UDHOME2 VT2, richiesta ufficio 04/12/2026)
+  const cieca = /ciec/.test(t), tubo = /tubo|vt2/.test(t), spazzola = /angel|spazzol/.test(t);
   return (
     <svg width={size} height={size * 0.55} viewBox="0 0 120 66" aria-hidden="true" style={{ display: "block" }}>
       <rect x="0" y="40" width="120" height="26" fill={PAV} opacity=".55" />
@@ -79,9 +80,10 @@ export function FiguraUscita({ tipo, size = 120 }) {
         <path d="M60 52c10 0 14-4 18-12 2-4 6-6 12-6h30" stroke={CAVO} strokeWidth="3" fill="none" strokeLinecap="round" />
       </>}
       {tubo && <>
-        <rect x="53" y="12" width="14" height="25" rx="2" fill="#fff" stroke={COP} strokeWidth="1.6" />
-        <path d="M53 19h14M53 27h14" stroke={COP} strokeWidth="1" opacity=".5" />
-        <path d="M60 52V8c0-3 2-5 6-5h20" stroke={CAVO} strokeWidth="3" fill="none" strokeLinecap="round" />
+        {/* il tubo sporge poco dal coperchio (richiesta ufficio 04/12/2026: «deve rimanere più in basso») */}
+        <rect x="53" y="27" width="14" height="10" rx="2" fill="#fff" stroke={COP} strokeWidth="1.6" />
+        <path d="M53 32h14" stroke={COP} strokeWidth="1" opacity=".5" />
+        <path d="M60 52V25c0-3 2-5 6-5h24" stroke={CAVO} strokeWidth="3" fill="none" strokeLinecap="round" />
       </>}
       {spazzola && <>
         <path d="M70 37V31M73 37V30M76 37V31M79 37V30M82 37V31" stroke={COP} strokeWidth="1.2" strokeLinecap="round" />
@@ -94,9 +96,9 @@ export function FiguraUscita({ tipo, size = 120 }) {
 export const DESCR_USCITA = (t) => {
   t = String(t || "");
   if (/ciec/.test(t)) return "Coperchio chiuso senza uscita: pozzetto di ispezione o prese usate raramente.";
+  if (/vt2/.test(t)) return "Tubo telescopico al centro del coperchio (VT2): i cavi escono dall'alto, con tenuta anche a spine inserite.";
   if (/tubo/.test(t)) return "I cavi escono dall'alto di un tubo che si alza: tenuta anche con le spine inserite, per la pulizia a umido (IP65/IP66).";
   if (/angel|spazzol/.test(t)) return "I cavi passano tra le setole di una spazzola ruotabile: coperchio chiuso anche in uso.";
-  if (/vt2/.test(t)) return "Uscita laterale con sportellino VT2: i cavi escono di lato a coperchio chiuso.";
   return "I cavi escono di lato da una fessura: a coperchio chiuso la torretta resta a filo del pavimento (pulizia a secco).";
 };
 

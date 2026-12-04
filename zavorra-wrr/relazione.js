@@ -96,7 +96,7 @@ export function documento(d) {
   } else if (r.err) {
     B.push({ t: 'risultato', grande: 'Non calcolabile', sotto: r.err, male: true });
   } else {
-    B.push({ t: 'risultato', grande: `${kg(Math.ceil(r.total))}${r.paren ? ' *' : ''}`, sotto: fr.double ? `zavorra totale, pari a ${kg(Math.ceil(r.perSide))} per lato, distribuita in modo uniforme` : 'zavorra totale sul telaio' });
+    B.push({ t: 'risultato', grande: `${kg(Math.ceil(r.total))}${r.paren ? ' *' : ''}`, sotto: fr.double ? `zavorra totale, pari a ${kg(Math.ceil(r.perSide))} per lato, distribuita su tutta la passerella grigliata (SGR)` : 'zavorra totale, distribuita su tutta la passerella grigliata (SGR) del telaio' });
     B.push({ t: 'tab', intest: ['Passaggio', 'Valore'], righe: [
       ['Valore di tabella', `${kg(r.table, 1)}${r.paren ? ' *' : ''}`],
       ['Peso delle apparecchiature', `− ${kg(r.weight, 1)}`],
@@ -138,7 +138,7 @@ export function documento(d) {
         ['Zavorra minima per il solo ribaltamento', `${kg(rib.zavMin)} (zavorra OBO adottata: ${kg(zav)})`],
         ...(ribSito ? [['Esito con la pressione di picco del sito', `${ribSito.ok ? 'verificato' : 'NON verificato'} (ribaltante di calcolo ${kNm(ribSito.MribD)}, stabilizzante ${kNm(ribSito.MstabD)}; zavorra minima ${kg(ribSito.zavMin)})`]] : []),
       ] });
-      B.push({ t: 'p', x: `Ipotesi della verifica: spinta = pressione × area frontale, senza coefficienti di forza né di esposizione (come le tabelle OBO); apparecchiature disposte come nel disegno della relazione; pesi di telaio, apparecchiature e zavorra (sulle passerelle grigliate dei piedi) applicati al centro dell'ingombro; coefficienti parziali EN 1990 (EQU) ${fmt(GAMMA_STB, 1)} sui pesi e ${fmt(GAMMA_Q, 1)} sul vento. Le schede tecniche OBO non indicano la posizione esatta delle passerelle né i coefficienti usati per le tabelle: la verifica è indicativa e va confermata dal progettista o dall'ufficio tecnico OBO (app OBO Construct).` });
+      B.push({ t: 'p', x: `Ipotesi della verifica: spinta = pressione × area frontale, senza coefficienti di forza né di esposizione (come le tabelle OBO); apparecchiature disposte come nel disegno della relazione; pesi di telaio e apparecchiature applicati al centro dell'ingombro; zavorra distribuita in modo uniforme su tutta la passerella grigliata (SGR), quindi con il baricentro al centro del telaio; coefficienti parziali EN 1990 (EQU) ${fmt(GAMMA_STB, 1)} sui pesi e ${fmt(GAMMA_Q, 1)} sul vento. Le schede tecniche OBO non indicano i coefficienti usati per le tabelle: la verifica è indicativa e va confermata dal progettista o dall'ufficio tecnico OBO (app OBO Construct).` });
     }
     B.push({ t: 'p', x: 'L\'attrito minimo va confrontato con quello dichiarato per l\'appoggio sul manto (tappetini di protezione, guaina) applicando i coefficienti di sicurezza della normativa. La spinta sulla tettoia e sul telaio non è conteggiata.' });
     sez++;

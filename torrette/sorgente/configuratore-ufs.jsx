@@ -6,6 +6,9 @@ import Guida, { VistaComposta, DisegnoPavimento, DisegnoRivestimento } from "./g
 import { Icona, PERCORSI, FiguraUscita, DESCR_USCITA, Numero, elencoAnimato } from "./icone.jsx";
 import CODICI_SISTEMI from "./codici-sistemi.json";
 import PAGINE_OBO from "./pagine-obo.json";
+import NOMI_OBO from "./nomi-obo.json";
+/** descrizione dell'articolo dal catalogo obo.it (se manca, quella del configuratore) */
+const nomeObo = (cod, altrimenti) => NOMI_OBO[String(cod ?? "").replace(/[^\d]/g, "")] || altrimenti || "";
 import FOTO_OBO from "./foto-obo.json";
 
 // ─────────────────────────────────────────────────────────────────
@@ -1254,6 +1257,8 @@ const DB = {
 };
 Object.keys(DATI_TABELLA).forEach(k => { DB[k] = DATI_TABELLA[k]; });
 // righe della tabella segnate «Da non proporre»: restano nei dati (non si cancella nulla) ma l'app non le mostra
+/** accessori obbligatori legati a una scatola da massetto: codice della scatola → accessorio */
+const CON_SCATOLA = { "7410026": { codice: "7400467", tipo: "Coperchio di montaggio 250 per torretta dimensione 9", qty: 1 } };
 const escluso = (x) => x && /^s[iì]/i.test(String(x.escluso || "").trim());
 Object.values(DB).forEach(s => { [s, ...(s.gruppi || [])].forEach(o => { if (Array.isArray(o.box)) o.box = o.box.filter(b => !escluso(b)); }); });
 
@@ -1638,7 +1643,7 @@ const OBO_IMG = (codice) => `https://www.obo.it/out/pictures/generated/product/1
 
 const SISTEMA_IMG = {
   GES4:       OBO_IMG("7405196"),   // GES4 (modulo apparecchi: la torretta non ha foto su obo.it)
-  GES9:       OBO_IMG("7405371"),   // GES9M-2 acciaio (rappresentativo)
+  GES9:       OBO_IMG("7405077"),   // GES9-3B plastica grigio ferro (richiesta ufficio 04/12/2026: non la versione in metallo)
   GRAF9:      OBO_IMG("7405746"),   // GRAF9
   UDHOME_ONE: OBO_IMG("7368280"),   // UDHOME-ONE GV inox
   UDHOME2:    OBO_IMG("7368340"),   // UDHOME2 GV15 inox
@@ -1654,7 +1659,7 @@ const SISTEMA_IMG = {
 };
 
 const FAMIGLIA_IMG = {
-  "GES":                  OBO_IMG("7405371"),
+  "GES":                  OBO_IMG("7405077"),
   "GRAF":                 OBO_IMG("7405746"),
   "UDHOME":               OBO_IMG("7368340"),
   "Cassette livellabili": OBO_IMG("7408960"),
@@ -2558,7 +2563,8 @@ function Riepilogo({ righe, altezza, estensioni, piedini, colore, onReset, onAdd
           <button type="button" className="bx-btn primario" onClick={() => window.oboDistintaExcel([{ label: sistemaLabel, righe: righeFinali, altezza, qta: nTorrette, stanza: "" }])}>Scarica distinta Excel</button>
         )}
         <button type="button" className="bx-btn" onClick={() => {
-          const testo = righeFinali.filter(conCodice).map(r => `${cleanCode(r.codice)}\t${qtaRiga(r)}\t${r.label}`).join("\n");
+          // tabella con le intestazioni: incollata in Excel o in una mail si capisce che cosa sono i numeri (richiesta ufficio 04/12/2026)
+          const testo = ["Codice\tQuantità\tDescrizione articolo\tComponente", ...righeFinali.filter(conCodice).map(r => `${cleanCode(r.codice)}\t${qtaRiga(r)}\t${nomeObo(r.codice, r.label)}\t${r.label}`)].join("\n");
           const fatto = () => { setCopiata(true); setTimeout(() => setCopiata(false), 2000); };
           if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(testo).then(fatto).catch(() => {});
           else { const ta = document.createElement("textarea"); ta.value = testo; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); fatto(); } catch (e) { /* niente */ } ta.remove(); }
@@ -2607,7 +2613,7 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
     "tubo":         "Tubo telescopico",
     "cieco":        "Coperchio cieco",
     "angel-hair":   "Uscita cavi con spazzola",
-    "laterale-vt2": "Uscita cavi laterale (VT2)",
+    "laterale-vt2": "Tubo telescopico centrale (VT2)",
   };
 
   const gruppo = s.gruppi[selGruppo] ?? null;
@@ -2760,6 +2766,9 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
     }
     if (scatolaSelta) {
       rows.push({ label: "Scatola massetto", codice: scatolaSelta.codice, nota: `${scatolaSelta.tipo} – ${scatolaSelta.desc}`, bg: "white" });
+      // accessorio che va sempre ordinato con quella scatola (richiesta ufficio 04/12/2026: UZD250-4 80–160 + coperchio di montaggio 250)
+      const conScatola = CON_SCATOLA[scatolaSelta.codice];
+      if (conScatola) rows.push({ label: "Coperchio di montaggio", codice: conScatola.codice, nota: `${conScatola.tipo} – obbligatorio con ${scatolaSelta.tipo} (${conScatola.qty} pz)`, bg: "#FFF8E1", qty: conScatola.qty });
     }
     if (gruppo.accessorio_sempre) {
       const a = gruppo.accessorio_sempre;
@@ -3013,7 +3022,7 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
     "tubo":         "Tubo telescopico",
     "cieco":        "Coperchio cieco",
     "angel-hair":   "Uscita cavi con spazzola",
-    "laterale-vt2": "Uscita cavi laterale (VT2)",
+    "laterale-vt2": "Tubo telescopico centrale (VT2)",
   };
   const usciteDisponibili = s.righe
     ? [...new Set(s.righe.map(r => r.uscita).filter(Boolean))]
@@ -3365,7 +3374,7 @@ function Carrello({ voci, onRimuovi, onModifica, onSvuota, onChiudi, onSalva, on
     righe.forEach(r => l.push(`  ${cleanCode(r.codice).padEnd(10)}  x${r.qty}  ${r.label}`));
     return l.join("\n");
   };
-  const testoQuantita = () => righe.map(r => `${cleanCode(r.codice)}\t${r.qty}`).join("\n");
+  const testoQuantita = () => ["Codice\tQuantità\tDescrizione articolo", ...righe.map(r => `${cleanCode(r.codice)}\t${r.qty}\t${nomeObo(r.codice, r.label)}`)].join("\n");
   const copia = (chi, testo) => {
     const fatto = () => { setCopiato(chi); setTimeout(() => setCopiato(""), 2000); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(testo).then(fatto).catch(() => {});
@@ -3893,6 +3902,10 @@ export default function Configuratore({ carrelloIniziale = [], onCarrello } = {}
             <span style={{ border: `1px solid ${famAttiva.colore}55`, color: famAttiva.colore, borderRadius: 999, padding: "3px 10px", fontSize: 12, fontWeight: 600 }}>{famAttiva.label}</span>
           )}
           <span style={{ flex: 1 }} />
+          {/* un passo indietro, sempre nello stesso punto (richiesta ufficio 04/12/2026) */}
+          {modalita === "wizard" && step > 1 && (
+            <button onClick={() => { if (step === 3) { setStep(2); setSistema(null); } else { setStep(1); setFamiglia(null); setSistema(null); } }} title={step === 3 ? "Torna alla scelta del modello" : "Torna alla scelta della famiglia"} style={{ padding: "7px 12px", borderRadius: 4, border: "1px solid var(--bordo, #dee2e6)", background: "var(--carta, #fff)", color: "var(--testo, #212529)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>← Indietro</button>
+          )}
           {modalita === "wizard" && step > 1 && (
             <button onClick={reset} title="Ricomincia" style={{ padding: "7px 12px", borderRadius: 999, border: "1px solid var(--bordo, #dee2e6)", background: "var(--carta, #fff)", color: "var(--testo, #212529)", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>↺ Ricomincia</button>
           )}

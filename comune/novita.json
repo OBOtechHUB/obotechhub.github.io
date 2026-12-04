@@ -2,6 +2,29 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-torrette-2",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: indietro di un passo, GES 9 completata, distinta più chiara",
+      "voci": [
+        "Nel catalogo c'è il pulsante «← Indietro» in alto, per tornare al passo precedente (modello o famiglia).",
+        "GES 9 vuota: tra i box c'è anche il GTI 14I (14 dispositivi standard Italia) e tra le scatole da massetto la UZD 250-4 80–160 mm (art. 7410026), con il coperchio di montaggio 7400467 aggiunto da solo in distinta.",
+        "GES 9: nella scelta del modello la foto è quella della versione in plastica.",
+        "UDHOME 2 VT2: l'uscita dei cavi è indicata come tubo telescopico centrale, con il suo disegno. Nel disegno del tubo telescopico il tubo sporge meno dal coperchio.",
+        "«Copia codici e quantità» copia una tabella con le intestazioni (codice, quantità, descrizione dell'articolo).",
+        "La distinta in Excel riporta la descrizione completa dell'articolo dal catalogo OBO, più la colonna del componente."
+      ]
+    },
+    {
+      "id": "2026-12-04-zavorra-3",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: zavorra su tutta la passerella grigliata",
+      "voci": [
+        "Il risultato e la relazione dicono che la zavorra va distribuita su tutta la passerella grigliata (SGR) del telaio; la verifica a ribaltamento usa questa ipotesi."
+      ]
+    },
+    {
       "id": "2026-12-04-torrette-1",
       "data": "2026-12-04",
       "app": "torrette",

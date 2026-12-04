@@ -8,7 +8,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { CONFIG } from "../config.js";
 import { scriviXlsx } from "../prodotti/xlsx.js";
-import { CODICI_OBO } from "./codici-obo.js";
+import { CODICI_OBO, NOMI_OBO } from "./codici-obo.js";
 
 const $ = (id) => document.getElementById(id);
 const leggi = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -219,15 +219,15 @@ function distintaExcel(voci) {
     stanze.push([v.stanza || T("(non indicata)", "(not given)"), `${i + 1}. ${v.label ?? ""}`, v.altezza ?? "", pz(v)]);
     (v.righe || []).forEach((r) => {
       const cod = pulito(r.codice); if (!cod || cod === "—" || cod === "N/D") return;
-      righe.push([`${i + 1}. ${v.label ?? ""}`, v.stanza || "", quanti(v, r), v.altezza ?? "", cod, r.label ?? "", r.nota ?? "", String(r.codice ?? "").startsWith("⚠") ? T("sì", "yes") : "", paginaObo(cod)]);
-      const x = somma.get(cod) || { cod, label: r.label ?? "", n: 0 }; x.n += quanti(v, r); somma.set(cod, x);
+      righe.push([`${i + 1}. ${v.label ?? ""}`, v.stanza || "", quanti(v, r), v.altezza ?? "", cod, NOMI_OBO[cod] || r.nota || r.label || "", r.label ?? "", r.nota ?? "", String(r.codice ?? "").startsWith("⚠") ? T("sì", "yes") : "", paginaObo(cod)]);
+      const x = somma.get(cod) || { cod, label: r.label ?? "", nome: NOMI_OBO[cod] || r.nota || r.label || "", n: 0 }; x.n += quanti(v, r); somma.set(cod, x);
     });
   });
   stanze.sort((a, b) => String(a[0]).localeCompare(String(b[0]), "it"));
-  const riep = [...somma.values()].map((x) => [x.cod, x.label, x.n, paginaObo(x.cod)]);
+  const riep = [...somma.values()].map((x) => [x.cod, x.nome, x.label, x.n, paginaObo(x.cod)]);
   const blob = scriviXlsx([
-    { nome: T("Riepilogo", "Summary"), intestazione: [T("Codice", "Code"), T("Descrizione", "Description"), T("Quantità", "Quantity"), T("Pagina obo.it", "obo.it page")], righe: riep, larghezze: [12, 60, 10, 40], link: [3] },
-    { nome: T("Configurazioni", "Configurations"), intestazione: [T("Configurazione", "Configuration"), T("Stanza", "Room"), T("Pezzi", "Pieces"), T("Altezza", "Height"), T("Codice", "Code"), T("Descrizione", "Description"), T("Nota", "Note"), T("Da verificare", "To check"), T("Pagina obo.it", "obo.it page")], righe, larghezze: [30, 18, 8, 10, 12, 55, 30, 12, 40], link: [8] },
+    { nome: T("Riepilogo", "Summary"), intestazione: [T("Codice", "Code"), T("Descrizione articolo", "Item description"), T("Componente", "Component"), T("Quantità", "Quantity"), T("Pagina obo.it", "obo.it page")], righe: riep, larghezze: [12, 70, 26, 10, 40], link: [4] },
+    { nome: T("Configurazioni", "Configurations"), intestazione: [T("Configurazione", "Configuration"), T("Stanza", "Room"), T("Pezzi", "Pieces"), T("Altezza", "Height"), T("Codice", "Code"), T("Descrizione articolo", "Item description"), T("Componente", "Component"), T("Nota", "Note"), T("Da verificare", "To check"), T("Pagina obo.it", "obo.it page")], righe, larghezze: [30, 18, 8, 10, 12, 70, 26, 30, 12, 40], link: [9] },
     { nome: T("Per stanza", "By room"), intestazione: [T("Stanza", "Room"), T("Configurazione", "Configuration"), T("Altezza", "Height"), T("Pezzi", "Pieces")], righe: stanze, larghezze: [24, 40, 14, 8] },
   ]);
   const nome = ($("nomeConf").value || "").trim().replace(/[^\w\- àèéìòù]+/gi, "").replace(/\s+/g, "-").slice(0, 60) || "torrette";

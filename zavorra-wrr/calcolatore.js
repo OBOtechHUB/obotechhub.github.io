@@ -439,7 +439,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
       add('Calcolo', `${fmt(r.table, 1)} − ${fmt(r.weight, 1)} = ${fmt(r.raw, 1)} kg${r.raw < 0 ? ' → 0' : ''}${fr.double ? ` ÷ 2 = ${fmt(r.perSide, 1)} kg/lato` : ''}`);
       q('resLbl').textContent = `Zavorra totale a ${fmt(state.wind)} km/h`;
       grande(Math.ceil(r.total), `kg${r.paren ? ' *' : ''}`);
-      q('resSub').textContent = (fr.double ? `${fmt(Math.ceil(r.perSide))} kg per lato, distribuiti in modo uniforme` : 'da mettere sul telaio, distribuiti in modo uniforme') + ` · tabella OBO ${fmt(r.table)} kg meno ${fmt(r.weight)} kg di apparecchiature`;
+      q('resSub').textContent = (fr.double ? `${fmt(Math.ceil(r.perSide))} kg per lato, distribuiti su tutta la passerella grigliata (SGR)` : 'da distribuire su tutta la passerella grigliata (SGR) del telaio') + ` · tabella OBO ${fmt(r.table)} kg meno ${fmt(r.weight)} kg di apparecchiature`;
       if (r.paren) alerts.push(['warn', '* Valore tra parentesi nella tabella OBO: da verificare mediante calcolo strutturale specifico.']);
       if (r.raw < 0) alerts.push(['info', 'Il peso delle apparecchiature supera il valore di tabella: zavorra aggiuntiva non necessaria secondo il metodo OBO.']);
       if (r.cp.note) alerts.push(['info', r.cp.note]);

@@ -26,10 +26,13 @@ for (const [k, s] of Object.entries(DB)) {
 writeFileSync("torrette/sorgente/codici-sistemi.json", JSON.stringify(codiciSistemi, null, 1) + "\n");
 writeFileSync("torrette/sorgente/foto-obo.json", JSON.stringify(fotoSistemi, null, 1) + "\n");
 console.log(`torrette/sorgente/foto-obo.json: ${Object.keys(fotoSistemi).length} sistemi con foto di obo.it`);
+const nomi = {}; // descrizione completa dell'articolo dal catalogo obo.it (distinta in Excel e «Copia codici e quantità»)
 for (const p of catalogo) {
   const cod = String(p[0] ?? "").replace(/\s/g, "");
   if (usati.has(cod) && typeof p[3] === "string" && p[3].startsWith("/")) mappa[cod] = p[3];
+  if (usati.has(cod) && p[1]) nomi[cod] = String(p[1]).replace(/\s+/g, " ").trim();
 }
+writeFileSync("torrette/sorgente/nomi-obo.json", JSON.stringify(nomi) + "\n");
 writeFileSync("torrette/sorgente/pagine-obo.json", JSON.stringify(mappa) + "\n");
-writeFileSync("torrette/codici-obo.js", "/* Generato da strumenti/torrette/codici-obo.mjs (non modificare a mano): codice OBO → pagina su www.obo.it */\nexport const CODICI_OBO = " + JSON.stringify(mappa) + ";\n");
+writeFileSync("torrette/codici-obo.js", "/* Generato da strumenti/torrette/codici-obo.mjs (non modificare a mano): codice OBO → pagina su www.obo.it */\nexport const CODICI_OBO = " + JSON.stringify(mappa) + ";\n/* codice OBO → descrizione dell'articolo nel catalogo obo.it */\nexport const NOMI_OBO = " + JSON.stringify(nomi) + ";\n");
 console.log(`torrette/codici-obo.js: ${Object.keys(mappa).length} codici con pagina obo.it su ${usati.size} usati`);
