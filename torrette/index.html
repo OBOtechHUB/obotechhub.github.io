@@ -520,10 +520,12 @@
         <label><span data-t="Nome della configurazione|Configuration name"></span><input id="nomeConf" maxlength="200"></label>
       </div>
       <div class="campi" id="nuovoProg" hidden>
-        <label><span data-t="Numero progetto CRM|CRM project number"></span><input id="npCodice" maxlength="100" placeholder="P-2026-0142"></label>
+        <label><span data-t="Numero progetto CRM (facoltativo)|CRM project number (optional)"></span><input id="npCodice" maxlength="100" placeholder="P-2026-0142"></label>
         <label><span data-t="Nome del progetto|Project name"></span><input id="npNome" maxlength="160"></label>
+        <label><span data-t="Cliente|Customer"></span><input id="npCliente" maxlength="160"></label>
         <label><span data-t="Comune|Town"></span><input id="npComune" maxlength="120"></label>
       </div>
+      <p class="nota" id="notaSenzaCrm" hidden data-t="Il numero CRM non è obbligatorio: se non c'è ancora, salva con il nome del progetto o del cliente. Il numero si può aggiungere dopo da «Tutti i progetti».|The CRM number is not required: if there is none yet, save with the project or customer name. The number can be added later from “All projects”."></p>
       <div class="strumenti">
         <button type="button" class="btn btn-primario" id="salvaProg" data-t="Salva nel progetto|Save to project"></button>
         <button type="button" class="pill" id="copiaLink" data-t="Copia link|Copy link"></button>
@@ -541,7 +543,7 @@
 <script src="./ufs.js?v=387b7725f6"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
-<script type="module" src="./ufs-app.js?v=07fa2d9747"></script>
+<script type="module" src="./ufs-app.js?v=9c6c50759a"></script>
 <script src="../avviso-uscita.js"></script>
 <script src="../piede.js"></script>
 </body>

@@ -2,6 +2,15 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-torrette-3",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: si salva anche senza numero CRM",
+      "voci": [
+        "Per salvare una configurazione in un progetto nuovo il numero CRM non serve: basta il nome del progetto o il cliente (c'è il campo «Cliente»), più il comune se vuoi. Il numero CRM si può aggiungere dopo."
+      ]
+    },
+    {
       "id": "2026-12-04-torrette-2",
       "data": "2026-12-04",
       "app": "torrette",

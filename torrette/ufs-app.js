@@ -136,14 +136,14 @@ function disegnaProgetti() {
     C.progetti.map((p) => `<option value="${esc(p.id)}" data-cerca="${esc([p.comune, p.condiviso && p.condiviso !== true ? p.condiviso : ""].filter(Boolean).join(" · "))}">${esc([p.codice, p.nome].filter(Boolean).join(" · ") || T("Progetto senza nome", "Untitled project"))}${p.condiviso ? esc(T(" (condiviso)", " (shared)")) : ""}</option>`).join("") +
     `<option value="${NUOVO}">${esc(T("+ Nuovo progetto…", "+ New project…"))}</option>`;
   sel.value = S.progettoId && C.progetti.some((p) => p.id === S.progettoId) ? S.progettoId : prima === NUOVO ? NUOVO : "";
-  $("nuovoProg").hidden = sel.value !== NUOVO;
+  $("nuovoProg").hidden = sel.value !== NUOVO; $("notaSenzaCrm").hidden = $("nuovoProg").hidden;
   window.oboCercaProgetto?.(sel, { segnaposto: T("Cerca il progetto: numero CRM, nome o comune", "Find the project: CRM number, name or town") });
   $("nomeConf").value = S.nome || ""; $("nomeConf").placeholder = nomeSoluzione();
   mostraSalvataggio();
 }
 $("selProgetto").onchange = (e) => {
   const v = e.target.value;
-  $("nuovoProg").hidden = v !== NUOVO;
+  $("nuovoProg").hidden = v !== NUOVO; $("notaSenzaCrm").hidden = $("nuovoProg").hidden;
   if (v === NUOVO) { $("npCodice").focus(); return; }
   // cambiare progetto dopo il salvataggio = nuova configurazione in quel progetto (la precedente resta dov'era)
   if ((v || null) !== S.progettoId) { S.progettoId = v || null; if (S.sol) { S.sol = null; stato(T("Progetto cambiato: premi «Salva nel progetto» per salvarla qui (la configurazione precedente resta nell'altro progetto).", "Project changed: press «Save to project» to save it here (the previous configuration stays in the other project).")); } scrivi(CHIAVE, JSON.stringify(S)); }
@@ -162,12 +162,13 @@ async function salvaOra() {
   if (!S.carrello.length) throw new Error(T("il carrello è vuoto: aggiungi almeno una configurazione", "the cart is empty: add at least one configuration"));
   const sel = $("selProgetto");
   if (sel.value === NUOVO) {
-    const codice = $("npCodice").value.trim(), nome = $("npNome").value.trim(), comune = $("npComune").value.trim();
-    if (!codice && !nome) { $("npCodice").focus(); throw new Error(T("scrivi numero CRM o nome del nuovo progetto", "write the CRM number or the name of the new project")); }
-    const { data: p, error } = await supabase.from("progetti").insert({ codice: codice || null, nome: nome || codice, comune: comune || null, dati: {} }).select("id, codice, nome, comune").single();
+    const codice = $("npCodice").value.trim(), nome = $("npNome").value.trim(), comune = $("npComune").value.trim(), cliente = $("npCliente").value.trim();
+    // senza numero CRM si salva lo stesso, con il nome del progetto o del cliente (Marco 04/12/2026); il cliente va davanti al nome del progetto («Cliente – Progetto»): la tabella dei progetti non ha un campo cliente
+    if (!codice && !nome && !cliente) { $("npNome").focus(); throw new Error(T("scrivi almeno il nome del progetto o il cliente (il numero CRM non è obbligatorio)", "write at least the project name or the customer (the CRM number is not required)")); }
+    const { data: p, error } = await supabase.from("progetti").insert({ codice: codice || null, nome: ([cliente, nome].filter(Boolean).join(" – ") || codice).slice(0, 160), comune: comune || null, dati: {} }).select("id, codice, nome, comune").single();
     if (error) throw new Error(error.message);
     C.progetti.unshift({ ...p, condiviso: false }); S.progettoId = p.id; S.sol = null;
-    $("npCodice").value = $("npNome").value = $("npComune").value = "";
+    $("npCodice").value = $("npNome").value = $("npComune").value = $("npCliente").value = "";
   } else if (!sel.value) { sel.focus(); throw new Error(T("scegli il progetto o creane uno nuovo", "choose the project or create a new one")); }
   else S.progettoId = sel.value;
   clearTimeout(C.timer); C.inAttesa = false;
