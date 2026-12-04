@@ -18,7 +18,7 @@
       "app": "zavorra",
       "titolo": "Zavorra WRR: peso del telaio e verifica a ribaltamento",
       "voci": [
-        "Il peso di ogni telaio WRR è preso dalla scheda tecnica OBO ed entra nei carichi verticali e nel carico medio sul solaio.",
+        "Il peso di ogni telaio WRR (articolo completo, tettoia compresa) è preso dalla scheda tecnica OBO ed entra nei carichi verticali e nel carico medio sul solaio; per i telai a parete la relazione indica il peso portato dalla parete.",
         "Nella relazione c'è una verifica indicativa a ribaltamento: altezza della spinta del vento, momento ribaltante e stabilizzante, esito e zavorra minima, anche con la pressione di picco del sito. Le ipotesi sono scritte sotto la tabella."
       ]
     },

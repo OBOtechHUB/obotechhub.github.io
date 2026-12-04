@@ -216,7 +216,7 @@ export const GAMMA_STB = 0.9, GAMMA_Q = 1.5;
  * Ipotesi (scritte nella relazione): vento perpendicolare alla faccia delle apparecchiature del lato più carico;
  * spinta = pressione × area frontale (senza coefficienti di forza, come le tabelle OBO), applicata nel baricentro
  * delle apparecchiature disposte come nel disegno; ribaltamento attorno al bordo dell'ingombro in pianta (profondità);
- * peso di telaio (scheda tecnica OBO), apparecchiature e zavorra (sulle passerelle dei piedi) al centro dell'ingombro.
+ * peso di telaio (scheda tecnica OBO: articolo completo, tettoia e passerelle comprese), apparecchiature e zavorra (sulle passerelle dei piedi) al centro dell'ingombro.
  * @param {object} state stato del calcolo
  * @param {object} r risultato di compute(state)
  * @param {number} [q] pressione del vento kN/m² (predefinita: quella della velocità di progetto)

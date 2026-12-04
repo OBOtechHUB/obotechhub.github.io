@@ -91,6 +91,8 @@ export function documento(d) {
   B.push({ t: 'h2', x: '4. Risultato' });
   if (fr.wall) {
     B.push({ t: 'risultato', grande: '0 kg di zavorra', sotto: `Spinta indicativa del vento a ${fmt(state.wind)} km/h: ${fmt(r.force, 2)} kN (≈ ${kg(r.force * 102)}) su ${fmt(r.area / 10000, 2)} m² di apparecchiature` });
+    // peso portato dalla parete: telaio (scheda tecnica OBO) + apparecchiature (Marco 04/12/2026)
+    if (fr.kg) B.push({ t: 'p', x: `Peso portato dalla parete: telaio ${kg(fr.kg, 1)} (scheda tecnica OBO, articolo completo) + apparecchiature ${kg(r.weight, 1)} = ${kg(fr.kg + r.weight, 1)} (${fmt((fr.kg + r.weight) * 9.81 / 1000, 2)} kN), da considerare con la spinta del vento nella scelta degli ancoraggi.` });
   } else if (r.err) {
     B.push({ t: 'risultato', grande: 'Non calcolabile', sotto: r.err, male: true });
   } else {
@@ -114,7 +116,7 @@ export function documento(d) {
     const rib = ribaltamento(state, r), ribSito = qp ? ribaltamento(state, r, qp) : null;
     const kNm = (x) => `${fmt(x, 2)} kNm`;
     B.push({ t: 'h2', x: `${sez}. Dati per le verifiche statiche` });
-    B.push({ t: 'p', x: `Grandezze utili al progettista per la verifica del solaio e della stabilità del telaio. Dati usati: ingombro del telaio dalle istruzioni OBO (tabella 4), peso del telaio dalla scheda tecnica OBO${telaio ? ` (${kg(telaio, 1)}, passerelle grigliate comprese)` : ' (non disponibile: non conteggiato)'}, pesi delle apparecchiature, zavorra calcolata e pressione del vento di progetto.` });
+    B.push({ t: 'p', x: `Grandezze utili al progettista per la verifica del solaio e della stabilità del telaio. Dati usati: ingombro del telaio dalle istruzioni OBO (tabella 4), peso del telaio dalla scheda tecnica OBO${telaio ? ` (${kg(telaio, 1)}: articolo completo, tettoia e passerelle grigliate comprese)` : ' (non disponibile: non conteggiato)'}, pesi delle apparecchiature, zavorra calcolata e pressione del vento di progetto.` });
     B.push({ t: 'tab', intest: ['Grandezza', 'Valore'], righe: [
       ...(area ? [['Ingombro in pianta del telaio', `${fmt(fr.prof)} × ${fmt(fr.largh)} mm = ${fmt(area, 2)} m²`]] : []),
       ['Carichi verticali (telaio + apparecchiature + zavorra)', `${telaio ? kg(telaio, 1) + ' + ' : ''}${kg(r.weight, 1)} + ${kg(zav)} = ${kg(peso, 1)} (${fmt(peso * g / 1000, 2)} kN)`],

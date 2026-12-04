@@ -426,7 +426,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
       q('resLbl').textContent = 'Telaio a parete';
       grande(0, 'kg di zavorra');
       q('resSub').textContent = 'si fissa alla parete con tasselli adatti al supporto';
-      alerts.push(['warn', `Spinta indicativa del vento ${fmt(r.force, 2)} kN più il peso (telaio + ${fmt(r.weight, 1)} kg di apparecchiature): scegli tasselli e verifica la parete con il costruttore del fissaggio. Le istruzioni OBO non danno tabelle di zavorra per i telai a parete.`]);
+      alerts.push(['warn', `Spinta indicativa del vento ${fmt(r.force, 2)} kN più il peso (${r.fr && r.fr.kg ? `telaio ${fmt(r.fr.kg, 1)} kg dalla scheda OBO` : 'telaio'} + ${fmt(r.weight, 1)} kg di apparecchiature): scegli tasselli e verifica la parete con il costruttore del fissaggio. Le istruzioni OBO non danno tabelle di zavorra per i telai a parete.`]);
     } else if (r.err) {
       q('resBig').textContent = r.errCode === 'width' ? 'Telaio non idoneo' : r.errCode === 'empty' ? '–' : 'Non calcolabile';
       q('resSub').textContent = '';
