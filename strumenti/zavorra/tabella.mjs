@@ -37,8 +37,8 @@ const ELENCHI = [
 ];
 const num = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t === '' ? undefined : Number(t); };
 export function esporta(D) {
-  const telai = [['Chiave', 'Nome', 'Codice OBO', 'Larghezza mm', 'Bifacciale', 'A parete', 'Altezza mm']];
-  for (const [k, f] of Object.entries(D.telai)) telai.push([k, f.name, f.code, f.w, si(f.double), si(f.wall), f.h ?? '']);
+  const telai = [['Chiave', 'Nome', 'Codice OBO', 'Larghezza mm', 'Bifacciale', 'A parete', 'Altezza mm', 'Ingombro profondità mm', 'Ingombro larghezza mm']];
+  for (const [k, f] of Object.entries(D.telai)) telai.push([k, f.name, f.code, f.w, si(f.double), si(f.wall), f.h ?? '', f.prof ?? '', f.largh ?? '']);
   const zav = [['Tabella (larghezza-inclinazione)', 'N. tabella OBO', 'Vento km/h', 'Pressione kN/m²', ...D.colonne.map((c) => `${c} cm²`)]];
   for (const [k, righe] of Object.entries(D.tabelle)) righe.forEach((r, i) => zav.push([k, D.numeroTabella[k] ?? '', D.velocita[i], D.pressioni[i], ...r]));
   const out = { wrr_telai: telai, wrr_zavorra: zav };
@@ -64,6 +64,11 @@ export function importa(base, F) {
     cambia(`${dove} · Bifacciale`, si(f.double), si(eSi(r[4])), () => { f.double = eSi(r[4]); });
     cambia(`${dove} · A parete`, si(f.wall), si(eSi(r[5])), () => { if (eSi(r[5])) f.wall = true; else delete f.wall; });
     cambia(`${dove} · Altezza`, f.h ?? '', h ?? '', () => { if (h === undefined) delete f.h; else f.h = h; });
+    // ingombro in pianta (tabella 4 del manuale OBO): serve ai dati per le verifiche statiche della relazione
+    const [prof, largh] = [7, 8].map((c) => (String(r[c] ?? '').trim() === '' ? undefined : Number(String(r[c]).replace(',', '.'))));
+    if ([prof, largh].some((x) => x !== undefined && !(x > 0))) { errori.push(`WRR telai, riga ${n + 2}: ingombro non valido`); return; }
+    cambia(`${dove} · Ingombro profondità`, f.prof ?? '', prof ?? '', () => { if (prof === undefined) delete f.prof; else f.prof = prof; });
+    cambia(`${dove} · Ingombro larghezza`, f.largh ?? '', largh ?? '', () => { if (largh === undefined) delete f.largh; else f.largh = largh; });
   });
   (F.wrr_zavorra || []).slice(1).forEach((r, n) => {
     const k = String(r[0] || '').trim(), v = Number(r[2]); if (!k) return;

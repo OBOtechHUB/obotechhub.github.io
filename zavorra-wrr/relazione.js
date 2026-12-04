@@ -1,7 +1,7 @@
 // Relazione per il cliente del calcolo della zavorra (OBO Magic PV Mount WRR).
 // Modulo puro: dai dati del calcolo prepara un "documento" (blocchi) e lo scrive come pagina HTML da stampare/salvare
 // in PDF oppure come file Word (.docx) senza librerie. Nessun testo delle istruzioni OBO è copiato: solo valori e riferimenti.
-import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable } from './calc.js';
+import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable, pressioneVento } from './calc.js';
 
 export const FONTE_URL = 'https://www.obo-bettermann.com/out/media/01-100_MA_Magic_PV_Mount_Wechselrichterrahmen_EN_2026-07-28.pdf';
 const SOCIETA = 'OBO Bettermann S.r.l. · Via C. Ferrero 16 · 10098 Rivoli (TO) · Tel. +39 011 9548 811 · tecnico@obo.it · www.obo.it';
@@ -103,7 +103,31 @@ export function documento(d) {
     ] });
   }
 
-  B.push({ t: 'h2', x: '5. Zavorra per le diverse velocità del vento' });
+  // 5. Dati per le verifiche statiche (richiesta di Marco 04/12/2026): solo grandezze ricavabili dai dati certi
+  //    (ingombro del manuale OBO, pesi, zavorra, pressione del vento); niente coefficienti inventati.
+  let sez = 5;
+  if (!fr.wall && !r.err) {
+    const g = 9.81, peso = r.weight + Math.ceil(r.total), area = fr.prof && fr.largh ? (fr.prof / 1000) * (fr.largh / 1000) : null;
+    const q = pressioneVento(state.wind), spinta = q * r.area / 10000; // kN, area frontale del lato più carico (come le tabelle OBO)
+    const qp = d.sito && d.sito.vento ? d.sito.vento.qp / 1000 : null, spintaSito = qp ? qp * r.area / 10000 : null;
+    const mu = peso > 0 ? (spinta * 1000) / (peso * g) : null;
+    B.push({ t: 'h2', x: `${sez}. Dati per le verifiche statiche` });
+    B.push({ t: 'p', x: 'Grandezze utili al progettista per la verifica del solaio e della stabilità del telaio. Sono ricavate solo dai dati disponibili: ingombro del telaio dalle istruzioni OBO (tabella 4), pesi delle apparecchiature, zavorra calcolata e pressione del vento di progetto. Il peso proprio del telaio non è indicato nelle istruzioni e non è conteggiato: questo va a favore di sicurezza per lo scorrimento e contro per il carico sul solaio, che va maggiorato del peso del telaio.' });
+    B.push({ t: 'tab', intest: ['Grandezza', 'Valore'], righe: [
+      ...(area ? [['Ingombro in pianta del telaio', `${fmt(fr.prof)} × ${fmt(fr.largh)} mm = ${fmt(area, 2)} m²`]] : []),
+      ['Carichi verticali (apparecchiature + zavorra)', `${kg(r.weight, 1)} + ${kg(Math.ceil(r.total))} = ${kg(peso, 1)} (${fmt(peso * g / 1000, 2)} kN)`],
+      ...(area ? [['Carico medio sull\'ingombro (senza telaio)', `${fmt(peso / area)} kg/m² (${fmt(peso * g / 1000 / area, 2)} kN/m²)`]] : []),
+      ['Pressione del vento di progetto', `${fmt(q, 2)} kN/m² a ${fmt(state.wind)} km/h (½ · 1,25 kg/m³ · v², come nelle tabelle OBO)`],
+      ['Area frontale delle apparecchiature (lato più carico)', `${fmt(r.area / 10000, 2)} m²`],
+      ['Spinta orizzontale del vento sulle apparecchiature', `${fmt(spinta, 2)} kN (≈ ${kg(spinta * 1000 / g)})`],
+      ...(spintaSito ? [['Spinta con la pressione di picco del sito', `${fmt(spintaSito, 2)} kN con qp = ${fmt(qp, 2)} kN/m²`]] : []),
+      ...(mu ? [['Attrito minimo contro lo scorrimento (spinta ÷ peso)', `μ ≥ ${fmt(mu, 2)}`]] : []),
+    ] });
+    B.push({ t: 'p', x: 'La spinta è calcolata come pressione × area frontale, senza coefficienti di forza né fattori di sicurezza, che le istruzioni OBO non riportano. L\'attrito minimo va confrontato con quello dichiarato per l\'appoggio sul manto (tappetini di protezione, guaina) applicando i coefficienti di sicurezza della normativa. La verifica a ribaltamento, i coefficienti di forza e i fattori di sicurezza usati da OBO per le tabelle non sono indicati nelle istruzioni: restano a cura del progettista o dell\'ufficio tecnico OBO (app OBO Construct).' });
+    sez++;
+  }
+
+  B.push({ t: 'h2', x: `${sez}. Zavorra per le diverse velocità del vento` });
   B.push({ t: 'p', x: fr.wall ? 'Spinta indicativa del vento sulle apparecchiature in funzione della velocità:' : 'Per completezza si riporta la zavorra necessaria per tutte le velocità delle tabelle OBO, con le stesse apparecchiature:' });
   B.push({ t: 'tab', num: true, evid: !r.err && !fr.wall && r.rp && r.rp.kind === 'single' ? r.rp.i : -1,
     intest: fr.wall ? ['Vento km/h', 'Pressione kN/m²', 'Spinta kN'] : ['Vento km/h', 'Pressione kN/m²', 'Zavorra totale kg', ...(fr.double ? ['Per lato kg'] : [])],
@@ -111,7 +135,7 @@ export function documento(d) {
       ? [String(x.kmh), fmt(x.pressure, 2), x.force == null ? '–' : fmt(x.force, 2)]
       : [String(x.kmh), fmt(x.pressure, 2), x.ballast == null ? '–' : fmt(x.ballast) + (x.verify ? ' *' : ''), ...(fr.double ? [x.perSide == null ? '–' : fmt(x.perSide) + (x.verify ? ' *' : '')] : [])]) });
 
-  B.push({ t: 'h2', x: '6. Note e verifiche a cura del progettista' });
+  B.push({ t: 'h2', x: `${sez + 1}. Note e verifiche a cura del progettista` });
   const note = [];
   if (r.paren || tab.some((x) => x.verify)) note.push('I valori contrassegnati con * corrispondono a casi per i quali le tabelle OBO richiedono un calcolo strutturale specifico: vanno confermati con l\'ufficio tecnico OBO prima dell\'installazione.');
   if (!fr.wall && r.raw < 0) note.push('Il peso delle apparecchiature supera il valore di tabella: secondo il metodo OBO non è necessaria zavorra aggiuntiva.');
@@ -122,7 +146,7 @@ export function documento(d) {
   if (d.note) note.push(d.note);
   B.push({ t: 'lista', voci: note });
 
-  B.push({ t: 'h2', x: '7. Riferimenti e limiti' });
+  B.push({ t: 'h2', x: `${sez + 2}. Riferimenti e limiti` });
   B.push({ t: 'p', x: 'Riferimento: OBO Bettermann, istruzioni di montaggio «Magic PV Mount – telaio per inverter», edizione 07/2026, capitolo 11.' });
   if (d.sito && d.sito.luogo) B.push({ t: 'p', x: 'Vento del sito: D.M. 17/01/2018 (NTC 2018), par. 3.3. Posizione da OpenStreetMap (Photon), altitudine da Open-Meteo.' });
   if (d.stemma && !d.stemma.pubblicoDominio) B.push({ t: 'p', x: d.stemma.credito });

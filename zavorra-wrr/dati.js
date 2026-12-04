@@ -375,25 +375,33 @@ export const DATI = {
    "name": "WRR F1500",
    "code": "5904015",
    "w": 1500,
-   "double": false
+   "double": false,
+   "prof": 725,
+   "largh": 1651
   },
   "F1000": {
    "name": "WRR F1000",
    "code": "5904013",
    "w": 1000,
-   "double": false
+   "double": false,
+   "prof": 725,
+   "largh": 1151
   },
   "D1500": {
    "name": "WRR D1500",
    "code": "5904029",
    "w": 1500,
-   "double": true
+   "double": true,
+   "prof": 1300,
+   "largh": 1651
   },
   "D1000": {
    "name": "WRR D1000",
    "code": "5904026",
    "w": 1000,
-   "double": true
+   "double": true,
+   "prof": 1300,
+   "largh": 1151
   },
   "W1000": {
    "name": "WRR W1000",
@@ -401,7 +409,9 @@ export const DATI = {
    "w": 1000,
    "double": false,
    "wall": true,
-   "h": 1501
+   "h": 1501,
+   "prof": 468,
+   "largh": 1082
   },
   "W1500": {
    "name": "WRR W1500",
@@ -409,7 +419,9 @@ export const DATI = {
    "w": 1500,
    "double": false,
    "wall": true,
-   "h": 1501
+   "h": 1501,
+   "prof": 468,
+   "largh": 1582
   }
  },
  "inverter": [

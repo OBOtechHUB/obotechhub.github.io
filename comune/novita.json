@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-zavorra-1",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: dati per le verifiche statiche nella relazione",
+      "voci": [
+        "La relazione ha una sezione nuova «Dati per le verifiche statiche»: ingombro del telaio (dalle istruzioni OBO), carichi verticali, carico medio sul solaio, spinta orizzontale del vento (anche con la pressione di picco del sito) e attrito minimo contro lo scorrimento.",
+        "Inverter e quadri di stringa proposti solo con le schede dei siti ufficiali dei costruttori."
+      ]
+    },
+    {
       "id": "2026-12-03-zavorra-1",
       "data": "2026-12-03",
       "app": "zavorra",
