@@ -1,7 +1,7 @@
 // Relazione per il cliente del calcolo della zavorra (OBO Magic PV Mount WRR).
 // Modulo puro: dai dati del calcolo prepara un "documento" (blocchi) e lo scrive come pagina HTML da stampare/salvare
 // in PDF oppure come file Word (.docx) senza librerie. Nessun testo delle istruzioni OBO è copiato: solo valori e riferimenti.
-import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable, pressioneVento } from './calc.js';
+import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable, pressioneVento, disposizione, ribaltamento, SOTTO_TETTOIA, GAMMA_STB, GAMMA_Q } from './calc.js';
 
 export const FONTE_URL = 'https://www.obo-bettermann.com/out/media/01-100_MA_Magic_PV_Mount_Wechselrichterrahmen_EN_2026-07-28.pdf';
 const SOCIETA = 'OBO Bettermann S.r.l. · Via C. Ferrero 16 · 10098 Rivoli (TO) · Tel. +39 011 9548 811 · tecnico@obo.it · www.obo.it';
@@ -103,27 +103,42 @@ export function documento(d) {
     ] });
   }
 
-  // 5. Dati per le verifiche statiche (richiesta di Marco 04/12/2026): solo grandezze ricavabili dai dati certi
-  //    (ingombro del manuale OBO, pesi, zavorra, pressione del vento); niente coefficienti inventati.
+  // 5. Dati per le verifiche statiche (Marco 04/12/2026): ingombro (manuale OBO, tab. 4), peso del telaio (schede tecniche OBO),
+  //    pesi, zavorra, pressione del vento; verifica indicativa a ribaltamento con ipotesi scritte (EN 1990 EQU), senza coefficienti di forza.
   let sez = 5;
   if (!fr.wall && !r.err) {
-    const g = 9.81, peso = r.weight + Math.ceil(r.total), area = fr.prof && fr.largh ? (fr.prof / 1000) * (fr.largh / 1000) : null;
+    const g = 9.81, telaio = fr.kg || 0, zav = Math.ceil(r.total), peso = telaio + r.weight + zav, area = fr.prof && fr.largh ? (fr.prof / 1000) * (fr.largh / 1000) : null;
     const q = pressioneVento(state.wind), spinta = q * r.area / 10000; // kN, area frontale del lato più carico (come le tabelle OBO)
     const qp = d.sito && d.sito.vento ? d.sito.vento.qp / 1000 : null, spintaSito = qp ? qp * r.area / 10000 : null;
     const mu = peso > 0 ? (spinta * 1000) / (peso * g) : null;
+    const rib = ribaltamento(state, r), ribSito = qp ? ribaltamento(state, r, qp) : null;
+    const kNm = (x) => `${fmt(x, 2)} kNm`;
     B.push({ t: 'h2', x: `${sez}. Dati per le verifiche statiche` });
-    B.push({ t: 'p', x: 'Grandezze utili al progettista per la verifica del solaio e della stabilità del telaio. Sono ricavate solo dai dati disponibili: ingombro del telaio dalle istruzioni OBO (tabella 4), pesi delle apparecchiature, zavorra calcolata e pressione del vento di progetto. Il peso proprio del telaio non è indicato nelle istruzioni e non è conteggiato: questo va a favore di sicurezza per lo scorrimento e contro per il carico sul solaio, che va maggiorato del peso del telaio.' });
+    B.push({ t: 'p', x: `Grandezze utili al progettista per la verifica del solaio e della stabilità del telaio. Dati usati: ingombro del telaio dalle istruzioni OBO (tabella 4), peso del telaio dalla scheda tecnica OBO${telaio ? ` (${kg(telaio, 1)}, passerelle grigliate comprese)` : ' (non disponibile: non conteggiato)'}, pesi delle apparecchiature, zavorra calcolata e pressione del vento di progetto.` });
     B.push({ t: 'tab', intest: ['Grandezza', 'Valore'], righe: [
       ...(area ? [['Ingombro in pianta del telaio', `${fmt(fr.prof)} × ${fmt(fr.largh)} mm = ${fmt(area, 2)} m²`]] : []),
-      ['Carichi verticali (apparecchiature + zavorra)', `${kg(r.weight, 1)} + ${kg(Math.ceil(r.total))} = ${kg(peso, 1)} (${fmt(peso * g / 1000, 2)} kN)`],
-      ...(area ? [['Carico medio sull\'ingombro (senza telaio)', `${fmt(peso / area)} kg/m² (${fmt(peso * g / 1000 / area, 2)} kN/m²)`]] : []),
+      ['Carichi verticali (telaio + apparecchiature + zavorra)', `${telaio ? kg(telaio, 1) + ' + ' : ''}${kg(r.weight, 1)} + ${kg(zav)} = ${kg(peso, 1)} (${fmt(peso * g / 1000, 2)} kN)`],
+      ...(area ? [['Carico medio sull\'ingombro', `${fmt(peso / area)} kg/m² (${fmt(peso * g / 1000 / area, 2)} kN/m²)`]] : []),
       ['Pressione del vento di progetto', `${fmt(q, 2)} kN/m² a ${fmt(state.wind)} km/h (½ · 1,25 kg/m³ · v², come nelle tabelle OBO)`],
       ['Area frontale delle apparecchiature (lato più carico)', `${fmt(r.area / 10000, 2)} m²`],
       ['Spinta orizzontale del vento sulle apparecchiature', `${fmt(spinta, 2)} kN (≈ ${kg(spinta * 1000 / g)})`],
       ...(spintaSito ? [['Spinta con la pressione di picco del sito', `${fmt(spintaSito, 2)} kN con qp = ${fmt(qp, 2)} kN/m²`]] : []),
       ...(mu ? [['Attrito minimo contro lo scorrimento (spinta ÷ peso)', `μ ≥ ${fmt(mu, 2)}`]] : []),
     ] });
-    B.push({ t: 'p', x: 'La spinta è calcolata come pressione × area frontale, senza coefficienti di forza né fattori di sicurezza, che le istruzioni OBO non riportano. L\'attrito minimo va confrontato con quello dichiarato per l\'appoggio sul manto (tappetini di protezione, guaina) applicando i coefficienti di sicurezza della normativa. La verifica a ribaltamento, i coefficienti di forza e i fattori di sicurezza usati da OBO per le tabelle non sono indicati nelle istruzioni: restano a cura del progettista o dell\'ufficio tecnico OBO (app OBO Construct).' });
+    if (rib) {
+      B.push({ t: 'p', x: `Verifica indicativa a ribaltamento (lato ${fr.double ? rib.lato : 'delle apparecchiature'}, vento perpendicolare alle apparecchiature, ribaltamento attorno al bordo dell'ingombro profondo ${fmt(fr.prof)} mm):` });
+      B.push({ t: 'tab', intest: ['Grandezza', 'Valore'], righe: [
+        ['Altezza della spinta (baricentro delle apparecchiature dal piano di appoggio)', `${fmt(rib.zc, 2)} m`],
+        ['Momento ribaltante (spinta × altezza)', `${kNm(rib.Mrib)} · di calcolo × ${fmt(GAMMA_Q, 1)} = ${kNm(rib.MribD)}`],
+        ['Momento stabilizzante (peso × metà profondità)', `${kNm(rib.Mstab)} · di calcolo × ${fmt(GAMMA_STB, 1)} = ${kNm(rib.MstabD)}`],
+        ['Rapporto stabilizzante ÷ ribaltante (valori caratteristici)', fmt(rib.sicurezza, 2)],
+        ['Esito con il vento di progetto', rib.ok ? 'verificato' : 'NON verificato'],
+        ['Zavorra minima per il solo ribaltamento', `${kg(rib.zavMin)} (zavorra OBO adottata: ${kg(zav)})`],
+        ...(ribSito ? [['Esito con la pressione di picco del sito', `${ribSito.ok ? 'verificato' : 'NON verificato'} (ribaltante di calcolo ${kNm(ribSito.MribD)}, stabilizzante ${kNm(ribSito.MstabD)}; zavorra minima ${kg(ribSito.zavMin)})`]] : []),
+      ] });
+      B.push({ t: 'p', x: `Ipotesi della verifica: spinta = pressione × area frontale, senza coefficienti di forza né di esposizione (come le tabelle OBO); apparecchiature disposte come nel disegno della relazione; pesi di telaio, apparecchiature e zavorra (sulle passerelle grigliate dei piedi) applicati al centro dell'ingombro; coefficienti parziali EN 1990 (EQU) ${fmt(GAMMA_STB, 1)} sui pesi e ${fmt(GAMMA_Q, 1)} sul vento. Le schede tecniche OBO non indicano la posizione esatta delle passerelle né i coefficienti usati per le tabelle: la verifica è indicativa e va confermata dal progettista o dall'ufficio tecnico OBO (app OBO Construct).` });
+    }
+    B.push({ t: 'p', x: 'L\'attrito minimo va confrontato con quello dichiarato per l\'appoggio sul manto (tappetini di protezione, guaina) applicando i coefficienti di sicurezza della normativa. La spinta sulla tettoia e sul telaio non è conteggiata.' });
     sez++;
   }
 
@@ -157,29 +172,11 @@ export function documento(d) {
 
 // ---------- disegno delle apparecchiature sul telaio (vista frontale in scala, schematica) ----------
 const PALETTE = ['#41525D', '#7694A4', '#F39B00', '#282A31', '#C5D9DE'];
-/** Dispone le apparecchiature di un lato sotto la tettoia: file da sinistra a destra, dall'alto verso il basso. */
-export function disposizione(devs, larghezza) {
-  const gap = 40, posti = [], file = [];
-  let x = 0, y = 0, hFila = 0;
-  devs.forEach((d, i) => {
-    for (let k = 0; k < (d.q || 0); k++) {
-      const w = d.w || 0, h = d.h || 0;
-      if (x > 0 && x + w > larghezza) { file.push(hFila); y += hFila + gap; x = 0; hFila = 0; }
-      posti.push({ x, y, w, h, nome: d.d || 'Apparecchiatura', kg: d.kg || 0, i: d._i ?? i, n: d._da != null ? d._da + k : posti.length + 1 });
-      x += w + gap; hFila = Math.max(hFila, h);
-    }
-  });
-  file.push(hFila);
-  // centra ogni fila nel telaio
-  const righe = {};
-  posti.forEach((p) => { (righe[p.y] = righe[p.y] || []).push(p); });
-  Object.values(righe).forEach((r) => { const usato = r[r.length - 1].x + r[r.length - 1].w, dx = Math.max(0, (larghezza - usato) / 2); r.forEach((p) => (p.x += dx)); });
-  return { posti, altezza: y + (file[file.length - 1] || 0) };
-}
+export { disposizione }; // spostata in calc.js: serve anche alla verifica a ribaltamento
 const ex = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function disegnoLato(fr, devs, titolo) {
   const W = fr.w, H = fr.h || FRAME_HEIGHT, wall = !!fr.wall;
-  const tetto = wall ? 0 : 90, piede = wall ? 0 : 70, sotto = tetto + 40; // mm, schematici
+  const tetto = wall ? 0 : 90, piede = wall ? 0 : 70, sotto = wall ? 40 : SOTTO_TETTOIA; // mm, schematici
   const { posti, altezza } = disposizione(devs, W);
   const M = 260, sc = 1; // margini in mm per quote ed etichette
   const VW = W + 2 * M, VH = H + 260;

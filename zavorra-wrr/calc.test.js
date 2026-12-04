@@ -1,7 +1,7 @@
 // Verifica dei valori rispetto alle tabelle OBO: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compute, windTable, frameFit } from './calc.js';
+import { compute, windTable, frameFit, ribaltamento, defaultState } from './calc.js';
 
 const base = (devs, extra = {}) => ({ frame: 'F1500', pitch: 30, wind: 120, calcMode: 'obo', devs, ...extra });
 const SG125 = [{ d: 'Inverter', w: 1020, h: 795, kg: 95, q: 1 }];
@@ -31,4 +31,17 @@ test('Controllo telaio', () => {
   const big = compute(base([{ w: 1700, h: 600, kg: 80, q: 1 }]));
   assert.equal(big.errCode, 'width');
   assert.equal(frameFit(big).level, 'crit');
+});
+
+test('Ribaltamento indicativo: peso del telaio dalla scheda OBO, zavorra OBO sufficiente', () => {
+  const st = { ...defaultState(), frame: 'D1500', pitch: 45, wind: 140, devs: [{ d: 'A', side: 'A', w: 640, h: 530, kg: 49, q: 1 }, { d: 'B', side: 'B', w: 640, h: 530, kg: 49, q: 1 }] };
+  const r = compute(st), v = ribaltamento(st, r);
+  assert.equal(Math.ceil(r.total), 199);
+  assert.equal(v.telaioKg, 72.6);
+  assert.ok(v.ok && v.zavMin <= 199);
+  const f = { ...defaultState(), frame: 'F1500', wind: 120 };
+  const rf = compute(f), vf = ribaltamento(f, rf);
+  assert.ok(Math.abs(vf.zc - 1.026) < 0.01); // 1554 - 130 - 795/2 mm
+  assert.ok(vf.ok && vf.zavMin < Math.ceil(rf.total));
+  assert.equal(ribaltamento({ ...f, frame: 'W1500' }, compute({ ...f, frame: 'W1500' })), null);
 });

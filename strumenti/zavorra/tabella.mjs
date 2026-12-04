@@ -37,8 +37,8 @@ const ELENCHI = [
 ];
 const num = (v) => { const t = String(v ?? '').trim().replace(',', '.'); return t === '' ? undefined : Number(t); };
 export function esporta(D) {
-  const telai = [['Chiave', 'Nome', 'Codice OBO', 'Larghezza mm', 'Bifacciale', 'A parete', 'Altezza mm', 'Ingombro profondità mm', 'Ingombro larghezza mm']];
-  for (const [k, f] of Object.entries(D.telai)) telai.push([k, f.name, f.code, f.w, si(f.double), si(f.wall), f.h ?? '', f.prof ?? '', f.largh ?? '']);
+  const telai = [['Chiave', 'Nome', 'Codice OBO', 'Larghezza mm', 'Bifacciale', 'A parete', 'Altezza mm', 'Ingombro profondità mm', 'Ingombro larghezza mm', 'Nota', 'Peso telaio kg', 'Fonte peso (scheda tecnica OBO)']];
+  for (const [k, f] of Object.entries(D.telai)) telai.push([k, f.name, f.code, f.w, si(f.double), si(f.wall), f.h ?? '', f.prof ?? '', f.largh ?? '', '', f.kg ?? '', f.fonteKg || '']);
   const zav = [['Tabella (larghezza-inclinazione)', 'N. tabella OBO', 'Vento km/h', 'Pressione kN/m²', ...D.colonne.map((c) => `${c} cm²`)]];
   for (const [k, righe] of Object.entries(D.tabelle)) righe.forEach((r, i) => zav.push([k, D.numeroTabella[k] ?? '', D.velocita[i], D.pressioni[i], ...r]));
   const out = { wrr_telai: telai, wrr_zavorra: zav };
@@ -69,6 +69,12 @@ export function importa(base, F) {
     if ([prof, largh].some((x) => x !== undefined && !(x > 0))) { errori.push(`WRR telai, riga ${n + 2}: ingombro non valido`); return; }
     cambia(`${dove} · Ingombro profondità`, f.prof ?? '', prof ?? '', () => { if (prof === undefined) delete f.prof; else f.prof = prof; });
     cambia(`${dove} · Ingombro larghezza`, f.largh ?? '', largh ?? '', () => { if (largh === undefined) delete f.largh; else f.largh = largh; });
+    // peso del telaio (scheda tecnica OBO, colonne K-L): serve alla verifica a ribaltamento della relazione
+    const kg = String(r[10] ?? '').trim() === '' ? undefined : Number(String(r[10]).replace(',', '.')), fonteKg = String(r[11] ?? '').trim();
+    if (kg !== undefined && !(kg > 0)) { errori.push(`WRR telai, riga ${n + 2}: peso del telaio non valido`); return; }
+    if (kg !== undefined && !/^https:\/\//.test(fonteKg)) { errori.push(`WRR telai, riga ${n + 2}: manca il link alla scheda tecnica del peso`); return; }
+    cambia(`${dove} · Peso telaio`, f.kg ?? '', kg ?? '', () => { if (kg === undefined) delete f.kg; else f.kg = kg; });
+    cambia(`${dove} · Fonte peso`, f.fonteKg ?? '', fonteKg || '', () => { if (!fonteKg) delete f.fonteKg; else f.fonteKg = fonteKg; });
   });
   (F.wrr_zavorra || []).slice(1).forEach((r, n) => {
     const k = String(r[0] || '').trim(), v = Number(r[2]); if (!k) return;

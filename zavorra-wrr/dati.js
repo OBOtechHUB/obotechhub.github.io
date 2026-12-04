@@ -377,7 +377,9 @@ export const DATI = {
    "w": 1500,
    "double": false,
    "prof": 725,
-   "largh": 1651
+   "largh": 1651,
+   "kg": 50.2,
+   "fonteKg": "https://www.obo.it/out/media/WRR_F1500-5904015-en_GB.pdf"
   },
   "F1000": {
    "name": "WRR F1000",
@@ -385,7 +387,9 @@ export const DATI = {
    "w": 1000,
    "double": false,
    "prof": 725,
-   "largh": 1151
+   "largh": 1151,
+   "kg": 40.1,
+   "fonteKg": "https://www.obo.it/out/media/WRR_F1000-5904013-en_GB.pdf"
   },
   "D1500": {
    "name": "WRR D1500",
@@ -393,7 +397,9 @@ export const DATI = {
    "w": 1500,
    "double": true,
    "prof": 1300,
-   "largh": 1651
+   "largh": 1651,
+   "kg": 72.6,
+   "fonteKg": "https://www.obo.it/out/media/WRR_D1500-5904029-en_GB.pdf"
   },
   "D1000": {
    "name": "WRR D1000",
@@ -401,7 +407,9 @@ export const DATI = {
    "w": 1000,
    "double": true,
    "prof": 1300,
-   "largh": 1151
+   "largh": 1151,
+   "kg": 52.8,
+   "fonteKg": "https://www.obo.it/out/media/WRR_D1000-5904026-en_GB.pdf"
   },
   "W1000": {
    "name": "WRR W1000",
@@ -411,7 +419,9 @@ export const DATI = {
    "wall": true,
    "h": 1501,
    "prof": 468,
-   "largh": 1082
+   "largh": 1082,
+   "kg": 28.8,
+   "fonteKg": "https://www.obo.it/out/media/WRR_W1000-5904005-en_GB.pdf"
   },
   "W1500": {
    "name": "WRR W1500",
@@ -421,7 +431,9 @@ export const DATI = {
    "wall": true,
    "h": 1501,
    "prof": 468,
-   "largh": 1582
+   "largh": 1582,
+   "kg": 36.3,
+   "fonteKg": "https://www.obo.it/out/media/WRR_W1500-5904007-en_GB.pdf"
   }
  },
  "inverter": [

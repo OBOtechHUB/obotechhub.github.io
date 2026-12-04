@@ -186,6 +186,62 @@ export function frameFit(r) {
   return { level, msgs, switchTo, note: `Altezza: apparecchiatura più alta ${fmt(r.maxH)} mm. Il telaio è alto ${fmt(H)} mm${fr.wall ? '' : ' compresi piedi e tettoia'}; l'altezza utile ${fr.wall ? 'del telaio' : 'sotto la tettoia'} non è dichiarata da OBO, quindi va verificata.` };
 }
 
+/** Dispone le apparecchiature di un lato sotto la tettoia: file da sinistra a destra, dall'alto verso il basso. */
+export function disposizione(devs, larghezza) {
+  const gap = 40, posti = [], file = [];
+  let x = 0, y = 0, hFila = 0;
+  devs.forEach((d, i) => {
+    for (let k = 0; k < (d.q || 0); k++) {
+      const w = d.w || 0, h = d.h || 0;
+      if (x > 0 && x + w > larghezza) { file.push(hFila); y += hFila + gap; x = 0; hFila = 0; }
+      posti.push({ x, y, w, h, nome: d.d || 'Apparecchiatura', kg: d.kg || 0, i: d._i ?? i, n: d._da != null ? d._da + k : posti.length + 1 });
+      x += w + gap; hFila = Math.max(hFila, h);
+    }
+  });
+  file.push(hFila);
+  // centra ogni fila nel telaio
+  const righe = {};
+  posti.forEach((p) => { (righe[p.y] = righe[p.y] || []).push(p); });
+  Object.values(righe).forEach((r) => { const usato = r[r.length - 1].x + r[r.length - 1].w, dx = Math.max(0, (larghezza - usato) / 2); r.forEach((p) => (p.x += dx)); });
+  return { posti, altezza: y + (file[file.length - 1] || 0) };
+}
+
+/** Distanza (mm) tra la sommità del telaio autoportante e la prima fila di apparecchiature (tettoia 90 mm + 40 mm), come nel disegno della relazione. */
+export const SOTTO_TETTOIA = 130;
+/** Coefficienti parziali EN 1990, tab. A1.2(A) (EQU): azioni permanenti stabilizzanti e azioni variabili sfavorevoli. */
+export const GAMMA_STB = 0.9, GAMMA_Q = 1.5;
+
+/**
+ * Verifica indicativa a ribaltamento di un telaio autoportante (F o D) sotto la spinta del vento.
+ * Ipotesi (scritte nella relazione): vento perpendicolare alla faccia delle apparecchiature del lato più carico;
+ * spinta = pressione × area frontale (senza coefficienti di forza, come le tabelle OBO), applicata nel baricentro
+ * delle apparecchiature disposte come nel disegno; ribaltamento attorno al bordo dell'ingombro in pianta (profondità);
+ * peso di telaio (scheda tecnica OBO), apparecchiature e zavorra (sulle passerelle dei piedi) al centro dell'ingombro.
+ * @param {object} state stato del calcolo
+ * @param {object} r risultato di compute(state)
+ * @param {number} [q] pressione del vento kN/m² (predefinita: quella della velocità di progetto)
+ */
+export function ribaltamento(state, r, q) {
+  const fr = r.fr;
+  if (fr.wall || r.err || !fr.prof || !fr.kg) return null;
+  const g = 9.81, H = FRAME_HEIGHT, b = fr.prof / 1000;
+  const lato = fr.double && r.sideArea.B > r.sideArea.A ? 'B' : 'A';
+  const devs = r.devs.filter((d) => !fr.double || (d.side || 'A') === lato);
+  const { posti } = disposizione(devs, fr.w);
+  const aTot = posti.reduce((s, p) => s + p.w * p.h, 0);
+  if (!aTot) return null;
+  const zc = posti.reduce((s, p) => s + p.w * p.h * (H - SOTTO_TETTOIA - p.y - p.h / 2), 0) / aTot / 1000; // m dal piano di appoggio
+  const pv = q ?? pressioneVento(r.wind);
+  const F = pv * aTot / 1e6; // kN
+  const zavorra = Math.ceil(r.total);
+  const pesoKg = fr.kg + r.weight + zavorra;
+  const Mrib = F * zc, Mstab = pesoKg * g / 1000 * b / 2; // kNm, valori caratteristici
+  const MribD = GAMMA_Q * Mrib, MstabD = GAMMA_STB * Mstab;
+  // zavorra minima perché la verifica sia soddisfatta (kg)
+  const zavMin = Math.max(0, Math.ceil((MribD / (GAMMA_STB * g / 1000 * b / 2)) - fr.kg - r.weight));
+  return { lato, b, zc, q: pv, F, pesoKg, telaioKg: fr.kg, zavorra, Mrib, Mstab, MribD, MstabD, sicurezza: Mrib > 0 ? Mstab / Mrib : Infinity, ok: MstabD >= MribD, zavMin };
+}
+
 /** Testo pronto da incollare nella mail al cliente. */
 export function emailText(state) {
   const fr = FRAMES[state.frame];

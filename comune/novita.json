@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-zavorra-2",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: peso del telaio e verifica a ribaltamento",
+      "voci": [
+        "Il peso di ogni telaio WRR è preso dalla scheda tecnica OBO ed entra nei carichi verticali e nel carico medio sul solaio.",
+        "Nella relazione c'è una verifica indicativa a ribaltamento: altezza della spinta del vento, momento ribaltante e stabilizzante, esito e zavorra minima, anche con la pressione di picco del sito. Le ipotesi sono scritte sotto la tabella."
+      ]
+    },
+    {
       "id": "2026-12-04-zavorra-1",
       "data": "2026-12-04",
       "app": "zavorra",
