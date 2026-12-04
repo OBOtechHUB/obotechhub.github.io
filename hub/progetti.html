@@ -59,7 +59,7 @@
 </div></header>
 <section class="eroe"><div class="contenitore">
   <h1>Progetti</h1>
-  <p>Un solo progetto, con il numero CRM, per tutte le app: dentro trovi le soluzioni di Progettazione LPS, i calcoli della zavorra WRR, le configurazioni delle torrette e i carichi della Mappa con lo stesso CRM. Vedi anche i progetti dei colleghi in sola lettura; ci lavora chi ha il progetto o chi lo ha avuto in condivisione.</p>
+  <p>Un solo progetto per tutte le app, con il numero CRM se c'è: dentro trovi le soluzioni di Progettazione LPS, i calcoli della zavorra WRR, le configurazioni delle torrette e i carichi della Mappa con lo stesso CRM. Vedi anche i progetti dei colleghi in sola lettura; ci lavora chi ha il progetto o chi lo ha avuto in condivisione.</p>
 </div></section>
 <main class="contenitore">
   <div id="cancello"><p id="cancelloMsg">Carico…</p><p><a class="btn btn-primario" id="cancelloBtn" href="./" hidden>Vai a OBO Hub</a></p></div>
@@ -73,10 +73,10 @@
       <ul class="lista" id="lista"></ul>
       <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">+ Nuovo progetto</summary>
         <form class="campi" id="nuovo" style="margin-top:8px">
-          <label><span>Numero progetto CRM</span><input id="nCrm" maxlength="100" placeholder="Es. P-2026-0142" required></label>
+          <label><span>Numero progetto CRM (facoltativo)</span><input id="nCrm" maxlength="100" placeholder="Es. P-2026-0142"></label>
           <label><span>Nome progetto</span><input id="nNome" maxlength="200" required></label>
           <label><span>Comune</span><input id="nComune" maxlength="200"></label>
-          <p class="nota" style="margin:0">Indica l'ID progetto identico a quello del CRM (stesse lettere, numeri e trattini).</p>
+          <p class="nota" style="margin:0">Il numero CRM non è obbligatorio: se non c'è ancora, basta il nome. Se c'è, scrivilo identico a quello del CRM (stesse lettere, numeri e trattini).</p>
           <button class="btn btn-primario" type="submit">Crea progetto</button>
           <span class="nota" id="nEsito" role="status"></span>
         </form>
@@ -204,9 +204,9 @@ try { if (new URLSearchParams(location.search).has("nuovo")) { const d = $("nuov
 $("nuovo").onsubmit = async (e) => {
   e.preventDefault();
   const codice = $("nCrm").value.trim(), nome = $("nNome").value.trim(), comune = $("nComune").value.trim();
-  if (!codice || !nome) return;
+  if (!nome) return; // il numero CRM è facoltativo (Marco 04/12/2026)
   $("nEsito").textContent = "Creo il progetto…";
-  const { data: p, error } = await supabase.from("progetti").insert({ codice, nome, comune, dati: {} }).select("id").single();
+  const { data: p, error } = await supabase.from("progetti").insert({ codice: codice || null, nome, comune, dati: {} }).select("id").single();
   if (error) { $("nEsito").textContent = "Progetto non creato: " + error.message; return; }
   $("nEsito").textContent = "Progetto creato."; e.target.reset();
   scelto = p.id; await carica(); dettaglio(p.id);

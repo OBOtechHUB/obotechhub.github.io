@@ -2,6 +2,15 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-hub-1",
+      "data": "2026-12-04",
+      "app": "hub",
+      "titolo": "Progetti: il numero CRM non è obbligatorio",
+      "voci": [
+        "In Progetti, Zavorra WRR, Torrette e Progettazione LPS un progetto nuovo si crea anche senza numero CRM: basta il nome. Se il numero c'è, si scrive identico a quello del CRM; si può aggiungere anche dopo."
+      ]
+    },
+    {
       "id": "2026-12-04-torrette-3",
       "data": "2026-12-04",
       "app": "torrette",

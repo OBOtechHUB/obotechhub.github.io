@@ -260,7 +260,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
         <div id="${u}-arch" hidden style="display:grid;gap:12px">
           <p class="callout" id="${u}-aperto"></p>
           <form class="row" id="${u}-saveForm" onsubmit="return false">
-            <label class="f" for="${u}-codice">Numero progetto CRM<input id="${u}-codice" maxlength="100" placeholder="Es. P-2026-0142"></label>
+            <label class="f" for="${u}-codice">Numero progetto CRM (facoltativo)<input id="${u}-codice" maxlength="100" placeholder="Es. P-2026-0142"></label>
             <label class="f" for="${u}-progetto">Nome / riferimento<input id="${u}-progetto" maxlength="160"></label>
             <label class="f" for="${u}-cliente">Cliente<input id="${u}-cliente" maxlength="120"></label>
             <label class="f" for="${u}-lps">Progetto (unico per tutte le app)<select id="${u}-lps"><option value="">— nessuno —</option></select></label>
@@ -657,11 +657,11 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
       // intestazione del progetto come nel CRM (comune/fascia-progetto.js)
       { const pl = lps.find((x) => x.id === q('lps').value), nomeF = q('progetto').value || (pl && pl.nome) || '', codF = q('codice').value || (pl && pl.codice) || '';
         const dF = (nomeF || codF) ? { id: (pl && pl.id) || aperto || nomeF, nome: nomeF, codice: codF, tipo: 'Zavorra telai WRR', stato: aperto ? (testo || 'Salvato') : 'Non salvato', tono: aperto ? (/corso|…/.test(testo || '') ? 'attesa' : 'ok') : 'errore', dati: [[(pl && pl.comune) || '---', 'Comune'], [q('cliente').value || '---', 'Cliente']], cambia: '../progetti.html' }
-          : { vuoto: 'Calcolo non ancora salvato in un progetto.', sotto: 'Al passo «Progetto» scrivi numero CRM e nome, poi «Salva nel progetto».', cambia: '../progetti.html', testoCambia: 'Tutti i progetti' };
+          : { vuoto: 'Calcolo non ancora salvato in un progetto.', sotto: 'Al passo «Progetto» scrivi il nome (e il numero CRM, se c\'è), poi «Salva nel progetto».', cambia: '../progetti.html', testoCambia: 'Tutti i progetti' };
         window.oboFasciaDati = dF; if (window.oboFascia) window.oboFascia(dF); }
       q('aperto').innerHTML = aperto
         ? `<strong>Calcolo aperto:</strong> ${esc([q('codice').value, q('progetto').value].filter(Boolean).join(' · ') || 'senza nome')}${q('lps').value ? ` · collegato a LPS ${esc(nomeLps(q('lps').value))}` : ''} — ${esc(testo || (r ? 'salvato il ' + new Date(r.aggiornato_il || r.created_at).toLocaleString('it-IT') : 'salvato'))}. Le modifiche si salvano da sole.`
-        : '<strong>Calcolo nuovo, non ancora salvato.</strong> Scrivi numero CRM e nome (o collega un progetto LPS) e premi «Salva nel progetto»: da lì in poi si salva da solo.';
+        : '<strong>Calcolo nuovo, non ancora salvato.</strong> Scrivi il nome del progetto o il cliente (il numero CRM solo se esiste; oppure collega un progetto LPS) e premi «Salva nel progetto»: da lì in poi si salva da solo.';
     };
     const campi = () => ({ id: aperto, codice: q('codice').value.trim(), progetto: q('progetto').value.trim(), cliente: q('cliente').value.trim(), progettoLps: q('lps').value || null });
     async function salva(auto) {

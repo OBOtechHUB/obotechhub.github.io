@@ -18,7 +18,7 @@ export const APP = [
     id: "progetti",
     nome: "Progetti",
     nome_en: "Projects",
-    descrizione: "Un solo progetto con il numero CRM per tutte le app: LPS, zavorra WRR, torrette e carichi della Mappa, condiviso con i colleghi.",
+    descrizione: "Un solo progetto per tutte le app (con il numero CRM, se esiste): LPS, zavorra WRR, torrette e carichi della Mappa, condiviso con i colleghi.",
     descrizione_en: "One project with the CRM number for all apps: LPS, WRR ballast, service outlets and workload map, shared with colleagues.",
     icona: "cartella",
     url: "progetti.html",
