@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-04-torrette-1",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: GRAF 9 con la sua famiglia, prese Modul45 in ordine",
+      "voci": [
+        "GRAF 9 non è più tra le Torrette GES: ha una famiglia tutta sua, «Torrette tonde GRAF 9».",
+        "Nella composizione del box Modul45, tra le prese di energia vengono prima la P40 UNEL, poi la P17/11 bipasso, poi USB, interruttori IMT/IMTD e infine la presa equipotenziale.",
+        "Il disegno dei frutti Modul45 mette i moduli su più file come nel box vero: 6 moduli su 2 file da 3, 8 su 2 file da 4, 12 su 3 file da 4."
+      ]
+    },
+    {
       "id": "2026-12-04-zavorra-2",
       "data": "2026-12-04",
       "app": "zavorra",

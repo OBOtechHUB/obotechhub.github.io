@@ -94,8 +94,10 @@ export function DisegnoPrese({ n, tipo }) {
       </svg>
     );
   }
-  const tot0 = k || 4, per = Math.min(8, tot0), righe = tot0 > 8 ? 2 : 1, gap = 4, hh = Math.min(righe === 2 ? 44 : 56, (262 - (per - 1) * gap) / per), lw = hh;
-  const larg = per * lw + (per - 1) * gap, x0 = 150 - larg / 2, y0 = righe === 2 ? 20 : 40;
+  // disposti come nel box vero (Marco 04/12/2026: 6 moduli = 2 file da 3, non una fila da 6): fino a 3 in fila, fino a 8 su 2 file, poi file da 4
+  const tot0 = k || 4, righe = tot0 <= 3 ? 1 : tot0 <= 8 ? 2 : Math.ceil(tot0 / 4), per = Math.ceil(tot0 / righe), gap = 4;
+  const hh = Math.min(48, (262 - (per - 1) * gap) / per, (108 - (righe - 1) * 8) / righe), lw = hh;
+  const larg = per * lw + (per - 1) * gap, x0 = 150 - larg / 2, y0 = 12 + (108 - (righe * hh + (righe - 1) * 8)) / 2;
   return (
     <svg viewBox="0 0 300 150" role="img" aria-label={`Scatola OBO con ${k || "i"} moduli Modul45 quadrati`}>
       <rect x={Math.max(6, x0 - 14)} y={y0 - 12} width={Math.min(288, larg + 28)} height={righe * hh + (righe - 1) * 8 + 24} rx="10" fill="var(--carta)" stroke={C.metallo} strokeWidth="2.5" />

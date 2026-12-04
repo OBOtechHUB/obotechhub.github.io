@@ -198,7 +198,7 @@ const DB = {
   // Versione BA3: rivestibile 4mm inox, richiede coperchio 7428140 obbligatorio.
   GRAF9: {
     label: "GRAF 9",
-    famiglia: "GES",
+    famiglia: "GRAF",
     forma: "rotonda",
     dimensione: "Ø 325 mm",
     ip_chiuso: "IP45",
@@ -1286,10 +1286,18 @@ function SceltaFrutti({ box }) {
 const FAMIGLIE = [
   {
     id: "GES", label: "Torrette GES", colore: "#F39B00",
-    sistemi: ["GES4","GES9","GRAF9"],
+    sistemi: ["GES4","GES9"],
     icona: "quadrata",
-    descrizione: "Il grande classico delle installazioni sottopavimento: torrette quadrate e rotonde per uffici e ambienti professionali. Installabili su massetto o flottante, in plastica o metallo. Compatibili con Modul45® e standard Italia. Ideale per uffici, aree commerciali e showroom.",
+    descrizione: "Il grande classico delle installazioni sottopavimento: torrette quadrate per uffici e ambienti professionali. Installabili su massetto o flottante, in plastica o metallo. Compatibili con Modul45® e standard Italia. Ideale per uffici, aree commerciali e showroom.",
     tag: ["Uffici","Plastica","Massetto/Flottante"],
+  },
+  // GRAF 9 separata dalle GES (Marco 04/12/2026): famiglia tutta sua
+  {
+    id: "GRAF", label: "Torrette tonde GRAF 9", colore: "#8D5524",
+    sistemi: ["GRAF9"],
+    icona: "rotonda",
+    descrizione: "Torretta rotonda Ø 325 mm per il massetto: uscita dei cavi a tubo telescopico, IP45, carico 5 kN. Coperchio non rivestibile in plastica (grigio ferro o nero grafite) oppure in inox rivestibile fino a 4 mm (BA3). Scatola DUG 350-3 R9 sempre necessaria.",
+    tag: ["Rotonda Ø 325 mm","Tubo telescopico","5 kN","Solo massetto"],
   },
   {
     id: "UDHOME", label: "UDHOME (All-in-one)", colore: "#1A6EA0",
@@ -1647,6 +1655,7 @@ const SISTEMA_IMG = {
 
 const FAMIGLIA_IMG = {
   "GES":                  OBO_IMG("7405371"),
+  "GRAF":                 OBO_IMG("7405746"),
   "UDHOME":               OBO_IMG("7368340"),
   "Cassette livellabili": OBO_IMG("7408960"),
   "Cassette disaccoppiate": OBO_IMG("7409232"),
@@ -1730,6 +1739,7 @@ function Caratteristiche({ chiavi, stile }) {
 // (ritagli in torrette/img/): scheda = foto sulla scheda della famiglia, ambiente = foto larga nel passo 2.
 const FAMIGLIA_FOTO = {
   "GES": { scheda: "img/g-ges-flottante.jpg", ambiente: "img/ges-ambiente.jpg", testo: "Torretta a filo pavimento: chiusa resta solo il coperchio con il rivestimento del pavimento." },
+  "GRAF": { scheda: "img/g-graf9.jpg", ambiente: "img/ges-ambiente.jpg", testo: "Torretta rotonda a filo pavimento: chiusa resta solo il coperchio, con il tubo telescopico per i cavi." },
   "UDHOME": { scheda: "img/udhome-scheda.jpg", ambiente: "img/udhome-ambiente.jpg", dettaglio: "img/udhome-dettaglio.jpg", testo: "Presa a pavimento a scomparsa: a coperchio chiuso si vede solo la cornice e l'uscita dei cavi." },
   "Cassette livellabili": { scheda: "img/livellabili-scheda.jpg", ambiente: "img/cassette-ambiente.jpg", dettaglio: "img/cassette-sezione.jpg", testo: "Cassetta nel massetto, regolata in altezza: il coperchio prende lo stesso rivestimento del pavimento." },
   "Cassette telaio": { scheda: "img/telaio-scheda.jpg", ambiente: "img/cassette-ambiente.jpg", testo: "Coperchio a filo, calpestabile, con lo stesso rivestimento del pavimento." },
@@ -1744,6 +1754,7 @@ const G = (src, testo, i) => ({ src: "img/" + src, testo, tipo: i ? "Installato"
 const GALLERIA = {
   "GES": [G("g-ges-palestra.jpg", "Palestra: torretta GES chiusa nel pavimento in gomma, con i cavi in uso", 1), G("g-ges-moquette.jpg", "Ufficio con moquette: il coperchio prende lo stesso rivestimento", 1),
     G("g-ges-flottante.jpg", "GES su pavimento flottante, coperchio aperto con i frutti"), G("g-ges-massetto.jpg", "GES su massetto, vista in sezione")],
+  "GRAF": [G("g-ges-rotonda.jpg", "Coperchio rotondo nella moquette", 1), G("g-graf9.jpg", "GRAF 9 rotonda con uscita dei cavi a tubo telescopico")],
   "Cassette livellabili": [G("g-cassette-ufficio.jpg", "Loft con pavimento in resina: a coperchio chiuso resta solo la cornice", 1), G("g-cass-piastrelle.jpg", "Cassetta rotonda nel gres: ci si cammina sopra", 1), G("g-cass-marmo.jpg", "Due cassette quadrate nel marmo, una con il coperchio rivestito", 1),
     G("g-cass-piedini.jpg", "Cassetta con piedini di regolazione nel massetto, coperchio aperto"), G("g-cass-rotonda.jpg", "Cassetta rotonda nella piastrella"), G("g-cass-tubo.jpg", "Uscita dei cavi a tubo telescopico (adatta alla pulizia a umido)")],
   "Cassette disaccoppiate": [G("g-cassette-ufficio.jpg", "Coperchio a filo nel pavimento finito", 1), G("g-cass-marmo.jpg", "Coperchi quadrati nel marmo", 1), G("g-disacc.jpg", "Cassetta senza piedini, coperchio aperto con i frutti"), G("g-cass-tubo.jpg", "Uscita dei cavi a tubo telescopico")],
@@ -1855,10 +1866,8 @@ function Lightbox({ foto, indice, setIndice, nome }) {
     </div>, document.body);
 }
 // prima le installazioni, poi le viste del sistema
-// foto per sistema: dove la famiglia non basta (GRAF 9 è rotonda, la famiglia GES è quadrata) valgono queste
-const GALLERIA_SISTEMA = {
-  GRAF9: [G("g-graf9.jpg", "GRAF 9 rotonda con uscita dei cavi a tubo telescopico")],
-};
+// foto per sistema: dove la famiglia non basta valgono queste (GRAF 9 ha ora la sua famiglia «GRAF»)
+const GALLERIA_SISTEMA = {};
 const SCHEDA_SISTEMA = { GRAF9: "img/g-graf9.jpg" };
 // le foto di obo.it delle torrette e dei coperchi del sistema (torrette/sorgente/foto-obo.json, generato da compila.sh)
 const NON_FOTO = /supporto di montaggio|profilo|angolare|coperchio di montaggio|uscita ?cavo in|scatola/i;
@@ -2078,7 +2087,15 @@ function RigaTabella({ label, codice, nota, bg, qta }) {
 // Elenco completo dei dispositivi Modul45 (lista di Marco, 03/12/2026): tipo, descrizione e colore come da listino.
 // slot: 1 = un Modul45 (45×45), 0.5 = mezzo modulo (45×22,5), 0 = non occupa posto (moduli RJ45 che si montano nei supporti dati).
 const DISPOSITIVI_M45 = [
-  // ── ENERGIA ────────────────────────────────────────
+  // ── ENERGIA (ordine di Marco 04/12/2026: P40 UNEL, P17/11 bipasso, USB, IMT/IMTD, equipotenziale) ──
+  { id: "unel_w", cat: "energia", label: "Presa P40 UNEL", tipo: "STD-IT0 RW1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — bianco puro RAL 9010", codice: "6120760", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "presa" },
+  { id: "unel_r", cat: "energia", label: "Presa P40 UNEL", tipo: "STD-IT0 SRO1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — rosso segnale RAL 3001", codice: "6120761", slot: 1, fin: "rosso", colore: "#C62828", emoji: "presa" },
+  { id: "unel_b", cat: "energia", label: "Presa P40 UNEL", tipo: "STD-IT0 SWGR1", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120762", slot: 1, fin: "nero", colore: "#303236", emoji: "presa" },
+  { id: "unel_a", cat: "energia", label: "Presa P40 UNEL", tipo: "STD-IT0 AL1", desc: "Presa 0°, singola — alluminio laccato", codice: "6120763", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "presa" },
+  { id: "bip_w", cat: "energia", label: "Presa P17/11 bipasso", tipo: "STD-IT0 RW0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — bianco puro RAL 9010", codice: "6120746", slot: 0.5, fin: "bianco", colore: "#1565C0", emoji: "presa" },
+  { id: "bip_r", cat: "energia", label: "Presa P17/11 bipasso", tipo: "STD-IT0 SRO0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — rosso segnale RAL 3001", codice: "6120747", slot: 0.5, fin: "rosso", colore: "#C62828", emoji: "presa" },
+  { id: "m6120758", cat: "energia", label: "Presa P17/11 bipasso", tipo: "STD-IT0 SWGR0.5", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120758", slot: 0.5, fin: "nero", colore: "#303236", emoji: "presa" },
+  { id: "m6120759", cat: "energia", label: "Presa P17/11 bipasso", tipo: "STD-IT0 AL0.5", desc: "Presa 0°, singola — alluminio laccato", codice: "6120759", slot: 0.5, fin: "alluminio", colore: "#78909C", emoji: "presa" },
   { id: "m6105300", cat: "energia", label: "USB charger", tipo: "MTG-2UC2.1 RW1", desc: "USB Charger, con 2,1 A corrente di carica — bianco puro RAL 9010", codice: "6105300", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "usb" },
   { id: "usbc", cat: "energia", label: "USB charger", tipo: "MTG-2UC2.1 RW0.5", desc: "USB Charger 2.1A Tipo A-C, con corrente di ricarica 2,1 A — bianco puro RAL 9010", codice: "6105306", slot: 0.5, fin: "bianco", colore: "#1565C0", emoji: "usb" },
   { id: "m6105310", cat: "energia", label: "USB charger", tipo: "MTG-2UC QC RW1", desc: "Presa USB charger — bianco puro RAL 9010", codice: "6105310", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "usb" },
@@ -2089,14 +2106,6 @@ const DISPOSITIVI_M45 = [
   { id: "m6120001", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 SWGR1", desc: "Presa equipotenziale — Nero-grigio RAL 7021", codice: "6120001", slot: 1, fin: "nero", colore: "#303236", emoji: "presa" },
   { id: "m6120003", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 RW1", desc: "Presa equipotenziale — bianco puro RAL 9010", codice: "6120003", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "presa" },
   { id: "m6120005", cat: "energia", label: "Equipotenziale", tipo: "PAD-ID6 AL1", desc: "Presa equipotenziale — alluminio laccato", codice: "6120005", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "presa" },
-  { id: "bip_w", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 RW0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — bianco puro RAL 9010", codice: "6120746", slot: 0.5, fin: "bianco", colore: "#1565C0", emoji: "presa" },
-  { id: "bip_r", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 SRO0.5", desc: "Presa 0°, singola, Italia, P17 / 11 — rosso segnale RAL 3001", codice: "6120747", slot: 0.5, fin: "rosso", colore: "#C62828", emoji: "presa" },
-  { id: "m6120758", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 SWGR0.5", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120758", slot: 0.5, fin: "nero", colore: "#303236", emoji: "presa" },
-  { id: "m6120759", cat: "energia", label: "Presa P17/11", tipo: "STD-IT0 AL0.5", desc: "Presa 0°, singola — alluminio laccato", codice: "6120759", slot: 0.5, fin: "alluminio", colore: "#78909C", emoji: "presa" },
-  { id: "unel_w", cat: "energia", label: "Presa P40", tipo: "STD-IT0 RW1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — bianco puro RAL 9010", codice: "6120760", slot: 1, fin: "bianco", colore: "#1565C0", emoji: "presa" },
-  { id: "unel_r", cat: "energia", label: "Presa P40", tipo: "STD-IT0 SRO1", desc: "Presa 0°, singola, Italia P40, cavo flessibile — rosso segnale RAL 3001", codice: "6120761", slot: 1, fin: "rosso", colore: "#C62828", emoji: "presa" },
-  { id: "unel_b", cat: "energia", label: "Presa P40", tipo: "STD-IT0 SWGR1", desc: "Presa 0°, singola — Nero-grigio RAL 7021", codice: "6120762", slot: 1, fin: "nero", colore: "#303236", emoji: "presa" },
-  { id: "unel_a", cat: "energia", label: "Presa P40", tipo: "STD-IT0 AL1", desc: "Presa 0°, singola — alluminio laccato", codice: "6120763", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "presa" },
   // ── DATI / MULTIMEDIALE ────────────────────────────────────────
   { id: "m6104805", cat: "dati", label: "HDMI", tipo: "MTG-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104805", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
   { id: "m6104817", cat: "dati", label: "HDMI", tipo: "MTS-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104817", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
