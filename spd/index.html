@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<script src="../registro.js" data-app="spd"></script>
+<script src="../nomi.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conversione SPD · OBO Hub</title>
+<meta name="theme-color" content="#000000">
+<script>try{var z=Number(localStorage.getItem("obo-zoom"));if(z)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}</script>
+<script>try{var t=localStorage.getItem("obo-tema");document.documentElement.dataset.theme=(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OBO Hub">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  /* Conversione SPD: stessa struttura delle altre app (comune/crm.css, caricato per ultimo da registro.js, dà barra, menu e blocchi) */
+  :root { --arancio:#f39b00; --arancio-scuro:#a45f00; --ardesia:#41525d; --testo:#212529; --tenue:#6c757d; --bordo:#dee2e6; --sfondo:#fafafa; --grigio:#f0f0f0; --carta:#fff; --scelto:#fff4e0; --verde:#1d7a45;
+    --font:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif; }
+  :root[data-theme="dark"] { color-scheme:dark; --testo:#eef1f3; --tenue:#a7b4bc; --bordo:#3a454d; --sfondo:#1b1f23; --grigio:#242a2f; --ardesia:#2a3238; --carta:#242a2f; --scelto:#3d3020; --verde:#5fc58a; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; background:var(--sfondo); color:var(--testo); font-family:var(--font); }
+  body { font-size:calc(14px * var(--zoom,1)); padding-bottom:env(safe-area-inset-bottom); }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  .contenitore { max-width:1240px; margin:0 auto; padding:0 16px; }
+  header.barra { position:sticky; top:0; z-index:10; background:var(--carta); padding-top:env(safe-area-inset-top); }
+  header.barra .contenitore { display:flex; align-items:center; justify-content:space-between; gap:8px; height:48px; }
+  .marchio { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; min-width:0; }
+  .marchio img { width:28px; height:28px; border-radius:4px; }
+  .marchio b { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .marchio small { display:block; font-size:11px; color:var(--tenue); }
+  .azioni { display:flex; gap:2px; align-items:center; }
+  .ib { border:0; background:none; cursor:pointer; padding:4px 6px; border-radius:4px; font-weight:600; font-size:13px; min-width:40px; text-decoration:none; color:inherit; }
+  .testata { padding:16px 0 4px; }
+  .testata h1 { margin:0; font-size:20px; font-weight:600; }
+  .testata p { margin:4px 0 0; color:var(--tenue); }
+  .linguette { display:flex; gap:4px; border-bottom:1px solid var(--bordo); margin:12px 0 16px; overflow-x:auto; }
+  .linguetta { border:0; border-bottom:2px solid transparent; background:none; padding:8px 12px; cursor:pointer; font-weight:600; white-space:nowrap; color:var(--tenue); }
+  .linguetta[aria-pressed="true"] { color:var(--testo); border-bottom-color:var(--arancio); }
+  .blocco { background:var(--carta); border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.08); padding:16px; margin-bottom:12px; min-width:0; }
+  .blocco h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--tenue); }
+  .campo { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .campo > span { font-weight:600; } .campo small { color:var(--tenue); font-weight:400; }
+  .campo input, .campo select, textarea { border:1px solid transparent; border-radius:2px; padding:6px 8px; min-height:32px; background:var(--grigio); color:var(--testo); width:100%; min-width:0; }
+  .campo input:focus, .campo select:focus, textarea:focus { outline:2px solid var(--arancio); outline-offset:-1px; }
+  textarea { min-height:90px; resize:vertical; }
+  .modulo { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; min-height:32px; border-radius:2px; border:1px solid var(--bordo); background:var(--carta); font-weight:600; cursor:pointer; text-decoration:none; color:inherit; }
+  .btn-primario { background:var(--arancio); border-color:var(--arancio); color:#fff; }
+  .msg { color:var(--tenue); }
+  .risultato > header { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; margin-bottom:6px; }
+  .risultato h3 { margin:0; font-size:16px; }
+  .marca { font-size:12px; font-weight:700; color:var(--tenue); }
+  .dati { color:var(--tenue); font-size:13px; }
+  .proposte { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-top:10px; }
+  .proposta { border:1px solid var(--bordo); border-radius:4px; padding:12px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .proposta.prima { border-color:var(--arancio); }
+  .proposta .testa { display:flex; gap:10px; align-items:flex-start; }
+  .proposta img { width:52px; height:52px; object-fit:contain; background:#fff; border-radius:4px; flex:none; }
+  .proposta b { display:block; overflow-wrap:anywhere; margin-top:4px; }
+  .esito { display:inline-block; font-size:12px; font-weight:700; color:var(--verde); }
+  .esito.simile { color:#b26b00; } .esito.conf { color:var(--ardesia); }
+  :root[data-theme="dark"] .esito.conf { color:#cfd8dc; }
+  .voci { list-style:none; margin:0; padding:0; font-size:13px; }
+  .voci li { padding:2px 0 2px 20px; position:relative; }
+  .voci li::before { position:absolute; left:2px; font-weight:700; }
+  .voci .ok::before { content:"✓"; color:var(--verde); } .voci .attenzione::before { content:"!"; color:#b26b00; left:6px; }
+  .voci .no::before { content:"✕"; color:#c0392b; } .voci .info::before { content:"i"; color:var(--tenue); left:6px; font-style:italic; }
+  .azioni-r { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:6px; }
+  .scorri { overflow-x:auto; }
+  table.elenco { width:100%; border-collapse:collapse; font-size:13px; }
+  table.elenco th, table.elenco td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--bordo); vertical-align:top; }
+  table.elenco th { color:var(--tenue); font-size:12px; font-weight:600; }
+  .filtri { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:12px; }
+  .avviso { border-left:4px solid var(--arancio); background:var(--scelto); padding:10px 14px; margin:0 0 12px; }
+  .cancello { max-width:440px; margin:12vh auto; text-align:center; padding:0 16px; }
+  .cancello img { width:64px; height:64px; border-radius:4px; }
+  .impost { position:relative; }
+  .pannello-impost { position:absolute; right:0; top:calc(100% + 8px); z-index:30; min-width:290px; padding:14px; border:1px solid var(--bordo); border-radius:4px; background:var(--carta); box-shadow:0 4px 16px rgba(0,0,0,.18); display:flex; flex-direction:column; gap:10px; }
+  .pannello-impost .riga { display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600; }
+  .seg { display:inline-flex; align-items:center; border:1px solid var(--bordo); border-radius:2px; overflow:hidden; }
+  .seg button { border:0; background:none; padding:6px 12px; cursor:pointer; font-weight:600; }
+  .seg button[aria-pressed="true"] { background:var(--arancio); color:#fff; }
+  .seg .zv { min-width:48px; text-align:center; }
+  .piede-nota { color:var(--tenue); font-size:13px; margin:16px 0 32px; }
+  @media (max-width:640px) { .marchio small { display:none; } table.elenco .lungo { display:none; } }
+</style>
+</head>
+<body>
+<div id="cancello" class="cancello"><img src="../icona-192.png" alt=""><h1 data-t="Conversione SPD|SPD conversion"></h1><p id="cancelloMsg" data-t="Accesso con OBO Hub in corso…|Signing in with OBO Hub…"></p><p><a class="btn btn-primario" id="cancelloBtn" href="../" hidden data-t="Vai a OBO Hub|Go to OBO Hub"></a></p></div>
+
+<div id="app" hidden>
+  <header class="barra"><div class="contenitore">
+    <a class="marchio" href="../" title="OBO Hub"><img src="../icona-192.png" alt=""><span><b data-t="Conversione SPD|SPD conversion"></b><small data-t="← OBO Hub|← OBO Hub"></small></span></a>
+    <div class="azioni">
+      <a class="ib" href="../novita.html?app=spd" title="Novità delle app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></a>
+      <div class="impost"><button class="ib" id="aspetto" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M5.8 14h6.4M15 19l3-8 3 8M15.9 16.5h4.2"/></svg></button><div class="pannello-impost" id="pannelloAspetto" hidden></div></div>
+    </div>
+  </div></header>
+  <main class="contenitore">
+    <div class="testata">
+      <h1 data-t="Conversione SPD|SPD conversion"></h1>
+      <p data-t="Dal codice di uno scaricatore di un'altra marca all'equivalente OBO, confrontando i dati tecnici.|From another brand's surge arrester code to the OBO equivalent, by comparing technical data."></p>
+    </div>
+    <nav class="linguette" aria-label="Sezioni">
+      <button class="linguetta" data-vista="converti" aria-pressed="true" data-t="Converti codici|Convert codes"></button>
+      <button class="linguetta" data-vista="dati" data-t="Cerca per dati tecnici|Search by technical data"></button>
+      <button class="linguetta" data-vista="elenco" data-t="SPD di altre marche|Other brands' SPDs"></button>
+    </nav>
+    <div id="vista"></div>
+    <p class="piede-nota" id="piedeNota"></p>
+  </main>
+</div>
+
+<script src="../manutenzione.js" data-sezione="app:spd"></script>
+<script src="../aggiorna.js" data-versione="../version.json" data-app="spd"></script>
+<script src="../codice.js"></script>
+<script type="module" src="./app.js"></script>
+<script src="../piede.js"></script>
+</body>
+</html>

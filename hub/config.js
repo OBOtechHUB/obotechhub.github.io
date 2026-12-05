@@ -92,6 +92,17 @@ export const APP = [
     abilitataSe: (sezioni) => sezioni.includes("app_zavorra"),
   },
   {
+    id: "spd",
+    nome: "Conversione SPD",
+    nome_en: "SPD conversion",
+    descrizione: "Dal codice di uno scaricatore DEHN o di altre marche all'equivalente OBO, confrontando tipo, poli, Uc, Up e correnti.",
+    descrizione_en: "From a DEHN or other brand's surge arrester code to the OBO equivalent, by comparing type, poles, Uc, Up and currents.",
+    icona: "spd",
+    url: "spd/",
+    // per tutti gli utenti e i visitatori (sola lettura): gli SPD delle altre marche stanno nella tabella condivisa
+    abilitataSe: () => true,
+  },
+  {
     id: "manutenzione",
     nome: "Manutenzione app",
     nome_en: "App maintenance",

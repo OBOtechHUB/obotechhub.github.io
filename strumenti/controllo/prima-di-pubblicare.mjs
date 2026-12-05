@@ -105,7 +105,7 @@ if (chromium) {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const BASE = `http://127.0.0.1:${server.address().port}`;
   const b = await chromium.launch();
-  const PAGINE = ["/", "/novita.html", "/privacy.html", "/condizioni.html", "/hub/progetti.html", "/progetti.html", "/mappa-carichi/", "/prodotti/", "/torrette/", "/zavorra-wrr/"]
+  const PAGINE = ["/", "/novita.html", "/privacy.html", "/condizioni.html", "/hub/progetti.html", "/progetti.html", "/mappa-carichi/", "/prodotti/", "/torrette/", "/zavorra-wrr/", "/spd/"]
     .filter((p) => existsSync(join(SITE, p.endsWith("/") ? p + "index.html" : p)));
   for (const percorso of PAGINE) {
     const ctx = await b.newContext({ serviceWorkers: "block" });
