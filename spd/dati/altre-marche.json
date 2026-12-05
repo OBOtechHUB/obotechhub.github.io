@@ -19,6 +19,8 @@
    "codice_obo": "",
    "verificato_da": "",
    "fonte": "https://static.datasheets.com/doc/5409455-dehn-dvmtnc255-ds.pdf",
+   "ufficiale": false,
+   "verificato_il": "",
    "note": "",
    "riga": 4
   },
@@ -40,6 +42,8 @@
    "codice_obo": "",
    "verificato_da": "",
    "fonte": "https://www.voltus.de/out/pictures/media/952300.pdf",
+   "ufficiale": false,
+   "verificato_il": "",
    "note": "Up ≤ 1 kV a 5 kA",
    "riga": 2
   },
@@ -61,6 +65,8 @@
    "codice_obo": "",
    "verificato_da": "",
    "fonte": "https://www.europa-plc.com/_uploads/europa/952400.pdf",
+   "ufficiale": false,
+   "verificato_il": "",
    "note": "Up ≤ 1 kV a 5 kA",
    "riga": 3
   }

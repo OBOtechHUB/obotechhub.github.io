@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-06-spd-2",
+      "data": "2026-12-06",
+      "app": "spd",
+      "titolo": "Conversione SPD: scegli lo SPD dall'impianto",
+      "voci": [
+        "Nuova linguetta «Scegli per impianto»: dici che cosa proteggi (rete trifase o monofase, colonnina di ricarica, fotovoltaico, corrente continua, linea dati), il sistema, dove va lo SPD e se c'è un parafulmine, e l'app ricava tipo, poli, Uc, Up e Iimp e propone gli SPD OBO adatti.",
+        "Gli SPD di DEHN, Zotup e Lovato si aggiornano ogni settimana dai siti ufficiali dei produttori; le righe con dati presi da altri siti sono segnate «dati da verificare sul sito ufficiale»."
+      ]
+    },
+    {
       "id": "2026-12-06-spd-1",
       "data": "2026-12-06",
       "app": "spd",

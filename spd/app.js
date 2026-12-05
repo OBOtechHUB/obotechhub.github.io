@@ -8,6 +8,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { CONFIG } from "../config.js";
 import { TIPI, POLI, APPLICAZIONI, spdObo, proposte, chiaveCodice, numero } from "./confronto.js";
+import { COSA, PUNTI, LPS, LPL, SEGNALI, IMPIANTO_INIZIALE, criteriImpianto } from "./impianto.js";
 
 const TABELLA = "https://claude.ai/artifact/UnGw3MgDUeQM7u6STJVqvM";
 const $ = (id) => document.getElementById(id);
@@ -50,12 +51,15 @@ testiFissi();
 
 // ---------- dati ----------
 let OBO = [], ALTRI = [], vista = "converti", codiciTesto = "", filtroMarca = "", filtroTesto = "";
+const imp = { ...IMPIANTO_INIZIALE };
 const ricerca = { applicazione: "ac", tipo: "", poli: "", uc: "", up_kv: "", iimp_polo: "", in_ka: "", imax_ka: "", segnalazione: "", sistema: "" };
 const nomeApp = (k) => { const n = (APPLICAZIONI.find(([x]) => x === k) || [k, k])[1]; return en() ? ({ "Rete AC": "AC mains", Fotovoltaico: "Photovoltaic", DC: "DC", "Dati / segnali": "Data / signals" }[n] || n) : n; };
 const fmt = (n, u) => (n === null || n === undefined || n === "" ? "" : `${String(n).replace(".", en() ? "." : ",")} ${u}`);
 function riassunto(a) {
-  return [nomeApp(a.applicazione), a.tipo && `${T("tipo", "type")} ${a.tipo}`, a.poli && `${a.poli} ${T("poli", "poles")}`, a.sistema, a.uc && `Uc ${fmt(a.uc, "V")}`, a.iimp_polo && `Iimp ${fmt(a.iimp_polo, "kA")}`, a.in_ka && `In ${fmt(a.in_ka, "kA")}`, a.imax_ka && `Imax ${fmt(a.imax_ka, "kA")}`, a.up_kv && `Up ${fmt(a.up_kv, "kV")}`, a.segnalazione === true && T("segnalazione a distanza", "remote signalling")].filter(Boolean).join(" · ");
+  return [nomeApp(a.applicazione), a.tipo && `${T("tipo", "type")} ${a.tipo}`, a.poli && `${a.poli} ${T("poli", "poles")}`, a.sistema, a.uc && `Uc ${fmt(a.uc, "V")}`, a.iimp_polo && `Iimp ${vista === "impianto" ? "≥ " : ""}${fmt(a.iimp_polo, "kA")}`, a.in_ka && `In ${vista === "impianto" ? "≥ " : ""}${fmt(a.in_ka, "kA")}`, a.imax_ka && `Imax ${fmt(a.imax_ka, "kA")}`, a.up_kv && `Up ${vista === "impianto" ? "≤ " : ""}${fmt(a.up_kv, "kV")}`, a.segnalazione === true && T("segnalazione a distanza", "remote signalling")].filter(Boolean).join(" · ");
 }
+// fonte: link alla scheda; se non è il sito del produttore l'app lo dice (Marco 06/12/2026: solo siti ufficiali)
+const fonteDi = (a) => (a.fonte ? ` · <a href="${esc(a.fonte)}" target="_blank" rel="noopener">${T("scheda", "datasheet")}</a>` : "") + (a.ufficiale ? (a.verificato_il ? ` · ${T("verificato sul sito ufficiale il", "checked on the official site on")} ${esc(a.verificato_il.split("-").reverse().join("/"))}` : "") : ` · <span class="esito simile">${T("dati da verificare sul sito ufficiale", "data to be checked on the official site")}</span>`);
 const codice = (c, pagina) => (window.oboCodice ? window.oboCodice.html(c, { pagina }) : `<b>${esc(c)}</b>`);
 
 // ---------- viste ----------
@@ -69,8 +73,8 @@ function cartaProposta(r, i) {
     ${o.scheda && /^https:\/\//.test(o.scheda) ? `<div class="azioni-r"><a class="btn" href="${esc(o.scheda)}" target="_blank" rel="noopener">${T("Scheda tecnica OBO", "OBO datasheet")}</a></div>` : ""}
   </div>`;
 }
-function elencoProposte(a) {
-  const p = proposte(a, OBO);
+function elencoProposte(a, lista = OBO, n = 3) {
+  const p = proposte(a, lista, n);
   if (!p.length) return `<p class="msg">${T("Nessuno SPD OBO compatibile con questi dati: controlla tipo, poli e Uc, oppure chiedi all'ufficio tecnico.", "No compatible OBO SPD for these data: check type, poles and Uc, or ask the technical office.")}</p>`;
   return `<div class="proposte">${p.map((r, i) => cartaProposta(r, i)).join("")}</div>`;
 }
@@ -103,7 +107,7 @@ function vistaConverti() {
       const p = proposte(a, OBO);
       righe.push([a.codice, a.marca, p[0] ? p[0].obo.codice : "", p[0] ? `${p[0].obo.nome} (${p[0].confermato ? T("confermato", "confirmed") : `${p[0].esito} ${p[0].punteggio}%`})` : T("nessun equivalente", "no equivalent")]);
       html += `<section class="blocco risultato"><header><span class="marca">${esc(a.marca)}</span><h3>${esc(a.codice)}</h3>${a.nome ? `<span>${esc(a.nome)}</span>` : ""}</header>
-        <p class="dati">${esc(riassunto(a))}${a.fonte ? ` · <a href="${esc(a.fonte)}" target="_blank" rel="noopener">${T("scheda", "datasheet")}</a>` : ""}${a.verificato_da && a.codice_obo ? ` · ${T("equivalente confermato da", "equivalent confirmed by")} ${esc(a.verificato_da)}` : ""}${a.note ? ` · ${esc(a.note)}` : ""}</p>
+        <p class="dati">${esc(riassunto(a))}${fonteDi(a)}${a.verificato_da && a.codice_obo ? ` · ${T("equivalente confermato da", "equivalent confirmed by")} ${esc(a.verificato_da)}` : ""}${a.note ? ` · ${esc(a.note)}` : ""}</p>
         ${elencoProposte(a)}</section>`;
     }
   }
@@ -136,6 +140,40 @@ function vistaDati() {
     <div class="blocco" id="anteprima"><h2>${T("Equivalente OBO", "OBO equivalent")}</h2>${!a.tipo && !a.uc && !a.poli ? `<p class="msg">${T("Indica almeno tipo, poli e Uc.", "Enter at least type, poles and Uc.")}</p>` : elencoProposte(a)}</div>`;
 }
 
+// ---------- scegli per impianto: dai dati dell'impianto ai criteri, poi le stesse proposte ----------
+function vistaImpianto() {
+  const i = imp;
+  const sel = (campo, voci) => `<select data-imp="${campo}">${voci.map((v) => `<option value="${esc(v[0])}" ${String(i[campo]) === String(v[0]) ? "selected" : ""}>${esc(en() && v[2] ? v[2] : v[1])}</option>`).join("")}</select>`;
+  const campo = (nome, html, aiuto) => `<label class="campo"><span>${nome}${aiuto ? ` <small>${aiuto}</small>` : ""}</span>${html}</label>`;
+  const rete = i.cosa === "ac3" || i.cosa === "ac1" || i.cosa === "ev";
+  const tri = i.cosa === "ac3" || (i.cosa === "ev" && i.fasi === "3");
+  const sistemi = (tri ? ["TN-C", "TN-S", "TT"] : ["TN-S", "TT"]).map((x) => [x, x]);
+  let campi = campo(T("Che cosa proteggi", "What you protect"), sel("cosa", COSA));
+  if (i.cosa === "ev") campi += campo(T("Alimentazione", "Supply"), sel("fasi", [["3", "Trifase", "Three-phase"], ["1", "Monofase", "Single-phase"]]));
+  if (rete) campi += campo(T("Sistema", "System"), sel("sistema", sistemi));
+  if (i.cosa === "pv") campi += campo(T("Tensione a vuoto massima", "Maximum open-circuit voltage"), `<input inputmode="decimal" data-imp="voc" value="${esc(i.voc)}">`, "V DC");
+  if (i.cosa === "dati") campi += campo(T("Tensione del segnale", "Signal voltage"), sel("segnale", SEGNALI));
+  if (i.cosa !== "pv") campi += campo(T("Dove va lo SPD", "Where the SPD goes"), sel("punto", PUNTI));
+  campi += campo(T("Fulmine", "Lightning"), sel("lps", LPS));
+  if (i.cosa === "pv" && i.lps === "si") campi += campo(T("Distanza di sicurezza dall'LPS", "Separation distance from the LPS"), sel("distanza", [["no", "Non rispettata", "Not kept"], ["si", "Rispettata", "Kept"]]));
+  if (rete && i.lps === "si" && i.punto === "ingresso") campi += campo(T("Livello di protezione (LPL)", "Lightning protection level (LPL)"), sel("lpl", LPL), T("dalla relazione LPS", "from the LPS report"));
+  campi += campo(T("Segnalazione a distanza", "Remote signalling"), sel("segnalazione", [["", T("indifferente", "any")], ["si", T("sì", "yes")], ["no", "no"]]));
+  const r = criteriImpianto(i), c = r.criteri;
+  let lista = r.ucMin == null ? OBO : OBO.filter((o) => o.uc != null && o.uc >= r.ucMin && o.uc <= r.ucMax);
+  // linee dati: se ci sono articoli con la tensione nel nome (PDP-2-24…) si propongono quelli
+  if (r.tensioneNome) { const re = new RegExp(`(^|[^0-9.,])${r.tensioneNome}([^0-9]|$)`), n = lista.filter((o) => re.test(o.nome)); if (proposte(c, n).length) lista = n; }
+  let senzaTipo = false, risultato = proposte(c, lista, 6).length ? elencoProposte(c, lista, 6) : "";
+  if (!risultato && c.applicazione === "dati") { senzaTipo = proposte({ ...c, tipo: "" }, lista, 6).length > 0; if (senzaTipo) risultato = elencoProposte({ ...c, tipo: "" }, lista, 6); }
+  if (!risultato) risultato = elencoProposte(c, lista, 6);
+  const criteri = [riassunto(c), ...r.riassunto.map((x) => (en() ? x.en : x.it))].filter(Boolean).join(" · ");
+  return `<div class="blocco"><h2>${T("Il tuo impianto", "Your installation")}</h2>
+    <p class="msg">${T("Rispondi alle domande: l'app ricava tipo, poli e valori dello SPD e propone gli articoli OBO adatti.", "Answer the questions: the app works out SPD type, poles and values and proposes suitable OBO items.")}</p>
+    <form id="moduloImp" class="modulo" autocomplete="off" onsubmit="return false">${campi}</form></div>
+    <div class="blocco"><h2>${T("Che cosa serve", "What is needed")}</h2><p><b>${esc(criteri)}</b></p>
+    ${r.note.length ? `<ul class="voci">${r.note.map((x) => `<li class="info">${esc(en() ? x.en : x.it)}</li>`).join("")}</ul>` : ""}</div>
+    <div class="blocco"><h2>${T("SPD OBO adatti", "Suitable OBO SPDs")}</h2>${senzaTipo ? `<p class="avviso">${T("Nessuno del tipo richiesto con questa tensione: ecco quelli con la tensione giusta, controlla il tipo sulla scheda.", "None of the required type at this voltage: here are those with the right voltage, check the type on the datasheet.")}</p>` : ""}${risultato}</div>`;
+}
+
 function vistaElenco() {
   const k = chiaveCodice(filtroTesto);
   const marche = [...new Set(ALTRI.map((x) => x.marca))].sort((a, b) => a.localeCompare(b));
@@ -145,7 +183,7 @@ function vistaElenco() {
       <label class="campo" style="flex:1;min-width:200px"><span>${T("Cerca", "Search")}</span><input id="filtroTesto" type="search" placeholder="${T("codice o nome", "code or name")}" value="${esc(filtroTesto)}"></label>
       <a class="btn" href="${TABELLA}" target="_blank" rel="noopener">${T("Apri la tabella condivisa", "Open the shared table")}</a></div>
     ${l.length ? `<div class="scorri"><table class="elenco"><thead><tr><th>${T("Marca", "Brand")}</th><th>${T("Codice", "Code")}</th><th class="lungo">${T("Dati", "Data")}</th><th>${T("Equivalente OBO", "OBO equivalent")}</th></tr></thead><tbody>
-      ${l.slice(0, 500).map((a) => { const p = proposte(a, OBO, 1)[0]; return `<tr><td>${esc(a.marca)}</td><td><button class="btn" data-azione="apri" data-codice="${esc(a.codice)}" title="${T("Converti", "Convert")}">${esc(a.codice)}</button>${a.nome ? `<br><small>${esc(a.nome)}</small>` : ""}</td><td class="lungo"><small>${esc(riassunto(a))}</small></td>
+      ${l.slice(0, 500).map((a) => { const p = proposte(a, OBO, 1)[0]; return `<tr><td>${esc(a.marca)}</td><td><button class="btn" data-azione="apri" data-codice="${esc(a.codice)}" title="${T("Converti", "Convert")}">${esc(a.codice)}</button>${a.nome ? `<br><small>${esc(a.nome)}</small>` : ""}</td><td class="lungo"><small>${esc(riassunto(a))}${fonteDi(a)}</small></td>
         <td>${p ? `${codice(p.obo.codice, p.obo.url)}<br>${esc(p.obo.nome)}<br><small>${p.confermato ? T("confermato", "confirmed") : `${p.esito} ${p.punteggio}%`}</small>` : `<small>${T("nessuno", "none")}</small>`}</td></tr>`; }).join("")}
     </tbody></table></div>${l.length > 500 ? `<p class="msg">${T("Mostrati i primi 500: restringi con la ricerca.", "First 500 shown: narrow with the search.")}</p>` : ""}` : `<p class="msg">${T("Nessuno SPD in questo elenco.", "No SPD in this list.")}</p>`}</div>`;
 }
@@ -154,7 +192,7 @@ function vistaElenco() {
 function disegna() {
   if ($("app").hidden) return;
   document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === vista)));
-  $("vista").innerHTML = vista === "converti" ? vistaConverti() : vista === "dati" ? vistaDati() : vistaElenco();
+  $("vista").innerHTML = vista === "converti" ? vistaConverti() : vista === "impianto" ? vistaImpianto() : vista === "dati" ? vistaDati() : vistaElenco();
   $("piedeNota").innerHTML = `${T("Gli SPD delle altre marche stanno nella", "Other brands' SPDs are kept in the")} <a href="${TABELLA}" target="_blank" rel="noopener">${T("tabella condivisa «Conversione SPD – SPD di altre marche»", "shared table «Conversione SPD – SPD di altre marche»")}</a>${T(", che l'app rilegge ogni giorno. Gli SPD OBO vengono dal catalogo di Progettazione LPS. La proposta confronta i valori tecnici: verifica sempre la scheda prima di ordinare.", ", which the app reads again every day. OBO SPDs come from the LPS Design catalogue. The proposal compares technical values: always check the datasheet before ordering.")}`;
   try { window.OBORegistro?.uso(vista); } catch {}
 }
@@ -167,6 +205,7 @@ $("vista").addEventListener("input", (e) => {
 });
 $("vista").addEventListener("change", (e) => {
   if (e.target.id === "filtroMarca") { filtroMarca = e.target.value; disegna(); }
+  else if (e.target.dataset.imp) { imp[e.target.dataset.imp] = e.target.value; disegna(); }
   else if (e.target.dataset.campo === "applicazione") { ricerca.applicazione = e.target.value; disegna(); }
 });
 $("vista").addEventListener("click", async (e) => {

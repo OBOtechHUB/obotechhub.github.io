@@ -40,7 +40,7 @@ jobs:
           cp torrette/*.html torrette/*.js site/torrette/
           mkdir -p site/torrette/img && cp torrette/img/* site/torrette/img/
           cp zavorra-wrr/index.html zavorra-wrr/app.js zavorra-wrr/calcolatore.js zavorra-wrr/calc.js zavorra-wrr/dati.js zavorra-wrr/storage.js zavorra-wrr/relazione.js zavorra-wrr/luogo.js zavorra-wrr/logo-obo.png zavorra-wrr/zavorra.css site/zavorra-wrr/   # Zavorra telai inverter WRR
-          mkdir -p site/spd/dati && cp spd/index.html spd/app.js spd/confronto.js site/spd/ && cp spd/dati/altre-marche.json site/spd/dati/   # Conversione SPD
+          mkdir -p site/spd/dati && cp spd/index.html spd/app.js spd/confronto.js spd/impianto.js site/spd/ && cp spd/dati/altre-marche.json site/spd/dati/   # Conversione SPD
           cp prodotti/*.html prodotti/*.js site/prodotti/ 2>/dev/null || true
           # dati dei prodotti per l'app (le cache complete restano solo nel repository)
           for f in prodotti categorie notizie pagine novita stato evidenza; do cp prodotti/dati/$f.json site/prodotti/dati/ 2>/dev/null || true; done

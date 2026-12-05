@@ -151,7 +151,7 @@ export function confronta(a, o) {
     else if ((pA === "3+N" && o.poli === "4") || (pA === "4" && o.poli === "3+N")) v("Poli", `${o.poli} invece di ${pA}: verifica il sistema (TT richiede 3+N)`, "attenzione", 15);
     else if (!o.poli) v("Poli", `non indicati nel catalogo OBO (altro: ${pA})`, "attenzione", 12);
     else return null;
-  } else if (o.poli) v("Poli", `OBO ${o.poli}; poli dell'altro SPD non indicati`, "attenzione", 8);
+  } else if (o.poli && app !== "pv" && app !== "dati") v("Poli", `OBO ${o.poli}; poli dell'altro SPD non indicati`, "attenzione", 8); // nel fotovoltaico e nei dati i «poli» non si confrontano così
 
   const au = numero(a.uc);
   if (au !== null && o.uc !== null) {
