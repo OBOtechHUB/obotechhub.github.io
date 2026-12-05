@@ -13,6 +13,8 @@ export const CONFIG = {
 // abilitataSe: riceve le sezioni abilitate all'utente (Admin → Utenti → Cambia sezioni).
 // intro / intro_en: cosa fa l'app, per chi non l'ha ancora abilitata (scheda bloccata con «Richiedi l'accesso»).
 // richiesta: id dell'app nella richiesta all'amministratore (tabella richieste_app, SQL 21); senza, l'app non si richiede.
+// App nuova abilitata persona per persona: abilitataSe: (sezioni) => sezioni.includes("app_<id>") — compare da sola in
+// Amministrazione (Cambia sezioni, App che può usare, richieste), che legge questo file. abilitataSe: () => true = per tutti.
 export const APP = [
   {
     id: "progetti",
