@@ -101,8 +101,11 @@ export const APP = [
     descrizione_en: "From a DEHN or other brand's surge arrester code to the OBO equivalent, by comparing type, poles, Uc, Up and currents.",
     icona: "spd",
     url: "spd/",
-    // per tutti gli utenti e i visitatori (sola lettura): gli SPD delle altre marche stanno nella tabella condivisa
-    abilitataSe: () => true,
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Conversione SPD); solo Progetti è per tutti
+    richiesta: "spd",
+    intro: ["Dal codice di uno scaricatore di un'altra marca all'equivalente OBO.", "Confronto voce per voce di tipo, poli, Uc, Up e correnti.", "Ricerca anche per dati tecnici, copiati dalla scheda."],
+    intro_en: ["From another brand's surge arrester code to the OBO equivalent.", "Item-by-item comparison of type, poles, Uc, Up and currents.", "Search by technical data too, copied from the datasheet."],
+    abilitataSe: (sezioni) => sezioni.includes("app_spd"),
   },
   {
     id: "manutenzione",

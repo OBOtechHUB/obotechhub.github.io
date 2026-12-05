@@ -198,8 +198,13 @@ async function caricaDati() {
       let vis = null; try { vis = JSON.parse(leggi("obo-visitatore") || "null"); } catch {}
       if (!vis?.token) return fuori(T("Entra da OBO Hub per usare la Conversione SPD.", "Sign in from OBO Hub to use SPD conversion."));
     } else {
-      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      // entrano l'amministratore e chi ha la sezione «app_spd» (Amministrazione → Utenti → Cambia sezioni)
+      const [{ data: aal }, { data: profilo }] = await Promise.all([
+        supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+        supabase.from("accessi_profili").select("ruolo, sezioni").eq("utente", session.user.id).maybeSingle(),
+      ]);
       if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") return fuori(T("Completa l'accesso con Authenticator da OBO Hub.", "Complete the Authenticator sign-in from OBO Hub."));
+      if (!profilo || (profilo.ruolo !== "admin" && !(profilo.sezioni || []).some((s) => s === "app_spd" || s === "tutte"))) return fuori(T("Non hai accesso a questa app: chiedila da OBO Hub o all'amministratore.", "You don't have access to this app: request it from OBO Hub or ask the administrator."));
     }
     await caricaDati();
     $("cancello").hidden = true; $("app").hidden = false;
