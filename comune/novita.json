@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-06-spd-3",
+      "data": "2026-12-06",
+      "app": "spd",
+      "titolo": "Conversione SPD: alternative OBO da 280 V",
+      "voci": [
+        "Sulle reti 230/400 V (non IT) l'app propone anche gli SPD OBO da 280 V al posto di quelli di altre marche con Uc più alta (per esempio 335 V), e lo scrive nel commento della proposta.",
+        "Nella tabella condivisa, accanto a ogni SPD delle altre marche, ci sono ora l'alternativa OBO proposta, la corrispondenza e un commento con le differenze da controllare."
+      ]
+    },
+    {
       "id": "2026-12-06-spd-2",
       "data": "2026-12-06",
       "app": "spd",

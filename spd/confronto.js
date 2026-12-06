@@ -82,6 +82,11 @@ function applicazioneObo(p, d) {
 }
 
 /** Tutti gli articoli SPD OBO del catalogo, con i valori tecnici in forma confrontabile. */
+function tensioneDaNome(nome) {
+  const m = String(nome).match(/-(\d{2,4})(?=-|\s|$)/g);
+  return m ? Number(m[m.length - 1].slice(1)) : null;
+}
+
 export function spdObo(catalogo) {
   const out = [];
   for (const p of catalogo?.catalogo ?? []) {
@@ -102,7 +107,8 @@ export function spdObo(catalogo) {
         codice: v.codice, nome, prodotto: p.nome, url: p.url, foto: p.foto, scheda: v.scheda || p.scheda,
         applicazione: app, tipo,
         poli: normPoli(primo(dv, ["Pole version", "Pole number", "Number of poles"]) || poliDaNome(nome) || primo(p.datiTecnici, ["Pole version", "Pole number", "Number of poles"])),
-        uc: app === "pv" || app === "dc" ? (ucDc ?? ucAc) : (ucAc ?? ucDc),
+        // senza Uc nei dati si usa la tensione scritta nel nome (V20-DC-60 → 60 V): più bassa della Uc vera, così non si propone per tensioni maggiori
+        uc: (app === "pv" || app === "dc" ? (ucDc ?? ucAc) : (ucAc ?? ucDc)) ?? tensioneDaNome(nome),
         iimpPolo: numero(primo(d, ["Lightning surge current (10/350 μs)", "Lightning surge current (10/350 μs) [L-N]", "Lightning impulse current (10/350 μs)"])),
         iimpTot: numero(primo(d, ["Lightning surge current (10/350)", "Lightning surge current (10/350) [total]", "Lightning surge current (10/350 µs) [total]"])),
         inKa: numero(primo(d, ["Nominal discharge current (8/20 µs) [L-N]", "Nominal discharge current (8/20 µs)", "Nominal discharge current (8/20 μs)"])),
@@ -147,6 +153,9 @@ export function compatTipo(altro, obo) {
  * Confronta uno SPD di altra marca con uno SPD OBO.
  * Ritorna { punteggio 0–100, esito "equivalente" | "simile" | "diverso", voci: [{ nome, testo, stato: "ok" | "attenzione" | "no" | "info" }] } oppure null se non confrontabile.
  */
+/** Uc minima di un SPD OBO accettata al posto di uno con Uc più alta, sulle reti 230/400 V. */
+export const UC_RETE = 275;
+
 export function confronta(a, o) {
   if (!a || !o) return null;
   const app = a.applicazione || "ac";
@@ -171,9 +180,13 @@ export function confronta(a, o) {
 
   const au = numero(a.uc);
   if (au !== null && o.uc !== null) {
+    if (o.uc > au * 2.5) return null; // troppo alta: livello di protezione inadatto (es. 1500 V per un impianto da 150 V)
     if (o.uc >= au * 0.98 && o.uc > au * 1.35) v("Uc", `${fmt(o.uc, "V")}, più alta del necessario (${fmt(au, "V")})`, "info", 6);
     else if (o.uc >= au * 0.98) v("Uc", `${fmt(o.uc, "V")} ≥ ${fmt(au, "V")}`, "ok");
     else if (o.uc >= au * 0.9) v("Uc", `${fmt(o.uc, "V")} un po' più bassa di ${fmt(au, "V")}`, "attenzione", 20);
+    // reti 230/400 V (Marco 06/12/2026, «usa 280»): un OBO da 280 V o più va bene anche se l'altro ha più margine
+    // (Uc richiesta almeno 1,1 × 230 = 253 V); lo si dice nel commento
+    else if (app === "ac" && a.sistema !== "IT" && o.uc >= UC_RETE && au <= 440) v("Uc", `${fmt(o.uc, "V")} invece di ${fmt(au, "V")}: va bene per reti 230/400 V (serve almeno 253 V); controlla le sovratensioni temporanee (TOV) se l'impianto le prevede`, "attenzione", 8);
     else return null;
   } else if (au !== null) v("Uc", `non indicata nel catalogo OBO (altro ${fmt(au, "V")})`, "attenzione", 10);
 
@@ -193,6 +206,7 @@ export function confronta(a, o) {
   const ait = numero(a.iimp_tot ?? a.iimpTot);
   if (ait !== null && ait > 0 && o.iimpTot !== null) {
     if (o.iimpTot >= ait * 0.98) v("Iimp totale", `${fmt(o.iimpTot, "kA")} ≥ ${fmt(ait, "kA")}`, "ok");
+    else if (o.iimpTot >= ait * 0.9) v("Iimp totale", `${fmt(o.iimpTot, "kA")}, poco meno di ${fmt(ait, "kA")}`, "attenzione", 10);
     else v("Iimp totale", `${fmt(o.iimpTot, "kA")}, meno di ${fmt(ait, "kA")}`, "no", 30);
   }
   const an = numero(a.in_ka ?? a.inKa);
