@@ -7,7 +7,7 @@
  */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { CONFIG } from "../config.js";
-import { TIPI, POLI, APPLICAZIONI, spdObo, proposte, chiaveCodice, numero } from "./confronto.js";
+import { TIPI, POLI, APPLICAZIONI, spdObo, proposte, chiaveCodice, numero, comeAlternativa } from "./confronto.js";
 import { COSA, PUNTI, LPS, LPL, SEGNALI, IMPIANTO_INIZIALE, criteriImpianto } from "./impianto.js";
 
 const TABELLA = "https://claude.ai/artifact/UnGw3MgDUeQM7u6STJVqvM";
@@ -78,6 +78,22 @@ function elencoProposte(a, lista = OBO, n = 3) {
   if (!p.length) return `<p class="msg">${T("Nessuno SPD OBO compatibile con questi dati: controlla tipo, poli e Uc, oppure chiedi all'ufficio tecnico.", "No compatible OBO SPD for these data: check type, poles and Uc, or ask the technical office.")}</p>`;
   return `<div class="proposte">${p.map((r, i) => cartaProposta(r, i)).join("")}</div>`;
 }
+// alternative di altre marche concorrenti (stessi dati della tabella, sempre da controllare)
+function cartaAlternativa(r) {
+  const o = r.obo;
+  return `<div class="proposta">
+    <div><span class="marca">${esc(o.marca)}</span> <b>${esc(o.codice)}</b>${o.nome && o.nome !== o.codice ? `<br><span>${esc(o.nome)}</span>` : ""}</div>
+    <div><span class="esito simile">${T("Da controllare", "To be checked")} · ${r.punteggio}%</span></div>
+    <ul class="voci">${r.voci.map((v) => `<li class="${v.stato}"><strong>${esc(v.nome)}</strong> ${esc(v.testo)}</li>`).join("")}</ul>
+    ${o.fonte && /^https:\/\//.test(o.fonte) ? `<div class="azioni-r"><a class="btn" href="${esc(o.fonte)}" target="_blank" rel="noopener">${T("Scheda", "Datasheet")} ${esc(o.marca)}</a></div>` : ""}
+  </div>`;
+}
+function elencoAlternative(a) {
+  const altre = ALTRI.filter((x) => x.marca !== a.marca).map(comeAlternativa);
+  const p = proposte({ ...a, codice_obo: "" }, altre, 4);
+  if (!p.length) return "";
+  return `<h2 style="margin-top:16px">${T("Alternative di altre marche (da controllare)", "Alternatives from other brands (to be checked)")}</h2><div class="proposte">${p.map(cartaAlternativa).join("")}</div>`;
+}
 function trova(c) {
   const k = chiaveCodice(c);
   if (!k) return { esatti: [], simili: [] };
@@ -108,7 +124,7 @@ function vistaConverti() {
       righe.push([a.codice, a.marca, p[0] ? p[0].obo.codice : "", p[0] ? `${p[0].obo.nome} (${p[0].confermato ? T("confermato", "confirmed") : `${p[0].esito} ${p[0].punteggio}%`})` : T("nessun equivalente", "no equivalent")]);
       html += `<section class="blocco risultato"><header><span class="marca">${esc(a.marca)}</span><h3>${esc(a.codice)}</h3>${a.nome ? `<span>${esc(a.nome)}</span>` : ""}</header>
         <p class="dati">${esc(riassunto(a))}${fonteDi(a)}${a.verificato_da && a.codice_obo ? ` · ${T("equivalente confermato da", "equivalent confirmed by")} ${esc(a.verificato_da)}` : ""}${a.note ? ` · ${esc(a.note)}` : ""}</p>
-        ${elencoProposte(a)}</section>`;
+        ${elencoProposte(a)}${elencoAlternative(a)}</section>`;
     }
   }
   if (codici.length > 1) html += `<div class="blocco"><h2>${T("Riepilogo", "Summary")}</h2><div class="scorri"><table class="elenco"><thead><tr><th>${T("Codice", "Code")}</th><th>${T("Marca", "Brand")}</th><th>${T("Codice OBO", "OBO code")}</th><th>${T("Prodotto OBO", "OBO product")}</th></tr></thead><tbody>${righe.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2] ? codice(r[2]) : ""}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>

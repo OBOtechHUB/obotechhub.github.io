@@ -119,6 +119,22 @@ export function spdObo(catalogo) {
   return out.filter((x) => (visti.has(x.codice) ? false : (visti.add(x.codice), true)));
 }
 
+/**
+ * SPD di altre marche nella stessa forma degli SPD OBO, per proporre alternative tra le marche (Marco 06/12/2026):
+ * stesso confronto tecnico, sempre «da controllare».
+ */
+export function comeAlternativa(x) {
+  const n = (v) => (v === null || v === undefined || v === "" ? null : numero(v));
+  const sis = String(x.sistema || "");
+  return {
+    codice: x.codice, nome: x.nome || x.codice, marca: x.marca, fonte: x.fonte || "", ufficiale: !!x.ufficiale,
+    applicazione: x.applicazione || "ac", tipo: normTipo(x.tipo), poli: normPoli(x.poli),
+    uc: n(x.uc), iimpPolo: n(x.iimp_polo), iimpTot: n(x.iimp_tot), inKa: n(x.in_ka), imaxKa: n(x.imax_ka), upKv: n(x.up_kv),
+    segnalazione: x.segnalazione === true,
+    reti: sis ? (sis === "TT" ? ["TT", "TN-S"] : [sis]) : [],
+  };
+}
+
 /** Compatibilità del tipo: "uguale", "superiore" (fa di più) o null (non adatto). */
 export function compatTipo(altro, obo) {
   if (!altro || !obo) return null;

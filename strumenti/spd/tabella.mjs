@@ -29,7 +29,7 @@ const INTESTAZIONI = ["marca", "codice", "applicazione", "tipo", "poli", "uc", "
 /** valore di una cella come lo dà readCells: testo senza l'apostrofo iniziale, numeri, formule col loro valore */
 function cella(v) {
   if (v === null || v === undefined) return null;
-  if (typeof v === "object") { if ("value" in v) return cella(v.value); if ("number" in v) return v.number; if ("markdown" in v) return String(v.markdown); return null; }
+  if (typeof v === "object") { if ("value" in v) return cella(v.value); if ("number" in v) return v.number; if ("markdown" in v) return String(v.markdown); if ("date" in v) return String(v.date); if ("dateTime" in v) return String(v.dateTime); return null; }
   if (typeof v === "string") { const s = v.replace(/^'/, "").trim(); return s === "" ? null : s; }
   return v;
 }
