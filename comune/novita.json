@@ -8,7 +8,7 @@
       "titolo": "Conversione SPD: scegli lo SPD dall'impianto",
       "voci": [
         "Nuova linguetta «Scegli per impianto»: dici che cosa proteggi (rete trifase o monofase, colonnina di ricarica, fotovoltaico, corrente continua, linea dati), il sistema, dove va lo SPD e se c'è un parafulmine, e l'app ricava tipo, poli, Uc, Up e Iimp e propone gli SPD OBO adatti.",
-        "Gli SPD di DEHN, Zotup e Lovato si aggiornano ogni settimana dai siti ufficiali dei produttori; le righe con dati presi da altri siti sono segnate «dati da verificare sul sito ufficiale».",
+        "Gli SPD di DEHN, Zotup e Lovato vengono solo dai siti ufficiali dei produttori; le righe con dati presi da altri siti sono segnate «dati da verificare sul sito ufficiale».",
         "Nella tabella ci sono ora 196 SPD di DEHN, Lovato e Zotup presi dai siti ufficiali; per ogni codice l'app propone, oltre agli SPD OBO, anche le alternative delle altre marche, tutte da controllare."
       ]
     },

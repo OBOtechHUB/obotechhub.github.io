@@ -1,7 +1,7 @@
 /*
  * Conversione SPD in OBO Hub (ripresa il 06/12/2026 su richiesta di Marco).
  * - SPD OBO: catalogo di Progettazione LPS (../appOBOtechHUB/dati/obo-prodotti.json, dati tecnici di obo-bettermann.com).
- * - SPD di altre marche: tabella condivisa «Conversione SPD – SPD di altre marche» (Claude Sheets), copiata ogni giorno
+ * - SPD di altre marche: tabella condivisa «Conversione SPD – SPD di altre marche» (Claude Sheets), copiata nell'app a mano quando Marco lo chiede (niente aggiornamento automatico, Marco 06/12/2026)
  *   in dati/altre-marche.json da strumenti/spd/tabella.mjs. Qui si legge soltanto: i dati si cambiano nella tabella.
  * L'equivalente OBO nasce dal confronto dei valori tecnici (confronto.js); quello confermato da una persona viene prima.
  */
@@ -116,7 +116,7 @@ function vistaConverti() {
       righe.push([c, "", "", T("non nella tabella", "not in the table")]);
       html += `<section class="blocco risultato"><header><h3>${esc(c)}</h3><span class="dati">${T("Non è ancora nella tabella degli SPD di altre marche.", "Not yet in the table of other brands' SPDs.")}</span></header>
         ${simili.length ? `<p class="msg">${T("Forse cercavi:", "Did you mean:")} ${simili.map((s) => `<button class="btn" data-azione="usa" data-codice="${esc(s.codice)}">${esc(s.marca)} ${esc(s.codice)}</button>`).join(" ")}</p>` : ""}
-        <p class="msg">${T("Aggiungilo nella", "Add it to the")} <a href="${TABELLA}" target="_blank" rel="noopener">${T("tabella condivisa", "shared table")}</a> ${T("(l'app si aggiorna ogni giorno), oppure cerca subito l'equivalente con", "(the app updates daily), or find the equivalent now with")} <button class="btn" data-azione="dati">${T("Cerca per dati tecnici", "Search by technical data")}</button></p></section>`;
+        <p class="msg">${T("Aggiungilo nella", "Add it to the")} <a href="${TABELLA}" target="_blank" rel="noopener">${T("tabella condivisa", "shared table")}</a> ${T("(l'app si aggiorna quando i dati vengono riportati dalla tabella), oppure cerca subito l'equivalente con", "(the app is updated when the table data is brought in), or find the equivalent now with")} <button class="btn" data-azione="dati">${T("Cerca per dati tecnici", "Search by technical data")}</button></p></section>`;
       continue;
     }
     for (const a of esatti) {
@@ -209,7 +209,7 @@ function disegna() {
   if ($("app").hidden) return;
   document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === vista)));
   $("vista").innerHTML = vista === "converti" ? vistaConverti() : vista === "impianto" ? vistaImpianto() : vista === "dati" ? vistaDati() : vistaElenco();
-  $("piedeNota").innerHTML = `${T("Gli SPD delle altre marche stanno nella", "Other brands' SPDs are kept in the")} <a href="${TABELLA}" target="_blank" rel="noopener">${T("tabella condivisa «Conversione SPD – SPD di altre marche»", "shared table «Conversione SPD – SPD di altre marche»")}</a>${T(", che l'app rilegge ogni giorno. Gli SPD OBO vengono dal catalogo di Progettazione LPS. La proposta confronta i valori tecnici: verifica sempre la scheda prima di ordinare.", ", which the app reads again every day. OBO SPDs come from the LPS Design catalogue. The proposal compares technical values: always check the datasheet before ordering.")}`;
+  $("piedeNota").innerHTML = `${T("Gli SPD delle altre marche stanno nella", "Other brands' SPDs are kept in the")} <a href="${TABELLA}" target="_blank" rel="noopener">${T("tabella condivisa «Conversione SPD – SPD di altre marche»", "shared table «Conversione SPD – SPD di altre marche»")}</a>${T(": i dati sono da controllare e vengono riportati nell'app a mano. Gli SPD OBO vengono dal catalogo di Progettazione LPS. La proposta confronta i valori tecnici: verifica sempre la scheda prima di ordinare.", ": the data are to be checked and are brought into the app by hand. OBO SPDs come from the LPS Design catalogue. The proposal compares technical values: always check the datasheet before ordering.")}`;
   try { window.OBORegistro?.uso(vista); } catch {}
 }
 document.querySelectorAll("[data-vista]").forEach((b) => { b.onclick = () => { vista = b.dataset.vista; disegna(); }; });
