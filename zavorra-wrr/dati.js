@@ -601,10 +601,9 @@ export const DATI = {
    "h": 595,
    "p": 310,
    "kg": 50,
-   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
-   "ufficiale": false
+   "fonte": "https://ger.sungrowpower.com/upload/file/20210204/DE%20DS%20SG33CX%20SG40CX%20SG50CX%20Datenblatt.pdf",
+   "verificato": "2026-12-07",
+   "nota": "potenza in kVA a 45 °C; scheda ufficiale Sungrow del 2021 (B×H×T); misure e peso abbinati al modello dalla posizione nella tabella del PDF: ricontrollare a vista; esiste la serie nuova CX-P2"
   },
   {
    "marca": "Sungrow",
@@ -614,10 +613,9 @@ export const DATI = {
    "h": 645,
    "p": 310,
    "kg": 58,
-   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
-   "ufficiale": false
+   "fonte": "https://ger.sungrowpower.com/upload/file/20210204/DE%20DS%20SG33CX%20SG40CX%20SG50CX%20Datenblatt.pdf",
+   "verificato": "2026-12-07",
+   "nota": "potenza in kVA a 45 °C; scheda ufficiale Sungrow del 2021 (B×H×T); misure e peso abbinati al modello dalla posizione nella tabella del PDF: ricontrollare a vista; esiste la serie nuova CX-P2"
   },
   {
    "marca": "Sungrow",
@@ -627,10 +625,9 @@ export const DATI = {
    "h": 645,
    "p": 310,
    "kg": 62,
-   "fonte": "https://www.solartraders.com/uploads/production/data_sheet/file/8098/datasheet_Sungrow_SG50CX.pdf?locale=de",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: la scheda ufficiale Sungrow non è più disponibile (modello sostituito dalla serie CX-P2)",
-   "ufficiale": false
+   "fonte": "https://ger.sungrowpower.com/upload/file/20210204/DE%20DS%20SG33CX%20SG40CX%20SG50CX%20Datenblatt.pdf",
+   "verificato": "2026-12-07",
+   "nota": "potenza in kVA a 45 °C; scheda ufficiale Sungrow del 2021 (B×H×T); misure e peso abbinati al modello dalla posizione nella tabella del PDF: ricontrollare a vista; esiste la serie nuova CX-P2"
   },
   {
    "marca": "Sungrow",
@@ -764,6 +761,126 @@ export const DATI = {
    "fonte": "https://fra.sungrowpower.com/upload/file/20230428/FR_DS_SG33_50CX-P2_Fiche_Technique.pdf",
    "verificato": "2026-12-04",
    "nota": "potenza in kVA"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-20KTL-M5",
+   "kw": 20,
+   "w": 546,
+   "h": 460,
+   "p": 228,
+   "kg": 21,
+   "fonte": "https://solar.huawei.com/download?p=%2F-%2Fmedia%2FSolar%2Fdatasheet%2FSUN2000-12_15_17_20_25KTL-M5.pdf",
+   "verificato": "2026-12-07",
+   "nota": "la scheda indica L×A×P; misure e peso con piastra di montaggio; max 22 kVA"
+  },
+  {
+   "marca": "Huawei",
+   "modello": "SUN2000-330KTL-H1",
+   "kw": 300,
+   "w": 1048,
+   "h": 732,
+   "p": 395,
+   "kg": 112,
+   "fonte": "https://solar.huawei.com/en/products/sun2000-330ktl-h1-h2/specs/",
+   "verificato": "2026-12-07",
+   "nota": "300 kW potenza attiva nominale, 330 kVA massimi; peso massimo (≤ 112 kg) con piastra di montaggio; modello da centrali (uscita 800 V)"
+  },
+  {
+   "marca": "Sungrow",
+   "modello": "SG125CX-P2",
+   "kw": 125,
+   "w": 1020,
+   "h": 795,
+   "p": 360,
+   "kg": 93,
+   "fonte": "https://info-support.sungrowpower.com/application/pdf/2024/09/13/DS_20240709_SG125CX-P2_Datasheet_V6_EN.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso massimo (≤ 93 kg); la scheda indica L×A×P; 125 kVA massimi"
+  },
+  {
+   "marca": "Kostal",
+   "modello": "PIKO CI 50",
+   "kw": 50,
+   "w": 885,
+   "h": 710,
+   "p": 285,
+   "kg": 83,
+   "fonte": "https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/DB/PIKO-CI/DB_PIKO-CI-30-50-60_en.pdf",
+   "verificato": "2026-12-07",
+   "nota": "la scheda indica A/L/P 710/885/285; 55 kVA massimi; per il CI 60 la scheda dà larghezza 855: verificare la larghezza 885"
+  },
+  {
+   "marca": "Fronius",
+   "modello": "Tauro ECO 100-3-D",
+   "kw": 100,
+   "w": 1109,
+   "h": 755,
+   "p": 346,
+   "kg": 103,
+   "fonte": "https://www.fronius.com/it-it/italy/energia-solare/installatori-e-partner/dati-tecnici/tutti-i-prodotti/inverter/fronius-tauro-eco/tauro-eco-100-3-d",
+   "verificato": "2026-12-07",
+   "nota": "100 kVA massimi; 121 kg con imballo"
+  },
+  {
+   "marca": "Fronius",
+   "modello": "Symo Advanced 20.0-3-M",
+   "kw": 20,
+   "w": 510,
+   "h": 725,
+   "p": 225,
+   "kg": 39.8,
+   "fonte": "https://www.fronius.com/de-at/austria/solarenergie/installateure-partner/technische-daten/alle-produkte/wechselrichter/fronius-symo-advanced/symo-advanced-20-0-3-m",
+   "verificato": "2026-12-07",
+   "nota": "20 kVA massimi"
+  },
+  {
+   "marca": "SMA",
+   "modello": "Sunny Highpower PEAK3 (SHP 150-20)",
+   "kw": 150,
+   "w": 770,
+   "h": 830,
+   "p": 444,
+   "kg": 98,
+   "fonte": "https://files.sma.de/downloads/SHP-20-DS-en-22.pdf",
+   "verificato": "2026-12-07",
+   "nota": "150 kVA massimi; scheda del 10/2020"
+  },
+  {
+   "marca": "Fimer",
+   "modello": "PVS-120-TL",
+   "kw": 120,
+   "w": 1086,
+   "h": 869,
+   "p": 419,
+   "kg": 125,
+   "fonte": "https://www.fimer.com/sites/default/files/FIMER_PVS-100-120-TL-6MPPT-2MPPT__EN_Rev_C.pdf",
+   "verificato": "2026-12-07",
+   "nota": "la scheda indica A×L×P 869×1086×419; peso in due pezzi: 70 kg modulo di potenza + circa 55 kg scatola cavi (circa 125 kg in tutto)"
+  },
+  {
+   "marca": "ZCS Azzurro",
+   "modello": "3PH 110KTL-V4",
+   "kw": 110,
+   "w": 970,
+   "h": 695,
+   "p": 325,
+   "kg": 75,
+   "fonte": "https://www.zcsazzurro.com/uploads/documetazione/Datasheet-ZCS-3PH-100-110KTL-V4-EN.pdf",
+   "verificato": "2026-12-07",
+   "nota": "la scheda indica H×L×D 695×970×325; 125 kVA massimi"
+  },
+  {
+   "marca": "SolarEdge",
+   "modello": "SE33.3K",
+   "kw": 33.3,
+   "w": 317,
+   "h": 550,
+   "p": 273,
+   "kg": 32,
+   "fonte": "https://www.solaredge.com/sites/default/files/se-three-phase-inverter-with-setapp-configuration-datasheet-it.pdf",
+   "verificato": "2026-12-07",
+   "nota": "la scheda indica A×L×P 550×317×273; con il dispositivo di sicurezza 836×317×300 mm e 36,5 kg"
   }
  ],
  "quadri": [
@@ -775,10 +892,9 @@ export const DATI = {
    "h": 330,
    "p": 214,
    "kg": 4.511,
-   "fonte": "https://www.mouser.es/datasheet/3/864/1/2683350000_PVN1M2I6S0FXV2O0TXPX10_en.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: scheda ufficiale Weidmüller non raggiungibile oggi (fonte distributore)",
-   "ufficiale": false
+   "fonte": "https://eshop.weidmueller.com/en/pvn1m2i6s0fxv2o0txpx10/p/2683350000",
+   "verificato": "2026-12-07",
+   "nota": "fuori produzione (ultimo ordine circa fine luglio 2023); alternativa Weidmüller: PVN DC 3I 3O 2MPP SW SPD1R CG 11 (2890600000); pagina ufficiale eshop.weidmueller.com"
   },
   {
    "marca": "Weidmüller",
@@ -812,10 +928,9 @@ export const DATI = {
    "h": 235,
    "p": 172,
    "kg": 4.21,
-   "fonte": "https://shop.solexis.ch/it/documents/file/electricit%c3%a9/weidm%c3%bcller/ft_it_weidm%c3%bcller_boitier_2890600000_e4e01-258.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: scheda ufficiale Weidmüller non raggiungibile oggi (fonte distributore); la descrizione della scheda dà larghezza 200 mm, la tabella 400 mm: verificare",
-   "ufficiale": false
+   "fonte": "https://eshop.weidmueller.com/en/pvn-dc-3i-3o-2mpp-sw-spd1r-cg-11/p/2890600000",
+   "verificato": "2026-12-07",
+   "nota": "la descrizione della scheda dà 235×200×172 mm (H×L×P), la tabella larghezza 400 mm: verificare; pagina ufficiale eshop.weidmueller.com"
   },
   {
    "marca": "Weidmüller",
@@ -886,10 +1001,9 @@ export const DATI = {
    "w": 340,
    "h": 282,
    "p": 141,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://contactitalia.it/prodotti/fotovoltaico/quadri-elettrici-per-fotovoltaico/quadri-di-campo-dc/quadro-di-campo-1-stringa/",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; misure B×H×P"
   },
   {
    "marca": "Contact Italia",
@@ -898,10 +1012,9 @@ export const DATI = {
    "w": 340,
    "h": 282,
    "p": 141,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://www.contactitalia.it/cataloghi/CatalogoFTV.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato nel catalogo; misure B×H×P (catalogo 2022, pp. 118–121), codici abbinati alle misure dalla posizione nella tabella"
   },
   {
    "marca": "Contact Italia",
@@ -910,10 +1023,9 @@ export const DATI = {
    "w": 340,
    "h": 432,
    "p": 161,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://www.contactitalia.it/cataloghi/CatalogoFTV.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato nel catalogo; misure B×H×P (catalogo 2022, pp. 118–121), codici abbinati alle misure dalla posizione nella tabella"
   },
   {
    "marca": "Contact Italia",
@@ -922,10 +1034,9 @@ export const DATI = {
    "w": 340,
    "h": 432,
    "p": 161,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://www.contactitalia.it/cataloghi/CatalogoFTV.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato nel catalogo; misure B×H×P (catalogo 2022, pp. 118–121), codici abbinati alle misure dalla posizione nella tabella"
   },
   {
    "marca": "Contact Italia",
@@ -934,10 +1045,9 @@ export const DATI = {
    "w": 850,
    "h": 550,
    "p": 300,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://www.contactitalia.it/cataloghi/CatalogoFTV.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato nel catalogo; misure B×H×P (catalogo 2022, pp. 118–121), codici abbinati alle misure dalla posizione nella tabella"
   },
   {
    "marca": "Contact Italia",
@@ -946,10 +1056,9 @@ export const DATI = {
    "w": 850,
    "h": 550,
    "p": 300,
-   "fonte": "https://elettroclimashop.com/cdn/3617469.pdf",
-   "verificato": "2026-12-03",
-   "nota": "NON UFFICIALE – non proposto: catalogo trovato solo presso un distributore; peso non indicato nel catalogo",
-   "ufficiale": false
+   "fonte": "https://www.contactitalia.it/cataloghi/CatalogoFTV.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato nel catalogo; misure B×H×P (catalogo 2022, pp. 118–121), codici abbinati alle misure dalla posizione nella tabella"
   },
   {
    "marca": "Cabur",
@@ -1124,6 +1233,119 @@ export const DATI = {
    "fonte": "https://datasheet.weidmueller.com/pdf/en/8000107558/scope/2",
    "verificato": "2026-12-04",
    "nota": "la scheda per i capitolati riporta 600 x 469,5 x 248,9 mm (L x H x P) per il solo contenitore"
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVN DC 3I 3O 3MPP SW SPD1R WM4 11 (2890490000)",
+   "ingressi": "9 stringhe, 3 MPPT",
+   "w": 400,
+   "h": 340,
+   "p": 226,
+   "kg": 6.852,
+   "fonte": "https://eshop.weidmueller.com/en/pvn-dc-3i-3o-3mpp-sw-spd1r-wm4-11/p/2890490000",
+   "verificato": "2026-12-07",
+   "nota": "il testo per i capitolati dà altezza 339 mm; alternativa indicata per il 2683220000; pagina ufficiale eshop.weidmueller.com"
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVN DC 3IF 3O 2MPP SW SPD1R WM4 10 (2683100000)",
+   "ingressi": "6 stringhe, 2 MPPT",
+   "w": 600,
+   "h": 340,
+   "p": 172,
+   "kg": 6.981,
+   "fonte": "https://eshop.weidmueller.com/de/pvn-dc-3if-3o-2mpp-sw-spd1r-wm4-10/p/2683100000",
+   "verificato": "2026-12-07",
+   "nota": "profondità 250 mm con i componenti montati; il testo per i capitolati dà 334×558×249 mm (H×L×P): misure da verificare; pagina ufficiale eshop.weidmueller.com"
+  },
+  {
+   "marca": "Weidmüller",
+   "modello": "PVN DC 3IF 3O 1MPP SW SPD1R WM4 10 (2683090000)",
+   "ingressi": "3 stringhe, 1 MPPT",
+   "w": 300,
+   "h": 340,
+   "p": 172,
+   "kg": 3.244,
+   "fonte": "https://eshop.weidmueller.com/en/pvn-dc-3if-3o-1mpp-sw-spd1r-wm4-10/p/2683090000",
+   "verificato": "2026-12-07",
+   "nota": "profondità 215 mm con i componenti montati; il testo per i capitolati dà 334×302×214 mm: misure da verificare; pagina ufficiale eshop.weidmueller.com"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISA0402CA10",
+   "ingressi": "4 stringhe, 2 MPPT",
+   "w": 295,
+   "h": 495,
+   "p": 130,
+   "fonte": "https://www.cabur.it/en/prodotto/isa0402ca10/",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza; la tabella dice 4 stringhe, il testo «fino a 8 ingressi»: verificare; 1000 V"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISA0201CA10",
+   "ingressi": "2 stringhe, 1 MPPT",
+   "w": 275,
+   "h": 200,
+   "p": 111,
+   "fonte": "https://www.cabur.it/prodotto/isa0201ca10/",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza; 1000 V"
+  },
+  {
+   "marca": "Cabur",
+   "modello": "ISB0201CA06",
+   "ingressi": "2 stringhe, 1 MPPT",
+   "w": 275,
+   "h": 200,
+   "p": 111,
+   "fonte": "https://www.cabur.it/prodotto/isb0201ca06/",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; misure con i connettori, la scheda non dice quale è la larghezza; 600 V"
+  },
+  {
+   "marca": "ABB",
+   "modello": "Quadro di stringa 4 IN-2 OUT EUROPA65 36M2F (1SLM300400A1740)",
+   "ingressi": "4 stringhe, 2 uscite",
+   "w": 380,
+   "h": 392,
+   "p": 140,
+   "fonte": "https://library.e.abb.com/public/4460ad49ad5949178e152d8c1e0dbf48/CT_combiner_ITA_WEB.pdf?x-sign=mHllVgLMJ7nme%2FMvCrdwTCvmGu5wOSLTmuPE5m2z5YWcfdSs1VEWh34EY8VbUfoF",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; catalogo L×A×P; il catalogo parla di uscite, non di MPPT; 1000 V"
+  },
+  {
+   "marca": "ABB",
+   "modello": "Quadro di stringa 2 IN-2 OUT EUROPA65 36M2F (1SLM300200A1740)",
+   "ingressi": "2 stringhe, 2 uscite",
+   "w": 380,
+   "h": 392,
+   "p": 140,
+   "fonte": "https://library.e.abb.com/public/4460ad49ad5949178e152d8c1e0dbf48/CT_combiner_ITA_WEB.pdf?x-sign=mHllVgLMJ7nme%2FMvCrdwTCvmGu5wOSLTmuPE5m2z5YWcfdSs1VEWh34EY8VbUfoF",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; catalogo L×A×P; 1000 V"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "2 stringhe Vr. 11MF (7852011MF1)",
+   "ingressi": "2 stringhe, 2 MPPT",
+   "w": 307,
+   "h": 409,
+   "p": 150,
+   "fonte": "https://www.italweber.it/static/upload/products_schede_tecniche/2%20stringhe%20-%207852011MF1%20-%20Scheda%20tecnica.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; la scheda non dice quale misura è la larghezza; 1000 V"
+  },
+  {
+   "marca": "Italweber",
+   "modello": "2 stringhe Vr. 04P1 (7852014P1)",
+   "ingressi": "2 stringhe, 2 uscite",
+   "w": 307,
+   "h": 409,
+   "p": 150,
+   "fonte": "https://www.italweber.it/static/upload/products_schede_tecniche/2%20stringhe%20-%207852014P1%20-%20Scheda%20tecnica.pdf",
+   "verificato": "2026-12-07",
+   "nota": "peso non indicato; la scheda non dice quale misura è la larghezza; MPPT non indicato; scheda ufficiale dello stesso codice della riga 24 (lì 400×300×140 da distributore)"
   }
  ]
 };
