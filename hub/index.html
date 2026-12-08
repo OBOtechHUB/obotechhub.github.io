@@ -783,7 +783,11 @@
       e.preventDefault(); occupato(true); errore("");
       const { error } = await supabase.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
       occupato(false);
-      if (error) { errore(/invalid/i.test(error.message) ? "Email o password non corrette." : error.message); return; }
+      if (error) {
+        // sorveglianza accessi (SQL 27): si scrivono solo email e motivo, mai la password
+        supabase.rpc("registra_tentativo_fallito", { p: { email: $("em").value.trim(), motivo: String(error.message || "").slice(0, 80) } }).then(() => {}, () => {});
+        errore(/invalid/i.test(error.message) ? "Email o password non corrette." : error.message); return;
+      }
       vista = ""; void aggiorna();
     });
     p.querySelector("#dim").addEventListener("click", () => { vista = "recupero"; void aggiorna(); });
