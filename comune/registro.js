@@ -8,6 +8,30 @@
   var SB = "https://qzfosidvjsyivaibnadf.supabase.co";
   var CHIAVE = "sb_publishable_4ZA8X-l1eNBTfhLahViHdg_Ih3aO38L";
   var tag = document.currentScript;
+  // Regole di sicurezza del browser (CSP, Marco 08/12/2026): la pagina può caricare codice solo da qui e da jsDelivr
+  // e può mandare dati solo a Supabase e ai pochi servizi usati (indirizzi, quota del terreno). Così un codice estraneo
+  // finito nella pagina non riesce a spedire dati altrove. Se si aggiunge un servizio esterno va aggiunto qui.
+  try {
+    if (!document.querySelector('meta[http-equiv="Content-Security-Policy"]')) {
+      var csp = document.createElement("meta");
+      csp.httpEquiv = "Content-Security-Policy";
+      csp.content = [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+        "connect-src 'self' data: blob: " + SB + " wss://qzfosidvjsyivaibnadf.supabase.co https://cdn.jsdelivr.net https://photon.komoot.io https://api.open-meteo.com https://www.obo.it",
+        "img-src 'self' data: blob: https:",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' data: https://fonts.gstatic.com",
+        "media-src 'self' data: blob:",
+        "worker-src 'self' blob:",
+        "frame-src 'self' blob: https://www.obo.it",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'"
+      ].join("; ");
+      (document.head || document.documentElement).insertBefore(csp, (document.head || document.documentElement).firstChild);
+    }
+  } catch (e0) {}
   var APP = (tag && tag.getAttribute("data-app")) || "hub";
   var visti = {}, inviati = 0;
 
