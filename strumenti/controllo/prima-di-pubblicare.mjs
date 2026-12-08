@@ -1,6 +1,6 @@
 // Controllo PRIMA della pubblicazione (workflow pubblica.yml): lavora sulla cartella "site" appena preparata.
 // Se qualcosa non va la pubblicazione si ferma e il sito resta quello di prima.
-//  1. ogni .js è sintatticamente valido, ogni .json si legge;
+//  1. ogni .js è sintatticamente valido, ogni .json si legge; nessun file contiene chiavi segrete;
 //  2. ogni file locale richiamato da una pagina HTML (script, css, immagini, link) esiste davvero in "site"
 //     (es. crm-import.js non copiato = 404, 25/11/2026);
 //  3. le pagine principali si aprono in Chromium senza errori JavaScript e senza file dello stesso sito mancanti
@@ -38,6 +38,25 @@ for (const f of files.filter((f) => extname(f) === ".html")) {
       if (!/\b(import|export)\b/.test(codice)) problemi.push(`Script ${i + 1} non valido in ${rel(f)}: ${e.message}`);
     }
   });
+}
+
+// 1b. chiavi segrete (Marco 08/12/2026, sicurezza): il sito è pubblico, quindi una chiave segreta finita in un file
+// pubblicato sarebbe leggibile da chiunque. Se se ne trova una la pubblicazione si ferma (la chiave pubblica sb_publishable va bene).
+const SEGRETI = [
+  [/sb_secret_[A-Za-z0-9_-]{10,}/, "chiave segreta Supabase (sb_secret)"],
+  [/-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----/, "chiave privata"],
+  [/\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,})/, "token GitHub"],
+  [/\bAKIA[0-9A-Z]{16}\b/, "chiave AWS"],
+  [/\bsk_live_[A-Za-z0-9]{20,}/, "chiave Stripe"],
+];
+const TESTO = /\.(?:js|mjs|html|json|css|txt|md|map|webmanifest|svg|csv|xml)$/i;
+for (const f of files.filter((f) => TESTO.test(f))) {
+  const t = readFileSync(f, "utf8");
+  for (const [re, nome] of SEGRETI) if (re.test(t)) problemi.push(`Possibile ${nome} nel file pubblicato ${rel(f)}: toglierla e cambiarla subito`);
+  // i token JWT con ruolo service_role (chiave di amministrazione vecchio formato)
+  for (const m of t.matchAll(/eyJ[A-Za-z0-9_-]{10,}\.(eyJ[A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{10,}/g)) {
+    try { if (JSON.parse(Buffer.from(m[1], "base64url").toString()).role === "service_role") problemi.push(`Chiave service_role Supabase nel file pubblicato ${rel(f)}: toglierla e cambiarla subito`); } catch { /* non è un JWT */ }
+  }
 }
 
 // 2. riferimenti locali
