@@ -241,7 +241,50 @@ async function dettaglio(id) {
       <div class="azioni-app"><a class="btn" href="torrette/?progetto=${enc}">+ Nuova configurazione torrette</a></div></div>
     <div class="app"><h3>${icona("mappa")}Mappa carichi ufficio tecnico</h3>${car.error && !mancaSql(car.error) ? sql(car, 18) : ""}
       ${car.error && mancaSql(car.error) ? `<p class="avviso">Da attivare: eseguire in Supabase il SQL 18.</p>` : (car.data || []).length ? `<ul>${car.data.map((c) => `<li><span><b>${esc(c.nome)}</b> · ${esc(c.persona)}</span><span class="nota">${esc(c.priorita)} · dal ${esc(c.inizio || "–")} · ${fmt(c.giorni)} gg × ${fmt(c.ore_giorno)} h</span></li>`).join("")}</ul>` : `<p class="nota" style="margin:4px 0 0">${p.codice ? `Nessun carico in Mappa con il CRM ${esc(p.codice)}.` : "Il progetto non ha numero CRM: senza CRM la Mappa non si collega."}</p>`}
-      <div class="azioni-app"><a class="btn" href="mappa-carichi/">Apri la Mappa carichi</a></div></div>`;
+      <div class="azioni-app"><a class="btn" href="mappa-carichi/">Apri la Mappa carichi</a></div></div>
+    ${p.mio ? `<div class="app" id="zonaElimina"><h3>Elimina progetto</h3><p class="nota" style="margin:4px 0 0">Solo chi ha creato il progetto può eliminarlo, insieme a tutti i suoi file.</p><div class="azioni-app"><button type="button" class="btn" id="eliminaBtn">Elimina progetto…</button></div></div>` : ""}`;
+  if (p.mio) $("eliminaBtn").onclick = () => chiediElimina(p);
+}
+
+// Eliminazione del progetto (Marco 08/12/2026, SQL 26): solo chi l'ha creato. Prima si cancellano PER SEMPRE dallo Storage
+// i file del progetto (documentazione e foto del sopralluogo, anche dei colleghi), poi il registro e infine il progetto.
+async function chiediElimina(p) {
+  const zona = $("zonaElimina"), nome = [p.codice, p.nome].filter(Boolean).join(" · ");
+  zona.innerHTML = `<h3>Elimina progetto</h3><p class="nota">Controllo i file del progetto…</p>`;
+  const { data, error } = await supabase.rpc("file_del_progetto", { p: { progetto: p.id } });
+  if (error) { zona.innerHTML = `<h3>Elimina progetto</h3><p class="avviso">${mancaSql(error) || /Could not find/i.test(error.message) ? "Da attivare: eseguire in Supabase il SQL 26 (elimina-progetto.sql)." : esc(error.message)}</p>`; return; }
+  const file = data || [], mb = file.reduce((t, f) => t + Number(f.byte || 0), 0) / 1048576;
+  zona.innerHTML = `<h3>Elimina progetto</h3>
+    <p class="avviso"><b>L'operazione è irreversibile.</b> «${esc(nome)}» sparisce dall'elenco tuo e dei colleghi con cui l'hai condiviso.
+    ${file.length ? `<br>Verranno <b>cancellati per sempre anche ${file.length} file</b> (${mb.toLocaleString("it-IT", { maximumFractionDigits: 1 })} MB): documentazione e foto del sopralluogo, compresi quelli caricati dai colleghi. <b>I file non ci saranno più e non si potranno recuperare.</b> Se ti servono, scaricali prima da Progettazione LPS → Documentazione.` : "<br>Il progetto non ha file nell'archivio."}</p>
+    ${file.length ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" id="eliminaCapito" style="width:auto;height:auto;margin-top:3px"> <span>Ho capito: i file saranno cancellati definitivamente.</span></label>` : ""}
+    <div class="azioni-app"><button type="button" class="btn" id="eliminaAnnulla">Annulla</button><button type="button" class="btn btn-primario" id="eliminaOk" ${file.length ? "disabled" : ""}>Elimina definitivamente</button></div>
+    <p class="nota" id="eliminaEsito" role="status"></p>`;
+  if (file.length) $("eliminaCapito").onchange = (e) => { $("eliminaOk").disabled = !e.target.checked; };
+  $("eliminaAnnulla").onclick = () => dettaglio(p.id);
+  $("eliminaOk").onclick = async () => {
+    $("eliminaOk").disabled = true; $("eliminaAnnulla").disabled = true;
+    const esito = (t) => { $("eliminaEsito").textContent = t; };
+    try {
+      const per = {};
+      for (const f of file) (per[f.bucket] = per[f.bucket] || []).push(f.nome);
+      let fatti = 0;
+      for (const b of Object.keys(per)) for (let i = 0; i < per[b].length; i += 100) {
+        const blocco = per[b].slice(i, i + 100);
+        const r = await supabase.storage.from(b).remove(blocco);
+        if (r.error) throw new Error("file non cancellati (" + r.error.message + "): il progetto non è stato eliminato");
+        if ((r.data || []).length < blocco.length) throw new Error("solo " + (fatti + (r.data || []).length) + " file su " + file.length + " cancellati: il progetto non è stato eliminato, riprova");
+        fatti += blocco.length; esito("Cancello i file: " + fatti + " di " + file.length + "…");
+      }
+      const reg = await supabase.rpc("registra_eliminazione_progetto", { p: { progetto: p.id, file: file.length, byte: Math.round(mb * 1048576) } });
+      if (reg.error) throw new Error(reg.error.message);
+      const del = await supabase.from("progetti").delete().eq("id", p.id).eq("utente", utente.id);
+      if (del.error) throw new Error(del.error.message);
+      scelto = null; history.replaceState(null, "", location.pathname);
+      $("dettaglio").innerHTML = `<p class="nota">Progetto «${esc(nome)}» eliminato${file.length ? `, con ${file.length} file` : ""}.</p>`;
+      await carica();
+    } catch (e) { esito("Eliminazione non riuscita: " + (e.message || e)); $("eliminaAnnulla").disabled = false; }
+  };
 }
 </script>
 <script src="testo.js"></script>

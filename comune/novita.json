@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-08-hub-1",
+      "data": "2026-12-08",
+      "app": "hub",
+      "titolo": "Progetti: eliminare un progetto con i suoi file",
+      "voci": [
+        "Chi ha creato un progetto può eliminarlo dalla pagina Progetti (riquadro «Elimina progetto») e da Progettazione LPS → Progetti.",
+        "Insieme al progetto vengono cancellati per sempre anche i suoi file (documentazione e foto del sopralluogo, compresi quelli caricati dai colleghi): l'app mostra quanti sono e quanto pesano e chiede di confermare, perché non si possono recuperare."
+      ]
+    },
+    {
       "id": "2026-12-06-spd-3",
       "data": "2026-12-06",
       "app": "spd",
@@ -30,7 +40,8 @@
       "voci": [
         "Nuova app in OBO Hub: scrivi o incolla il codice di uno scaricatore DEHN o di un'altra marca e trovi l'equivalente OBO, con il confronto voce per voce di tipo, poli, Uc, Up e correnti.",
         "«Cerca per dati tecnici»: copi i valori dalla scheda di uno SPD che non c'è ancora e l'equivalente OBO compare mentre scrivi.",
-        "Gli SPD delle altre marche stanno in una tabella condivisa che i colleghi compilano; l'app la rilegge ogni giorno. Un equivalente confermato da una persona viene proposto per primo.", "Si chiede dalla pagina iniziale di OBO Hub e la abilita l'amministratore."
+        "Gli SPD delle altre marche stanno in una tabella condivisa che i colleghi compilano; l'app la rilegge ogni giorno. Un equivalente confermato da una persona viene proposto per primo.",
+        "Si chiede dalla pagina iniziale di OBO Hub e la abilita l'amministratore."
       ]
     },
     {
