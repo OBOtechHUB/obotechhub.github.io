@@ -62,6 +62,16 @@
     if (!token() && !v) return; // solo chi è entrato
     rpc("registra_uso", { app: APP, sezione: s, visitatore: token() ? null : v });
   }
+  // niente «icona gigante» all'apertura (Marco 08/12/2026): la pagina resta nascosta finché non è arrivato crm.css
+  // (prima le icone senza misura si vedevano enormi per un attimo); al massimo 2,5 s, poi si mostra comunque
+  var mostra = function () { try { document.documentElement.classList.remove("obo-carica"); } catch (e) {} };
+  try {
+    document.documentElement.classList.add("obo-carica");
+    var nascondi = document.createElement("style");
+    nascondi.textContent = "html.obo-carica body{visibility:hidden}";
+    (document.head || document.documentElement).appendChild(nascondi);
+    setTimeout(mostra, 2500);
+  } catch (e) { mostra(); }
   // nessuna pagina deve scorrere di lato (le tabelle larghe scorrono dentro il loro riquadro)
   try {
     // stile comune di grafici e animazioni (uguale a Progettazione LPS), accanto a questo script
@@ -81,9 +91,12 @@
       try { var fp = document.createElement("script"); fp.src = new URL("fascia-progetto.js", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000); (document.head || document.documentElement).appendChild(fp); } catch (e2) {}
       // struttura come il CRM (barra scura, fondo grigio, blocchi bianchi, titoli e campi): per ultimo, vale su tutto
       var crm = document.createElement("link"); crm.rel = "stylesheet"; crm.href = new URL("crm.css", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000);
+      crm.onload = crm.onerror = function () { requestAnimationFrame(mostra); };
+      // si comincia a scaricarlo subito, mentre la pagina si carica (lo stile si applica comunque per ultimo)
+      try { var pre = document.createElement("link"); pre.rel = "preload"; pre.as = "style"; pre.href = crm.href; (document.head || document.documentElement).appendChild(pre); } catch (e4) {}
       var mettiCrm = function () { (document.head || document.documentElement).appendChild(crm); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(mettiCrm, 0); }); else mettiCrm();
-    } catch (e) { /* senza stile comune l'app resta com'è */ }
+    } catch (e) { mostra(); /* senza stile comune l'app resta com'è */ }
     // sigla d'apertura di 2-3 secondi (una volta per sessione per app), poi sparisce
     try { var sg = document.createElement("script"); sg.src = new URL("splash.js", tag && tag.src ? tag.src : location.href).href; sg.setAttribute("data-sigla", (tag && tag.getAttribute("data-app")) || "hub"); (document.head || document.documentElement).appendChild(sg); } catch (e) {}
     // numeri che scorrono ed elenchi animati (animazioni.js; le librerie stanno in animazioni-lib.js): in ordine, senza fermare la pagina
