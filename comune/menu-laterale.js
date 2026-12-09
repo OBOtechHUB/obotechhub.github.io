@@ -38,6 +38,12 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function leggi(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function scrivi(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* niente */ } }
+  // misura di riserva per le icone (Marco 09/12/2026): finché menu-laterale.css non è arrivato le icone senza misura
+  // si vedevano enormi per un attimo; con width/height nell'icona restano piccole (poi comanda lo stile)
+  function misure(el) {
+    var l = el.querySelectorAll("svg:not([width])");
+    for (var i = 0; i < l.length; i++) { l[i].setAttribute("width", "18"); l[i].setAttribute("height", "18"); }
+  }
   function icona(s) { s = String(s || ""); if (s.indexOf("<svg") === 0) return s.replace("<svg", '<svg aria-hidden="true" focusable="false"'); return s ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + s + "</svg>" : ""; }
 
   function crea(o) {
@@ -88,6 +94,7 @@
     if (o.piede && o.piede.length) h += '<div class="ml-piede">' + o.piede.map(htmlVoce).join("") + "</div>";
     h += "</nav>";
     radice.innerHTML = h;
+    misure(radice);
 
     function htmlVoce(v) {
       var attr = ' class="ml-voce" data-chiave="' + esc(v.chiave) + '"' + (v.id ? ' id="' + esc(v.id) + '"' : "") + (v.nascosta ? " hidden" : "") + ' title="' + esc(v.titolo || v.etichetta) + '"';
@@ -110,6 +117,7 @@
             '<span class="ml-pin' + (fissato(x.h) ? " ml-pin-si" : "") + '" role="button" tabindex="-1" data-h="' + esc(x.h) + '" title="' + (fissato(x.h) ? "Togli dai fissati" : "Fissa nel menu") + '">' + PUNTINA2 + "</span></a></li>";
         }).join("") : '<li class="ml-li ml-vuoto">' + (k === "recenti" ? "Le pagine aperte dal menu compaiono qui." : "Passa su una voce e tocca la puntina per fissarla qui.") + "</li>";
       });
+      misure(radice);
       Array.prototype.forEach.call(radice.querySelectorAll(".ml-voce[data-chiave] .ml-pin"), function (p) {
         var d = voci[p.parentNode.getAttribute("data-chiave")], si = d && fissato(indirizzo(d));
         p.classList.toggle("ml-pin-si", !!si); p.title = si ? "Togli dai fissati" : "Fissa nel menu";
