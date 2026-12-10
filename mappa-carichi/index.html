@@ -1919,7 +1919,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <p class="hint" id="teamMsg" role="status" style="margin:0;flex:none"></p>
   </section>
 
-  <section class="panel" aria-labelledby="h-pw">
+  <!-- Vecchio accesso con password Admin/Guest: da quando si entra solo da OBO Hub non serve più e online resta nascosto
+       (Marco 10/12/2026, SQL 29). La password dei visitatori si imposta in Amministrazione → Visitatori. -->
+  <section class="panel" id="pwPanel" aria-labelledby="h-pw">
     <h2 id="h-pw">Password di accesso</h2>
     <p class="sub" style="margin:0">Le password sono sempre due: una per l'Admin e una per tutti i Guest. La password Guest è quella standard, valida solo al primo accesso: ogni Guest deve poi sceglierne una personale (vedi sotto).</p>
     <form id="pwForm" autocomplete="off">
@@ -3886,7 +3888,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (id === 'offerte') ofOpen();
     if (id === 'crm') crmOpen();
     if (window.OBORegistro && id !== 'admin') OBORegistro.uso(id); // statistiche d'uso (Amministrazione)
-    if (id === 'admin') { var pw = pwds(); $('pw-admin').value = pw.admin; $('pw-guest').value = pw.guest; $('pw-vis-f').hidden = !CLOUD; $('pw-visitor').value = pw.visitor || ''; $('pw-visitor').type = 'password'; $('pw-admin').type = 'password'; $('pw-guest').type = 'password'; $('pwShow').textContent = 'Mostra'; $('pwMsg').textContent = ''; $('admMsg').textContent = ''; renderAdm(); renderGpw(); }
+    if (id === 'admin') { $('pwPanel').hidden = !!CLOUD; var pw = pwds(); $('pw-admin').value = pw.admin; $('pw-guest').value = pw.guest; $('pw-vis-f').hidden = !CLOUD; $('pw-visitor').value = pw.visitor || ''; $('pw-visitor').type = 'password'; $('pw-admin').type = 'password'; $('pw-guest').type = 'password'; $('pwShow').textContent = 'Mostra'; $('pwMsg').textContent = ''; $('admMsg').textContent = ''; renderAdm(); renderGpw(); }
     PAGES.forEach(function (p) { $('pg-' + p).hidden = p !== id; });
     if (id === 'cru') renderCru();
     $('filtri').hidden = ['home', 'cru', 'map', 'prj'].indexOf(id) < 0; // filtri solo dove si vedono carichi e progetti
