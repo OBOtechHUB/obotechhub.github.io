@@ -59,6 +59,20 @@ for (const f of files.filter((f) => TESTO.test(f))) {
   }
 }
 
+// 1c. test dei calcoli (Marco 10/12/2026, controllo completo): le regole della Zavorra e del confronto SPD si provano
+// ad ogni pubblicazione; se un test fallisce il sito non si pubblica. I file .test.js stanno nel repository, non nel sito.
+{
+  const radice = new URL("../../", import.meta.url).pathname;
+  const { existsSync, readdirSync: leggi } = await import("node:fs");
+  const { spawnSync } = await import("node:child_process");
+  const prove = ["zavorra-wrr", "spd", "mappa-carichi", "torrette", "comune"].flatMap((c) => existsSync(radice + c) ? leggi(radice + c).filter((n) => n.endsWith(".test.js")).map((n) => radice + c + "/" + n) : []);
+  if (prove.length) {
+    const r = spawnSync(process.execPath, ["--test", ...prove], { encoding: "utf8" });
+    if (r.status !== 0) problemi.push("Test dei calcoli falliti:\n" + String(r.stdout || "").split("\n").filter((l) => /^not ok|^# fail|expected|actual/.test(l.trim())).slice(0, 12).join("\n"));
+    else console.log(`Test dei calcoli: ${prove.length} file, tutti passati.`);
+  }
+}
+
 // 2. riferimenti locali
 const ESTERNI = /^(?:[a-z]+:|\/\/|#|data:|mailto:|tel:|javascript:|\{|\$|'|")/i;
 const ALTRO_REPO = /^\/(?:appOBOtechHUB|Lighting|lps-app)\b/; // pubblicati da altri repository
