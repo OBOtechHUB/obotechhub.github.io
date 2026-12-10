@@ -2142,8 +2142,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   var DOW = ['L','M','M','G','V'];
   /* ===== COLLEGAMENTO SUPABASE: sostituisci i due valori con quelli del tuo progetto ===== */
   var SB_URL = '__SUPABASE_URL__', SB_KEY = '__SUPABASE_ANON_KEY__';
-  var CLOUD = /^https?:\/\//.test(SB_URL) && SB_KEY.indexOf('__') !== 0;
-  var CAP = 8, WEEKS = 4, KEY = 'ut-mappa-carichi-v1';
+  /* Anteprima senza accesso (Marco 10/12/2026): con ?demo=blocco la pagina non si collega al database e non chiede password;
+     mostra il blocco per ore fatte mancanti con persone e progetti finti. Nessun dato vero viene letto o scritto. */
+  var DEMO = /[?&]demo=blocco(&|$)/.test(location.search);
+  var CLOUD = !DEMO && /^https?:\/\//.test(SB_URL) && SB_KEY.indexOf('__') !== 0;
+  var CAP = 8, WEEKS = 4, KEY = DEMO ? 'ut-mappa-demo-blocco' : 'ut-mappa-carichi-v1';
   /* aspetto: automatico, chiaro o scuro (scelta salvata per ogni utente in questo browser) */
   var THEME_KEY = 'obo-tema', hostTheme = document.documentElement.getAttribute('data-theme');
   var THEME_ICON = { auto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>', light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>', dark: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' };
@@ -5418,6 +5421,16 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     hubLogin();
   }
   var h0 = ''; try { h0 = location.hash.replace('#', ''); } catch (e) {}
+  if (DEMO) {
+    var lunD = iso(mondayOf(addDays(today, -7))), finti = ['Mario Rossi', 'Anna Bianchi', 'Luca Verdi'];
+    me = finti[0]; isAdmin = false; isVisitor = false; team = finti.slice();
+    projects = finti.map(function (n, k) { return { id: 'demo' + k, name: 'Progetto di esempio ' + (k + 1), person: n, start: lunD, days: 5, hpd: 4, prio: 'Media', crm: '' }; });
+    ORE.items = [{ id: 'demo-ore', person: finti[2], settimana: lunD, ore: 20, progetto_id: 'demo2', progetto: 'Progetto di esempio 3' }]; ORE.ok = true; SQL13.ok = true; RESP.items = [];
+    ['gate', 'hubGate'].forEach(function (k) { var g = $(k); if (g) { g.hidden = true; g.style.display = 'none'; } });
+    var nd = document.createElement('div'); nd.className = 'avviso-dati'; nd.setAttribute('role', 'note'); nd.textContent = 'Anteprima con dati finti: così vede la Mappa chi è bloccato perché mancano le ore fatte. Nessun dato vero.';
+    var mn = document.querySelector('main.main'); if (mn) mn.insertBefore(nd, mn.firstChild);
+    renderAll();
+  }
   showPage(PAGES.indexOf(h0) >= 0 ? h0 : 'home');
 })();
 </script>
