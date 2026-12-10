@@ -145,3 +145,20 @@ test('ore fatte mancanti: settimane finite, solo chi aveva ore pianificate, non 
   // tutto confermato: nessun blocco
   assert.equal(C.oreMancanti({ ...base, confermata: () => true }).length, 0);
 });
+
+test('dati del CRM mancanti: devono arrivare fino in fondo alla settimana scorsa', () => {
+  const base = { oggi: giorno('2026-12-10'), dal: '2026-11-30', isWork: lavorativo };
+  const m = C.crmMancante({ ...base, ultimo: '2026-11-24' });
+  assert.equal(m.manca, true); assert.equal(m.finoA, '2026-12-04'); assert.equal(Array.from(m.settimane).join(','), '2026-11-30');
+  assert.equal(C.crmMancante({ ...base, ultimo: '2026-12-03' }).manca, true);    // manca il venerdì
+  assert.equal(C.crmMancante({ ...base, ultimo: '2026-12-04' }).manca, false);
+  assert.equal(C.crmMancante({ ...base, ultimo: '2026-12-09' }).manca, false);
+  assert.equal(C.crmMancante({ ...base, ultimo: '' }).manca, true);              // mai caricato niente
+  // lunedì 14/12: serve fino a venerdì 11/12 (l'8 è festa, la settimana conta lo stesso)
+  const m2 = C.crmMancante({ ...base, oggi: giorno('2026-12-14'), ultimo: '2026-11-24' });
+  assert.equal(m2.finoA, '2026-12-11'); assert.equal(Array.from(m2.settimane).join(','), '2026-11-30,2026-12-07');
+  // settimana di Natale: se venerdì 25/12 è festa basta arrivare a giovedì 24
+  assert.equal(C.crmMancante({ ...base, oggi: giorno('2026-12-28'), ultimo: '2026-12-24' }).manca, false);
+  // prima della data di partenza la regola non vale
+  assert.equal(C.crmMancante({ ...base, oggi: giorno('2026-12-04'), ultimo: '' }).manca, false);
+});

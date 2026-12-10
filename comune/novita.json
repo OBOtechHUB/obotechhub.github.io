@@ -5,11 +5,11 @@
       "id": "2026-12-10-mappa-1",
       "data": "2026-12-10",
       "app": "mappa",
-      "titolo": "Mappa carichi: bloccata finché mancano le ore fatte",
+      "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
       "voci": [
-        "A inizio settimana, se qualcuno del team non ha confermato le «Ore fatte» delle settimane già finite, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso con le settimane e i nomi di chi manca.",
-        "Resta aperta solo «Ore fatte»: ognuno carica le sue con il pulsante dell'avviso. Appena ci sono tutte, la Mappa si sblocca da sola.",
-        "Amministratori e referenti non sono bloccati: vedono in alto la striscia con chi manca. Non viene contato chi non aveva ore pianificate, chi era assente tutta la settimana e chi è assente oggi."
+        "A inizio settimana, se non sono stati caricati i dati del CRM della settimana scorsa, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso che dice fino a che giorno arrivano i dati e fino a quando servono.",
+        "Resta aperto solo «Report CRM»: lì si carica l'export «Closed Activities» del CRM con «Importa». Basta che lo faccia una persona; appena i dati ci sono, la Mappa si sblocca da sola per tutti.",
+        "Amministratori e referenti non sono bloccati: vedono in alto una striscia con lo stato dei dati."
       ]
     },
     {

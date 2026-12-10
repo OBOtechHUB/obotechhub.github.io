@@ -116,7 +116,24 @@
     return out;
   }
 
+  /**
+   * Dati del CRM mancanti (blocco della Mappa, Marco 10/12/2026: «deve caricare il file CRM, non le ore fatte»).
+   * A inizio settimana i dati del CRM devono arrivare almeno all'ultimo giorno lavorativo della settimana scorsa.
+   * o = { oggi: Date, dal: lunedì ISO da cui vale la regola, ultimo: ultimo giorno ISO con attività del CRM ('' = nessuna), isWork(Date) }
+   * → { manca: bool, finoA: giorno ISO richiesto ('' se la regola non vale ancora), ultimo, settimane: [lunedì ISO delle settimane finite non coperte] }
+   */
+  function crmMancante(o) {
+    var lunScorso = addDays(mondayOf(o.oggi), -7), out = { manca: false, finoA: '', ultimo: o.ultimo || '', settimane: [] };
+    if (iso(lunScorso) < iso(mondayOf(parse(o.dal)))) return out;
+    var ultimoLav = function (lun) { for (var j = 6; j >= 0; j--) { var g = addDays(lun, j); if (o.isWork(g)) return iso(g); } return ''; };
+    out.finoA = ultimoLav(lunScorso);
+    for (var d = mondayOf(parse(o.dal)); iso(d) <= iso(lunScorso); d = addDays(d, 7)) { var f = ultimoLav(d); if (f && (o.ultimo || '') < f) out.settimane.push(iso(d)); }
+    out.manca = !!out.finoA && (o.ultimo || '') < out.finoA;
+    if (!out.manca) out.settimane = [];
+    return out;
+  }
+
   var api = { FEST_FISSE: FEST_FISSE, pad: pad, iso: iso, parse: parse, addDays: addDays, pasqua: pasqua, festiviAnno: festiviAnno, isFeriale: isFeriale,
-    creaIsWork: creaIsWork, nextWork: nextWork, mondayOf: mondayOf, totalH: totalH, projHours: projHours, endDate: endDate, distribuisci: distribuisci, giorniLavorativi: giorniLavorativi, oreMancanti: oreMancanti };
+    creaIsWork: creaIsWork, nextWork: nextWork, mondayOf: mondayOf, totalH: totalH, projHours: projHours, endDate: endDate, distribuisci: distribuisci, giorniLavorativi: giorniLavorativi, oreMancanti: oreMancanti, crmMancante: crmMancante };
   root.oboCarichi = api;
 })(typeof window !== 'undefined' ? window : globalThis);

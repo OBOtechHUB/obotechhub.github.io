@@ -256,7 +256,7 @@ button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(-
 .cru-chinota{font-size:12px;color:var(--muted);margin:0;flex:none}
 .avviso-dati{border-left:4px solid #F39B00;background:rgba(243,155,0,.12);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.45}
 .avviso-dati button{font-size:12px;padding:3px 10px;margin-left:6px}
-/* blocco per ore fatte mancanti (Marco 10/12/2026) */
+/* blocco per dati del CRM mancanti (Marco 10/12/2026) */
 .blocco-striscia{border-left:4px solid #c50f1f;background:rgba(197,15,31,.10);border-radius:4px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.45}
 .blocco-striscia b{color:#c50f1f}
 .blocco-mappa{background:var(--card,#fff);border:1px solid #c50f1f;border-top:6px solid #c50f1f;border-radius:4px;padding:28px 24px;margin:8px 0 24px;max-width:860px}
@@ -266,8 +266,8 @@ button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(-
 .blocco-mappa .tu{font-weight:700}
 .blocco-mappa button{font-size:14px;padding:8px 16px}
 body.mappa-bloccata .main > header.hd{display:none}
-/* finché mancano le ore fatte, nel menu resta solo «Ore fatte» (Marco 10/12/2026: «lascia solo la sezione carica dati») */
-body.mappa-ore-mancanti [data-go]:not([data-go="ore"]){display:none !important}
+/* finché mancano i dati del CRM, nel menu resta solo «Report CRM», dove si carica il file (Marco 10/12/2026: «lascia solo la sezione carica dati») */
+body.mappa-crm-mancante [data-go]:not([data-go="crm"]){display:none !important}
 .dati-fino{font-size:12px;color:var(--muted);margin:0;flex:none;align-self:flex-start}
 .dati-fino button{font-size:12px;padding:3px 10px;margin-left:6px}
 .crm-filtro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:13px;color:var(--muted)}
@@ -2143,7 +2143,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   /* ===== COLLEGAMENTO SUPABASE: sostituisci i due valori con quelli del tuo progetto ===== */
   var SB_URL = '__SUPABASE_URL__', SB_KEY = '__SUPABASE_ANON_KEY__';
   /* Anteprima senza accesso (Marco 10/12/2026): con ?demo=blocco la pagina non si collega al database e non chiede password;
-     mostra il blocco per ore fatte mancanti con persone e progetti finti. Nessun dato vero viene letto o scritto. */
+     mostra il blocco per dati del CRM mancanti con persone e progetti finti. Nessun dato vero viene letto o scritto. */
   var DEMO = /[?&]demo=blocco(&|$)/.test(location.search);
   var CLOUD = !DEMO && /^https?:\/\//.test(SB_URL) && SB_KEY.indexOf('__') !== 0;
   var CAP = 8, WEEKS = 4, KEY = DEMO ? 'ut-mappa-demo-blocco' : 'ut-mappa-carichi-v1';
@@ -3497,7 +3497,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $('crm-msg').hidden = false; $('crm-msg').textContent = 'Caricamento attività del CRM…'; $('crm-app').hidden = true;
     rpc('app_crm_attivita', { token: token }).then(function (r) {
       CRM.loading = false;
-      crmMappa(r.items);
+      crmMappa(r.items); bloccoApplica();
       if (!CRM.all.length) { $('crm-msg').textContent = !isVisitor ? 'Nessuna attività ancora: importa l\'export «Closed Activities» del CRM con il pulsante qui sopra.' : 'Nessuna attività del CRM ancora.'; return; }
       crmWire(); crmRender();
     }).catch(function (e) { CRM.loading = false; $('crm-msg').textContent = /NON_AUTORIZZATO/.test(String(e && e.message)) ? 'Il report CRM sarà visibile a tutti appena l\'amministratore esegue in Supabase l\'SQL 9-offerte-crm-per-tutti.sql.' : /app_crm_attivita|does not exist|404/i.test(String(e && e.message)) ? 'Per il report serve l\'SQL 8-offerte-crm.sql in Supabase, poi l\'importazione dell\'export CRM nella sezione Offerte.' : 'Impossibile caricare il report: ' + errTxt(e); });
@@ -3859,58 +3859,60 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     crm: ['Report attività CRM', 'Le attività chiuse del CRM (email e task) per responsabile, giorno, settimana e tema.'],
     data: ['Download', 'Scarica i progetti e gli appuntamenti per Outlook.']
   };
-  /* --- Blocco per ore fatte mancanti (Marco 10/12/2026) ---
-     A inizio settimana, se qualcuno del team non ha confermato le «Ore fatte» delle settimane già finite (dal 30/11/2026),
-     la Mappa è bloccata per tutti tranne amministratori e referenti: resta aperta solo «Ore fatte», dove ognuno carica le sue.
-     Appena sono tutte confermate il blocco sparisce da solo. Il conto è in carichi.js (oreMancanti). */
-  var BLOCCO_DAL = '2026-11-30', PAGINA = 'home';
+  /* --- Blocco per dati del CRM mancanti (Marco 10/12/2026) ---
+     A inizio settimana, se nel database non ci sono i dati del CRM della settimana scorsa (export «Closed Activities»),
+     la Mappa è bloccata per tutti tranne amministratori e referenti: resta aperto solo «Report CRM», dove chiunque del team
+     carica il file. Appena i dati arrivano all'ultimo giorno lavorativo della settimana scorsa il blocco sparisce da solo.
+     Il conto è in carichi.js (crmMancante). Prima il blocco era sulle «Ore fatte» (oreMancanti, non più usato). */
+  var BLOCCO_DAL = '2026-11-30', PAGINA = 'home', BLOCCO_CRM = { chiesto: false };
   /** dopo ogni ridisegno: rimette le pagine come devono essere (bloccate o no) */
   function bloccoApplica() { var era = document.body.classList.contains('mappa-bloccata'); bloccoRender(); if (era && !document.body.classList.contains('mappa-bloccata') && $('bloccoMappa').hidden) { PAGES.forEach(function (p) { $('pg-' + p).hidden = p !== PAGINA; }); $('filtri').hidden = ['home', 'cru', 'map', 'prj'].indexOf(PAGINA) < 0; } }
   function bloccoStato() {
-    var vuoto = { mancanti: [], esente: true, attivo: false };
-    if (!(isAdmin || isVisitor || me) || SQL13.ok !== true || !ORE.ok) return vuoto;
-    var L = loads(), conf = {};
-    ORE.items.forEach(function (x) { conf[x.person + '|' + x.settimana] = 1; });
-    var mancanti = OCAL.oreMancanti({
-      oggi: today, dal: BLOCCO_DAL, persone: carichi().filter(function (n) { return !isAdminName(n); }), isWork: isWork,
-      confermata: function (n, s0) { return !!conf[n + '|' + s0]; },
-      pianificate: function (n, s0) { var h = 0, d0 = parse(s0); for (var j = 0; j < 7; j++) { var gk = iso(addDays(d0, j)), e = L[n + '|' + gk]; if (e) e.items.forEach(function (x) { if (!x._daily) h += projHours(x, gk); }); } return h; },
-      assente: function (n, g) { var a = ASS.map && ASS.map[n + '|' + g]; return !!a && a.ore >= CAP; }
-    });
+    var vuoto = { crm: { manca: false, settimane: [] }, esente: true, attivo: false };
+    if (!(isAdmin || isVisitor || me)) return vuoto;
+    if (!DEMO) {
+      if (!CLOUD || !token) return vuoto;                     // senza database non c'è il CRM
+      if (!CRM.all) {                                         // le attività del CRM si leggono una volta, poi si ricontrolla
+        if (!BLOCCO_CRM.chiesto && !CRMC.no) { BLOCCO_CRM.chiesto = true; crmTutte(function () { BLOCCO_CRM.chiesto = false; bloccoApplica(); }); }
+        return vuoto;
+      }
+    }
+    var crm = OCAL.crmMancante({ oggi: today, dal: BLOCCO_DAL, ultimo: (CRM.all && CRM.all.length && CRM.max) || '', isWork: isWork });
     // anteprima per amministratori e referenti: con ?prova=blocco nell'indirizzo vedono la Mappa come la vede chi è bloccato
     var prova = /[?&]prova=blocco(&|$)/.test(location.search);
     var esente = !prova && (isAdmin || !!(RESP.items && RESP.items.length));
-    return { mancanti: mancanti, esente: esente, attivo: mancanti.length > 0 && !esente };
+    return { crm: crm, esente: esente, attivo: crm.manca && !esente };
   }
   function bloccoRender() {
     var st = $('bloccoStriscia'), bx = $('bloccoMappa'); if (!st || !bx) return;
-    var b = bloccoStato(), nome = function (n) { return (window.oboNome || String)(n); };
-    var sett = function (s0) { var d0 = parse(s0); return 'settimana dal ' + fmtShort(d0) + ' al ' + fmtShort(addDays(d0, 4)); };
-    var elenco = b.mancanti.map(function (m) { return '<li><strong>' + esc(sett(m.sett).replace(/^s/, 'S')) + '</strong>: ' + m.persone.map(function (n) { return '<span' + (n === me ? ' class="tu"' : '') + '>' + esc(nome(n)) + (n === me ? ' (tu)' : '') + '</span>'; }).join(', ') + '</li>'; }).join('');
-    document.body.classList.toggle('mappa-ore-mancanti', b.attivo && !isVisitor);
-    if (!b.mancanti.length) { st.hidden = true; bx.hidden = true; document.body.classList.remove('mappa-bloccata'); return; }
-    var mie = b.mancanti.filter(function (m) { return m.persone.indexOf(me) >= 0; });
-    var chiuso = b.attivo && PAGINA !== 'ore';
-    // pannello a tutta pagina per chi è bloccato (su ogni pagina tranne «Ore fatte»)
+    var b = bloccoStato(), c = b.crm;
+    var puoCaricare = !isVisitor;
+    document.body.classList.toggle('mappa-crm-mancante', b.attivo && puoCaricare);
+    if (!c.manca) { st.hidden = true; bx.hidden = true; document.body.classList.remove('mappa-bloccata'); return; }
+    var gg = function (g) { var d0 = parse(g); return fmtShort(d0) + ' ' + d0.getFullYear(); };
+    var fermi = c.ultimo ? 'I dati del CRM sono fermi al <strong>' + esc(gg(c.ultimo)) + '</strong>' : 'Nel database <strong>non ci sono ancora dati del CRM</strong>';
+    var servono = 'servono almeno fino al <strong>' + esc(gg(c.finoA)) + '</strong>';
+    var sett = c.settimane.map(function (s0) { var d0 = parse(s0); return 'dal ' + fmtShort(d0) + ' al ' + fmtShort(addDays(d0, 4)); });
+    var chiuso = b.attivo && (PAGINA !== 'crm' || !puoCaricare);
+    // pannello a tutta pagina per chi è bloccato (su ogni pagina tranne «Report CRM»)
     bx.hidden = !chiuso;
     if (chiuso) {
       PAGES.forEach(function (p) { $('pg-' + p).hidden = true; });
       $('filtri').hidden = true;
       bx.innerHTML = '<h2>Mappa carichi temporaneamente bloccata</h2>' +
-        '<p>Mancano le <strong>ore fatte</strong> delle settimane già finite. La Mappa resta bloccata per tutti finché non vengono caricate; si sblocca da sola appena sono tutte confermate.</p>' +
-        '<ul>' + elenco + '</ul>' +
-        (isVisitor ? '<p>Le ore le carica ogni persona del team da «Ore fatte».</p>'
-          : mie.length ? '<p><strong>Mancano anche le tue.</strong> Caricale adesso: bastano pochi secondi.</p><p><button type="button" class="primary" id="bloccoVai">Carica le mie ore fatte</button></p>'
-          : '<p>Le tue ore ci sono: ricordalo ai colleghi nell\'elenco. Puoi comunque aprire «Ore fatte».</p><p><button type="button" id="bloccoVai">Apri «Ore fatte»</button></p>');
+        '<p>Mancano i <strong>dati del CRM</strong> della settimana scorsa. La Mappa resta bloccata per tutti finché non viene caricato il file; si sblocca da sola appena i dati ci sono.</p>' +
+        '<ul><li>' + fermi + ': ' + servono + '.</li>' + (sett.length ? '<li>' + (sett.length === 1 ? 'Settimana da caricare: ' : 'Settimane da caricare: ') + esc(sett.join('; ')) + '.</li>' : '') + '</ul>' +
+        (puoCaricare ? '<p>Scarica dal CRM l\'export <strong>«Closed Activities»</strong> e caricalo qui: basta che lo faccia una persona, vale per tutti.</p><p><button type="button" class="primary" id="bloccoVai">Carica il file del CRM</button></p>'
+          : '<p>Il file lo carica una persona del team da «Report CRM».</p>');
       var vai = $('bloccoVai');
-      if (vai) vai.addEventListener('click', function () { if (mie.length) OREF.sett = parse(mie[0].sett); showPage('ore'); });
+      if (vai) vai.addEventListener('click', function () { showPage('crm'); });
     }
     document.body.classList.toggle('mappa-bloccata', chiuso);
-    // striscia in alto: per amministratori e referenti (che non sono bloccati) e sulla pagina «Ore fatte» di chi è bloccato
+    // striscia in alto: per amministratori e referenti (che non sono bloccati) e sulla pagina «Report CRM» di chi è bloccato
     st.hidden = chiuso;
     if (!chiuso) st.innerHTML = b.esente
-      ? '<b>Ore fatte mancanti: la Mappa è bloccata per il team</b> (tu no, sei ' + (isAdmin ? 'amministratore' : 'referente') + '). ' + b.mancanti.map(function (m) { return esc(sett(m.sett).replace(/^s/, 'S')) + ': ' + m.persone.map(function (n) { return esc(nome(n)); }).join(', '); }).join(' · ')
-      : '<b>Mappa bloccata finché non ci sono tutte le ore fatte.</b> ' + (mie.length ? 'Conferma qui sotto le tue: ' + mie.map(function (m) { return esc(sett(m.sett)); }).join(', ') + ' (usa «← Settimana» per cambiare settimana).' : 'Le tue ci sono; mancano quelle di: ' + b.mancanti.map(function (m) { return m.persone.map(function (n) { return esc(nome(n)); }).join(', '); }).join(', ') + '.');
+      ? '<b>Dati del CRM mancanti: la Mappa è bloccata per il team</b> (tu no, sei ' + (isAdmin ? 'amministratore' : 'referente') + '). ' + fermi + ', ' + servono + '. Si sblocca caricando l\'export «Closed Activities» in Report CRM.'
+      : '<b>Mappa bloccata finché non ci sono i dati del CRM.</b> ' + fermi + ', ' + servono + '. Carica qui sotto l\'export «Closed Activities» del CRM con «Importa».';
   }
   function showPage(id) {
     if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore' || id === 'resp'))) id = 'home';
@@ -5425,9 +5427,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var lunD = iso(mondayOf(addDays(today, -7))), finti = ['Mario Rossi', 'Anna Bianchi', 'Luca Verdi'];
     me = finti[0]; isAdmin = false; isVisitor = false; team = finti.slice();
     projects = finti.map(function (n, k) { return { id: 'demo' + k, name: 'Progetto di esempio ' + (k + 1), person: n, start: lunD, days: 5, hpd: 4, prio: 'Media', crm: '' }; });
-    ORE.items = [{ id: 'demo-ore', person: finti[2], settimana: lunD, ore: 20, progetto_id: 'demo2', progetto: 'Progetto di esempio 3' }]; ORE.ok = true; SQL13.ok = true; RESP.items = [];
+    ORE.items = []; ORE.ok = true; SQL13.ok = true; RESP.items = [];
+    var ultD = iso(addDays(mondayOf(today), -9)); CRM.all = [{ q: ultD + ' 10:00', d: ultD, p: finti[0], o: '', s: 'Email di esempio', t: 'Email', tm: '', pr: '', rg: '' }]; CRM.min = ultD; CRM.max = ultD;
     ['gate', 'hubGate'].forEach(function (k) { var g = $(k); if (g) { g.hidden = true; g.style.display = 'none'; } });
-    var nd = document.createElement('div'); nd.className = 'avviso-dati'; nd.setAttribute('role', 'note'); nd.textContent = 'Anteprima con dati finti: così vede la Mappa chi è bloccato perché mancano le ore fatte. Nessun dato vero.';
+    var nd = document.createElement('div'); nd.className = 'avviso-dati'; nd.setAttribute('role', 'note'); nd.textContent = 'Anteprima con dati finti: così vede la Mappa chi è bloccato perché mancano i dati del CRM. Nessun dato vero, il caricamento qui non funziona.';
     var mn = document.querySelector('main.main'); if (mn) mn.insertBefore(nd, mn.firstChild);
     renderAll();
   }
