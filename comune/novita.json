@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-10-mappa-1",
+      "data": "2026-12-10",
+      "app": "mappa",
+      "titolo": "Mappa carichi: bloccata finché mancano le ore fatte",
+      "voci": [
+        "A inizio settimana, se qualcuno del team non ha confermato le «Ore fatte» delle settimane già finite, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso con le settimane e i nomi di chi manca.",
+        "Resta aperta solo «Ore fatte»: ognuno carica le sue con il pulsante dell'avviso. Appena ci sono tutte, la Mappa si sblocca da sola.",
+        "Amministratori e referenti non sono bloccati: vedono in alto la striscia con chi manca. Non viene contato chi non aveva ore pianificate, chi era assente tutta la settimana e chi è assente oggi."
+      ]
+    },
+    {
       "id": "2026-12-10-hub-1",
       "data": "2026-12-10",
       "app": "hub",

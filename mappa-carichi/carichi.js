@@ -92,7 +92,31 @@
   /** Giorni lavorativi tra due date ISO comprese. */
   function giorniLavorativi(da, a, isWork) { var n = 0; for (var d = parse(da); iso(d) <= a; d = addDays(d, 1)) if (isWork(d)) n++; return n; }
 
+  /**
+   * Ore fatte mancanti (blocco della Mappa, Marco 10/12/2026): per ogni settimana già finita, da `dal` (lunedì, ISO) fino alla
+   * settimana scorsa, le persone che avevano ore pianificate e non hanno confermato le ore fatte.
+   * Non conta chi era assente per tutti i giorni lavorativi di quella settimana e chi è assente oggi (non può caricarle).
+   * o = { oggi: Date, dal: 'AAAA-MM-GG', persone: [nomi], confermata(nome, lunedìISO), pianificate(nome, lunedìISO) → ore,
+   *       assente(nome, giornoISO), isWork(Date) }  →  [{ sett: lunedìISO, persone: [nomi] }] dalla più vecchia
+   */
+  function oreMancanti(o) {
+    var out = [], ultima = addDays(mondayOf(o.oggi), -7), oggiIso = iso(o.oggi);
+    for (var d = mondayOf(parse(o.dal)); iso(d) <= iso(ultima); d = addDays(d, 7)) {
+      var s = iso(d), chi = [];
+      for (var k = 0; k < o.persone.length; k++) {
+        var n = o.persone[k];
+        if (o.confermata(n, s) || !(o.pianificate(n, s) > 0) || o.assente(n, oggiIso)) continue;
+        var lav = 0, ass = 0;
+        for (var j = 0; j < 7; j++) { var g = addDays(d, j); if (o.isWork(g)) { lav++; if (o.assente(n, iso(g))) ass++; } }
+        if (lav > 0 && ass === lav) continue;
+        chi.push(n);
+      }
+      if (chi.length) out.push({ sett: s, persone: chi });
+    }
+    return out;
+  }
+
   var api = { FEST_FISSE: FEST_FISSE, pad: pad, iso: iso, parse: parse, addDays: addDays, pasqua: pasqua, festiviAnno: festiviAnno, isFeriale: isFeriale,
-    creaIsWork: creaIsWork, nextWork: nextWork, mondayOf: mondayOf, totalH: totalH, projHours: projHours, endDate: endDate, distribuisci: distribuisci, giorniLavorativi: giorniLavorativi };
+    creaIsWork: creaIsWork, nextWork: nextWork, mondayOf: mondayOf, totalH: totalH, projHours: projHours, endDate: endDate, distribuisci: distribuisci, giorniLavorativi: giorniLavorativi, oreMancanti: oreMancanti };
   root.oboCarichi = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -256,6 +256,16 @@ button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(-
 .cru-chinota{font-size:12px;color:var(--muted);margin:0;flex:none}
 .avviso-dati{border-left:4px solid #F39B00;background:rgba(243,155,0,.12);border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.45}
 .avviso-dati button{font-size:12px;padding:3px 10px;margin-left:6px}
+/* blocco per ore fatte mancanti (Marco 10/12/2026) */
+.blocco-striscia{border-left:4px solid #c50f1f;background:rgba(197,15,31,.10);border-radius:4px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.45}
+.blocco-striscia b{color:#c50f1f}
+.blocco-mappa{background:var(--card,#fff);border:1px solid #c50f1f;border-top:6px solid #c50f1f;border-radius:4px;padding:28px 24px;margin:8px 0 24px;max-width:860px}
+.blocco-mappa h2{margin:0 0 10px;font-size:22px;line-height:1.25;color:#c50f1f}
+.blocco-mappa p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.blocco-mappa ul{margin:6px 0 14px;padding-left:20px;font-size:15px;line-height:1.6}
+.blocco-mappa .tu{font-weight:700}
+.blocco-mappa button{font-size:14px;padding:8px 16px}
+body.mappa-bloccata .main > header.hd{display:none}
 .dati-fino{font-size:12px;color:var(--muted);margin:0;flex:none;align-self:flex-start}
 .dati-fino button{font-size:12px;padding:3px 10px;margin-left:6px}
 .crm-filtro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:13px;color:var(--muted)}
@@ -1290,6 +1300,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   }) : null;
 </script>
   <main class="main">
+  <div class="blocco-striscia" id="bloccoStriscia" role="status" hidden></div>
+  <section class="blocco-mappa" id="bloccoMappa" role="alert" aria-live="assertive" hidden></section>
   <header class="hd">
     <div class="hdt"><h1 id="pgTitle">Dashboard</h1><p class="sub" id="pgSub">Il mese in corso a colpo d'occhio.</p></div>
     <div class="tb-act" id="topbar">
@@ -3842,6 +3854,56 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     crm: ['Report attività CRM', 'Le attività chiuse del CRM (email e task) per responsabile, giorno, settimana e tema.'],
     data: ['Download', 'Scarica i progetti e gli appuntamenti per Outlook.']
   };
+  /* --- Blocco per ore fatte mancanti (Marco 10/12/2026) ---
+     A inizio settimana, se qualcuno del team non ha confermato le «Ore fatte» delle settimane già finite (dal 30/11/2026),
+     la Mappa è bloccata per tutti tranne amministratori e referenti: resta aperta solo «Ore fatte», dove ognuno carica le sue.
+     Appena sono tutte confermate il blocco sparisce da solo. Il conto è in carichi.js (oreMancanti). */
+  var BLOCCO_DAL = '2026-11-30', PAGINA = 'home';
+  /** dopo ogni ridisegno: rimette le pagine come devono essere (bloccate o no) */
+  function bloccoApplica() { var era = document.body.classList.contains('mappa-bloccata'); bloccoRender(); if (era && !document.body.classList.contains('mappa-bloccata') && $('bloccoMappa').hidden) { PAGES.forEach(function (p) { $('pg-' + p).hidden = p !== PAGINA; }); $('filtri').hidden = ['home', 'cru', 'map', 'prj'].indexOf(PAGINA) < 0; } }
+  function bloccoStato() {
+    var vuoto = { mancanti: [], esente: true, attivo: false };
+    if (!(isAdmin || isVisitor || me) || SQL13.ok !== true || !ORE.ok) return vuoto;
+    var L = loads(), conf = {};
+    ORE.items.forEach(function (x) { conf[x.person + '|' + x.settimana] = 1; });
+    var mancanti = OCAL.oreMancanti({
+      oggi: today, dal: BLOCCO_DAL, persone: carichi().filter(function (n) { return !isAdminName(n); }), isWork: isWork,
+      confermata: function (n, s0) { return !!conf[n + '|' + s0]; },
+      pianificate: function (n, s0) { var h = 0, d0 = parse(s0); for (var j = 0; j < 7; j++) { var gk = iso(addDays(d0, j)), e = L[n + '|' + gk]; if (e) e.items.forEach(function (x) { if (!x._daily) h += projHours(x, gk); }); } return h; },
+      assente: function (n, g) { var a = ASS.map && ASS.map[n + '|' + g]; return !!a && a.ore >= CAP; }
+    });
+    var esente = isAdmin || !!(RESP.items && RESP.items.length);
+    return { mancanti: mancanti, esente: esente, attivo: mancanti.length > 0 && !esente };
+  }
+  function bloccoRender() {
+    var st = $('bloccoStriscia'), bx = $('bloccoMappa'); if (!st || !bx) return;
+    var b = bloccoStato(), nome = function (n) { return (window.oboNome || String)(n); };
+    var sett = function (s0) { var d0 = parse(s0); return 'settimana dal ' + fmtShort(d0) + ' al ' + fmtShort(addDays(d0, 4)); };
+    var elenco = b.mancanti.map(function (m) { return '<li><strong>' + esc(sett(m.sett).replace(/^s/, 'S')) + '</strong>: ' + m.persone.map(function (n) { return '<span' + (n === me ? ' class="tu"' : '') + '>' + esc(nome(n)) + (n === me ? ' (tu)' : '') + '</span>'; }).join(', ') + '</li>'; }).join('');
+    if (!b.mancanti.length) { st.hidden = true; bx.hidden = true; document.body.classList.remove('mappa-bloccata'); return; }
+    var mie = b.mancanti.filter(function (m) { return m.persone.indexOf(me) >= 0; });
+    var chiuso = b.attivo && PAGINA !== 'ore';
+    // pannello a tutta pagina per chi è bloccato (su ogni pagina tranne «Ore fatte»)
+    bx.hidden = !chiuso;
+    if (chiuso) {
+      PAGES.forEach(function (p) { $('pg-' + p).hidden = true; });
+      $('filtri').hidden = true;
+      bx.innerHTML = '<h2>Mappa carichi temporaneamente bloccata</h2>' +
+        '<p>Mancano le <strong>ore fatte</strong> delle settimane già finite. La Mappa resta bloccata per tutti finché non vengono caricate; si sblocca da sola appena sono tutte confermate.</p>' +
+        '<ul>' + elenco + '</ul>' +
+        (isVisitor ? '<p>Le ore le carica ogni persona del team da «Ore fatte».</p>'
+          : mie.length ? '<p><strong>Mancano anche le tue.</strong> Caricale adesso: bastano pochi secondi.</p><p><button type="button" class="primary" id="bloccoVai">Carica le mie ore fatte</button></p>'
+          : '<p>Le tue ore ci sono: ricordalo ai colleghi nell\'elenco. Puoi comunque aprire «Ore fatte».</p><p><button type="button" id="bloccoVai">Apri «Ore fatte»</button></p>');
+      var vai = $('bloccoVai');
+      if (vai) vai.addEventListener('click', function () { if (mie.length) OREF.sett = parse(mie[0].sett); showPage('ore'); });
+    }
+    document.body.classList.toggle('mappa-bloccata', chiuso);
+    // striscia in alto: per amministratori e referenti (che non sono bloccati) e sulla pagina «Ore fatte» di chi è bloccato
+    st.hidden = chiuso;
+    if (!chiuso) st.innerHTML = b.esente
+      ? '<b>Ore fatte mancanti: la Mappa è bloccata per il team</b> (tu no, sei ' + (isAdmin ? 'amministratore' : 'referente') + '). ' + b.mancanti.map(function (m) { return esc(sett(m.sett).replace(/^s/, 'S')) + ': ' + m.persone.map(function (n) { return esc(nome(n)); }).join(', '); }).join(' · ')
+      : '<b>Mappa bloccata finché non ci sono tutte le ore fatte.</b> ' + (mie.length ? 'Conferma qui sotto le tue: ' + mie.map(function (m) { return esc(sett(m.sett)); }).join(', ') + ' (usa «← Settimana» per cambiare settimana).' : 'Le tue ci sono; mancano quelle di: ' + b.mancanti.map(function (m) { return m.persone.map(function (n) { return esc(nome(n)); }).join(', '); }).join(', ') + '.');
+  }
   function showPage(id) {
     if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore' || id === 'resp'))) id = 'home';
     if (id === 'daily') dOpen();
@@ -3854,9 +3916,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (id === 'crm') crmOpen();
     if (window.OBORegistro && id !== 'admin') OBORegistro.uso(id); // statistiche d'uso (Amministrazione)
     if (id === 'admin') { $('pwPanel').hidden = !!CLOUD; var pw = pwds(); $('pw-admin').value = pw.admin; $('pw-guest').value = pw.guest; $('pw-vis-f').hidden = !CLOUD; $('pw-visitor').value = pw.visitor || ''; $('pw-visitor').type = 'password'; $('pw-admin').type = 'password'; $('pw-guest').type = 'password'; $('pwShow').textContent = 'Mostra'; $('pwMsg').textContent = ''; $('admMsg').textContent = ''; renderAdm(); renderGpw(); }
+    PAGINA = id;
     PAGES.forEach(function (p) { $('pg-' + p).hidden = p !== id; });
     if (id === 'cru') renderCru();
     $('filtri').hidden = ['home', 'cru', 'map', 'prj'].indexOf(id) < 0; // filtri solo dove si vedono carichi e progetti
+    bloccoRender();
     Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function (b) {
       if (b.dataset.go === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -3919,7 +3983,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var b = e.target.closest('#acc-chart .acc-b'); if (b) { ACC.sel = b.dataset.d; accRender(); return; }
     var p = e.target.closest('#acc-per button'); if (p) { ACC.n = +p.dataset.n; accRender(); }
   });
-  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); calAdmRender(); teamAdmRender(); compRender(); if ($('compSpazio')) $('compSpazio').innerHTML = spazioHtml(''); ricChiRender(); if (!$('pg-ore').hidden) oreRender(); if (!$('pg-pian').hidden) pianRender(); }
+  function renderAll() { renderFiltri(); renderCar(); if (!$('pg-daily').hidden) { if (DT.per !== dChi()) dLoad(); else dRender(); } accRender(); renderAdm(); renderGpw(); renderTools(); if (typeof renderOutlook === 'function') renderOutlook(); renderSide(); renderMonth(); renderDash(); renderMap(); renderDetail(); renderList(); renderBoard(); renderTeam(); renderCru(); renderWho(); if (!$('pg-ass').hidden) assRender(); calAdmRender(); teamAdmRender(); compRender(); if ($('compSpazio')) $('compSpazio').innerHTML = spazioHtml(''); ricChiRender(); if (!$('pg-ore').hidden) oreRender(); if (!$('pg-pian').hidden) pianRender(); if (typeof bloccoApplica === 'function') bloccoApplica(); }
   function setPrio(id, pr) {
     var p = projects.filter(function (x) { return x.id === id; })[0];
     if (!p || !canEdit(p) || PRIOS.indexOf(pr) < 0 || p.prio === pr) return;

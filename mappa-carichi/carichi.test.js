@@ -127,3 +127,21 @@ test('giorni lavorativi in un periodo', () => {
   assert.equal(C.giorniLavorativi('2026-12-14', '2026-12-18', lavorativo), 5);
   assert.equal(C.giorniLavorativi('2026-12-12', '2026-12-13', lavorativo), 0);
 });
+
+test('ore fatte mancanti: settimane finite, solo chi aveva ore pianificate, non chi è assente', () => {
+  const conf = { 'Rossi|2026-11-30': 1 }, pian = { Rossi: 40, Bianchi: 32, Verdi: 0, Neri: 20, Gialli: 16 };
+  const ass = (n, g) => (n === 'Neri' && g >= '2026-11-30' && g <= '2026-12-04') || (n === 'Gialli' && g === '2026-12-10');
+  const base = { oggi: giorno('2026-12-10'), dal: '2026-11-30', persone: ['Rossi', 'Bianchi', 'Verdi', 'Neri', 'Gialli'],
+    confermata: (n, s) => !!conf[n + '|' + s], pianificate: (n) => pian[n], assente: ass, isWork: lavorativo };
+  const m = C.oreMancanti(base);
+  assert.equal(m.length, 1);                                   // la settimana in corso (07/12) non conta
+  assert.equal(m[0].sett, '2026-11-30');
+  assert.equal(Array.from(m[0].persone).join(','), 'Bianchi'); // Rossi ha confermato, Verdi senza ore, Neri in ferie, Gialli assente oggi
+  // lunedì 14/12: entra anche la settimana del 07/12
+  const m2 = C.oreMancanti({ ...base, oggi: giorno('2026-12-14') });
+  assert.equal(m2.map((x) => x.sett).join(','), '2026-11-30,2026-12-07');
+  assert.equal(Array.from(m2[0].persone).join(','), 'Bianchi,Gialli');
+  assert.equal(Array.from(m2[1].persone).join(','), 'Rossi,Bianchi,Neri,Gialli');
+  // tutto confermato: nessun blocco
+  assert.equal(C.oreMancanti({ ...base, confermata: () => true }).length, 0);
+});
