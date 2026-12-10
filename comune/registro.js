@@ -86,6 +86,29 @@
     if (!token() && !v) return; // solo chi è entrato
     rpc("registra_uso", { app: APP, sezione: s, visitatore: token() ? null : v });
   }
+  // Tema uguale in tutte le pagine (Marco 10/12/2026, controllo completo): alcune pagine leggevano il tema con le parole
+  // «chiaro/scuro», altre con «light/dark», e con il telefono in modalità scura i testi di Novità e Condizioni diventavano
+  // chiari su fondo chiaro (illeggibili). Qui si mettono sempre tutti e due i segnali, dal tema salvato o da quello del dispositivo.
+  try {
+    var radice = document.documentElement;
+    var temaOra = function () {
+      var t = ""; try { t = localStorage.getItem("obo-tema") || ""; } catch (e) {}
+      if (t === "dark" || t === "scuro") return "dark";
+      if (t === "light" || t === "chiaro") return "light";
+      return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    };
+    var allinea = function (t) {
+      var it = t === "dark" ? "scuro" : "chiaro";
+      if (radice.getAttribute("data-theme") !== t) radice.setAttribute("data-theme", t);
+      if (radice.getAttribute("data-tema") !== it) radice.setAttribute("data-tema", it);
+    };
+    allinea(temaOra());
+    addEventListener("storage", function (e) { if (e.key === "obo-tema") allinea(temaOra()); });
+    // se una pagina cambia il tema da sola (data-theme), l'altro segnale la segue
+    if (window.MutationObserver) new MutationObserver(function () {
+      var t = radice.getAttribute("data-theme"); if (t === "dark" || t === "light") allinea(t);
+    }).observe(radice, { attributes: true, attributeFilter: ["data-theme"] });
+  } catch (eTema) {}
   // niente «icona gigante» all'apertura (Marco 08/12/2026): la pagina resta nascosta finché non è arrivato crm.css
   // (prima le icone senza misura si vedevano enormi per un attimo); al massimo 2,5 s, poi si mostra comunque
   var mostra = function () { try { document.documentElement.classList.remove("obo-carica"); } catch (e) {} };

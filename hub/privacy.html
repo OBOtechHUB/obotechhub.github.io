@@ -19,7 +19,7 @@
 </style>
 <link rel="stylesheet" href="crm.css">
 <script src="barra-crm.js" defer></script>
-<script>try { var t = localStorage.getItem("obo-tema"); if (t === "chiaro" || t === "scuro") document.documentElement.dataset.tema = t; var z = localStorage.getItem("obo-zoom"); if (z) document.documentElement.style.setProperty("--zoom", z); } catch (e) {}</script>
+<script>try { var t = localStorage.getItem("obo-tema"); var scuro = t === "dark" || t === "scuro" || (t !== "light" && t !== "chiaro" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.tema = scuro ? "scuro" : "chiaro"; document.documentElement.dataset.theme = scuro ? "dark" : "light"; var z = localStorage.getItem("obo-zoom"); if (z) document.documentElement.style.setProperty("--zoom", z); } catch (e) {}</script>
 </head>
 <body>
 <header class="barra"><div class="contenitore stretto">

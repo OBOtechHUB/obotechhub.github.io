@@ -61,7 +61,7 @@
 <script src="manutenzione.js"></script>
 <script>
 (function () {
-  try { var t = localStorage.getItem("obo-tema"); if (t === "chiaro" || t === "scuro") document.documentElement.dataset.tema = t; var z = localStorage.getItem("obo-zoom"); if (z) document.documentElement.style.setProperty("--zoom", z); } catch (e) {}
+  try { var t = localStorage.getItem("obo-tema"); var scuro = t === "dark" || t === "scuro" || (t !== "light" && t !== "chiaro" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.tema = scuro ? "scuro" : "chiaro"; document.documentElement.dataset.theme = scuro ? "dark" : "light"; var z = localStorage.getItem("obo-zoom"); if (z) document.documentElement.style.setProperty("--zoom", z); } catch (e) {}
   var q = new URLSearchParams(location.search);
   var id = q.get("s") || "";
   var torna = q.get("torna") || "";
