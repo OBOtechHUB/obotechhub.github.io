@@ -9,6 +9,7 @@
 <script src="../cerca-progetto.js"></script>
 <script src="../menu-laterale.js"></script>
 <script src="crm-import.js"></script>
+<script src="carichi.js"></script>
 <script src="presentazione.js" defer></script>
 <script src="../benvenuto.js" data-app="Mappa carichi"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -2149,30 +2150,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function parse(s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
   /* ===== Calendario: festività nazionali italiane + Pasquetta + santo patrono e chiusure aziendali (SQL 13, impostate dall'admin) ===== */
   var CALAZ = { patrono: '', chiusure: [], ok: null, err: '' }, FEST_CACHE = {};
-  var FEST_FISSE = { '01-01': 'Capodanno', '01-06': 'Epifania', '04-25': 'Festa della Liberazione', '05-01': 'Festa del Lavoro', '06-02': 'Festa della Repubblica', '08-15': 'Ferragosto', '11-01': 'Ognissanti', '12-08': 'Immacolata', '12-25': 'Natale', '12-26': 'Santo Stefano' };
-  function pasqua(y) { // calcolo gregoriano (Meeus/Jones/Butcher)
-    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
-    return new Date(y, mese - 1, giorno);
-  }
-  function festiviAnno(y) {
-    if (FEST_CACHE[y]) return FEST_CACHE[y];
-    var m = {}; Object.keys(FEST_FISSE).forEach(function (k) { m[y + '-' + k] = FEST_FISSE[k]; });
-    var pq = pasqua(y), pm = new Date(pq); pm.setDate(pq.getDate() + 1); m[iso(pm)] = 'Lunedì dell\'Angelo (Pasquetta)';
-    if (CALAZ.patrono && /^\d{2}-\d{2}$/.test(CALAZ.patrono)) m[y + '-' + CALAZ.patrono] = m[y + '-' + CALAZ.patrono] || 'Santo patrono';
-    (CALAZ.chiusure || []).forEach(function (c) { if (c.annullata || !c.dal) return; for (var d = parse(c.dal); iso(d) <= (c.al || c.dal); d.setDate(d.getDate() + 1)) if (d.getFullYear() === y && !m[iso(d)]) m[iso(d)] = c.nome || 'Chiusura aziendale'; });
-    return (FEST_CACHE[y] = m);
-  }
+  // calcoli del calendario e dei carichi: file carichi.js (provato da carichi.test.js prima di ogni pubblicazione)
+  var OCAL = window.oboCarichi, FEST_FISSE = OCAL.FEST_FISSE;
+  function pasqua(y) { return OCAL.pasqua(y); }
+  function festiviAnno(y) { return FEST_CACHE[y] || (FEST_CACHE[y] = OCAL.festiviAnno(y, CALAZ)); }
   /** nome della festività o della chiusura aziendale di quel giorno, '' se è un giorno normale */
   function festivo(ds) { return festiviAnno(+ds.slice(0, 4))[ds] || ''; }
   function isFeriale(d) { return d.getDay() !== 0 && d.getDay() !== 6; }
   function isWork(d) { return isFeriale(d) && !festivo(iso(d)); }
-  function nextWork(d) { d = new Date(d); for (var g = 0; g < 400 && !isWork(d); g++) d.setDate(d.getDate() + 1); return d; }
+  function nextWork(d) { return OCAL.nextWork(d, isWork); }
   function addDays(d, n) { d = new Date(d); d.setDate(d.getDate() + n); return d; }
-  function mondayOf(d) {
-    d = new Date(d); var w = d.getDay();
-    if (w === 6) d.setDate(d.getDate() + 2); else if (w === 0) d.setDate(d.getDate() + 1); else d.setDate(d.getDate() - (w - 1));
-    return d;
-  }
+  function mondayOf(d) { return OCAL.mondayOf(d); }
   /* nomi delle persone: COGNOME maiuscolo, Nome con l'iniziale maiuscola (../nomi.js); solo come si vedono */
   function nm(s) { return esc(window.oboNome ? window.oboNome(s) : s); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -2386,36 +2374,13 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function save() { if (CLOUD) { cloudSave(); return; } try { localStorage.setItem(KEY, JSON.stringify(projects)); } catch (e) {} }
 
   function crmTag(p) { return p.crm ? '<span class="crm">' + esc(p.crm) + '</span>' : ''; }
-  function totalH(p) { if (p.dates) { var t = 0; Object.keys(p.dates).forEach(function (k) { t += Number(p.dates[k]); }); return t; } return p.days * p.hpd; }
-  function projHours(p, k) { return p.dates ? Number(p.dates[k] || 0) : Number(p.hpd); }
+  function totalH(p) { return OCAL.totalH(p); }
+  function projHours(p, k) { return OCAL.projHours(p, k); }
   function schedCell(p) { return p.dates ? p.days + (p.days === 1 ? ' g scelto' : ' g scelti') : p.days + ' × ' + fmtH(Number(p.hpd)); }
-  function endDate(p) {
-    if (p.dates) { var ks = Object.keys(p.dates).sort(); if (ks.length) return parse(ks[ks.length - 1]); }
-    var d = nextWork(parse(p.start)), n = Math.max(1, Math.round(p.days));
-    for (var i = 1; i < n; i++) d = nextWork(addDays(d, 1));
-    return d;
-  }
+  function endDate(p) { return OCAL.endDate(p, isWork); }
   function loads() {
-    var m = {};
-    projects.forEach(function (p) {
-      if (!inCarichi(p.person)) return; // persona esclusa dai carichi dall'Admin
-      if (!passa(p)) return; // filtri scelti in alto
-      if (p.dates) {
-        Object.keys(p.dates).forEach(function (dk) {
-          var k2 = p.person + '|' + dk;
-          if (!m[k2]) m[k2] = { h: 0, items: [] };
-          m[k2].h += Number(p.dates[dk]); m[k2].items.push(p);
-        });
-        return;
-      }
-      var d = nextWork(parse(p.start)), n = Math.max(1, Math.round(p.days));
-      for (var i = 0; i < n; i++) {
-        var k = p.person + '|' + iso(d);
-        if (!m[k]) m[k] = { h: 0, items: [] };
-        m[k].h += Number(p.hpd); m[k].items.push(p);
-        d = nextWork(addDays(d, 1));
-      }
-    });
+    // persone escluse dai carichi dall'Admin e filtri scelti in alto; la distribuzione delle ore sui giorni è in carichi.js
+    var m = OCAL.distribuisci(projects.filter(function (p) { return inCarichi(p.person) && passa(p); }), isWork);
     // ore di gestione dei daily task: contano nei carichi (non quando si filtra per progetto, priorità o stato)
     var dore = (typeof DORE === 'object' && DORE) || {};
     if (!FLT.prj && !FLT.prio && !FLT.stato) {
