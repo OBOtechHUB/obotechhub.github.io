@@ -46,6 +46,36 @@
     a.innerHTML = PUNTI;
     return a;
   }
+  /* Ricerca a voce (Marco 10/12/2026): un microfono nella casella di ricerca. Usa il riconoscimento vocale del browser
+     (Chrome, Edge, Safari); dove non c'è il pulsante non compare. Quello che si dice finisce nella casella come se fosse scritto. */
+  var MICROFONO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  function microfono(contenitore, input, allaFine) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR || !contenitore || !input || contenitore.querySelector(".crm-voce")) return;
+    var b = document.createElement("button"), rec = null, attivo = false;
+    var tit = en ? "Search by voice" : "Cerca a voce", titOn = en ? "Listening… click to stop" : "Sto ascoltando… clicca per fermare";
+    b.type = "button"; b.className = "crm-voce"; b.innerHTML = MICROFONO;
+    function stato(on, nota) { attivo = on; b.setAttribute("aria-pressed", on ? "true" : "false"); b.title = nota || (on ? titOn : tit); b.setAttribute("aria-label", b.title); }
+    stato(false);
+    function scrivi(v) { input.value = v; try { input.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} }
+    b.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (attivo && rec) { try { rec.stop(); } catch (e1) {} return; }
+      try {
+        rec = new SR(); rec.lang = en ? "en-US" : "it-IT"; rec.interimResults = true; rec.maxAlternatives = 1;
+        var negato = false;
+        rec.onresult = function (ev) { var t = ""; for (var k = 0; k < ev.results.length; k++) t += ev.results[k][0].transcript; scrivi(t.replace(/\s+/g, " ").replace(/^\s+|[.\s]+$/g, "")); };
+        rec.onerror = function (ev) { negato = ev && (ev.error === "not-allowed" || ev.error === "service-not-allowed"); };
+        rec.onend = function () {
+          stato(false, negato ? (en ? "Microphone not allowed: enable it in the browser for this site" : "Microfono non consentito: abilitalo nel browser per questo sito") : "");
+          try { input.focus(); } catch (e2) {}
+          if (!negato && allaFine && input.value.trim()) allaFine(input.value.trim());
+        };
+        rec.start(); stato(true);
+      } catch (e3) { stato(false); }
+    });
+    if (input.nextSibling) input.parentNode.insertBefore(b, input.nextSibling); else input.parentNode.appendChild(b);
+  }
   function casella(segnaposto, invio, scrive) {
     var l = document.createElement("label");
     l.className = "crm-cerca"; l.setAttribute("role", "search");
@@ -57,6 +87,8 @@
       if (e.key === "Escape") { i.value = ""; if (scrive) scrive(""); i.blur(); }
     });
     if (scrive) i.addEventListener("input", function () { scrive(i.value); });
+    // a voce: dove la casella filtra mentre si scrive basta il testo; dove serve Invio (ricerca in OBO Hub) parte da sola alla fine
+    microfono(l, i, scrive ? null : invio);
     return l;
   }
   /* Le sei icone a destra, come nel CRM: Assistente, Nuovo, Notifiche, Impostazioni, Aiuto, Account.
@@ -128,6 +160,7 @@
       c.insertBefore(hub, dopo);
       var q = hub.querySelector("input");
       if (q) q.placeholder = en ? "Search" : "Cerca";
+      microfono(hub, q, null);
       var chiesto = "";
       try { chiesto = new URLSearchParams(location.search).get("cerca") || ""; } catch (e) {}
       if (chiesto && q) {

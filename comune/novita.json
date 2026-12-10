@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-10-hub-1",
+      "data": "2026-12-10",
+      "app": "hub",
+      "titolo": "Ricerca a voce",
+      "voci": [
+        "Nella casella di ricerca in alto c'è un microfono: lo premi, dici cosa cerchi e il testo compare nella casella come se lo avessi scritto. Premi di nuovo per fermarlo.",
+        "Funziona con Chrome, Edge e Safari (la prima volta il browser chiede il permesso per il microfono); dove non è disponibile il microfono non compare. Dal telefono compare dopo aver toccato la lente."
+      ]
+    },
+    {
       "id": "2026-12-08-hub-1",
       "data": "2026-12-08",
       "app": "hub",

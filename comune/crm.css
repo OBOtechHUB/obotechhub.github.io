@@ -210,6 +210,15 @@ header.barra .ib svg { width: 18px; height: 18px; }
 .crm-cerca { flex: 1 1 auto; max-width: 468px; min-width: 0; height: 32px; margin: 0 auto !important; position: relative; display: flex !important; align-items: center; gap: 8px; padding: 0 10px;
   background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.22) !important; border-radius: 4px !important; color: #fff !important; cursor: text; }
 .crm-cerca.nascosto { display: none !important; }
+/* ricerca a voce: microfono in fondo alla casella; mentre ascolta è rosso su fondo bianco e lo dice anche il titolo */
+.crm-cerca .crm-voce { flex: none; order: 5; width: 28px; min-width: 28px !important; height: 28px; margin: 0 -6px 0 0; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center;
+  border: 0 !important; border-radius: 4px !important; background: transparent !important; color: inherit !important; cursor: pointer; box-shadow: none !important; }
+.crm-cerca .crm-voce svg { width: 16px !important; height: 16px !important; }
+.crm-cerca .crm-voce:hover { background: rgba(255,255,255,.18) !important; }
+.crm-cerca:focus-within .crm-voce:hover { background: #f0f0f0 !important; }
+.crm-cerca .crm-voce[aria-pressed="true"] { background: #fff !important; color: #c50f1f !important; outline: 2px solid #c50f1f; outline-offset: -2px; }
+.crm-cerca .crm-voce:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
 .crm-cerca > svg { position: static !important; transform: none !important; flex: none; width: 16px !important; height: 16px !important; color: #fff !important; opacity: .9; }
 .crm-cerca input { flex: 1; min-width: 0; width: auto !important; height: 30px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
   color: inherit !important; font: 400 calc(14px * var(--zoom, 1)) var(--font, "Segoe UI", sans-serif) !important; border-radius: 0 !important; }
@@ -235,6 +244,8 @@ header.barra .ib svg { width: 18px; height: 18px; }
   header.barra .crm-cerca { flex: none; width: 36px; margin: 0 0 0 auto !important; padding: 0 9px; background: transparent !important; border-color: transparent !important; }
   header.barra .crm-cerca input { width: 1px !important; flex: 0 0 1px; opacity: 0; }
   header.barra .crm-cerca:focus-within input { opacity: 1; }
+  header.barra .crm-cerca .crm-voce { display: none; }
+  header.barra .crm-cerca:focus-within .crm-voce { display: inline-flex; width: 36px; min-width: 36px !important; height: 30px; }
   header.barra .crm-cerca .cerca-ris { position: fixed !important; left: 6px !important; right: 6px !important; top: 52px !important; min-width: 0; }
   header.barra .crm-cerca:focus-within { position: absolute; left: 6px; right: 6px; top: 8px; width: auto; z-index: 6; padding: 0 10px; background: #fff !important; }
   header.barra .crm-cerca:focus-within input { width: auto !important; flex: 1; font-size: 16px !important; }
