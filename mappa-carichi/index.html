@@ -266,6 +266,8 @@ button.crm-kpi.on{border-color:var(--c,var(--accent));box-shadow:0 0 0 2px var(-
 .blocco-mappa .tu{font-weight:700}
 .blocco-mappa button{font-size:14px;padding:8px 16px}
 body.mappa-bloccata .main > header.hd{display:none}
+/* finché mancano le ore fatte, nel menu resta solo «Ore fatte» (Marco 10/12/2026: «lascia solo la sezione carica dati») */
+body.mappa-ore-mancanti [data-go]:not([data-go="ore"]){display:none !important}
 .dati-fino{font-size:12px;color:var(--muted);margin:0;flex:none;align-self:flex-start}
 .dati-fino button{font-size:12px;padding:3px 10px;margin-left:6px}
 .crm-filtro{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:13px;color:var(--muted)}
@@ -3880,6 +3882,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var b = bloccoStato(), nome = function (n) { return (window.oboNome || String)(n); };
     var sett = function (s0) { var d0 = parse(s0); return 'settimana dal ' + fmtShort(d0) + ' al ' + fmtShort(addDays(d0, 4)); };
     var elenco = b.mancanti.map(function (m) { return '<li><strong>' + esc(sett(m.sett).replace(/^s/, 'S')) + '</strong>: ' + m.persone.map(function (n) { return '<span' + (n === me ? ' class="tu"' : '') + '>' + esc(nome(n)) + (n === me ? ' (tu)' : '') + '</span>'; }).join(', ') + '</li>'; }).join('');
+    document.body.classList.toggle('mappa-ore-mancanti', b.attivo && !isVisitor);
     if (!b.mancanti.length) { st.hidden = true; bx.hidden = true; document.body.classList.remove('mappa-bloccata'); return; }
     var mie = b.mancanti.filter(function (m) { return m.persone.indexOf(me) >= 0; });
     var chiuso = b.attivo && PAGINA !== 'ore';
