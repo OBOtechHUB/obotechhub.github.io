@@ -3874,7 +3874,9 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       pianificate: function (n, s0) { var h = 0, d0 = parse(s0); for (var j = 0; j < 7; j++) { var gk = iso(addDays(d0, j)), e = L[n + '|' + gk]; if (e) e.items.forEach(function (x) { if (!x._daily) h += projHours(x, gk); }); } return h; },
       assente: function (n, g) { var a = ASS.map && ASS.map[n + '|' + g]; return !!a && a.ore >= CAP; }
     });
-    var esente = isAdmin || !!(RESP.items && RESP.items.length);
+    // anteprima per amministratori e referenti: con ?prova=blocco nell'indirizzo vedono la Mappa come la vede chi è bloccato
+    var prova = /[?&]prova=blocco(&|$)/.test(location.search);
+    var esente = !prova && (isAdmin || !!(RESP.items && RESP.items.length));
     return { mancanti: mancanti, esente: esente, attivo: mancanti.length > 0 && !esente };
   }
   function bloccoRender() {
