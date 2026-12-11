@@ -3618,7 +3618,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         OF.data = null; OF.all = null; HCRM = null; CRM.all = null; CRM.loading = false; ofLoad(); if (!$('pg-crm').hidden) crmLoad();
       });
     }).catch(function (e) {
-      var t = errTxt(e); m.textContent = /app_offerte_importa|function|does not exist|404/i.test(String(e && (e.message || e))) ? 'Prima esegui in Supabase l\'SQL 8-offerte-crm.sql, poi riprova.' : 'Importazione non riuscita: ' + (/NON_AUTORIZZATO/.test(String(e && e.message)) ? 'per importare serve l\'SQL 11-import-crm-per-tutti.sql in Supabase (lo esegue l\'amministratore).' : e && e.file ? 'il file non è un export «Closed Activities» del CRM leggibile (' + (e.message || 'formato non riconosciuto') + ').' : t);
+      var t = errTxt(e); m.textContent = /app_offerte_importa|function|does not exist|404/i.test(String(e && (e.message || e))) ? 'Prima esegui in Supabase l\'SQL 8-offerte-crm.sql, poi riprova.' : 'Importazione non riuscita: ' + (/NON_AUTORIZZATO/.test(String(e && e.message)) ? 'per importare serve l\'SQL 22-import-crm-conversazioni-per-tutti.sql in Supabase (lo esegue l\'amministratore).' : e && e.file ? 'il file non è un export «Closed Activities» del CRM leggibile (' + (e.message || 'formato non riconosciuto') + ').' : t);
     });
   }
   function ofOpen() {

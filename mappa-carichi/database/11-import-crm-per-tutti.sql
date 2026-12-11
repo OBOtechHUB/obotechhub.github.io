@@ -1,3 +1,5 @@
+-- ATTENZIONE (11/12/2026): NON ESEGUIRE PIÙ QUESTO FILE. È superato: la funzione delle attività è stata rifatta dall'SQL 15
+-- e questo file la riporterebbe alla versione vecchia. Per aprire l'importazione ai colleghi si usa l'SQL 22.
 -- =====================================================================
 -- Mappa carichi · SQL 11 · Importazione dell'export CRM per tutti i colleghi (26/11/2026)
 -- Richiesta di Marco: "rendilo visibile a tutti" (pulsante Importa export CRM).
