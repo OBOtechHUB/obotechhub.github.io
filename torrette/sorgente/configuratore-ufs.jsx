@@ -1331,8 +1331,8 @@ const FAMIGLIE = [
     id: "Cassette disaccoppiate", label: "Cassette disaccoppiate", colore: "#6A1EA0",
     sistemi: ["DISACC_4","DISACC_9"],
     icona: "disaccoppiata",
-    descrizione: "Variante senza piedini: il telaio superiore è separato dalla scatola da incasso, con regolazione possibile a pavimento finito. Altezza min. 90 mm, ideale quando l'altezza struttura è ridotta. Versione heavy-duty fino a 20 kN. Culla obbligatoria per pavimento flottante.",
-    tag: ["Senza piedini","Flottante","Filo pavimento","Lavaggio secco/umido"],
+    descrizione: "Variante senza piedini: il telaio superiore è separato dalla scatola da incasso, con regolazione possibile a pavimento finito. Altezza min. 90 mm, ideale quando l'altezza struttura è ridotta. Solo quadrata e solo per pavimento flottante, con coperchio di montaggio DUG obbligatorio; per il massetto si usa la cassetta livellabile.",
+    tag: ["Senza piedini","Solo flottante","Filo pavimento","Inox o ottone"],
   },
   {
     id: "Seminato", label: "Cassette pav. seminato", colore: "#9C2A2A",
@@ -1378,8 +1378,8 @@ const DEV_STATO = {
   CASS_LIV_4: { ok: true,  note: "✓ Codici verificati 2026-05 — accessori massetto confermati, DUG RK rimosso" },
   CASS_LIV_9: { ok: true,  note: "✓ Codici verificati 2026-05 — accessori massetto confermati, DUG RK rimosso" },
   CASS_TEL:   { ok: false, note: "⚠ Box portafrutti da definire — torrette verificate 2026-05" },
-  DISACC_4:   { ok: false, note: "⚠ Codici placeholder — da verificare sul listino" },
-  DISACC_9:   { ok: false, note: "⚠ Codici placeholder — da verificare sul listino" },
+  DISACC_4:   { ok: true,  note: "✓ Codici indicati da Marco 2026-12 e controllati su obo.it — solo quadrata, solo flottante" },
+  DISACC_9:   { ok: true,  note: "✓ Codici indicati da Marco 2026-12 e controllati su obo.it — solo quadrata, solo flottante" },
   SEMINATO:   { ok: true,  note: "Dati verificati 2026-03" },
 };
 
@@ -1611,13 +1611,13 @@ const SISTEMA_DESC = {
   DISACC_4:
     "Cassetta disaccoppiata 6 Modul45®: priva di piedini, il telaio superiore è separato dalla scatola da incasso. " +
     "Altezza min. 90 mm. La regolazione avviene a pavimento finito, riducendo l'altezza di installazione necessaria. " +
-    "Quadrata 199×199 mm o rotonda Ø 214 mm. Culla obbligatoria su pavimento flottante (solo versione quadrata). " +
-    "Carico 3 kN standard, versione heavy-duty fino a 20 kN.",
+    "Quadrata 199×199 mm, in inox o ottone, per pavimento flottante: il coperchio di montaggio DUG è obbligatorio. " +
+    "Non è adatta al massetto: lì si usa la cassetta livellabile. Carico 3 kN.",
   DISACC_9:
     "Cassetta disaccoppiata 12 Modul45®: priva di piedini, il telaio superiore è separato dalla scatola da incasso. " +
     "Altezza min. 90 mm. La regolazione avviene a pavimento finito. " +
-    "Quadrata 243×243 mm o rotonda Ø 304 mm. Culla obbligatoria su pavimento flottante (solo versione quadrata). " +
-    "Carico 3 kN standard, versione heavy-duty fino a 20 kN.",
+    "Quadrata 243×243 mm, in inox o ottone, per pavimento flottante: il coperchio di montaggio DUG è obbligatorio. " +
+    "Non è adatta al massetto: lì si usa la cassetta livellabile. Carico 3 kN.",
   SEMINATO:
     "Cassetta specifica per pavimento seminato levigato alla veneziana. Solo massetto. " +
     "Range di altezza 126–442 mm, con recesso di 25 mm per la levigatura. " +
@@ -1652,7 +1652,7 @@ const SISTEMA_IMG = {
   CASS_LIV_4: OBO_IMG("7408960"),   // cassetta livellabile 4
   CASS_LIV_9: OBO_IMG("7408976"),   // cassetta livellabile 9
   DISACC_4:   OBO_IMG("7409228"),   // disaccoppiata (RKSNUZD3 inox)
-  DISACC_9:   OBO_IMG("7409232"),   // disaccoppiata 9
+  DISACC_9:   OBO_IMG("7409238"),   // disaccoppiata 9 (RKSNUZD3 inox)
   SEMINATO:   OBO_IMG("7409601"),   // seminato quadrata
   GES_R2:     OBO_IMG("7408847"),   // GES R2 Nero (uscita laterale)
   CASS_TEL:   OBO_IMG("7406550"),   // RKS 2V2 15 — cassetta telaio uscita laterale
@@ -3130,6 +3130,14 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
     if (accUscitaTel) {
       rows.push({ label: `${accUscitaTel.tipo} (obbligatorio)`, codice: accUscitaTel.codice, nota: accUscitaTel.desc, bg: "#FFF8E1" });
     }
+    // accessori obbligatori scritti nei dati del sistema (tabella condivisa): legati all'uscita dei cavi, oppure sempre compresi
+    const accUscitaSis = riga.uscita ? s.accessorio_obbligatorio_per_uscita?.[riga.uscita] : null;
+    if (accUscitaSis && accUscitaSis.codice !== accUscitaTel?.codice) {
+      rows.push({ label: `${accUscitaSis.tipo} (obbligatorio)`, codice: accUscitaSis.codice, nota: accUscitaSis.desc, qty: accUscitaSis.qty || 1, bg: "#FFF8E1" });
+    }
+    if (s.accessorio_sempre) {
+      rows.push({ label: `${s.accessorio_sempre.tipo} (obbligatorio)`, codice: s.accessorio_sempre.codice, nota: s.accessorio_sempre.desc, qty: s.accessorio_sempre.qty || 1, bg: "#FFF8E1" });
+    }
     if (boxScelto) rows.push({ label: "Box portafrutti", codice: boxScelto.codice, nota: `${boxScelto.tipo} – ${boxScelto.desc}`, bg: "#f0f5f6" });
     if (s.box_note && riga?.uscita !== "cieco" && (!s.box || s.box.length === 0)) {
       rows.push({ label: "Box portafrutti", codice: "⚠ TBD", nota: s.box_note, bg: "#FFF3E0" });
@@ -3502,7 +3510,7 @@ function punteggio(key, s, filtri) {
       if (key === "SEMINATO") {
         problemi.push({ campo: "Pavimento", motivo: "Dedicato esclusivamente al seminato veneziano" });
       } else if (!s.pavimenti.includes(filtri.pavimento)) {
-        problemi.push({ campo: "Pavimento", motivo: `Non compatibile con ${filtri.pavimento === "flottante" ? "pavimento flottante" : filtri.pavimento}` });
+        problemi.push({ campo: "Pavimento", motivo: s.famiglia === "Cassette disaccoppiate" && filtri.pavimento === "massetto" ? "Non adatta al massetto: usare la cassetta livellabile" : `Non compatibile con ${filtri.pavimento === "flottante" ? "pavimento flottante" : filtri.pavimento}` });
       }
     }
   }

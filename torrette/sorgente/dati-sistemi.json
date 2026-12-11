@@ -1959,187 +1959,283 @@
   }
  },
  "DISACC_4": {
-  "label": "Cassetta disaccoppiata 4 / R4",
+  "label": "Cassetta disaccoppiata 4",
   "famiglia": "Cassette disaccoppiate",
-  "forma": "quadrata o rotonda",
-  "dimensione": "4: 199×199mm  |  R4: Ø 214mm",
+  "forma": "quadrata",
+  "dimensione": "199×199mm",
   "ip_chiuso": "IP40 (lat.) / IP66 (tubo teles.)",
   "ip_aperto": "IP20",
   "carico": "3 kN",
   "rivestimento_max": "20 o 25 mm",
-  "note": "Senza piedini. Altezza min. 90mm. Flottante: culla DUG OBBLIGATORIA. ⚠ Accessorio flottante NON disponibile per versione R4 rotonda.",
+  "note": "Senza piedini, solo quadrata. Solo per pavimento flottante: coperchio di montaggio DUG art. 7428544 obbligatorio. Non adatta al massetto: lì usare la cassetta livellabile. Altezza: riv. 20mm → 90–105mm; riv. 25mm → 95–110mm. Versione a tubo telescopico da completare con il coperchio TUK2 GV art. 7428140.",
   "pavimenti": [
-   "massetto",
    "flottante"
   ],
   "colonne": [
    "Torretta",
    "Cop. tubo (se tubo)",
-   "Box portafrutti",
-   "Accessori flottante",
-   "Accessori massetto"
+   "Coperchio di montaggio (flottante)"
   ],
   "righe": [
    {
-    "label": "Dim. 4 quadrata – Inox – Uscita laterale – Riv. 20mm",
+    "label": "Dim. 4 quadrata – Inox – Uscita laterale (RKSNUZD3) – Riv. 20mm",
     "forma": "quadrata",
     "finitura": "inox",
     "riv": 20,
     "uscita": "laterale",
     "codici": [
-     "⚠7408810",
+     "7409228",
      "—",
-     "⚠7407577",
-     "7428544",
-     "⚠7410540"
+     "7428544"
     ],
     "note_righe": [
+     "RKSNUZD3 · altezza 90–105 mm",
      "",
-     "",
-     "MT4 6I / GT I4",
-     "DUG RK UAN 5 (verificato)",
-     "NW 250-3 QK"
+     "Coperchio di montaggio DUG (obbl.)"
     ]
    },
    {
-    "label": "Dim. 4 quadrata – Inox – Uscita laterale – Riv. 25mm",
+    "label": "Dim. 4 quadrata – Inox – Uscita laterale (RKSNUZD3) – Riv. 25mm",
     "forma": "quadrata",
     "finitura": "inox",
     "riv": 25,
     "uscita": "laterale",
     "codici": [
-     "⚠7408812",
+     "7409230",
      "—",
-     "⚠7407577",
-     "7428544",
-     "⚠7410540"
+     "7428544"
     ],
     "note_righe": [
+     "RKSNUZD3 · altezza 95–110 mm",
      "",
-     "",
-     "MT4 6I / GT I4",
-     "DUG RK UAN 5",
-     "NW 250-3 QK"
+     "Coperchio di montaggio DUG (obbl.)"
     ]
    },
    {
-    "label": "Dim. R4 rotonda – Inox – Uscita laterale – Riv. 25mm",
-    "forma": "rotonda",
+    "label": "Dim. 4 quadrata – Inox – Tubo telescopico (RKFNUZD3) – Riv. 20mm",
+    "forma": "quadrata",
     "finitura": "inox",
+    "riv": 20,
+    "uscita": "tubo",
+    "codici": [
+     "7409372",
+     "7428140",
+     "7428544"
+    ],
+    "note_righe": [
+     "RKFNUZD3 · altezza 90–105 mm",
+     "TUK2 GV (obbl.)",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 4 quadrata – Inox – Tubo telescopico (RKFNUZD3) – Riv. 25mm",
+    "forma": "quadrata",
+    "finitura": "inox",
+    "riv": 25,
+    "uscita": "tubo",
+    "codici": [
+     "7409374",
+     "7428140",
+     "7428544"
+    ],
+    "note_righe": [
+     "RKFNUZD3 · altezza 95–110 mm",
+     "TUK2 GV (obbl.)",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 4 quadrata – Ottone – Uscita laterale (RKSNUZD3) – Riv. 20mm",
+    "forma": "quadrata",
+    "finitura": "ottone",
+    "riv": 20,
+    "uscita": "laterale",
+    "codici": [
+     "7409222",
+     "—",
+     "7428544"
+    ],
+    "note_righe": [
+     "RKSNUZD3 · altezza 90–105 mm",
+     "",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 4 quadrata – Ottone – Uscita laterale (RKSNUZD3) – Riv. 25mm",
+    "forma": "quadrata",
+    "finitura": "ottone",
     "riv": 25,
     "uscita": "laterale",
     "codici": [
-     "⚠7408820",
+     "7409224",
      "—",
-     "⚠7407577",
-     "⚠N/D",
-     "⚠7410556"
+     "7428544"
     ],
     "note_righe": [
+     "RKSNUZD3 · altezza 95–110 mm",
      "",
-     "",
-     "MT4 6I / GT I4",
-     "NON DISPONIBILE per rotonda",
-     "NW 350-3 RK"
+     "Coperchio di montaggio DUG (obbl.)"
     ]
    }
   ],
-  "avviso_rotonda_flottante": true,
   "altezze": {
-   "massetto": "90mm min.",
-   "flottante": "90mm min."
+   "flottante": "90–105mm (riv. 20) · 95–110mm (riv. 25)"
+  },
+  "accessorio_sempre": {
+   "codice": "7428544",
+   "tipo": "Coperchio di montaggio DUG",
+   "desc": "Obbligatorio per l'installazione su pavimento flottante",
+   "qty": 1
+  },
+  "accessorio_obbligatorio_per_uscita": {
+   "tubo": {
+    "codice": "7428140",
+    "tipo": "Coperchio tubo telescopico TUK2 GV",
+    "desc": "Obbligatorio con la versione a tubo telescopico",
+    "qty": 1
+   }
   }
  },
  "DISACC_9": {
-  "label": "Cassetta disaccoppiata 9 / R9",
+  "label": "Cassetta disaccoppiata 9",
   "famiglia": "Cassette disaccoppiate",
-  "forma": "quadrata o rotonda",
-  "dimensione": "9: 243×243mm  |  R9: Ø 304mm",
+  "forma": "quadrata",
+  "dimensione": "243×243mm",
   "ip_chiuso": "IP40 (lat.) / IP66 (tubo teles.)",
   "ip_aperto": "IP20",
   "carico": "3 kN",
   "rivestimento_max": "20 o 25 mm",
-  "note": "Senza piedini. Altezza min. 90mm. ⚠ Accessorio flottante NON disponibile per versione R9 rotonda.",
+  "note": "Senza piedini, solo quadrata. Solo per pavimento flottante: coperchio di montaggio DUG art. 7428547 obbligatorio. Non adatta al massetto: lì usare la cassetta livellabile. Altezza: riv. 20mm → 90–105mm; riv. 25mm → 95–110mm. Versione a tubo telescopico da completare con il coperchio TUK2 GV art. 7428140.",
   "pavimenti": [
-   "massetto",
    "flottante"
   ],
   "colonne": [
    "Torretta",
    "Cop. tubo (se tubo)",
-   "Box portafrutti",
-   "Accessori flottante",
-   "Accessori massetto"
+   "Coperchio di montaggio (flottante)"
   ],
   "righe": [
    {
-    "label": "Dim. 9 quadrata – Inox – Uscita laterale – Riv. 20mm",
+    "label": "Dim. 9 quadrata – Inox – Uscita laterale (RKSNUZD3) – Riv. 20mm",
     "forma": "quadrata",
     "finitura": "inox",
+    "riv": 20,
+    "uscita": "laterale",
+    "codici": [
+     "7409238",
+     "—",
+     "7428547"
+    ],
+    "note_righe": [
+     "RKSNUZD3 · altezza 90–105 mm",
+     "",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 9 quadrata – Inox – Uscita laterale (RKSNUZD3) – Riv. 25mm",
+    "forma": "quadrata",
+    "finitura": "inox",
+    "riv": 25,
+    "uscita": "laterale",
+    "codici": [
+     "7409240",
+     "—",
+     "7428547"
+    ],
+    "note_righe": [
+     "RKSNUZD3 · altezza 95–110 mm",
+     "",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 9 quadrata – Inox – Tubo telescopico (RKFNUZD3) – Riv. 20mm",
+    "forma": "quadrata",
+    "finitura": "inox",
+    "riv": 20,
+    "uscita": "tubo",
+    "codici": [
+     "7409378",
+     "7428140",
+     "7428547"
+    ],
+    "note_righe": [
+     "RKFNUZD3 · altezza 90–105 mm",
+     "TUK2 GV (obbl.)",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 9 quadrata – Inox – Tubo telescopico (RKFNUZD3) – Riv. 25mm",
+    "forma": "quadrata",
+    "finitura": "inox",
+    "riv": 25,
+    "uscita": "tubo",
+    "codici": [
+     "7409380",
+     "7428140",
+     "7428547"
+    ],
+    "note_righe": [
+     "RKFNUZD3 · altezza 95–110 mm",
+     "TUK2 GV (obbl.)",
+     "Coperchio di montaggio DUG (obbl.)"
+    ]
+   },
+   {
+    "label": "Dim. 9 quadrata – Ottone – Uscita laterale (RKSNUZD3) – Riv. 20mm",
+    "forma": "quadrata",
+    "finitura": "ottone",
     "riv": 20,
     "uscita": "laterale",
     "codici": [
      "7409232",
      "—",
-     "⚠7407578",
-     "⚠7428547",
-     "⚠7410540"
+     "7428547"
     ],
     "note_righe": [
-     "verificato",
+     "RKSNUZD3 · altezza 90–105 mm",
      "",
-     "MT9 9I / GT I14",
-     "DUG RK UAN 9",
-     "NW 250-3 QK"
+     "Coperchio di montaggio DUG (obbl.)"
     ]
    },
    {
-    "label": "Dim. 9 quadrata – Inox – Uscita laterale – Riv. 25mm",
+    "label": "Dim. 9 quadrata – Ottone – Uscita laterale (RKSNUZD3) – Riv. 25mm",
     "forma": "quadrata",
-    "finitura": "inox",
+    "finitura": "ottone",
     "riv": 25,
     "uscita": "laterale",
     "codici": [
-     "⚠7409234",
+     "7409234",
      "—",
-     "⚠7407578",
-     "⚠7428547",
-     "⚠7410540"
+     "7428547"
     ],
     "note_righe": [
+     "RKSNUZD3 · altezza 95–110 mm",
      "",
-     "",
-     "MT9 9I / GT I14",
-     "DUG RK UAN 9",
-     "NW 250-3 QK"
-    ]
-   },
-   {
-    "label": "Dim. R9 rotonda – Inox – Uscita laterale – Riv. 25mm",
-    "forma": "rotonda",
-    "finitura": "inox",
-    "riv": 25,
-    "uscita": "laterale",
-    "codici": [
-     "⚠7409260",
-     "—",
-     "⚠7407578",
-     "⚠N/D",
-     "⚠7410556"
-    ],
-    "note_righe": [
-     "",
-     "",
-     "MT9 9I / GT I14",
-     "NON DISPONIBILE per rotonda",
-     "NW 350-3 RK"
+     "Coperchio di montaggio DUG (obbl.)"
     ]
    }
   ],
-  "avviso_rotonda_flottante": true,
   "altezze": {
-   "massetto": "90mm min.",
-   "flottante": "90mm min."
+   "flottante": "90–105mm (riv. 20) · 95–110mm (riv. 25)"
+  },
+  "accessorio_sempre": {
+   "codice": "7428547",
+   "tipo": "Coperchio di montaggio DUG",
+   "desc": "Obbligatorio per l'installazione su pavimento flottante",
+   "qty": 1
+  },
+  "accessorio_obbligatorio_per_uscita": {
+   "tubo": {
+    "codice": "7428140",
+    "tipo": "Coperchio tubo telescopico TUK2 GV",
+    "desc": "Obbligatorio con la versione a tubo telescopico",
+    "qty": 1
+   }
   }
  },
  "SEMINATO": {

@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-11-torrette-1",
+      "data": "2026-12-11",
+      "app": "torrette",
+      "titolo": "Torrette: cassette disaccoppiate con i codici giusti",
+      "voci": [
+        "Le cassette disaccoppiate (dimensione 4 e 9) hanno ora tutti i codici: inox con uscita laterale o con tubo telescopico, ottone con uscita laterale, per rivestimento di 20 o 25 mm.",
+        "Sono solo quadrate e solo per pavimento flottante: la versione rotonda non c'è più e per il massetto l'app indica la cassetta livellabile.",
+        "In distinta entra da solo il coperchio di montaggio DUG, obbligatorio sul flottante, e con il tubo telescopico anche il coperchio art. 7428140."
+      ]
+    },
+    {
       "id": "2026-12-10-mappa-1",
       "data": "2026-12-10",
       "app": "mappa",
