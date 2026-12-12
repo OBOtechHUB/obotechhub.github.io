@@ -161,7 +161,7 @@
     "Scegli come pianificare: Periodo o Giorni precisi.": "Choose how to plan: Period or Specific days.",
     "Scegli tu: un periodo (inizio, giorni e ore al giorno) oppure i singoli giorni.": "Your choice: a period (start, days and hours per day) or individual days.",
     "Indica le ore per ogni giorno scelto.": "Enter the hours for each chosen day.", "Scrivi prima le ore da applicare.": "First enter the hours to apply.",
-    "Persone": "People", "Tutte": "All", "Tutti": "All", "Progetto": "Project", "Stato": "Status", "In corso": "In progress", "Da iniziare": "Not started", "Conclusi": "Completed",
+    "Ordina": "Sort", "Come adesso": "As now", "Data di inizio: prima le più vicine": "Start date: soonest first", "Data di inizio: prima le più lontane": "Start date: latest first", "Data di fine: prima le più vicine": "End date: soonest first", "Data di fine: prima le più lontane": "End date: latest first", "Persone": "People", "Tutte": "All", "Tutti": "All", "Progetto": "Project", "Stato": "Status", "In corso": "In progress", "Da iniziare": "Not started", "Conclusi": "Completed",
     "Azzera filtri": "Clear filters", "Mostra tutte": "Show all", "Filtri": "Filters",
   };
   // frasi dentro testi composti (prima delle parole sciolte)
@@ -273,6 +273,6 @@
   applicaZoom();
   window.addEventListener("storage", function (e) { if (e.key === "obo-zoom") applicaZoom(); });
   window.addEventListener("storage", function (e) { if (e.key === "obo-lingua") { lingua = e.newValue === "en" ? "en" : "it"; tutto(); } });
-  function avvio() { creaPulsante(); creaZoom(); tutto(); }
+  function avvio() { void creaPulsante; creaZoom(); tutto(); } // la lingua si sceglie solo in alto a destra (pannello comune): niente pulsante nel menu (Marco 12/12/2026)
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvio); else avvio();
 })();

@@ -24,7 +24,7 @@ Repository delle app di OBO Hub senza compilazione (pagina iniziale, Mappa caric
 - Il vecchio `2-offerte.sql` svuota la tabella: non rieseguirlo mai.
 
 ## Novità e recap
-- Nuova voce in cima a `comune/novita.json` solo per modifiche che gli utenti notano nelle app condivise (hub, mappa, prodotti, torrette). **Niente novità per modifiche solo grafiche** (vanno, se proprio, in `grafica_non_mostrata`) né per Amministrazione, visitatori o sezioni solo admin. Le novità LPS stanno nel repo appOBOtechHUB (`public/novita.json`).
+- Nuova voce in cima a `comune/novita.json` solo per modifiche che gli utenti notano nelle app condivise (hub, mappa, prodotti, torrette). **Niente novità per modifiche solo grafiche** (vanno, se proprio, in `grafica_non_mostrata`) né per Amministrazione, visitatori o sezioni solo admin. Le novità LPS stanno nel repo appOBOtechHUB (`public/novita.json`). **Niente che riguardi gli amministratori nelle novità (Marco 12/12/2026)**: nemmeno una frase dentro una voce per tutti; quelle tolte sono conservate in `admin_non_mostrate`. **«Novità» e lingua stanno solo in alto a destra** (pannelli comuni), non nei menu laterali.
 - Dopo ogni modifica aggiornare il recap `claude/recap-obo-hub.md` nel progetto claude.ai "OBOtechHUB".
 - "Integra sempre su app": ogni calcolo o foglio fatto a parte va messo anche nell'app.
 

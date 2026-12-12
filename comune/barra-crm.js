@@ -259,9 +259,8 @@
     var casa = radice, app = leggiApp(), sez = sezioni(), gruppi = [], k;
     var hubVoci = [
       { chiave: "hub-app", etichetta: en ? "All apps" : "Tutte le app", icona: IC.casa, href: casa },
-      { chiave: "hub-prog", etichetta: en ? "Projects" : "Progetti", icona: IC.cartella, href: casa + "progetti.html" },
-      { chiave: "hub-nov", etichetta: en ? "What's new" : "Novità", icona: IC.stella, href: casa + "novita.html" }
-    ];
+      { chiave: "hub-prog", etichetta: en ? "Projects" : "Progetti", icona: IC.cartella, href: casa + "progetti.html" }
+    ]; // «Novità» sta solo in alto a destra (Marco 12/12/2026)
     if (sez.length) gruppi.push({ id: "pagina", titolo: en ? "This app" : "In questa app", icona: IC.pagina, voci: sez });
     if (app.length) {
       var av = [];

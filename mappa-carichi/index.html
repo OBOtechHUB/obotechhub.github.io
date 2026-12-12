@@ -1296,7 +1296,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       { id: 'admin', titolo: 'Amministrazione', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", voci: [
         { chiave: 'admin', go: 'admin', id: 'navAdmin', etichetta: 'Admin', titolo: 'Admin: persone e password', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>", nascosta: true } ] }
     ],
-    piede: [ { chiave: 'novita', href: '../novita.html?app=mappa', etichetta: 'Novità', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z\"/></svg>" } ],
+    piede: [], // Novità e lingua stanno solo in alto a destra (Marco 12/12/2026)
     onVoce: function (v) { if (v.go && window.mappaVai) window.mappaVai(v.go); },
     onApri: function (si) { var b = document.getElementById('navMenuBtn'); if (b) b.setAttribute('aria-expanded', si ? 'true' : 'false'); }
   }) : null;
@@ -1338,6 +1338,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <label class="fsel"><span class="fl">Progetto</span><select id="fPrj"></select></label>
     <label class="fsel"><span class="fl">Priorità</span><select id="fPrio"><option value="">Tutte</option><option value="Alta">Alta</option><option value="Media">Media</option><option value="Bassa">Bassa</option></select></label>
     <label class="fsel"><span class="fl">Stato</span><select id="fStato"><option value="">Tutti</option><option value="corso">In corso</option><option value="futuri">Da iniziare</option><option value="conclusi">Conclusi</option></select></label>
+    <label class="fsel"><span class="fl">Ordina</span><select id="fOrd"><option value="">Come adesso</option><option value="inizio">Data di inizio: prima le più vicine</option><option value="inizio-">Data di inizio: prima le più lontane</option><option value="fine">Data di fine: prima le più vicine</option><option value="fine-">Data di fine: prima le più lontane</option></select></label>
     <button type="button" id="fReset" hidden>Azzera filtri</button>
     <span class="fcount" id="fCount" role="status"></span>
   </section>
@@ -1523,7 +1524,14 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         <button type="button" data-p="q" aria-pressed="false">Trimestre</button>
         <button type="button" data-p="y" aria-pressed="false">Anno</button>
       </div>
-      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button><label class="cru-chi" id="cruTeamL" hidden>Team <select id="cruTeam" aria-label="Team"><option value="">Tutti</option></select></label><label class="cru-chi">Persona <select id="cruChi" aria-label="Vedi il carico di una persona"><option value="">Tutto il team</option></select></label></div>
+      <div class="bars-nav"><button type="button" id="cruPrev" aria-label="Periodo precedente">&larr;</button><span class="range" id="cruLabel" style="min-width:150px;text-align:center"></span><button type="button" id="cruNext" aria-label="Periodo successivo">&rarr;</button><button type="button" id="cruNow">Oggi</button><button type="button" id="cruPptx" title="Scarica una presentazione PowerPoint del carico del team">Presentazione PowerPoint</button><button type="button" id="cruRiep" title="Testo pronto per email o Teams">Riepilogo della settimana</button><button type="button" id="cruInvia" title="Manda adesso per email le statistiche (solo amministratori)" hidden>Invia statistiche ora</button><label class="cru-chi" id="cruTeamL" hidden>Team <select id="cruTeam" aria-label="Team"><option value="">Tutti</option></select></label><label class="cru-chi">Persona <select id="cruChi" aria-label="Vedi il carico di una persona"><option value="">Tutto il team</option></select></label></div>
+    <div class="row" id="cruInviaBox" style="gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px" hidden>
+      <span class="hint" style="margin:0;flex:none">Quali statistiche mando adesso per email?</span>
+      <button type="button" data-inv="settimana" title="Il resoconto della settimana scorsa, solo all'amministratore">Settimana scorsa (solo a te)</button>
+      <button type="button" data-inv="mese" title="Il resoconto del mese scorso all'amministratore e un'email a ogni persona, con il suo riferimento in copia">Mese scorso (a te e a ogni persona)</button>
+      <button type="button" data-inv="">Chiudi</button>
+      <span class="hint" id="cruInviaMsg" role="status" style="margin:0;flex:1 1 100%"></span>
+    </div>
     <p class="cru-chinota" id="cruChiNota" hidden></p>
     </div>
     <p class="dati-fino" id="cruFino" role="status" hidden></p>
@@ -2192,8 +2200,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   var PRIOS = ['Alta', 'Media', 'Bassa'], qry = '';
   /* filtri (persone, progetto, priorità, stato): valgono per dashboard, mappa, calendario, storico ed elenco progetti.
      Si ricordano solo su questo dispositivo; non cambiano nessun dato. */
-  var FLT = { persone: [], prj: '', prio: '', stato: '' };
-  try { var fs0 = JSON.parse(localStorage.getItem(KEY + '-filtri') || 'null'); if (fs0 && Array.isArray(fs0.persone)) FLT = { persone: fs0.persone, prj: fs0.prj || '', prio: fs0.prio || '', stato: fs0.stato || '' }; } catch (e) {}
+  var FLT = { persone: [], prj: '', prio: '', stato: '', ord: '' };
+  try { var fs0 = JSON.parse(localStorage.getItem(KEY + '-filtri') || 'null'); if (fs0 && Array.isArray(fs0.persone)) FLT = { persone: fs0.persone, prj: fs0.prj || '', prio: fs0.prio || '', stato: fs0.stato || '', ord: /^(inizio|fine)-?$/.test(fs0.ord || '') ? fs0.ord : '' }; } catch (e) {}
   function fAttivi() { return FLT.persone.length || FLT.prj || FLT.prio || FLT.stato; }
   function fProgetto(p) { // filtri di progetto (non di persona)
     if (FLT.prj && p.id !== FLT.prj) return false;
@@ -2204,6 +2212,14 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       if (st !== FLT.stato) return false;
     }
     return true;
+  }
+  /* «Ordina» della barra dei filtri: vale in ogni elenco di progetti. Senza scelta resta l'ordine proprio di ogni elenco (solito). */
+  function ordGiorno(p, fine) { if (fine) return iso(endDate(p)); return p.dates ? (Object.keys(p.dates).sort()[0] || p.start) : iso(nextWork(parse(p.start))); }
+  function ordinaPrj(lista, solito) {
+    if (!FLT.ord) return solito ? lista.sort(solito) : lista;
+    var fine = FLT.ord.indexOf('fine') === 0, verso = /-$/.test(FLT.ord) ? -1 : 1, g = {};
+    lista.forEach(function (p) { g[p.id] = ordGiorno(p, fine); });
+    return lista.sort(function (a, b) { return (g[a.id] < g[b.id] ? -1 : g[a.id] > g[b.id] ? 1 : 0) * verso || a.person.localeCompare(b.person, 'it') || a.name.localeCompare(b.name, 'it'); });
   }
   function passa(p) { return (!FLT.persone.length || FLT.persone.indexOf(p.person) >= 0) && fProgetto(p); }
   function visibleProjects() { var q = qry.trim().toLowerCase(); return projects.filter(function (p) { return passa(p) && (!q || p.name.toLowerCase().indexOf(q) >= 0 || (p.crm || '').toLowerCase().indexOf(q) >= 0 || p.person.toLowerCase().indexOf(q) >= 0); }); }
@@ -2475,10 +2491,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('');
     $('fPersD').open = aperto;
     $('fPersLbl').textContent = !FLT.persone.length ? 'Tutte' : FLT.persone.length === 1 ? FLT.persone[0] : FLT.persone.length + ' scelte';
-    var prj = projects.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'it'); });
+    var prj = ordinaPrj(projects.slice(), function (a, b) { return a.name.localeCompare(b.name, 'it'); });
     $('fPrj').innerHTML = '<option value="">Tutti</option>' + prj.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === FLT.prj ? ' selected' : '') + '>' + esc((p.crm ? p.crm + ' · ' : '') + p.name + ' (' + p.person.split(' ')[0] + ')') + '</option>'; }).join('');
-    $('fPrio').value = FLT.prio; $('fStato').value = FLT.stato;
-    var att = !!fAttivi(); $('fReset').hidden = !att; bar.classList.toggle('attivi', att);
+    $('fPrio').value = FLT.prio; $('fStato').value = FLT.stato; $('fOrd').value = FLT.ord;
+    var att = !!fAttivi(); $('fReset').hidden = !att && !FLT.ord; bar.classList.toggle('attivi', att);
     var nf = projects.filter(passa).length; $('fCount').textContent = att ? nf + (nf === 1 ? ' progetto su ' : ' progetti su ') + projects.length : '';
   }
   function fSalva() { try { localStorage.setItem(KEY + '-filtri', JSON.stringify(FLT)); } catch (e) {} renderAll(); }
@@ -2554,11 +2570,11 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     if (!e) { el.innerHTML = head + 'libero, ' + CAP + ' h disponibili.'; return; }
     var free = CAP - e.h, sp = split(e, selected.d);
     head += fmtH(e.h) + ' h su ' + CAP + (free < 0 ? ' (sovraccarico di ' + fmtH(-free) + ' h)' : ' (' + fmtH(free) + ' h liberi)') + ' · <span class="sw-p">progetti ' + fmtH(sp.p) + ' h</span> · <span class="sw-d">daily task ' + fmtH(sp.d) + ' h</span>';
-    el.innerHTML = head + '<ul>' + e.items.map(function (p) { return '<li>' + crmTag(p) + esc(p.name) + ' · ' + fmtH(projHours(p, selected.d)) + ' h' + (p._daily ? ' · mail tecniche e commerciali' : ' · priorità ' + esc(p.prio.toLowerCase())) + '</li>'; }).join('') + '</ul>';
+    el.innerHTML = head + '<ul>' + ordinaPrj(e.items.slice()).map(function (p) { return '<li>' + crmTag(p) + esc(p.name) + ' · ' + fmtH(projHours(p, selected.d)) + ' h' + (p._daily ? ' · mail tecniche e commerciali' : ' · priorità ' + esc(p.prio.toLowerCase())) + '</li>'; }).join('') + '</ul>';
   }
 
   function renderList() {
-    var rows = visibleProjects().sort(function (a, b) { return a.person.localeCompare(b.person, 'it') || a.start.localeCompare(b.start); });
+    var rows = ordinaPrj(visibleProjects(), function (a, b) { return a.person.localeCompare(b.person, 'it') || a.start.localeCompare(b.start); });
     var h = '<thead><tr><th>Persona</th><th>ID CRM</th><th>Progetto</th><th>Priorità</th><th>Periodo</th><th>Giorni × ore</th><th>Ore totali</th><th></th></tr></thead><tbody>';
     if (!rows.length) h += '<tr><td colspan="8" class="empty">Nessun progetto inserito.</td></tr>';
     rows.forEach(function (p) {
@@ -2575,7 +2591,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function renderBoard() {
     var h = '';
     PRIOS.forEach(function (pr) {
-      var items = visibleProjects().filter(function (p) { return p.prio === pr; }).sort(function (a, b) { return a.start.localeCompare(b.start) || a.person.localeCompare(b.person, 'it'); });
+      var items = ordinaPrj(visibleProjects().filter(function (p) { return p.prio === pr; }), function (a, b) { return a.start.localeCompare(b.start) || a.person.localeCompare(b.person, 'it'); });
       h += '<div class="col" data-prio="' + pr + '"><h3>' + pr + '<span>' + items.length + '</span></h3>';
       if (!items.length) h += '<div class="empty" style="font-size:12px">Nessun progetto.</div>';
       items.forEach(function (p) {
@@ -3170,6 +3186,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     $(id).addEventListener('keydown', function (e) { if (e.key !== 'Enter' && e.key !== ' ') return; var b = e.target.closest('.bar-row[data-chi]'); if (b) { e.preventDefault(); cruScegli(b.dataset.chi); } });
   });
   function renderCru() {
+    var puoInv = isAdmin && CLOUD && !!token; $('cruInvia').hidden = !puoInv; if (!puoInv) $('cruInviaBox').hidden = true;
     if (!$('pg-cru') || $('pg-cru').hidden) return;
     var r = cruRange(), fn = cruFino(r.a, r.b), rb = fn.b, tSel = teamPersone(CRU.team), gT = aggrega(iso(r.a), iso(rb), tSel), righeT = cruRighe(gT);
     teamSelCru();
@@ -3412,6 +3429,28 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   $('pianT').addEventListener('dragend', function () { PIAN.drag = null; Array.prototype.forEach.call(document.querySelectorAll('#pianT td.drop'), function (x) { x.classList.remove('drop'); }); });
   // riepilogo della settimana
   function riepChiudi() { $('riepVelo').hidden = true; }
+  /* «Invia statistiche ora» (solo amministratori): manda subito le email dei resoconti (funzione app_resoconto_prova, SQL 21).
+     Il mese scrive anche alle persone: chiede una seconda pressione. */
+  $('cruInvia').addEventListener('click', function () { var b = $('cruInviaBox'); b.hidden = !b.hidden; $('cruInviaMsg').textContent = ''; cruInviaPulisci(); });
+  function cruInviaPulisci() { Array.prototype.forEach.call($('cruInviaBox').querySelectorAll('button[data-inv]'), function (x) { if (x.dataset.testo) { x.textContent = x.dataset.testo; } delete x.dataset.armato; x.disabled = false; }); }
+  $('cruInviaBox').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-inv]'); if (!b || !isAdmin) return;
+    var tipo = b.dataset.inv, m = $('cruInviaMsg');
+    if (!tipo) { $('cruInviaBox').hidden = true; return; }
+    if (tipo === 'mese' && b.dataset.armato !== '1') {
+      cruInviaPulisci(); b.dataset.testo = b.textContent; b.dataset.armato = '1'; b.textContent = 'Premi ancora per confermare';
+      m.textContent = 'Il resoconto del mese parte anche per ogni persona del team, con il suo riferimento in copia.';
+      setTimeout(function () { if (b.dataset.armato === '1') { cruInviaPulisci(); m.textContent = ''; } }, 6000);
+      return;
+    }
+    cruInviaPulisci(); Array.prototype.forEach.call($('cruInviaBox').querySelectorAll('button[data-inv]'), function (x) { x.disabled = true; });
+    m.textContent = 'Invio in corso…';
+    rpc('app_resoconto_prova', { token: token, tipo: tipo }).then(function (r) {
+      m.textContent = r && r.error ? 'Non inviate: ' + r.error : 'Risposta del database: ' + ((r && r.esito) || 'nessuna risposta');
+    }).catch(function (e) {
+      m.textContent = /NON_AUTORIZZATO/.test(String(e && e.message)) ? 'Solo gli amministratori possono mandare le statistiche.' : /app_resoconto_prova|does not exist|404/i.test(String(e && (e.message || e))) ? 'Nel database manca la funzione dei resoconti (SQL 17–21).' : 'Invio non riuscito: ' + errTxt(e);
+    }).then(function () { cruInviaPulisci(); });
+  });
   $('cruRiep').addEventListener('click', function () { $('riepTxt').value = riepilogoTesto(); $('riepMsg').textContent = ''; $('riepVelo').hidden = false; $('riepCopia').focus(); });
   $('riepChiudi').addEventListener('click', riepChiudi);
   $('riepVelo').addEventListener('click', function (ev) { if (ev.target === this) riepChiudi(); });
@@ -5383,7 +5422,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   if (window.oboCercaProgetto) window.oboCercaProgetto($('fPrj'), { segnaposto: 'Cerca progetto: CRM, nome, persona', svuotaAzzera: true });
   $('fPrio').addEventListener('change', function () { FLT.prio = this.value; fSalva(); });
   $('fStato').addEventListener('change', function () { FLT.stato = this.value; fSalva(); });
-  $('fReset').addEventListener('click', function () { FLT = { persone: [], prj: '', prio: '', stato: '' }; $('fPersD').open = false; fSalva(); });
+  $('fOrd').addEventListener('change', function () { FLT.ord = this.value; fSalva(); });
+  $('fReset').addEventListener('click', function () { FLT = { persone: [], prj: '', prio: '', stato: '', ord: '' }; $('fPersD').open = false; fSalva(); });
   document.addEventListener('click', function (ev) { if ($('fPersD').open && !ev.target.closest('#fPersD')) $('fPersD').open = false; });
   $('heroNew').addEventListener('click', function () { showPage('ins'); });
   $('srchBtn').addEventListener('click', function () { openSearch(!tb.classList.contains('searching')); });

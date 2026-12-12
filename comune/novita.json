@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-12-mappa-1",
+      "data": "2026-12-12",
+      "app": "mappa",
+      "titolo": "Mappa carichi: ordina i progetti per data",
+      "voci": [
+        "Nella barra dei filtri c'è «Ordina»: puoi mettere i progetti in ordine di data di inizio o di data di fine, dalle più vicine o dalle più lontane.",
+        "Vale in tutti gli elenchi di progetti (tabella dei progetti, colonne delle priorità, dettaglio del giorno) e resta scelto finché non lo cambi; «Come adesso» riporta l'ordine di prima.",
+        "Nel menu a sinistra non ci sono più «Novità» e la lingua: si trovano solo in alto a destra."
+      ]
+    },
+    {
       "id": "2026-12-11-torrette-1",
       "data": "2026-12-11",
       "app": "torrette",
@@ -19,8 +30,7 @@
       "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
       "voci": [
         "A inizio settimana, se non sono stati caricati i dati del CRM della settimana scorsa, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso che dice fino a che giorno arrivano i dati e fino a quando servono.",
-        "Resta aperto solo «Report CRM»: lì si carica l'export «Closed Activities» del CRM con «Importa». Basta che lo faccia una persona; appena i dati ci sono, la Mappa si sblocca da sola per tutti.",
-        "Amministratori e referenti non sono bloccati: vedono in alto una striscia con lo stato dei dati."
+        "Resta aperto solo «Report CRM»: lì si carica l'export «Closed Activities» del CRM con «Importa». Basta che lo faccia una persona; appena i dati ci sono, la Mappa si sblocca da sola per tutti."
       ]
     },
     {
@@ -190,7 +200,7 @@
       "app": "mappa",
       "titolo": "Cruscotto: filtro Team",
       "voci": [
-        "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team. I team li crea l'amministratore."
+        "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team."
       ]
     },
     {
@@ -262,7 +272,7 @@
       "titolo": "Mappa carichi: nuovo menu laterale",
       "voci": [
         "Da computer: a sinistra c'è sempre una colonna di icone con tutte le sezioni; passandoci sopra si allarga e mostra i nomi. Con la puntina in alto resta aperta.",
-        "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti», «Ufficio tecnico» e «Amministrazione».",
+        "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti» e «Ufficio tecnico».",
         "È lo stesso menu di Progettazione LPS."
       ]
     },
@@ -427,8 +437,7 @@
         "Calcolo della zavorra dei telai OBO Magic PV Mount WRR F1000, F1500, D1000, D1500 (cap. 11 e tabelle 5–8 delle istruzioni OBO): vento, apparecchiature, controllo del telaio, tabella per tutte le velocità e testo per email",
         "Stessa barra, colori e accesso delle altre app di OBO Hub; i quattro telai con foto e link a obo.it",
         "Nella sezione Prodotti OBO le schede dei telai WRR hanno «Calcola la zavorra», che apre l'app con il telaio già scelto",
-        "Archivio dei calcoli con il tuo account (serve il SQL 14 zavorra-wrr.sql); i calcoli salvati non si cancellano",
-        "Si abilita per persona: Amministrazione → Utenti → Cambia sezioni → Zavorra telai inverter WRR"
+        "Archivio dei calcoli con il tuo account (serve il SQL 14 zavorra-wrr.sql); i calcoli salvati non si cancellano"
       ]
     },
     {
@@ -489,7 +498,7 @@
       "titolo": "Cambio password ogni 90 giorni",
       "voci": [
         "La password di OBO Hub scade dopo 90 giorni dall'ultimo cambio: al primo accesso dopo la scadenza viene chiesta una nuova password, diversa da quella attuale",
-        "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS); gli amministratori possono scegliere 60, 90, 180 giorni o nessuna scadenza"
+        "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS)"
       ],
       "titolo_en": "Password change every 90 days",
       "voci_en": [
@@ -842,5 +851,35 @@
         "A− and A+ buttons at the top also on What's new, Privacy and Terms of use; in LPS Design there is the \"Text\" button in the bar"
       ]
     }
-  ]
+  ],
+  "admin_non_mostrate": {
+    "nota": "Voci (o parti di voci) che riguardano solo gli amministratori: tolte dalle novità su richiesta di Marco (12/12/2026) e conservate qui. Non si mostrano.",
+    "voci": [
+      {
+        "id": "2026-12-10-mappa-1",
+        "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
+        "voce_originale": "Amministratori e referenti non sono bloccati: vedono in alto una striscia con lo stato dei dati."
+      },
+      {
+        "id": "2026-12-02-mappa-2",
+        "titolo": "Cruscotto: filtro Team",
+        "voce_originale": "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team. I team li crea l'amministratore."
+      },
+      {
+        "id": "2026-11-29-mappa-1",
+        "titolo": "Mappa carichi: nuovo menu laterale",
+        "voce_originale": "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti», «Ufficio tecnico» e «Amministrazione»."
+      },
+      {
+        "id": "2026-11-24-zavorra-1",
+        "titolo": "Nuova app: Zavorra telai inverter WRR",
+        "voce_originale": "Si abilita per persona: Amministrazione → Utenti → Cambia sezioni → Zavorra telai inverter WRR"
+      },
+      {
+        "id": "2026-11-19-hub-2",
+        "titolo": "Cambio password ogni 90 giorni",
+        "voce_originale": "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS); gli amministratori possono scegliere 60, 90, 180 giorni o nessuna scadenza"
+      }
+    ]
+  }
 }
