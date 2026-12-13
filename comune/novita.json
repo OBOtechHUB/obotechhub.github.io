@@ -2,6 +2,15 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-13-zavorra-1",
+      "data": "2026-12-13",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: si parte dalle apparecchiature",
+      "voci": [
+        "I passi del calcolo hanno un ordine nuovo: prima le apparecchiature da montare, poi il vento del posto, poi il telaio. Risultato, relazione e progetto restano dopo."
+      ]
+    },
+    {
       "id": "2026-12-12-mappa-1",
       "data": "2026-12-12",
       "app": "mappa",

@@ -239,7 +239,7 @@
       el = document.querySelectorAll("header.barra .azioni button[data-vista]");
       for (k = 0; k < el.length; k++) v.push({ chiave: "s" + k, go: "s" + k, etichetta: (el[k].title || el[k].textContent || "").trim() || "Sezione", icona: k ? IC.pagina : IC.casa, premi: 'header.barra .azioni button[data-vista="' + el[k].getAttribute("data-vista") + '"]' });
     } else if (/\/zavorra-wrr\//.test(p)) {
-      ["Telaio", "Vento", "Apparecchiature", "Risultato", "Relazione", "Progetto"].forEach(function (n, i) { v.push({ chiave: "s" + i, go: "s" + i, etichetta: (i + 1) + " · " + n, icona: IC.punto, premi: '.z-passi button[data-i="' + i + '"]' }); });
+      ["Apparecchiature", "Vento", "Telaio", "Risultato", "Relazione", "Progetto"].forEach(function (n, i) { v.push({ chiave: "s" + i, go: "s" + i, etichetta: (i + 1) + " · " + n, icona: IC.punto, premi: '.z-passi button[data-i="' + i + '"]' }); });
     } else if (/\/spd\//.test(p)) {
       el = document.querySelectorAll(".linguette button[data-vista]");
       for (k = 0; k < el.length; k++) v.push({ chiave: "s" + k, go: "s" + k, etichetta: (el[k].textContent || "").trim() || "Sezione", icona: k ? IC.pagina : IC.cerca, premi: '.linguette button[data-vista="' + el[k].getAttribute("data-vista") + '"]' });

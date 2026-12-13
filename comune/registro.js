@@ -119,6 +119,30 @@
     (document.head || document.documentElement).appendChild(nascondi);
     setTimeout(mostra, 2500);
   } catch (e) { mostra(); }
+  // niente riquadro «Accesso con OBO Hub in corso…» all'apertura (Marco 13/12/2026: «testi strani, pagina bianca con poche scritte»):
+  // mentre l'app controlla da sola l'accesso il riquadro d'ingresso resta vuoto; compare subito se c'è qualcosa da leggere
+  // o da fare (errore, modulo dei visitatori) e comunque dopo 3 secondi, se il controllo va per le lunghe
+  try {
+    var radE = document.documentElement; radE.classList.add("obo-entra");
+    var stE = document.createElement("style");
+    stE.textContent = "html.obo-entra #cancello > *, html.obo-entra #hubGate .card > *{visibility:hidden}";
+    (document.head || radE).appendChild(stE);
+    var mostraE = function () { radE.classList.remove("obo-entra"); };
+    setTimeout(mostraE, 3000);
+    var guardaE = function () {
+      var c = document.getElementById("cancello") || document.getElementById("hubGate"); if (!c) { mostraE(); return; }
+      var m = document.getElementById("cancelloMsg") || document.getElementById("hubMsg");
+      var controlla = function () {
+        var testo = m ? String(m.textContent || "").trim() : "";
+        var modulo = c.querySelector("form:not([hidden]) input, input:not([type=hidden])"), aperto = false;
+        if (modulo) { var f = modulo.closest("form"); aperto = !(f && f.hidden) && modulo.getClientRects().length > 0; }
+        if (aperto || (testo && !/in corso|Signing in/i.test(testo))) mostraE();
+      };
+      controlla();
+      if (window.MutationObserver) new MutationObserver(controlla).observe(c, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", guardaE); else guardaE();
+  } catch (eEntra) { try { document.documentElement.classList.remove("obo-entra"); } catch (e) {} }
   // nessuna pagina deve scorrere di lato (le tabelle larghe scorrono dentro il loro riquadro)
   try {
     // stile comune di grafici e animazioni (uguale a Progettazione LPS), accanto a questo script

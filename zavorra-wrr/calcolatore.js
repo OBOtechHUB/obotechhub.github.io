@@ -95,25 +95,35 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   </header>
   <ol class="z-passi" id="${u}-passi" aria-label="Passi del calcolo"></ol>
   <div class="z-nastro" id="${u}-nastro">
-      <section class="panel z-carta c0" data-nome="Telaio">
-        <p class="z-n">Passo 1</p><h2>Quale telaio monti?</h2>
-        <p class="z-aiuto">Tocca la scheda del telaio. Monofacciale: apparecchiature su un lato; bifacciale: su due lati; a parete: fissato al muro, senza zavorra.</p>
-        <div id="${u}-telaiQui"></div>
-        <div class="row">
-          <label class="f" for="${u}-frame">Telaio
-            <select id="${u}-frame">
-              ${Object.entries(FRAMES).map(([k, f]) => `<option value="${k}">${f.name} · ${f.code} · ${f.wall ? 'a parete' : f.double ? 'bifacciale' : 'monofacciale'}</option>`).join('')}
-            </select>
-          </label>
-          <div class="f" style="display:grid;gap:4px">
-            <span class="hint" style="font-weight:500">Inclinazione (tabella OBO)</span>
-            <div class="seg" role="group" aria-label="Inclinazione">
-              <button type="button" id="${u}-p30" data-pitch="30">30°</button>
-              <button type="button" id="${u}-p45" data-pitch="45" disabled title="Telai a 45° in arrivo: non ancora disponibili come prodotti">45° · in arrivo</button>
-            </div>
-          </div>
+      <section class="panel z-carta c0" data-nome="Apparecchiature">
+        <p class="z-n">Passo 1</p><h2>Che cosa monti sul telaio?</h2>
+        <div class="dev-table">
+          <table>
+            <thead><tr>
+              <th style="width:30%">Descrizione</th><th data-side>Lato</th><th>Largh. mm</th><th>Alt. mm</th><th>Peso kg</th><th>Q.tà</th><th>Area cm²</th><th><span class="sr">Rimuovi</span></th>
+            </tr></thead>
+            <tbody id="${u}-devs"></tbody>
+          </table>
         </div>
-        <div class="fit" id="${u}-fit" role="status" hidden></div>
+        <div class="tools">
+          <button type="button" class="btn" id="${u}-addInv">+ Inverter (dati a mano)</button>
+          <button type="button" class="btn" id="${u}-addDev">+ Altra apparecchiatura</button>
+        </div>
+        <fieldset class="z-elenco" id="${u}-elenco">
+          <legend>Aggiungi dall'elenco</legend>
+          <div class="z-elenco-tipo" role="group" aria-label="Che cosa aggiungi">
+            <button type="button" data-tipo="inverter" aria-pressed="true">Inverter</button>
+            <button type="button" data-tipo="quadri" aria-pressed="false">Quadro di stringa</button>
+          </div>
+          <label class="z-elenco-campo"><span>1. Marca</span><select id="${u}-elMarca"></select></label>
+          <label class="z-elenco-campo"><span>2. Prodotto</span><select id="${u}-elProdotto" disabled><option value="">Prima scegli la marca</option></select></label>
+        </fieldset>
+        <p class="hint" id="${u}-fonteInv" hidden></p>
+        <p class="hint">Per ogni apparecchiatura bastano larghezza, altezza e peso dalla scheda tecnica; la descrizione è facoltativa. Inserisci tutto ciò che viene fissato al telaio (inverter, quadri di stringa, quadri AC). Per più apparecchi sullo stesso lato le aree si sommano.</p>
+        <details class="adv"><summary>Da verificare a parte (non entra nel calcolo)</summary><div class="adv-body">
+        <p class="hint">Solo un promemoria: queste voci non entrano nel calcolo. Le tabelle OBO considerano solo vento, area frontale e peso.</p>
+        <ul class="check">${CHECKS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+        </div></details>
       </section>
 
       <section class="panel z-carta c1" data-nome="Vento">
@@ -175,35 +185,25 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
         </details>
       </section>
 
-      <section class="panel z-carta c2" data-nome="Apparecchiature">
-        <p class="z-n">Passo 3</p><h2>Che cosa monti sul telaio?</h2>
-        <div class="dev-table">
-          <table>
-            <thead><tr>
-              <th style="width:30%">Descrizione</th><th data-side>Lato</th><th>Largh. mm</th><th>Alt. mm</th><th>Peso kg</th><th>Q.tà</th><th>Area cm²</th><th><span class="sr">Rimuovi</span></th>
-            </tr></thead>
-            <tbody id="${u}-devs"></tbody>
-          </table>
-        </div>
-        <div class="tools">
-          <button type="button" class="btn" id="${u}-addInv">+ Inverter (dati a mano)</button>
-          <button type="button" class="btn" id="${u}-addDev">+ Altra apparecchiatura</button>
-        </div>
-        <fieldset class="z-elenco" id="${u}-elenco">
-          <legend>Aggiungi dall'elenco</legend>
-          <div class="z-elenco-tipo" role="group" aria-label="Che cosa aggiungi">
-            <button type="button" data-tipo="inverter" aria-pressed="true">Inverter</button>
-            <button type="button" data-tipo="quadri" aria-pressed="false">Quadro di stringa</button>
+      <section class="panel z-carta c2" data-nome="Telaio">
+        <p class="z-n">Passo 3</p><h2>Quale telaio monti?</h2>
+        <p class="z-aiuto">Tocca la scheda del telaio. Monofacciale: apparecchiature su un lato; bifacciale: su due lati; a parete: fissato al muro, senza zavorra.</p>
+        <div id="${u}-telaiQui"></div>
+        <div class="row">
+          <label class="f" for="${u}-frame">Telaio
+            <select id="${u}-frame">
+              ${Object.entries(FRAMES).map(([k, f]) => `<option value="${k}">${f.name} · ${f.code} · ${f.wall ? 'a parete' : f.double ? 'bifacciale' : 'monofacciale'}</option>`).join('')}
+            </select>
+          </label>
+          <div class="f" style="display:grid;gap:4px">
+            <span class="hint" style="font-weight:500">Inclinazione (tabella OBO)</span>
+            <div class="seg" role="group" aria-label="Inclinazione">
+              <button type="button" id="${u}-p30" data-pitch="30">30°</button>
+              <button type="button" id="${u}-p45" data-pitch="45" disabled title="Telai a 45° in arrivo: non ancora disponibili come prodotti">45° · in arrivo</button>
+            </div>
           </div>
-          <label class="z-elenco-campo"><span>1. Marca</span><select id="${u}-elMarca"></select></label>
-          <label class="z-elenco-campo"><span>2. Prodotto</span><select id="${u}-elProdotto" disabled><option value="">Prima scegli la marca</option></select></label>
-        </fieldset>
-        <p class="hint" id="${u}-fonteInv" hidden></p>
-        <p class="hint">Per ogni apparecchiatura bastano larghezza, altezza e peso dalla scheda tecnica; la descrizione è facoltativa. Inserisci tutto ciò che viene fissato al telaio (inverter, quadri di stringa, quadri AC). Per più apparecchi sullo stesso lato le aree si sommano.</p>
-        <details class="adv"><summary>Da verificare a parte (non entra nel calcolo)</summary><div class="adv-body">
-        <p class="hint">Solo un promemoria: queste voci non entrano nel calcolo. Le tabelle OBO considerano solo vento, area frontale e peso.</p>
-        <ul class="check">${CHECKS.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-        </div></details>
+        </div>
+        <div class="fit" id="${u}-fit" role="status" hidden></div>
       </section>
 
       <section class="panel z-carta c3" data-nome="Risultato" aria-live="polite">
@@ -336,7 +336,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
     numeroAnimato(e.querySelector('.z-num'), Number(n.getAttribute('data-valore')));
   };
   new MutationObserver(esito).observe(q('resBig'), { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['data-valore'] });
-  // la scelta del telaio (schede con le foto, disegnate dalla pagina) va nel passo 1
+  // la scelta del telaio (schede con le foto, disegnate dalla pagina) va nel passo 3 (Telaio)
   const metti = () => { const t = document.getElementById('telai'), qui = q('telaiQui'); if (t && qui && t.parentNode !== qui) { qui.appendChild(t); document.querySelector('.titolo-telai')?.remove(); } };
   metti(); setTimeout(metti, 0);
   setTimeout(() => { vai(0, false); esito(); }, 0);
@@ -417,7 +417,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
     if (r.errCode === 'width' || r.errCode === 'area') {
       bn.hidden = false;
       bn.textContent = r.errCode === 'width'
-        ? (r.suggest ? `Telaio non conforme: usa il ${FRAMES[r.suggest].name} (${FRAMES[r.suggest].code}), vedi step 1.` : 'Nessun telaio WRR adatto alla larghezza dell\'apparecchiatura: contatta l\'ufficio tecnico OBO.')
+        ? (r.suggest ? `Telaio non conforme: usa il ${FRAMES[r.suggest].name} (${FRAMES[r.suggest].code}), vedi il passo «Telaio».` : 'Nessun telaio WRR adatto alla larghezza dell\'apparecchiatura: contatta l\'ufficio tecnico OBO.')
         : `Non calcolabile con le tabelle OBO: area frontale ${fmt(r.area)} cm² oltre il massimo (11.500 cm²).`;
     }
     if (r.wall) {

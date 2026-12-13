@@ -119,6 +119,8 @@
   .pannello code { display: block; word-break: break-all; font-size: calc(12px * var(--zoom, 1)); color: var(--tenue); text-align: center; }
   .trappola { position: absolute; left: -9999px; }
   .caricamento { color: var(--tenue); padding: 40px 0; text-align: center; }
+  /* finché non si sa chi è collegato non si mostrano i testi della pagina pubblica (Marco 13/12/2026: «testi strani» all'avvio) */
+  body.in-attesa .eroe, body.in-attesa main { visibility: hidden; }
   .novita-prodotti { margin-top: 36px; }
   .novita-prodotti .testa { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .novita-prodotti h2 { margin: 0; }
@@ -214,6 +216,7 @@
   </div>
 </header>
 
+<script>document.body.classList.add("in-attesa"); setTimeout(function () { document.body.classList.remove("in-attesa"); }, 4000);</script>
 <section class="eroe">
   <div class="contenitore">
     <h1 id="titolo">Tutti gli strumenti dell'ufficio tecnico, in un solo posto</h1>
@@ -921,6 +924,8 @@
       ]);
     }
     if (mio !== giro) return;
+    const pronto = () => document.body.classList.remove("in-attesa");
+    if (session || !leggiVisitatore()) setTimeout(pronto, 0); // per il visitatore si aspetta il controllo del suo accesso
     const azioni = $("azioni"); azioni.innerHTML = "";
     const eroe = $("pulsanti-eroe"); eroe.innerHTML = "";
     avviso(""); pannello(""); disegnaApp(null);
@@ -932,6 +937,7 @@
       const v = leggiVisitatore();
       if (v) {
         let ok = null; try { ({ data: ok } = await supabase.rpc("app_visitatore_valido", { p: { token: v.token } })); } catch {}
+        setTimeout(pronto, 0);
         if (mio !== giro) return;
         if (ok?.ok) {
           $("sottotitolo").textContent = "Visitatore · sola consultazione";
