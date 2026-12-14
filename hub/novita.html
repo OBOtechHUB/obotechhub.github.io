@@ -69,7 +69,7 @@
 <script>
 (function () {
   try { var t = localStorage.getItem("obo-tema"); var scuro = t === "dark" || t === "scuro" || (t !== "light" && t !== "chiaro" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); document.documentElement.dataset.tema = scuro ? "scuro" : "chiaro"; document.documentElement.dataset.theme = scuro ? "dark" : "light"; var z = localStorage.getItem("obo-zoom"); if (z) document.documentElement.style.setProperty("--zoom", z); } catch (e) {}
-  var NOMI = { hub: "OBO Hub", lps: "Progettazione LPS", mappa: "Mappa carichi ufficio tecnico", prodotti: "Prodotti OBO", torrette: "Configuratore torrette", zavorra: "Zavorra telai WRR", spd: "Conversione SPD", tutte: "Tutte le app" };
+  var NOMI = { hub: "OBO Hub", lps: "Progettazione LPS", mappa: "Mappa carichi ufficio tecnico", prodotti: "Prodotti OBO", torrette: "Configuratore torrette", zavorra: "Zavorra telai WRR", spd: "Conversione SPD", antincendio: "Antincendio", tutte: "Tutte le app" };
   var FONTI = ["novita.json", "appOBOtechHUB/novita.json"];
   var tutte = [];
   var $ = function (id) { return document.getElementById(id); };

@@ -63,7 +63,7 @@
   }
   function viste() { return json("obo-notifiche-viste", []) || []; }
   function nonLette(cb) { caricaNovita(function (l) { var v = viste(); cb(l.filter(function (n) { return v.indexOf(n.id) < 0; }).length); }); }
-  var APP = { lps: "Progettazione LPS", mappa: "Mappa carichi", hub: "OBO Hub", prodotti: "Prodotti OBO", torrette: "Torrette", zavorra: "Zavorra WRR", tutte: "Tutte le app" };
+  var APP = { lps: "Progettazione LPS", mappa: "Mappa carichi", hub: "OBO Hub", prodotti: "Prodotti OBO", torrette: "Torrette", zavorra: "Zavorra WRR", spd: "Conversione SPD", antincendio: "Antincendio", tutte: "Tutte le app" };
   function giorni(d) {
     var g = Math.round((Date.now() - new Date(d + "T12:00:00").getTime()) / 86400000);
     if (!(g >= 0)) return d; return g === 0 ? t("oggi", "today") : g === 1 ? t("ieri", "yesterday") : t(g + " giorni fa", g + " days ago");
@@ -130,16 +130,20 @@
     calendario: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
     posta: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     assenza: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 14l6 4M15 14l-6 4"/></svg>',
-    pagina: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg>'
+    pagina: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></svg>',
+    fiamma: '<svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6-4.2-8.2-.5 2-1.6 3.2-2.8 3.6.4-3.2-1-6.4-3.4-8.6.2 3.4-1.4 5.6-2.8 7.6C4.6 11.4 5 13 5 15.2 5 19.2 8 22 12 22z"/></svg>'
   };
   function app() { return json("obo-app-mie", []) || []; }
   function haApp(pezzo) { var l = app(); if (!l.length) return true; for (var i = 0; i < l.length; i++) if (String(l[i].h).indexOf(pezzo) >= 0) return true; return false; }
+  /* Progettazione LPS: l'indirizzo dell'app e non quello di Antincendio, che sta nello stesso sito */
+  function haLps() { var l = app(); if (!l.length) return true; for (var i = 0; i < l.length; i++) if (/appOBOtechHUB\/?([?#]|$)/.test(String(l[i].h))) return true; return false; }
 
   function pNuovo(el) {
     el.className += " obp-menu";
     var v = [];
     if (haApp("progetti.html")) v.push([t("Progetto", "Project"), radice + "progetti.html?nuovo=1", IC.cartella]);
-    if (haApp("appOBOtechHUB")) v.push([t("Progetto LPS (protezione dai fulmini)", "LPS project"), radice + "appOBOtechHUB/progetti", IC.fulmine]);
+    if (haLps()) v.push([t("Progetto LPS (protezione dai fulmini)", "LPS project"), radice + "appOBOtechHUB/progetti", IC.fulmine]);
+    if (haApp("appOBOtechHUB/antincendio")) v.push([t("Sopralluogo antincendio", "Fire protection survey"), radice + "appOBOtechHUB/antincendio", IC.fiamma]);
     if (haApp("zavorra-wrr")) v.push([t("Calcolo zavorra WRR", "WRR ballast calculation"), radice + "zavorra-wrr/?nuovo=1", IC.peso]);
     if (haApp("torrette")) v.push([t("Configurazione torrette", "Floor box configuration"), radice + "torrette/?nuova=1", IC.torretta]);
     if (haApp("mappa-carichi")) {

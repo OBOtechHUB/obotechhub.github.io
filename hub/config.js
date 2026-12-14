@@ -108,6 +108,21 @@ export const APP = [
     abilitataSe: (sezioni) => sezioni.includes("app_spd"),
   },
   {
+    id: "antincendio",
+    nome: "Antincendio",
+    nome_en: "Fire protection",
+    descrizione: "Sopralluogo antincendio da telefono o tablet: foto di attraversamenti, compartimentazioni e canaline, con note, appunti e vocali, anche senza rete.",
+    descrizione_en: "Fire protection site survey from phone or tablet: photos of penetrations, compartments and cable trays, with notes and voice memos, even offline.",
+    icona: "fiamma",
+    // vive nel sito di Progettazione LPS (stesse foto e vocali del sopralluogo LPS), con barra e menu suoi (Marco 14/12/2026)
+    url: "/appOBOtechHUB/antincendio",
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Antincendio)
+    richiesta: "antincendio",
+    intro: ["Sopralluogo da telefono o tablet, anche senza rete.", "Foto per tipo: attraversamenti da sigillare, compartimentazioni, canaline e cavi.", "Note scritte o dettate, appunti e messaggi vocali, nello stesso progetto (numero CRM) delle altre app."],
+    intro_en: ["Site survey from phone or tablet, even offline.", "Photos by type: penetrations to seal, compartments, cable trays and cables.", "Written or dictated notes and voice memos, in the same project (CRM number) as the other apps."],
+    abilitataSe: (sezioni) => sezioni.includes("app_antincendio"),
+  },
+  {
     id: "manutenzione",
     nome: "Manutenzione app",
     nome_en: "App maintenance",

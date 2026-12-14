@@ -1,6 +1,17 @@
 {
-  "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
+  "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
+    {
+      "id": "2026-12-14-antincendio-1",
+      "data": "2026-12-14",
+      "app": "antincendio",
+      "titolo": "Nuova app: Antincendio",
+      "voci": [
+        "C'è una nuova app, Antincendio, con il sopralluogo da telefono o tablet: funziona anche senza rete, come quello di Progettazione LPS.",
+        "Le foto si dividono per tipo: attraversamenti da sigillare, compartimentazioni esistenti, canaline e cavi, particolari da ricordare, impianti esistenti e altro. Ogni foto ha didascalia e nota, scritta o dettata, e messaggi vocali.",
+        "Il sopralluogo si salva nello stesso progetto (stesso numero CRM) delle altre app; se il progetto non c'è ancora si crea da lì. L'app si chiede dalla pagina iniziale di OBO Hub."
+      ]
+    },
     {
       "id": "2026-12-13-zavorra-1",
       "data": "2026-12-13",
