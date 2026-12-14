@@ -2,6 +2,17 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-14-tutte-1",
+      "data": "2026-12-14",
+      "app": "tutte",
+      "titolo": "Sopralluogo: rifai o elimina una foto",
+      "voci": [
+        "Nel sopralluogo di Torrette, Progettazione LPS e Antincendio, aprendo i dettagli di una foto ci sono due pulsanti nuovi.",
+        "«Rifai la foto»: se la foto non ti piace ne scatti un'altra anche dopo averla salvata; didascalia, nota e vocali restano.",
+        "«Elimina la foto»: toglie la foto dal sopralluogo insieme alla sua nota e ai suoi messaggi vocali, dopo una conferma."
+      ]
+    },
+    {
       "id": "2026-12-14-antincendio-1",
       "data": "2026-12-14",
       "app": "antincendio",

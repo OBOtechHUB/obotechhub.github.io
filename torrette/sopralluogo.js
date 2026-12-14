@@ -171,7 +171,7 @@ function disegna() {
     <section class="box" aria-label="${esc(T("Nuove foto", "New photos"))}">
       <div class="tipi" role="radiogroup" aria-label="${esc(T("Tipo delle prossime foto", "Type of the next photos"))}">${TIPI.map(([k]) => `<button type="button" role="radio" aria-checked="${S.tipoNuove === k}" aria-pressed="${S.tipoNuove === k}" data-tipo="${k}">${esc(nomeTipo(k))}</button>`).join("")}</div>
       <div class="scatti"><button type="button" class="btn btn-primario" data-scatta>${ico("foto", 18)} ${esc(T("Scatta foto", "Take photo"))}</button><button type="button" class="btn btn-bordo" data-galleria>${ico("galleria", 18)} ${esc(T("Dalla galleria", "From gallery"))}</button></div>
-      <input id="inScatta" type="file" accept="image/*" capture="environment" hidden><input id="inGalleria" type="file" accept="image/*" multiple hidden>
+      <input id="inScatta" type="file" accept="image/*" capture="environment" hidden><input id="inGalleria" type="file" accept="image/*" multiple hidden><input id="inRifai" type="file" accept="image/*" capture="environment" hidden>
     </section>
     ${d.foto.length ? `<div class="filtri">${["tutte", ...TIPI.map((t) => t[0])].map((k) => `<button type="button" aria-pressed="${S.filtro === k}" data-filtro="${k}">${esc(k === "tutte" ? T("Tutte", "All") : nomeTipo(k))} (${conta(k)})</button>`).join("")}</div>` : ""}
     <ul class="elenco">${vis.map(schedaFoto).join("")}</ul>
@@ -201,7 +201,8 @@ function schedaFoto(f) {
         </div>
         <textarea data-campo="nota" maxlength="1000" placeholder="${esc(T("Nota (es. pavimento in gres, pulizia con lavasciuga, 4 prese + 2 dati)", "Note (e.g. tiles, machine cleaning, 4 sockets + 2 data)"))}" aria-label="${esc(T("Nota", "Note"))}">${esc(f.nota)}</textarea>
         <div style="display:flex;flex-wrap:wrap;gap:6px">${pulsanteDetta("nota:" + f.id)}<button type="button" class="mini-btn arancio" data-trova="${esc(f.id)}">${ico("cerca")} ${esc(T("Trova la torretta per questo punto", "Find the outlet for this point"))}</button></div>
-        ${vocali(f.id)}` : ""}
+        ${vocali(f.id)}
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="mini-btn" data-rifai="${esc(f.id)}">${esc(T("Rifai la foto", "Retake the photo"))}</button><button type="button" class="mini-btn" style="color:#b42318" data-elimina-foto="${esc(f.id)}">${esc(T("Elimina la foto", "Delete the photo"))}</button></div>` : ""}
     </div></li>`;
 }
 
@@ -271,6 +272,19 @@ async function aggiungiFoto(files) {
   if (nuove.length) { S.aperta = nuove[nuove.length - 1].id; cambia({ foto: [...S.dati.foto, ...nuove].slice(-150) }); }
   S.inCoda = (await inCoda()).length; disegna();
 }
+// rifare una foto già salvata (Marco 14/12/2026): resta la stessa scheda (didascalia, nota, misure, vocali), cambia solo l'immagine.
+// Il file vecchio resta nell'archivio, che non cancella mai nulla.
+let rifaiId = null;
+async function rifaiFoto(files) {
+  const id = rifaiId, file = files && files[0]; rifaiId = null;
+  if (!id || !file || !S.progetto) return;
+  S.msg = T("Salvo la foto…", "Saving the photo…"); disegna();
+  const pc = percorso("jpg"), blob = await riduci(file), esito = await salvaFile(pc, blob);
+  URLS[pc] = URL.createObjectURL(blob);
+  cambiaFoto(id, { percorso: pc, data: new Date().toISOString() });
+  S.msg = esito === "in-coda" ? T("Senza rete: la foto nuova resta sul telefono e si carica da sola quando torna la connessione.", "Offline: the new photo stays on the phone and uploads when the connection is back.") : T("Foto sostituita.", "Photo replaced.");
+  S.inCoda = (await inCoda()).length; disegna();
+}
 const NUM = new Set(["h", "rivestimento"]);
 $("sop").addEventListener("input", (e) => {
   const el = e.target, li = el.closest("[data-id]");
@@ -285,6 +299,7 @@ $("sop").addEventListener("input", (e) => {
 $("sop").addEventListener("change", (e) => {
   const el = e.target, li = el.closest("[data-id]");
   if (el.id === "inScatta" || el.id === "inGalleria") { aggiungiFoto(el.files).finally(() => { el.value = ""; }); return; }
+  if (el.id === "inRifai") { rifaiFoto(el.files).finally(() => { el.value = ""; }); return; }
   if (li && el.dataset.campo && el.tagName === "SELECT") { cambiaFoto(li.dataset.id, { [el.dataset.campo]: el.value }); disegna(); }
 });
 $("sop").addEventListener("click", (e) => {
@@ -301,6 +316,15 @@ $("sop").addEventListener("click", (e) => {
   if (d.ingrandisci && URLS[d.ingrandisci]) { const v = $("vista"); v.innerHTML = `<img src="${URLS[d.ingrandisci]}" alt="">`; v.hidden = false; return; }
   if (d.detta) return detta(d.detta);
   if (d.registra !== undefined) return void avviaRegistrazione(d.registra);
+  if (d.rifai) { rifaiId = d.rifai; return $("inRifai").click(); }
+  if (d.eliminaFoto) {
+    // elimina la foto con la sua nota e i suoi vocali (Marco 14/12/2026): sparisce dal sopralluogo; il file resta nell'archivio
+    const f = S.dati.foto.find((x) => x.id === d.eliminaFoto); if (!f) return;
+    const nv = S.dati.vocali.filter((v) => v.foto === f.id).length;
+    if (!confirm(T("Eliminare la foto", "Delete the photo") + (f.didascalia ? " «" + f.didascalia.slice(0, 60) + "»" : "") + T(" con la sua nota", " with its note") + (nv ? T(" e i suoi messaggi vocali", " and its voice messages") : "") + "?")) return;
+    if (S.aperta === f.id) S.aperta = null;
+    cambia({ foto: S.dati.foto.filter((x) => x.id !== f.id), vocali: S.dati.vocali.filter((v) => v.foto !== f.id) }); return disegna();
+  }
   if (d.togliVoc) {
     const v = S.dati.vocali.find((x) => x.id === d.togliVoc);
     // toglie il messaggio dal sopralluogo: il file resta nell'archivio, che non cancella mai nulla
