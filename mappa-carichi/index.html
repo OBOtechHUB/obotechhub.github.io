@@ -1529,6 +1529,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       <span class="hint" style="margin:0;flex:none">Quali statistiche mando adesso per email?</span>
       <button type="button" data-inv="settimana" title="Il resoconto della settimana scorsa, solo all'amministratore">Settimana scorsa (solo a te)</button>
       <button type="button" data-inv="mese" title="Il resoconto del mese scorso all'amministratore e un'email a ogni persona, con il suo riferimento in copia">Mese scorso (a te e a ogni persona)</button>
+      <button type="button" data-inv="mese-team" title="Prova del resoconto mensile per tutto l'ufficio: solo i numeri del team, senza nomi. Arriva solo a te">Mese scorso – solo team (a te)</button>
       <button type="button" data-inv="">Chiudi</button>
       <span class="hint" id="cruInviaMsg" role="status" style="margin:0;flex:1 1 100%"></span>
     </div>
@@ -3446,7 +3447,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     cruInviaPulisci(); Array.prototype.forEach.call($('cruInviaBox').querySelectorAll('button[data-inv]'), function (x) { x.disabled = true; });
     m.textContent = 'Invio in corso…';
     rpc('app_resoconto_prova', { token: token, tipo: tipo }).then(function (r) {
-      m.textContent = r && r.error ? 'Non inviate: ' + r.error : 'Risposta del database: ' + ((r && r.esito) || 'nessuna risposta');
+      m.textContent = r && r.error ? (tipo === 'mese-team' && /Tipo non valido/.test(r.error) ? 'Per il resoconto del team serve l\'SQL 23 (23-resoconto-mensile-team.sql).' : 'Non inviate: ' + r.error) : 'Risposta del database: ' + ((r && r.esito) || 'nessuna risposta');
     }).catch(function (e) {
       m.textContent = /NON_AUTORIZZATO/.test(String(e && e.message)) ? 'Solo gli amministratori possono mandare le statistiche.' : /app_resoconto_prova|does not exist|404/i.test(String(e && (e.message || e))) ? 'Nel database manca la funzione dei resoconti (SQL 17–21).' : 'Invio non riuscito: ' + errTxt(e);
     }).then(function () { cruInviaPulisci(); });
