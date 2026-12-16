@@ -10,6 +10,7 @@
 <script src="../menu-laterale.js"></script>
 <script src="crm-import.js"></script>
 <script src="carichi.js"></script>
+<script src="esterni.js"></script>
 <script src="presentazione.js" defer></script>
 <script src="../benvenuto.js" data-app="Mappa carichi"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1280,6 +1281,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
         { chiave: 'home', go: 'home', etichetta: 'Home', titolo: 'Dashboard', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>" },
         { chiave: 'ins', go: 'ins', etichetta: 'Inserisci progetto', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/></svg>" },
         { chiave: 'daily', go: 'daily', etichetta: 'Daily task', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>" },
+        { chiave: 'est', go: 'est', etichetta: 'Attività esterne', titolo: 'Appuntamenti, telefonate e visite', nascosta: true, icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>" },
         { chiave: 'pian', go: 'pian', etichetta: 'Pianifica', titolo: 'Sposta i progetti e guarda i carichi', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M9 4v16\"/><path d=\"M13 15h5m-2-2 2 2-2 2\"/></svg>" },
         { chiave: 'ore', go: 'ore', id: 'navOre', etichetta: 'Ore fatte', titolo: 'Conferma le ore della settimana', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>" },
         { chiave: 'ass', go: 'ass', etichetta: 'Assenze', titolo: 'Ferie, permessi, trasferte e formazione', icona: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M9 15l6 4M15 15l-6 4\"/></svg>" },
@@ -1490,6 +1492,58 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     <p class="sub" id="assCnt" style="margin:0"></p>
     <div class="scroll"><table class="list" id="assList"></table></div>
     <p class="hint" style="margin:0;flex:none">Le assenze abbassano le ore disponibili in Mappa, Home, Persone, Cruscotto e presentazione. Annullare un'assenza non la cancella: resta nello storico.</p>
+  </section>
+  </div>
+
+  <div class="page" id="pg-est" hidden>
+  <p class="panel" id="estErr" role="status" hidden style="border-left:4px solid var(--accent)"></p>
+  <section class="panel" aria-labelledby="h-estkpi">
+    <div class="bar">
+      <h2 id="h-estkpi">Numeri delle attività esterne</h2>
+      <div class="grp">
+        <select id="estChi" aria-label="Persona" style="width:auto;max-width:240px"></select>
+        <span class="seg2" id="estPer" role="group" aria-label="Periodo"><button type="button" data-per="s" aria-pressed="true">Settimana</button><button type="button" data-per="m" aria-pressed="false">Mese</button></span>
+      </div>
+    </div>
+    <div class="kpis" id="estKpi"></div>
+    <p class="hint" id="estKpiNote" style="margin:8px 0 0;flex:none"></p>
+    <p class="hint" style="margin:6px 0 0;flex:none">Gli stessi numeri entrano nei resoconti settimanale e mensile della persona. Nelle email ci sono solo conteggi: mai i nomi dei clienti.</p>
+  </section>
+  <section class="panel" id="estFormP" aria-labelledby="h-estnew">
+    <h2 id="h-estnew">Nuova attività</h2>
+    <form id="estForm" autocomplete="off">
+      <div class="row"><div class="field" style="flex-basis:100%"><label>Tipo</label><span class="seg2" id="estTipo" role="group" aria-label="Tipo di attività"></span></div></div>
+      <div class="row" style="margin-top:8px"><div class="field" style="flex-basis:100%"><label>Modulo precompilato (oggetto e durata)</label><div class="dlchips" id="estPre"></div></div></div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label for="est-quando">Data e ora</label><input id="est-quando" type="datetime-local" required></div>
+        <div class="field narrow"><label for="est-durata">Durata (minuti)</label><input id="est-durata" type="number" min="5" max="720" step="5" value="30" required></div>
+        <div class="field"><label for="est-cliente">Cliente / azienda</label><input id="est-cliente" type="text" maxlength="200"></div>
+        <div class="field"><label for="est-contatto">Persona di contatto</label><input id="est-contatto" type="text" maxlength="200"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field" id="estLuogoF"><label for="est-luogo">Luogo</label><input id="est-luogo" type="text" maxlength="300"></div>
+        <div class="field"><label for="est-oggetto">Oggetto</label><input id="est-oggetto" type="text" maxlength="300"></div>
+      </div>
+      <div class="row" style="margin-top:8px"><div class="field" style="flex-basis:100%"><label for="est-note">Note</label><input id="est-note" type="text" maxlength="2000" placeholder="Facoltative"></div></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" type="submit" id="estSubmit">Salva attività</button>
+        <button type="button" id="estCancel" hidden>Annulla modifica</button>
+        <span class="hint" id="estMsg" role="status"></span>
+      </div>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="h-estlist">
+    <div class="bar">
+      <h2 id="h-estlist">Attività</h2>
+      <div class="grp">
+        <span class="seg2" id="estQuando" role="group" aria-label="Quali attività"><button type="button" data-q="prossime" aria-pressed="true">Da fare</button><button type="button" data-q="fatte" aria-pressed="false">Svolte</button><button type="button" data-q="tutte" aria-pressed="false">Tutte</button></span>
+        <button type="button" class="small" id="estIcsSett">Calendario: questa settimana</button>
+        <button type="button" class="small" id="estIcsTutte">Calendario: tutte le programmate</button>
+      </div>
+    </div>
+    <p class="sub" id="estCnt" style="margin:0"></p>
+    <div class="scroll"><table class="list" id="estList"></table></div>
+    <p class="hint" style="margin:0;flex:none">Con «Svolta» segni l'esito. Annullare un'attività non la cancella: resta nello storico. I file del calendario (.ics) si aprono con Outlook, Google Calendar e Apple Calendar.</p>
   </section>
   </div>
 
@@ -2226,6 +2280,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
   function visibleProjects() { var q = qry.trim().toLowerCase(); return projects.filter(function (p) { return passa(p) && (!q || p.name.toLowerCase().indexOf(q) >= 0 || (p.crm || '').toLowerCase().indexOf(q) >= 0 || p.person.toLowerCase().indexOf(q) >= 0); }); }
   var me = '', isAdmin = false, isVisitor = false, visName = '', team = [], visitors = [];
   var RESP = { ok: null, items: [], tok: '', ant: null };
+  var EST = { tok: '', ok: null, attive: [], io: false, chi: '', righe: [], per: 's', quando: 'prossime', tipo: 'appuntamento', edit: null, esito: null, armed: '', err: '', busy: false, wired: false };
   if (!CLOUD) { try { team = JSON.parse(localStorage.getItem(KEY + '-team') || '[]'); } catch (e) { team = []; } }
   function saveTeam() { if (CLOUD) { cloudSave(); return; } try { localStorage.setItem(KEY + '-team', JSON.stringify(team)); } catch (e) {} }
   function addPerson(n) { n = n.trim(); if (!n) return false; if (team.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) return false; team.push(n); saveTeam(); return true; }
@@ -2667,6 +2722,8 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       if (logged && token) { if (!$('pg-offerte').hidden) ofOpen(); if (!$('pg-crm').hidden) crmOpen(); } }
     document.querySelector('#nav [data-go=ins]').hidden = isVisitor; document.querySelector('#nav [data-go=daily]').hidden = isVisitor; $('heroNew').hidden = isVisitor;
     if (window.MENU_MAPPA) { MENU_MAPPA.voce('ins').hidden = isVisitor; MENU_MAPPA.voce('daily').hidden = isVisitor; }
+    if (EST.tok !== (logged ? token : '')) { EST.tok = logged ? token : ''; EST.ok = null; EST.attive = []; EST.io = false; EST.righe = []; EST.chi = ''; if (logged && token && !isVisitor && CLOUD) estLoad(); }
+    estVoce();
     if (typeof renderOutlook === 'function') renderOutlook();
   }
   var MONTHS_FULL = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -3472,18 +3529,151 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('cruMsg').textContent = 'Tabella copiata: incollala in Excel, Teams o in una mail.'; }).catch(function () { $('cruMsg').textContent = 'Copia non riuscita: seleziona la tabella e copiala a mano.'; });
   });
   function renderTeam() {
-    var h = '<thead><tr><th>Persona</th><th>Progetti</th><th>Ore progetti</th><th>Daily task (30 gg): mail</th><th>Tecniche / commerciali</th><th>Ore daily task</th><th></th></tr></thead><tbody>';
+    var h = '<thead><tr><th>Persona</th><th>Progetti</th><th>Ore progetti</th><th>Daily task (30 gg): mail</th><th>Tecniche / commerciali</th><th>Ore daily task</th><th>Anche all\'esterno</th><th></th></tr></thead><tbody>';
     var ppl = people(), da30 = iso(addDays(today, -29)), dd = {}, dore = (typeof DORE === 'object' && DORE) || {};
     Object.keys(dore).forEach(function (k) { var i = k.lastIndexOf('|'), per = k.slice(0, i), dk = k.slice(i + 1); if (dk < da30 || dk > iso(today)) return; var o = dd[per] || (dd[per] = { n: 0, t: 0, ore: 0 }), x = dore[k]; o.n += x.n; o.t += x.t; o.ore += x.ore; });
-    if (!ppl.length) h += '<tr><td colspan="7" class="empty">Nessuna persona inserita.</td></tr>';
+    if (!ppl.length) h += '<tr><td colspan="8" class="empty">Nessuna persona inserita.</td></tr>';
     ppl.forEach(function (n) {
       var mine = projects.filter(function (p) { return p.person === n; }), tot = 0;
       mine.forEach(function (p) { tot += totalH(p); });
       h += '<tr><td><strong>' + nm(n) + '</strong>' + (n === me ? ' <span class="pill m">tu</span>' : '') + (isAdminName(n) ? ' <span class="pill a">Admin</span>' : '') + '</td><td class="num">' + mine.length + '</td><td class="num">' + fmtH(tot) + ' h</td>' +
         (function (o) { return o ? '<td class="num">' + o.n + '</td><td class="num">' + o.t + ' / ' + (o.n - o.t) + '</td><td class="num">' + fmtH(o.ore) + ' h</td>' : '<td class="num">–</td><td class="num">–</td><td class="num">–</td>'; })(dd[n]) +
+        '<td>' + (isAdmin && !isAdminName(n) && EST.ok ? '<label class="chk"><input type="checkbox" data-test="' + encodeURIComponent(n) + '"' + (EST.attive.indexOf(n) >= 0 ? ' checked' : '') + '>Sì</label>' : (EST.attive.indexOf(n) >= 0 ? '<span class="pill m">Sì</span>' : '–')) + '</td>' +
         '<td class="act"><button type="button" class="small danger" data-tdel="' + encodeURIComponent(n) + '"' + (isAdmin && !isAdminName(n) ? '' : ' disabled') + '>Rimuovi</button></td></tr>';
     });
     $('teamList').innerHTML = h + '</tbody>';
+  }
+  /* ---------- Attività esterne (Marco 16/12/2026): appuntamenti, telefonate e visite delle persone segnate «lavora anche all'esterno».
+     I calcoli (KPI, moduli precompilati, calendario .ics) stanno in esterni.js (window.oboEsterni, provato da esterni.test.js);
+     i dati nel database (SQL 24). L'amministratore e il referente guardano, solo la persona segnata scrive. ---------- */
+  function estOpzioni() { var l = []; if (EST.io && me) l.push(me); EST.attive.forEach(function (n) { if (l.indexOf(n) < 0) l.push(n); }); return l; }
+  function estVisibile() { return !isVisitor && !!CLOUD && !!token && (isAdmin || EST.io || EST.attive.length > 0); }
+  function estPersona() { var o = estOpzioni(); if (EST.chi && o.indexOf(EST.chi) >= 0) return EST.chi; return o[0] || ''; }
+  function estScrive() { return !isAdmin && !isVisitor && EST.io && !!me && estPersona() === me; }
+  function estVoce() { if (window.MENU_MAPPA) { try { MENU_MAPPA.voce('est').hidden = !estVisibile(); } catch (e) {} } }
+  function estSay(t) { var m = $('estMsg'); if (m) m.textContent = t || ''; }
+  function estLoad() {
+    if (!CLOUD || !token || isVisitor) { EST.ok = false; estVoce(); return Promise.resolve(); }
+    return rpc('app_esterni_get', { token: token }).then(function (r) {
+      EST.ok = true; EST.attive = (r && r.attive) || []; EST.io = !!(r && r.io); estVoce(); if (typeof renderTeam === 'function') renderTeam();
+      if (!$('pg-est').hidden) estRicarica();
+    }).catch(function () { EST.ok = false; estVoce(); });
+  }
+  function estRicarica() {
+    var chi = estPersona(); if (!chi) { EST.righe = []; estRender(); return Promise.resolve(); }
+    var da = iso(new Date(today.getFullYear(), today.getMonth() - 1, 1)), a = iso(addDays(today, 120));
+    return rpc('app_att_lista', { token: token, persona: chi, da: da, a: a }).then(function (r) { EST.righe = (r && r.righe) || []; EST.err = ''; estRender(); })
+      .catch(function (e) { EST.err = errTxt(e); estRender(); });
+  }
+  function estOpen() { estWire(); if (EST.ok === null) { estLoad().then(estRicarica); } else estRicarica(); estRender(); }
+  function estPeriodo() {
+    if (EST.per === 'm') return { da: iso(new Date(today.getFullYear(), today.getMonth(), 1)), a: iso(new Date(today.getFullYear(), today.getMonth() + 1, 0)) };
+    var lun = addDays(today, -((today.getDay() + 6) % 7)); return { da: iso(lun), a: iso(addDays(lun, 4)) };
+  }
+  function estGiorniLav(da, a) { var n = 0, d = parse(da), z = parse(a); while (d <= z) { if (isWork(d)) n++; d = addDays(d, 1); } return n; }
+  function estGiornoNome(d) { return ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'][d.getDay()]; }
+  function estQuandoTxt(q) { var d = new Date(q); return estGiornoNome(d) + ' ' + fmtShort(d) + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function estRender() {
+    var O = window.oboEsterni; if (!O) return;
+    var opz = estOpzioni(), sel = $('estChi');
+    $('estErr').hidden = !EST.err && EST.ok !== false && opz.length > 0;
+    $('estErr').textContent = EST.err || (EST.ok === false ? 'Questa funzione si attiva dopo l\'SQL 24 (lo esegue Marco nel database).' : (opz.length ? '' : (isAdmin ? 'Nessuna persona segnata: in «Persone» spunta «Lavora anche all\'esterno».' : 'Non sei segnato come persona che lavora anche all\'esterno.')));
+    sel.innerHTML = opz.map(function (n) { return '<option value="' + esc(n) + '"' + (n === estPersona() ? ' selected' : '') + '>' + nm(n) + '</option>'; }).join(''); sel.hidden = opz.length < 2;
+    Array.prototype.forEach.call(document.querySelectorAll('#estPer button'), function (b) { b.setAttribute('aria-pressed', b.dataset.per === EST.per ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('#estQuando button'), function (b) { b.setAttribute('aria-pressed', b.dataset.q === EST.quando ? 'true' : 'false'); });
+    var p = estPeriodo(), k = O.kpi(O.perPeriodo(EST.righe, p.da, p.a), estGiorniLav(p.da, p.a), new Date());
+    var tile = function (v, l, extra, alert) { return '<div class="kpi' + (alert ? ' alert' : '') + '"><div class="v">' + v + (extra ? '<small>' + extra + '</small>' : '') + '</div><div class="l">' + l + '</div></div>'; };
+    $('estKpi').innerHTML = tile(k.svolte, 'contatti svolti', k.al_giorno != null ? fmtH(k.al_giorno) + ' al giorno' : '') + tile(k.appuntamenti, 'appuntamenti') + tile(k.telefonate, 'telefonate') + tile(k.visite, 'visite') +
+      tile(k.raggiunti, 'persone raggiunte') + tile(k.positivi, 'esiti positivi', k.quota_positivi != null ? k.quota_positivi + '%' : '') + tile(k.offerte, 'offerte richieste') + tile(k.da_ricontattare, 'da ricontattare');
+    $('estKpiNote').textContent = 'Programmate: ' + k.programmate + (k.scadute ? ' (' + k.scadute + ' con data passata da segnare)' : '') + ' · svolte senza esito: ' + k.senza_esito + ' · ore: ' + fmtH(k.ore) + ' h · annullate: ' + k.annullate;
+    var puo = estScrive(); $('estFormP').hidden = !puo;
+    if (puo) {
+      $('estTipo').innerHTML = O.TIPI.map(function (t) { return '<button type="button" data-tipo="' + t.id + '" aria-pressed="' + (t.id === EST.tipo ? 'true' : 'false') + '">' + esc(t.nome) + '</button>'; }).join('');
+      $('estPre').innerHTML = (O.PRESET[EST.tipo] || []).map(function (x, i) { return '<button type="button" class="small" data-pre="' + i + '">' + esc(x.nome) + ' · ' + x.durata + ' min</button>'; }).join('');
+      $('estLuogoF').hidden = !O.TIPI.filter(function (t) { return t.id === EST.tipo; })[0].luogo;
+      $('estSubmit').textContent = EST.edit ? 'Salva modifiche' : 'Salva attività'; $('estCancel').hidden = !EST.edit;
+    }
+    var ora = new Date(), oggi = iso(today), its = EST.righe.filter(function (r) {
+      if (EST.quando === 'tutte') return true;
+      if (EST.quando === 'fatte') return r.stato === 'svolta';
+      return r.stato === 'programmata';
+    });
+    if (EST.quando === 'fatte') its = its.slice().reverse();
+    $('estCnt').textContent = its.length ? its.length + (its.length === 1 ? ' attività' : ' attività') : '';
+    var h = '<thead><tr><th>Quando</th><th>Tipo</th><th>Cliente · oggetto</th><th>Luogo</th><th>Stato</th><th>Esito</th><th></th></tr></thead><tbody>';
+    if (!its.length) h += '<tr><td colspan="7" class="empty" style="padding:16px">' + (EST.ok === null ? 'Caricamento…' : 'Nessuna attività.') + '</td></tr>';
+    its.forEach(function (r) {
+      var scad = r.stato === 'programmata' && new Date(r.quando) < ora, st = r.stato === 'svolta' ? 'Svolta' : r.stato === 'annullata' ? 'Annullata' : (scad ? 'Da segnare' : 'Programmata');
+      h += '<tr' + (r.stato === 'annullata' ? ' style="opacity:.55"' : '') + '><td>' + esc(estQuandoTxt(r.quando)) + '<br><small class="hint">' + r.durata_min + ' min</small></td><td>' + esc(O.nomeTipo(r.tipo)) + '</td><td><strong>' + esc(r.cliente || '–') + '</strong>' + (r.oggetto ? '<br><small class="hint">' + esc(r.oggetto) + '</small>' : '') + (r.contatto ? '<br><small class="hint">' + esc(r.contatto) + '</small>' : '') + '</td><td>' + esc(r.luogo || '') + '</td>' +
+        '<td><span class="pill' + (scad ? ' m' : r.stato === 'svolta' ? ' a' : ' b') + '">' + st + '</span></td><td>' + esc(r.esito ? O.nomeEsito(r.esito) : (r.stato === 'svolta' ? 'da segnare' : '')) + (r.prossimo_passo ? '<br><small class="hint">poi: ' + esc(r.prossimo_passo) + (r.prossimo_quando ? ' (' + esc(r.prossimo_quando) + ')' : '') + '</small>' : '') + '</td><td class="act">' +
+        '<button type="button" class="small" data-ics="' + esc(r.id) + '">Calendario</button>' +
+        (puo && r.stato !== 'annullata' ? (r.stato === 'programmata' ? ' <button type="button" class="small" data-svolta="' + esc(r.id) + '">Svolta</button> <button type="button" class="small" data-mod="' + esc(r.id) + '">Modifica</button>' : (!r.esito ? ' <button type="button" class="small" data-svolta="' + esc(r.id) + '">Esito</button>' : '')) + ' <button type="button" class="small danger" data-ann="' + esc(r.id) + '">' + (EST.armed === r.id ? 'Conferma annulla' : 'Annulla') + '</button>' : '') + '</td></tr>';
+      if (puo && EST.esito === r.id) {
+        h += '<tr><td colspan="7" style="background:color-mix(in srgb, var(--fg) 4%, transparent)"><div class="row"><div class="field"><label for="est-esito">Esito</label><select id="est-esito"><option value="">Scegli…</option>' + O.ESITI.map(function (x) { return '<option value="' + x.id + '"' + (r.esito === x.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label for="est-esnote">Note sull\'esito</label><input id="est-esnote" type="text" maxlength="2000" value="' + esc(r.esito_note || '') + '"></div>' +
+          '<div class="field"><label for="est-passo">Prossimo passo</label><input id="est-passo" type="text" maxlength="300" value="' + esc(r.prossimo_passo || '') + '"></div>' +
+          '<div class="field narrow"><label for="est-passoq">Entro il</label><input id="est-passoq" type="date" value="' + esc(r.prossimo_quando || '') + '"></div></div>' +
+          '<div class="row" style="margin-top:8px"><button type="button" class="primary small" data-esok="' + esc(r.id) + '">Salva esito</button> <button type="button" class="small" data-escan="1">Chiudi</button></div></td></tr>';
+      }
+    });
+    $('estList').innerHTML = h + '</tbody>';
+  }
+  function estBozzaForm(b) {
+    var O = window.oboEsterni; b = b || O.bozza(EST.tipo, 0);
+    if (!b.quando) { var d = new Date(); d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 1); b.quando = O.perCampo(d); }
+    $('est-quando').value = O.perCampo(new Date(b.quando)); $('est-durata').value = b.durata_min; $('est-cliente').value = b.cliente || ''; $('est-contatto').value = b.contatto || '';
+    $('est-luogo').value = b.luogo || ''; $('est-oggetto').value = b.oggetto || ''; $('est-note').value = b.note || '';
+  }
+  function estLeggiForm() {
+    var O = window.oboEsterni, d = O.daCampo($('est-quando').value);
+    return { tipo: EST.tipo, quando: d ? d.toISOString() : '', durata_min: parseInt($('est-durata').value, 10), cliente: $('est-cliente').value.trim(), contatto: $('est-contatto').value.trim(),
+      luogo: $('estLuogoF').hidden ? '' : $('est-luogo').value.trim(), oggetto: $('est-oggetto').value.trim(), note: $('est-note').value.trim(), stato: 'programmata' };
+  }
+  function estSalva(att, msgOk) {
+    var err = window.oboEsterni.controlla(att); if (err) { estSay(err); return Promise.resolve(false); }
+    if (EST.busy) return Promise.resolve(false); EST.busy = true; estSay('Salvataggio…');
+    return rpc('app_att_salva', { token: token, att: att }).then(function () { EST.busy = false; estSay(msgOk || 'Salvato.'); return estRicarica().then(function () { return true; }); })
+      .catch(function (e) { EST.busy = false; var m = (e && e.message) || ''; estSay(m.indexOf('NON_ESTERNO') >= 0 ? 'Non sei segnato come persona che lavora anche all\'esterno.' : errTxt(e)); return false; });
+  }
+  function estRiga(id) { return EST.righe.filter(function (r) { return r.id === id; })[0]; }
+  function estScarica(righe, nome) {
+    if (!righe.length) { estSay('Nessuna attività da esportare.'); return; }
+    var bytes = new TextEncoder().encode(window.oboEsterni.ics(righe, estPersona(), new Date()));
+    offerFile(nome, 'text/calendar;charset=utf-8', bytes, estSay);
+  }
+  function estWire() {
+    if (EST.wired) return; EST.wired = true;
+    $('estChi').addEventListener('change', function () { EST.chi = this.value; EST.edit = null; EST.esito = null; estRicarica(); });
+    $('estPer').addEventListener('click', function (e) { var b = e.target.closest('button[data-per]'); if (!b) return; EST.per = b.dataset.per; estRender(); });
+    $('estQuando').addEventListener('click', function (e) { var b = e.target.closest('button[data-q]'); if (!b) return; EST.quando = b.dataset.q; estRender(); });
+    $('estTipo').addEventListener('click', function (e) { var b = e.target.closest('button[data-tipo]'); if (!b) return; EST.tipo = b.dataset.tipo; var cur = estLeggiForm(); estRender(); var n = window.oboEsterni.bozza(EST.tipo, 0, cur.quando); n.cliente = cur.cliente; n.contatto = cur.contatto; n.note = cur.note; estBozzaForm(n); });
+    $('estPre').addEventListener('click', function (e) { var b = e.target.closest('button[data-pre]'); if (!b) return; var cur = estLeggiForm(), n = window.oboEsterni.bozza(EST.tipo, +b.dataset.pre, cur.quando); n.cliente = cur.cliente; n.contatto = cur.contatto; n.luogo = cur.luogo; n.note = cur.note; estBozzaForm(n); });
+    $('estForm').addEventListener('submit', function (e) {
+      e.preventDefault(); var att = estLeggiForm(); if (EST.edit) { att.id = EST.edit; var old = estRiga(EST.edit); if (old) att.stato = old.stato; }
+      estSalva(att, EST.edit ? 'Modifica salvata.' : 'Attività salvata.').then(function (ok) { if (ok) { EST.edit = null; estRender(); estBozzaForm(window.oboEsterni.bozza(EST.tipo, 0)); } });
+    });
+    $('estCancel').addEventListener('click', function () { EST.edit = null; estSay(''); estRender(); estBozzaForm(window.oboEsterni.bozza(EST.tipo, 0)); });
+    $('estIcsSett').addEventListener('click', function () { var p = estPeriodo(), lun = addDays(today, -((today.getDay() + 6) % 7)), dom = iso(addDays(lun, 6)); estScarica(window.oboEsterni.perPeriodo(EST.righe, iso(lun), dom), 'attivita-esterne-settimana-' + iso(lun) + '.ics'); });
+    $('estIcsTutte').addEventListener('click', function () { estScarica(EST.righe.filter(function (r) { return r.stato === 'programmata'; }), 'attivita-esterne-programmate.ics'); });
+    $('estList').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var O = window.oboEsterni, r;
+      if (b.dataset.ics) { r = estRiga(b.dataset.ics); if (r) estScarica([r], 'attivita-esterna-' + O.giornoLocale(r.quando) + '.ics'); return; }
+      if (b.dataset.svolta) { EST.esito = b.dataset.svolta; EST.armed = ''; estRender(); return; }
+      if (b.dataset.escan) { EST.esito = null; estRender(); return; }
+      if (b.dataset.esok) {
+        r = estRiga(b.dataset.esok); if (!r) return;
+        var att = { id: r.id, stato: 'svolta', esito: $('est-esito').value, esito_note: $('est-esnote').value.trim(), prossimo_passo: $('est-passo').value.trim(), prossimo_quando: $('est-passoq').value || null, tipo: r.tipo, quando: r.quando, durata_min: r.durata_min };
+        estSalva(att, 'Esito salvato.').then(function (ok) { if (ok) { EST.esito = null; estRender(); } }); return;
+      }
+      if (b.dataset.mod) { r = estRiga(b.dataset.mod); if (!r) return; EST.edit = r.id; EST.tipo = r.tipo; estRender(); estBozzaForm(r); window.scrollTo(0, $('estFormP').offsetTop); return; }
+      if (b.dataset.ann) {
+        if (EST.armed !== b.dataset.ann) { EST.armed = b.dataset.ann; estRender(); setTimeout(function () { if (EST.armed === b.dataset.ann) { EST.armed = ''; estRender(); } }, 4000); return; }
+        r = estRiga(b.dataset.ann); EST.armed = ''; if (!r) return;
+        estSalva({ id: r.id, stato: 'annullata', tipo: r.tipo, quando: r.quando, durata_min: r.durata_min }, 'Attività annullata (resta nello storico).'); return;
+      }
+    });
+    estBozzaForm(window.oboEsterni.bozza(EST.tipo, 0));
   }
   // ---------- Sezione Offerte (Admin e Visitatori in sola lettura; dati letti dal server con app_offerte) ----------
   var OF = { data: null, st: {}, fam: '', mese: '', q: '', sel: {}, limit: 40, loading: false, wired: false, per: 'a', fonte: 'crm' };
@@ -3880,7 +4070,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     }).join('') + '</tbody>';
     $('of-more').hidden = rows.length <= OF.limit;
   }
-  var PAGES = ['home', 'cru', 'ins', 'map', 'pian', 'prj', 'daily', 'ore', 'ass', 'ric', 'team', 'resp', 'admin', 'offerte', 'crm', 'data'];
+  var PAGES = ['home', 'cru', 'ins', 'map', 'pian', 'prj', 'daily', 'ore', 'ass', 'est', 'ric', 'team', 'resp', 'admin', 'offerte', 'crm', 'data'];
   var TITLES = {
     home: ['Dashboard', 'Il mese in corso a colpo d\'occhio.'],
     cru: ['Cruscotto', 'Carico del team in un\'unica pagina: ore di progetti e daily task, attività, difficoltà e priorità, per il periodo scelto.'],
@@ -3891,6 +4081,7 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     ore: ['Ore fatte', 'A fine settimana conferma le ore vere: si confrontano con quelle pianificate.'],
     pian: ['Pianifica', 'Prova a spostare i progetti tra persone e settimane e guarda subito come cambiano i carichi.'],
     ass: ['Assenze', 'Ferie, permessi, trasferte e formazione: abbassano le ore disponibili di quei giorni.'],
+    est: ['Attività esterne', 'Appuntamenti, telefonate e visite con esito: entrano nei tuoi resoconti e si esportano nel calendario.'],
     daily: ['Daily task', 'Le mail tecniche e commerciali a cui hai risposto, giorno per giorno, e il report della settimana.'],
     team: ['Persone', 'Il team dell\'ufficio tecnico.'],
     resp: ['Resoconti persone', 'Il resoconto mensile di ogni persona: lo controlli e lo mandi con un tasto.'],
@@ -3955,9 +4146,10 @@ body.visitatore .nav a.hubnav { display: flex !important; }
       : '<b>Mappa bloccata finché non ci sono i dati del CRM.</b> ' + fermi + ', ' + servono + '. Carica qui sotto l\'export «Closed Activities» del CRM con «Importa».';
   }
   function showPage(id) {
-    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore' || id === 'resp'))) id = 'home';
+    if (PAGES.indexOf(id) < 0 || (id === 'admin' && !isAdmin) || (isVisitor && (id === 'ins' || id === 'daily' || id === 'ric' || id === 'ore' || id === 'resp' || id === 'est'))) id = 'home';
     if (id === 'daily') dOpen();
     if (id === 'ass') assOpen();
+    if (id === 'est') estOpen();
     if (id === 'ore') oreOpen();
     if (id === 'resp') respOpen();
     if (id === 'pian') pianRender();
@@ -4565,17 +4757,17 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
   }
   function olSay(t) { $('olMsg').textContent = t; }
-  async function offerFile(name, mime, bytes) {
-    var dl = null;
+  async function offerFile(name, mime, bytes, say) {
+    var dl = null; say = say || olSay;
     try { if (window.claude && window.claude.use) dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
     if (dl) {
       var fname = name, data = bytes, zipped = /\.ics$/i.test(name);
       if (zipped) { fname = name.replace(/\.ics$/i, '.zip'); data = zipStore(name, bytes); }
-      try { await dl.save({ filename: fname, data: data }); olSay(zipped ? 'File pronto: estrai lo zip e apri il file .ics con Outlook.' : 'File salvato.'); }
-      catch (e) { olSay(e && e.code === 'declined' ? 'Salvataggio annullato.' : 'Non è stato possibile salvare il file da qui.'); }
+      try { await dl.save({ filename: fname, data: data }); say(zipped ? 'File pronto: estrai lo zip e apri il file .ics con Outlook.' : 'File salvato.'); }
+      catch (e) { say(e && e.code === 'declined' ? 'Salvataggio annullato.' : 'Non è stato possibile salvare il file da qui.'); }
       return;
     }
-    plainDownload(name, mime, bytes); olSay('File scaricato.');
+    plainDownload(name, mime, bytes); say('File scaricato.');
   }
   function renderOutlook() {
     var list = people(), who = $('dlWho');
@@ -5443,6 +5635,12 @@ body.visitatore .nav a.hubnav { display: flex !important; }
     var n = $('t-name').value;
     $('teamMsg').textContent = addPerson(n) ? n.trim() + ' aggiunto al team.' : 'Nome vuoto o già presente.';
     $('t-name').value = ''; renderAll();
+  });
+  $('teamList').addEventListener('change', function (ev) {
+    var c = ev.target.closest('input[data-test]'); if (!c || !isAdmin) return;
+    var n = decodeURIComponent(c.dataset.test), on = c.checked; c.disabled = true;
+    rpc('app_esterni_set', { token: token, persona: n, attivo: on }).then(function () { return estLoad(); }).then(function () { toast(on ? n + ': lavora anche all\'esterno (appuntamenti, telefonate e visite entrano nei resoconti).' : n + ': tolto «anche all\'esterno» (le attività inserite restano nello storico).'); })
+      .catch(function (e) { c.checked = !on; c.disabled = false; toast(errTxt(e)); });
   });
   $('teamList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-tdel]'); if (!b || !isAdmin) return;
