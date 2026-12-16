@@ -218,12 +218,25 @@ function renderAziende(list){
   return `<p class="muted small">${fmt(comps.length)} aziende in area legate ai progetti di questa scheda, ordinate per valore dei progetti. Il valore somma i progetti in cui compare l'azienda.</p>
     <div class="tw"><table style="min-width:820px"><thead><tr><th>Azienda</th><th>Sede</th><th>Contatti</th><th class="num">Progetti</th><th class="num">Valore progetti</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
 }
+
+/* righe e valore del report con i filtri attuali, contando ogni riga (ID+NUM), per confrontare con il numero di Power BI */
+function contaRighe(){
+  const st = S.set, pset = new Set(st.regProj), avk = String(st.avanz || '').toLowerCase(); let n = 0, v = 0;
+  for (const r of S.D.opp){
+    if (!pset.has(r.regKey) || (avk && r.avKey !== avk)) continue;
+    if (st.sett && r.SETTORE !== st.sett) continue; if (st.bds && r.bds !== st.bds) continue; if (st.cat && r.CATEGORIA !== st.cat) continue;
+    n++; v += r.val;
+  }
+  return {n, v};
+}
 function renderDiag(){
   const R = S.R, ids = new Set(S.D.opp.map(r => r.id));
   const multi = new Map(); for (const r of S.D.opp) multi.set(r.id, (multi.get(r.id) || 0) + 1);
   const nMulti = [...multi.values()].filter(n => n > 1).length;
   const noReg = S.D.az.filter(c => !c.REGIONE_NOME).length;
   const withComp = R.list.filter(p => p.comps.length).length;
+  const righeFiltrate = contaRighe();
+  const altri = lsGet('pa.altri', []);
   const files = S.files.map(f => `<div><span>${esc(f.name)}${f.guessed ? ' (mese non nel nome: uso la data del file)' : ''}</span><b>${fmt(f.opp)} opp. · ${fmt(f.az)} az.</b></div>`).join('');
   $('#diagbody').innerHTML = `<div class="dg">
     <div><span>Righe opportunità (ultima versione)</span><b>${fmt(S.D.opp.length)}</b></div>
@@ -232,8 +245,11 @@ function renderDiag(){
     <div><span>Righe aziende (senza doppioni)</span><b>${fmt([...S.D.azById.values()].reduce((s, a) => s + a.length, 0))}</b></div>
     <div><span>Aziende senza regione</span><b>${fmt(noReg)}</b></div>
     <div><span>Progetti in area con almeno un'azienda</span><b>${fmt(withComp)} / ${fmt(R.total)}</b></div>
+    <div><span>Righe (ID+NUM) con questi filtri, tutti i gruppi</span><b>${fmt(righeFiltrate.n)} · valore ${fmt(righeFiltrate.v)}</b></div>
+    <div><span>Progetti distinti con questi filtri</span><b>${fmt(R.total)} · valore ${fmt(R.tot.A.v + R.tot.B.v + R.tot.C.v)}</b></div>
     <div><span>Mappa BDS caricata</span><b>${S.D.bds.size ? fmt(S.D.bds.size) + ' categorie' : 'no'}</b></div>
   </div><div class="dg" style="margin-top:14px">${files}</div>
+  ${altri.length ? `<p class="small"><b>File Excel nella cartella che NON leggo</b> (il nome non è OBOBETT1__…): ${altri.map(esc).join(', ')}</p>` : ''}
   <p class="muted small">Le aziende senza regione contano come fuori area. Il valore di un progetto è quello della riga più recente (data, poi NUM più alto).</p>`;
 }
 
@@ -321,7 +337,7 @@ async function leggiDaCartella(h){
   await elabora(r.lista, r.infos, r.bds);
   setStatus('');
   const ora = new Date().toLocaleString('it-IT', {dateStyle: 'short', timeStyle: 'short'});
-  lsSet('pa.agg', {quando: ora, letti: r.letti, riusati: r.riusati});
+  lsSet('pa.agg', {quando: ora, letti: r.letti, riusati: r.riusati}); lsSet('pa.altri', r.altri || []);
   statoCartella(`Aggiornato dalla cartella il ${ora}: ${r.trovati} file (${r.letti} nuovi o cambiati).`);
   return true;
 }

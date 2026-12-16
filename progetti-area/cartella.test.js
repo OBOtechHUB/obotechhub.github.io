@@ -11,6 +11,7 @@ const albero = () => cartella([
   file("OBOBETT1__Marzo_2026.XLSX", "aaa", 1000),
   file("~$OBOBETT1__Aprile_2026.XLSX", "tmp", 1),
   file("note.txt", "x", 1),
+  file("Altro_report.xlsx", "x", 1),
   dir("File incrementali", [file("OBOBETT1__Aprile_2026.XLSX", "bbbb", 2000), dir("a", [dir("b", [dir("c", [file("OBOBETT1__Maggio_2026.XLSX", "profondo", 1)])])])]),
   dir("Altro", [file("Transcodifica_Categorie_BDS.xlsx", "bds", 500)]),
 ]);
@@ -20,6 +21,7 @@ test("scansiona: trova mensili e BDS, salta temporanei e cartelle troppo profond
   const r = await scansiona(albero());
   assert.deepEqual(r.mensili.map((x) => x.nome).sort(), ["OBOBETT1__Aprile_2026.XLSX", "OBOBETT1__Marzo_2026.XLSX"]);
   assert.deepEqual(r.bds.map((x) => x.nome), ["Transcodifica_Categorie_BDS.xlsx"]);
+  assert.deepEqual(r.altri, ["Altro_report.xlsx"], "i file Excel con altri nomi si segnalano, non si leggono");
 });
 
 test("leggiCartella: rilegge solo i file nuovi o cambiati", async () => {

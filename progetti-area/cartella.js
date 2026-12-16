@@ -9,18 +9,19 @@ export const RE_BDS = /^Transcodifica_Categorie_BDS\.xlsx$/i;
 
 /* cerca nella cartella (e in 2 livelli di sottocartelle) i file mensili e il file BDS; salta i file temporanei di Excel (~$) */
 export async function scansiona(dir, livello = 0) {
-  const mensili = [], bds = [];
+  const mensili = [], bds = [], altri = [];
   for await (const [nome, h] of dir.entries()) {
     if (nome.startsWith("~$") || nome.startsWith(".")) continue;
     if (h.kind === "file") {
       if (RE_MENSILE.test(nome)) mensili.push({ nome, h });
       else if (RE_BDS.test(nome)) bds.push({ nome, h });
+      else if (/\.xls[xmb]?$/i.test(nome)) altri.push(nome);
     } else if (h.kind === "directory" && livello < 2) {
       const r = await scansiona(h, livello + 1);
-      mensili.push(...r.mensili); bds.push(...r.bds);
+      mensili.push(...r.mensili); bds.push(...r.bds); altri.push(...r.altri);
     }
   }
-  return { mensili, bds };
+  return { mensili, bds, altri };
 }
 
 /*
@@ -29,7 +30,7 @@ export async function scansiona(dir, livello = 0) {
  * Ritorna { lista:[{ver,opp,az,nome}], infos, bds:[righe], riusati, letti }.
  */
 export async function leggiCartella(dir, { cache, leggi, versione, avanza }) {
-  const { mensili, bds } = await scansiona(dir);
+  const { mensili, bds, altri } = await scansiona(dir);
   const perNome = new Map();
   for (const m of mensili) {
     const f = await m.h.getFile();
@@ -62,5 +63,5 @@ export async function leggiCartella(dir, { cache, leggi, versione, avanza }) {
     if (!(c && c.sig === sig)) { const w = await leggi(await ultimo.f.arrayBuffer()); c = { sig, opp: [], az: [], bds: w.bds, fogli: w.fogli }; await cache.set("f:" + ultimo.b.nome, c); }
     bdsRows = c.bds || [];
   }
-  return { lista, infos, bds: bdsRows, riusati, letti, trovati: trovati.length };
+  return { lista, infos, bds: bdsRows, riusati, letti, trovati: trovati.length, altri };
 }
