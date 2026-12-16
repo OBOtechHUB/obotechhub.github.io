@@ -4,7 +4,8 @@
  * con la VPN aziendale attiva, a ogni apertura rilegge solo i file nuovi o cambiati.
  * Qui non c'è nulla del browser a parte l'oggetto «cartella» passato dalla pagina: si prova con cartella finta (cartella.test.js).
  */
-export const RE_MENSILE = /^OBOBETT1__.*\.xlsx$/i;
+// i file mensili si chiamano OBOBETT1__Mese_Anno.XLSX oppure OBOBETTE__Mese_Anno.XLSX (due serie nella stessa cartella)
+export const RE_MENSILE = /^OBOBETT[A-Z0-9]__.*\.xlsx$/i;
 export const RE_BDS = /^Transcodifica_Categorie_BDS\.xlsx$/i;
 
 /* cerca nella cartella (e in 2 livelli di sottocartelle) i file mensili e il file BDS; salta i file temporanei di Excel (~$) */

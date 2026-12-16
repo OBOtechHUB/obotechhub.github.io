@@ -12,6 +12,7 @@ const albero = () => cartella([
   file("~$OBOBETT1__Aprile_2026.XLSX", "tmp", 1),
   file("note.txt", "x", 1),
   file("Altro_report.xlsx", "x", 1),
+  file("OBOBETTE__Agosto_2025.XLSX", "ee", 700),
   dir("File incrementali", [file("OBOBETT1__Aprile_2026.XLSX", "bbbb", 2000), dir("a", [dir("b", [dir("c", [file("OBOBETT1__Maggio_2026.XLSX", "profondo", 1)])])])]),
   dir("Altro", [file("Transcodifica_Categorie_BDS.xlsx", "bds", 500)]),
 ]);
@@ -19,7 +20,7 @@ const memoria = () => { const m = new Map(); return { m, get: async (k) => m.get
 
 test("scansiona: trova mensili e BDS, salta temporanei e cartelle troppo profonde", async () => {
   const r = await scansiona(albero());
-  assert.deepEqual(r.mensili.map((x) => x.nome).sort(), ["OBOBETT1__Aprile_2026.XLSX", "OBOBETT1__Marzo_2026.XLSX"]);
+  assert.deepEqual(r.mensili.map((x) => x.nome).sort(), ["OBOBETT1__Aprile_2026.XLSX", "OBOBETT1__Marzo_2026.XLSX", "OBOBETTE__Agosto_2025.XLSX"]);
   assert.deepEqual(r.bds.map((x) => x.nome), ["Transcodifica_Categorie_BDS.xlsx"]);
   assert.deepEqual(r.altri, ["Altro_report.xlsx"], "i file Excel con altri nomi si segnalano, non si leggono");
 });
@@ -29,13 +30,13 @@ test("leggiCartella: rilegge solo i file nuovi o cambiati", async () => {
   const leggi = async (buf) => { chiamate++; return { opp: [{ ID_PROGETTO: "1", n: buf.byteLength }], az: [], bds: [{ CATEGORIA: "C", SETTORE: "S" }], fogli: ["x"] }; };
   const opz = { cache, leggi, versione: versioneDaNome };
   let r = await leggiCartella(albero(), opz);
-  assert.equal(r.trovati, 2); assert.equal(r.letti, 2); assert.equal(chiamate, 3, "due mensili + il BDS");
-  assert.deepEqual(r.lista.map((x) => x.nome), ["OBOBETT1__Aprile_2026.XLSX", "OBOBETT1__Marzo_2026.XLSX"]);
+  assert.equal(r.trovati, 3); assert.equal(r.letti, 3); assert.equal(chiamate, 4, "due mensili + il BDS");
+  assert.deepEqual(r.lista.map((x) => x.nome), ["OBOBETT1__Aprile_2026.XLSX", "OBOBETT1__Marzo_2026.XLSX", "OBOBETTE__Agosto_2025.XLSX"]);
   assert.equal(r.lista[0].ver, Date.UTC(2026, 3, 1));
   assert.equal(r.bds.length, 1);
   r = await leggiCartella(albero(), opz);
-  assert.equal(r.letti, 0); assert.equal(r.riusati, 2); assert.equal(chiamate, 3, "seconda volta: niente da rileggere");
+  assert.equal(r.letti, 0); assert.equal(r.riusati, 3); assert.equal(chiamate, 4, "seconda volta: niente da rileggere");
   const modificata = cartella([file("OBOBETT1__Marzo_2026.XLSX", "aaaNUOVO", 3000)]);
   r = await leggiCartella(modificata, opz);
-  assert.equal(r.letti, 1); assert.equal(chiamate, 4);
+  assert.equal(r.letti, 1); assert.equal(chiamate, 5);
 });

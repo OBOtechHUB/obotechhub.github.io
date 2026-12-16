@@ -251,7 +251,7 @@ function renderDiag(){
     <div><span>Progetti distinti con questi filtri</span><b>${fmt(R.total)} · valore ${fmt(R.tot.A.v + R.tot.B.v + R.tot.C.v)}</b></div>
     <div><span>Mappa BDS caricata</span><b>${S.D.bds.size ? fmt(S.D.bds.size) + ' categorie' : 'no'}</b></div>
   </div><div class="dg" style="margin-top:14px">${files}</div>
-  ${altri.length ? `<p class="small"><b>File Excel nella cartella che NON leggo</b> (il nome non è OBOBETT1__…): ${altri.map(esc).join(', ')}</p>` : ''}
+  ${altri.length ? `<p class="small"><b>File Excel nella cartella che NON leggo</b> (il nome non inizia con OBOBETT1__ o OBOBETTE__): ${altri.map(esc).join(', ')}</p>` : ''}
   <p class="muted small">Le aziende senza regione contano come fuori area. Il valore di un progetto è quello della riga più recente (data, poi NUM più alto).</p>`;
 }
 
@@ -343,7 +343,7 @@ let dirH = null;
 const statoCartella = t => { $('#cartellaMsg').textContent = t || ''; };
 async function leggiDaCartella(h){
   const r = await leggiCartella(h, {cache: idb, leggi: leggiXlsx, versione: versioneDaNome, avanza: setStatus});
-  if (!r.trovati){ setStatus(''); statoCartella('Nella cartella non trovo file OBOBETT1__….XLSX: scegli la cartella «File incrementali».'); return false; }
+  if (!r.trovati){ setStatus(''); statoCartella('Nella cartella non trovo file OBOBETT1__… o OBOBETTE__….XLSX: scegli la cartella «File incrementali».'); return false; }
   setStatus('Preparo i dati…'); await tick();
   await elabora(r.lista, r.infos, r.bds);
   setStatus('');
