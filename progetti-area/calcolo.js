@@ -238,7 +238,7 @@ export const IMPOSTAZIONI = {
   regProj: ["valle d'aosta", "piemonte", "liguria", "sardegna"],
   azSame: true, regAz: [],
   sett: "", bds: "", cat: "", roles: [],
-  soglia: 50000, grande: false, q: "",
+  soglia: 50000, grande: false, soloSopra: false, q: "",
 };
 
 /* ===== classificazione ===== */
@@ -279,6 +279,7 @@ export function calcola(D, st) {
     const inA = [], outA = [];
     for (const c of comps) (aset.has(c.regKey) ? inA : outA).push(c);
     const byVal = rep.val >= st.soglia, important = byVal || (st.grande && p.grande);
+    if (st.soloSopra && !important) continue;   // «mostra solo i progetti sopra la soglia»: vale per tutti i gruppi
     let tier;
     if (p.soloB) { if (inA.length || !outA.length || !important) continue; tier = "B"; }
     else tier = inA.length ? "A" : (important ? "B" : "C");

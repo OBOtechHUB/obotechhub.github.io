@@ -151,6 +151,13 @@ test("importanti con aziende fuori area: valgono anche gli altri avanzamenti (es
   assert.deepEqual(ids(calcola(D, imp({ avanzB: "Altro" })), "B"), []);
 });
 
+test("«solo sopra la soglia» filtra anche le aziende in area", async () => {
+  const D = await dati();
+  const R = calcola(D, imp({ soloSopra: true, soglia: 600000 }));
+  assert.deepEqual(R.list.map((p) => p.id), ["1"], "restano solo i progetti da almeno 600.000: il 1 vale 743.437, il 2 vale 520.000");
+  assert.equal(calcola(D, imp({ soloSopra: false, soglia: 600000 })).total, 5, "senza la spunta l'elenco in area è completo");
+});
+
 test("ordinamento e aziende da visitare", async () => {
   const R = calcola(await dati(), imp());
   assert.deepEqual(ordina(R.list, { k: "val", dir: -1 }).map((p) => p.id), ["1", "2", "9", "3", "4"]);
