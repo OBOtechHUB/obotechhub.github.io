@@ -116,7 +116,7 @@ test("gruppi A, B, C con le impostazioni di partenza", async () => {
   assert.deepEqual(ids(R, "A"), ["1", "9"]);   // 1: Alfa in Piemonte; 9: solo marzo, azienda sarda
   assert.deepEqual(ids(R, "B"), ["2"]);        // importante (520000 >= 50000), aziende lombarde ed estere
   assert.deepEqual(ids(R, "C"), ["3", "4"]);   // sotto soglia / nessuna azienda
-  assert.equal(R.total, 5);                    // 5 (Lombardia) e 6 (non assegnato) restano fuori
+  assert.equal(R.total, 5);                    // 5 (Lombardia) e 6 (Allestimento, azienda in area) restano fuori
   const p1 = R.list.find((p) => p.id === "1");
   assert.equal(p1.val, 743437, "vale la riga più recente (data), non la più vecchia");
   assert.equal(p1.inA.length, 1); assert.equal(p1.outA.length, 1);
@@ -136,6 +136,19 @@ test("impostazioni: GRANDE_PROGETTO, Lombardia, aziende e ruoli, ricerca", async
   assert.deepEqual(calcola(D, imp({ q: "alfa" })).list.map((p) => p.id), ["1"]);
   assert.deepEqual(calcola(D, imp({ avanz: "" })).list.map((p) => p.id).sort(), ["1", "2", "3", "4", "6", "9"]);
   assert.deepEqual(calcola(D, imp({ soglia: 1000000 })).list.filter((p) => p.tier === "B").map((p) => p.id), []);
+});
+
+test("importanti con aziende fuori area: valgono anche gli altri avanzamenti (es. Programmazione)", async () => {
+  const m = await leggiXlsx(xlsx({ opp: [OPP_H, o(7, 70, "Tav Avigliana", "02 Piemonte", "Programmazione", 3000000), o(8, 80, "Prog. piccolo", "02 Piemonte", "Programmazione", 1000), o(10, 100, "Prog. con azienda in area", "02 Piemonte", "Programmazione", 3000000)],
+    az: [AZ_H, a(7, 70, "Progettazione", "FS Engineering", "12 Lazio"), a(7, 70, "Committenza", "RFI", "12 Lazio"), a(8, 80, "Appalto", "Piccola", "12 Lazio"), a(10, 100, "Appalto", "Locale", "02 Piemonte")] }));
+  const D = preparaDati(unisci([{ ver: 1, ...m }]), new Map());
+  const R = calcola(D, imp());
+  assert.deepEqual(ids(R, "B"), ["7"]);                        // importante, aziende solo nel Lazio
+  assert.ok(R.list.find((p) => p.id === "7").altroAvanz);
+  assert.ok(!R.list.some((p) => p.id === "8" || p.id === "10"), "sotto soglia o con azienda in area: non sono assegnati, quindi fuori");
+  assert.deepEqual(ids(calcola(D, imp({ avanzB: "__no" })), "B"), [], "con «solo quello sopra» non compare");
+  assert.deepEqual(ids(calcola(D, imp({ avanzB: "Programmazione" })), "B"), ["7"]);
+  assert.deepEqual(ids(calcola(D, imp({ avanzB: "Altro" })), "B"), []);
 });
 
 test("ordinamento e aziende da visitare", async () => {

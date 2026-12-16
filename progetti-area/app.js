@@ -82,6 +82,8 @@ function toggleIn(arr, k){ const i = arr.indexOf(k); if (i >= 0) arr.splice(i, 1
 function buildFilters(){
   const st = S.set;
   fillSelect($('#f-avanz'), S.D.opts.avanz, st.avanz, 'Tutti');
+  $('#f-avanzB').innerHTML = `<option value="">Tutti gli avanzamenti</option><option value="__no">Solo quello scelto a sinistra</option>` + S.D.opts.avanz.map(v => `<option value="${esc(v)}"${v === st.avanzB ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  $('#f-avanzB').value = st.avanzB || '';
   fillSelect($('#f-sett'), S.D.opts.sett, st.sett, 'Tutti');
   fillSelect($('#f-bds'), S.D.opts.bds, st.bds, 'Tutti');
   fillSelect($('#f-cat'), S.D.opts.cat, st.cat, 'Tutte');
@@ -108,7 +110,7 @@ function roleCount(){ const n = S.set.roles.length; $('#roleCount').textContent 
 function bindFilters(){
   const st = S.set;
   const bind = (id, key) => $(id).addEventListener('change', e => { st[key] = e.target.value; S.open.clear(); refresh(); });
-  bind('#f-avanz', 'avanz'); bind('#f-sett', 'sett'); bind('#f-bds', 'bds'); bind('#f-cat', 'cat');
+  bind('#f-avanz', 'avanz'); bind('#f-avanzB', 'avanzB'); bind('#f-sett', 'sett'); bind('#f-bds', 'bds'); bind('#f-cat', 'cat');
   $('#f-azsame').addEventListener('change', e => { st.azSame = e.target.checked; if (st.azSame) st.regAz = st.regProj.slice(); buildChips(); refresh(); });
   $('#f-soglia').addEventListener('input', e => { st.soglia = Math.max(0, +e.target.value || 0); refresh(); });
   $('#f-grande').addEventListener('change', e => { st.grande = e.target.checked; refresh(); });
@@ -119,7 +121,7 @@ function bindFilters(){
 /* ===== schede e viste ===== */
 const TIERS = {
   A: {name: 'Aziende in area', color: 'var(--a)', desc: 'Progetti nella tua area con almeno un\'azienda nella tua area: tutti, senza limiti.'},
-  B: {name: 'Importanti, aziende fuori area', color: 'var(--b)', desc: 'Progetti importanti nella tua area le cui aziende sono tutte fuori area.'},
+  B: {name: 'Importanti, aziende fuori area', color: 'var(--b)', desc: 'Progetti importanti nella tua area le cui aziende sono tutte fuori area, anche se non ancora assegnati (l’avanzamento si sceglie nel filtro dedicato).'},
   C: {name: 'Resto', color: 'var(--c)', desc: 'Gli altri progetti nella tua area: aziende solo fuori area (sotto soglia) o nessuna azienda indicata.'}
 };
 function refresh(){
@@ -265,7 +267,7 @@ function spiega(id){
   const comps = D.azById.get(id) || [], inA = comps.filter(c => aset.has(c.regKey)), outA = comps.filter(c => !aset.has(c.regKey));
   const motivi = [];
   if (!pset.has(rep.regKey)) motivi.push(`la regione del progetto (${esc(normReg(rep.REGIONE_C) || 'n.d.')}) non è tra le «Regioni dei progetti» selezionate`);
-  if (st.avanz && rep.avKey !== String(st.avanz).toLowerCase()) motivi.push(`l'avanzamento è «${esc(rep.AVANZAMENTO || 'n.d.')}», ma il filtro Avanzamento è «${esc(st.avanz)}»`);
+  if (st.avanz && rep.avKey !== String(st.avanz).toLowerCase()) motivi.push(`l'avanzamento è «${esc(rep.AVANZAMENTO || 'n.d.')}», diverso da «${esc(st.avanz)}»: così può stare solo tra gli «Importanti, aziende fuori area» (serve valore ≥ soglia, nessuna azienda in area e il filtro dedicato che lo ammette)`);
   if (st.sett && rep.SETTORE !== st.sett) motivi.push(`il settore è «${esc(rep.SETTORE || 'n.d.')}», filtro «${esc(st.sett)}»`);
   if (st.bds && rep.bds !== st.bds) motivi.push(`il BDS è «${esc(rep.bds || 'n.d.')}», filtro «${esc(st.bds)}»`);
   if (st.cat && rep.CATEGORIA !== st.cat) motivi.push(`la categoria è «${esc(rep.CATEGORIA || 'n.d.')}», filtro «${esc(st.cat)}»`);

@@ -233,6 +233,7 @@ export function preparaDati(grezzi, bdsMap) {
 /* ===== impostazioni di partenza ===== */
 export const IMPOSTAZIONI = {
   avanz: "Appalto assegnato",
+  avanzB: "",   // avanzamento dei progetti importanti con aziende tutte fuori area: "" = tutti, "__no" = solo quello sopra
   // le regioni del filtro del report 06-BI-505 (01, 02, 03, 20); la Lombardia si attiva con un clic
   regProj: ["valle d'aosta", "piemonte", "liguria", "sardegna"],
   azSame: true, regAz: [],
@@ -244,20 +245,28 @@ export const IMPOSTAZIONI = {
 export function calcola(D, st) {
   const pset = new Set(st.regProj), aset = new Set(st.azSame ? st.regProj : st.regAz), roles = new Set(st.roles);
   const q = norm(st.q), avk = String(st.avanz || "").toLowerCase();
-  const byId = new Map();
-  for (const r of D.opp) {
-    if (!pset.has(r.regKey)) continue;
-    if (avk && r.avKey !== avk) continue;
-    if (st.sett && r.SETTORE !== st.sett) continue;
-    if (st.bds && r.bds !== st.bds) continue;
-    if (st.cat && r.CATEGORIA !== st.cat) continue;
-    const g = isGrande(r.GRANDE_PROGETTO), p = byId.get(r.id);
-    if (!p) byId.set(r.id, { id: r.id, rep: r, rows: 1, grande: g });
+  const avB = st.avanzB === "__no" ? null : String(st.avanzB || "").toLowerCase();   // "" = tutti gli avanzamenti, null = nessuno
+  const byA = new Map(), byB = new Map();
+  const aggiungi = (map, r, g) => {
+    const p = map.get(r.id);
+    if (!p) map.set(r.id, { id: r.id, rep: r, rows: 1, grande: g });
     else {
       p.rows++; if (g) p.grande = true;
       if (r.dt > p.rep.dt || (r.dt === p.rep.dt && (+r.NUM || 0) > (+p.rep.NUM || 0))) p.rep = r;
     }
+  };
+  for (const r of D.opp) {
+    if (!pset.has(r.regKey)) continue;
+    if (st.sett && r.SETTORE !== st.sett) continue;
+    if (st.bds && r.bds !== st.bds) continue;
+    if (st.cat && r.CATEGORIA !== st.cat) continue;
+    const g = isGrande(r.GRANDE_PROGETTO);
+    if (!avk || r.avKey === avk) aggiungi(byA, r, g);
+    if (avB !== null && (avB === "" || r.avKey === avB)) aggiungi(byB, r, g);
   }
+  // progetti che hanno una riga con l'avanzamento scelto: gruppi A, B, C; gli altri avanzamenti (es. Programmazione) possono solo essere B
+  const byId = new Map(byA);
+  for (const [id, p] of byB) if (!byId.has(id)) { p.soloB = true; byId.set(id, p); }
   const list = [], tot = { A: { n: 0, v: 0 }, B: { n: 0, v: 0 }, C: { n: 0, v: 0 } }; let grandeExtra = 0;
   for (const p of byId.values()) {
     const rep = p.rep;
@@ -270,10 +279,12 @@ export function calcola(D, st) {
     const inA = [], outA = [];
     for (const c of comps) (aset.has(c.regKey) ? inA : outA).push(c);
     const byVal = rep.val >= st.soglia, important = byVal || (st.grande && p.grande);
-    const tier = inA.length ? "A" : (important ? "B" : "C");
+    let tier;
+    if (p.soloB) { if (inA.length || !outA.length || !important) continue; tier = "B"; }
+    else tier = inA.length ? "A" : (important ? "B" : "C");
     if (tier !== "A" && !byVal && p.grande && !st.grande) grandeExtra++;
     tot[tier].n++; tot[tier].v += rep.val;
-    list.push({ id: p.id, rep, val: rep.val, comps, inA, outA, tier, important, grande: p.grande, rows: p.rows });
+    list.push({ id: p.id, rep, val: rep.val, comps, inA, outA, tier, important, grande: p.grande, rows: p.rows, altroAvanz: !!p.soloB });
   }
   return { list, tot, grandeExtra, aset, total: list.length };
 }
