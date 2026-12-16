@@ -123,9 +123,12 @@
       <div>
         <h1>Progetti in area</h1>
         <p id="sub">Nessun dato caricato</p>
+        <p id="cartellaMsg" class="muted small"></p>
       </div>
       <div class="vazioni">
-        <label class="btn btn-primario" id="loadBtn">Carica file<input type="file" id="file" accept=".xlsx" multiple hidden></label>
+        <button class="btn btn-primario" id="aggiorna" hidden>Aggiorna dalla cartella</button>
+        <button class="btn" id="collega" hidden>Collega cartella (VPN)</button>
+        <label class="btn" id="loadBtn">Carica file<input type="file" id="file" accept=".xlsx" multiple hidden></label>
         <button class="btn" id="forget" hidden>Dimentica i dati</button>
       </div>
     </div>
@@ -134,6 +137,7 @@
       <h2>Carica i file mensili del report</h2>
       <p>Trascina qui i file <b>OBOBETT1__Mese_Anno.XLSX</b>. Puoi caricarne più di uno: per ogni progetto tengo la versione del mese più recente, come fa la query di Power BI.</p>
       <p class="muted">Se vuoi anche il BDS, aggiungi <b>Transcodifica_Categorie_BDS.xlsx</b>. I file e i dati delle aziende restano solo in questo browser: non vengono inviati né salvati online.</p>
+      <p class="muted">Con la VPN aziendale puoi collegare una volta la cartella <b>File incrementali</b> con «Collega cartella (VPN)»: poi i file nuovi si leggono da soli a ogni apertura.</p>
       <p><label class="btn btn-primario">Scegli i file<input type="file" id="file2" accept=".xlsx" multiple hidden></label></p>
     </section>
 

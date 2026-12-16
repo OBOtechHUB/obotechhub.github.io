@@ -6,6 +6,7 @@
  */
 import { CONFIG } from "../config.js";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+import { leggiCartella } from "./cartella.js";
 import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggruppaAziende, normReg, IMPOSTAZIONI } from "./calcolo.js";
 
 /* ===== utilità ===== */
@@ -52,6 +53,9 @@ async function loadFiles(list){
   } catch (e){
     console.error(e); setStatus('Errore: ' + e.message); setTimeout(() => setStatus(''), 6000); return;
   }
+  await elabora(lista, infos, bdsRows);
+}
+async function elabora(lista, infos, bdsRows){
   const gotData = infos.some(i => i.opp || i.az);
   if (!gotData && bdsRows.length && S.grezzi){           // solo il file BDS: aggiorno la mappa, tengo il resto
     S.bds = new Map(bdsRows.map(r => [r.CATEGORIA, r.SETTORE || '']));
@@ -284,8 +288,8 @@ function bindUi(){
   document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files); });
   $('#forget').addEventListener('click', async () => {
     if (!confirm('Cancello i dati salvati in questo browser? I filtri restano.')) return;
-    try { await idb.del('data'); } catch (e) {}
-    location.reload();
+    try { indexedDB.deleteDatabase('progetti-area'); } catch (e) {}
+    setTimeout(() => location.reload(), 300);
   });
   $('#kpis').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (!b) return; S.tab = b.dataset.tier; S.page = 1; renderKpis(); renderView(); });
   const view = $('#view');
@@ -304,6 +308,52 @@ function bindUi(){
   view.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.prow')){ e.preventDefault(); e.target.click(); } });
 }
 
+/* ===== cartella dei file mensili (VPN): si sceglie una volta, poi si aggiorna da sola ===== */
+const haCartella = typeof window.showDirectoryPicker === 'function';
+let dirH = null;
+const statoCartella = t => { $('#cartellaMsg').textContent = t || ''; };
+async function leggiDaCartella(h){
+  const r = await leggiCartella(h, {cache: idb, leggi: leggiXlsx, versione: versioneDaNome, avanza: setStatus});
+  if (!r.trovati){ setStatus(''); statoCartella('Nella cartella non trovo file OBOBETT1__….XLSX: scegli la cartella «File incrementali».'); return false; }
+  setStatus('Preparo i dati…'); await tick();
+  await elabora(r.lista, r.infos, r.bds);
+  setStatus('');
+  const ora = new Date().toLocaleString('it-IT', {dateStyle: 'short', timeStyle: 'short'});
+  lsSet('pa.agg', {quando: ora, letti: r.letti, riusati: r.riusati});
+  statoCartella(`Aggiornato dalla cartella il ${ora}: ${r.trovati} file (${r.letti} nuovi o cambiati).`);
+  return true;
+}
+async function collegaCartella(){
+  try {
+    dirH = await window.showDirectoryPicker({id: 'progetti-area', mode: 'read'});
+    try { await idb.set('cartella', dirH); } catch (e) { console.warn('Collegamento non salvato', e); statoCartella('Cartella letta, ma il browser non ricorda il collegamento: dovrai sceglierla di nuovo.'); }
+    $('#aggiorna').hidden = false;
+    await leggiDaCartella(dirH);
+  } catch (e){ if (e && e.name === 'AbortError') return; console.error(e); setStatus(''); statoCartella('Cartella non leggibile: ' + (e.message || e)); }
+}
+async function aggiornaCartella(gesto){
+  if (!dirH) return;
+  try {
+    let p = await dirH.queryPermission({mode: 'read'});
+    if (p !== 'granted'){
+      if (!gesto){ statoCartella('Premi «Aggiorna dalla cartella» per rileggere i file (serve la VPN aziendale).'); return; }
+      p = await dirH.requestPermission({mode: 'read'});
+      if (p !== 'granted'){ statoCartella('Permesso negato: senza non posso leggere la cartella.'); return; }
+    }
+    statoCartella('Leggo la cartella…');
+    await leggiDaCartella(dirH);
+  } catch (e){
+    console.error(e); setStatus('');
+    statoCartella('Cartella non raggiungibile: controlla di essere collegato alla VPN aziendale e riprova. Intanto vedi gli ultimi dati salvati.');
+  }
+}
+async function avviaCartella(){
+  if (!haCartella){ $('#collega').hidden = true; statoCartella('Per l\'aggiornamento dalla cartella serve Chrome o Edge: puoi sempre caricare i file a mano.'); return; }
+  $('#collega').hidden = false;
+  try { dirH = await idb.get('cartella') || null; } catch (e) { dirH = null; }
+  if (dirH){ $('#aggiorna').hidden = false; const a = lsGet('pa.agg', null); if (a) statoCartella('Ultimo aggiornamento dalla cartella: ' + a.quando + '.'); await aggiornaCartella(false); }
+}
+
 /* ===== accesso: solo amministratore, con Microsoft Authenticator ===== */
 async function accesso(){
   const msg = t => { $('#cancelloMsg').innerHTML = t; $('#cancelloBtn').hidden = false; };
@@ -316,6 +366,10 @@ async function accesso(){
     if (aal?.currentLevel !== 'aal2' || admin !== true) return msg('Questa pagina è solo per gli amministratori, con l\'accesso confermato da Microsoft Authenticator.');
   } catch (e) { return msg('Non riesco a verificare l\'accesso. Riprova da OBO Hub.'); }
   $('#cancello').hidden = true; $('#app').hidden = false;
-  bindUi(); restore();
+  bindUi();
+  $('#collega').addEventListener('click', collegaCartella);
+  $('#aggiorna').addEventListener('click', () => aggiornaCartella(true));
+  await restore();
+  avviaCartella();
 }
 accesso();
