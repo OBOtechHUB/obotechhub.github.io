@@ -235,7 +235,7 @@ function renderView(){
   if (!isA) S.sub = 'prog';
   const head = `<div class="vhead"><div><h2>${esc(T.name)} <span class="muted">· ${fmt(list.length)} progetti</span></h2><p class="muted">${esc(T.desc)}</p></div>
     <div class="actions">${isA ? `<div class="seg"><button data-sub="prog" aria-pressed="${S.sub === 'prog'}">Progetti</button><button data-sub="az" aria-pressed="${S.sub === 'az'}">Aziende da visitare</button></div>` : ''}
-    <button class="btn" id="export" title="Un unico file Excel con tutti i gruppi: foglio Dashboard con filtri e foglio Dati con tutte le informazioni" ${list.length ? '' : 'disabled'}>Esporta Excel</button></div></div>`;
+    <button class="btn" id="export" title="Excel con solo i dati di questa scheda e dei filtri impostati: foglio Dashboard con filtri e foglio Dati" ${list.length ? '' : 'disabled'}>Esporta Excel</button></div></div>`;
   let body;
   if (!list.length) body = '<div class="empty">Nessun progetto con questi filtri.</div>';
   else if (isA && S.sub === 'az') body = renderAziende(list);
@@ -349,14 +349,14 @@ function spiega(id){
 
 /* ===== esportazione ===== */
 async function exportExcel(){
-  if (!S.R || !S.R.list.length) return;
+  if (!S.R || !currentList().length) return;
   setStatus('Creo il file Excel…'); await tick();
   try {
     const nomi = {A: TIERS.A.name, B: TIERS.B.name, C: TIERS.C.name};
-    const righe = righeDati(S.R.list, {nomiGruppi: nomi, aset: S.R.aset, normReg, tsData: r => r.dt,
+    const righe = righeDati(currentList(), {nomiGruppi: nomi, aset: S.R.aset, normReg, soloInArea: S.tab === 'A' && S.sub === 'az', tsData: r => r.dt,
       rub: (pid, c) => { const k = chiaveAzienda(c); return Object.assign({}, RUB.c[k], RUB.r[pid + '|' + k]); }});
     const st = S.set, trova = (k, v) => { const w = String(v || '').toLowerCase(); const r = righe.find(x => String(x[k] || '').toLowerCase() === w); return r ? r[k] : ''; };
-    const inizio = {}, note = [];
+    const inizio = {gruppo: nomi[S.tab]}, note = [];
     if (st.regProj.length === 1) inizio.regione = trova('regione', st.regProj[0]);
     if (st.sett) inizio.settore = trova('settore', st.sett);
     if (st.bds) inizio.bds = trova('bds', st.bds);
@@ -373,7 +373,7 @@ async function exportExcel(){
     a.href = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
     a.download = 'progetti-in-area-' + new Date().toISOString().slice(0, 10) + '.xlsx';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-    setStatus(`Excel creato: ${fmt(S.R.list.length)} progetti, ${fmt(righe.length)} righe`); setTimeout(() => setStatus(''), 3500);
+    setStatus(`Excel creato: ${fmt(currentList().length)} progetti, ${fmt(righe.length)} righe`); setTimeout(() => setStatus(''), 3500);
   } catch (e) { console.error(e); setStatus('Non riesco a creare il file Excel: ' + (e.message || e)); setTimeout(() => setStatus(''), 6000); }
 }
 

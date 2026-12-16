@@ -301,7 +301,7 @@ export async function creaXlsx(righe, opz) {
 
 /* ===== dalle liste dell'app alle righe di «Dati» ===== */
 /* ordine: gruppo A, B, C; dentro il gruppo, valore decrescente; per ogni progetto prima le aziende in area. rub(pid, c) → {n,t,m} scritti a mano */
-export function righeDati(progetti, { nomiGruppi, aset, rub, normReg, tsData }) {
+export function righeDati(progetti, { nomiGruppi, aset, rub, normReg, tsData, soloInArea }) {
   const ord = { A: 0, B: 1, C: 2 };
   const lista = progetti.slice().sort((a, b) => ord[a.tier] - ord[b.tier] || b.val - a.val);
   const out = []; let prog = 0;
@@ -310,7 +310,7 @@ export function righeDati(progetti, { nomiGruppi, aset, rub, normReg, tsData }) 
     const r = p.rep;
     const base = { gruppo: nomiGruppi[p.tier], id: p.id, titolo: r.TITOLO || "", val: p.val || 0, regione: normReg(r.REGIONE_C), prov: r.PR_C || "", comune: r.COMUNE_C || "", avanz: r.AVANZAMENTO || "",
       fase: r.FASE || "", data: tsData(r), fine: r.FINE_LAVORI || "", settore: r.SETTORE || "", bds: r.bds || "", cat: r.CATEGORIA || "", grande: p.grande ? "Sì" : "No", prog };
-    const cs = p.comps.slice().sort((a, b) => (aset.has(b.regKey) - aset.has(a.regKey)) || String(a.RUOLO || "").localeCompare(String(b.RUOLO || ""), "it"));
+    const cs = (soloInArea ? p.inA : p.comps).slice().sort((a, b) => (aset.has(b.regKey) - aset.has(a.regKey)) || String(a.RUOLO || "").localeCompare(String(b.RUOLO || ""), "it"));
     if (!cs.length) { out.push({ ...base, area: "Nessuna azienda" }); continue; }
     for (const c of cs) {
       const m = rub(p.id, c) || {};
