@@ -194,6 +194,8 @@
   .guida .g-scelta:hover { border-color:#282a31; transform:translateY(-2px); }
   .guida .g-scelta:focus-visible, .guida .g-btn:focus-visible, .guida .g-pill:focus-visible, .guida .g-vai:focus-visible { outline:3px solid var(--arancio); outline-offset:2px; }
   .guida .g-scelta.attiva { border-color:#282a31; background:var(--scelto); }
+  .guida .g-scelta.nd, .guida .g-pill.nd { opacity:.4; cursor:not-allowed; filter:grayscale(1); }
+  .guida .g-scelta.nd:hover, .guida .g-pill.nd:hover { border-color:var(--bordo); transform:none; }
   .guida .g-scelta.larga { flex-direction:row; align-items:center; }
   .guida .g-fig { background:var(--grigio); padding:14px; display:grid; place-items:center; color:var(--ardesia); min-height:96px; }
   .guida .g-fig svg { width:100%; max-width:320px; height:auto; display:block; }
@@ -540,7 +542,7 @@
 
 <script src="../manutenzione.js" data-sezione="app:torrette"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="torrette"></script>
-<script src="./ufs.js?v=b0dfbd58cf"></script>
+<script src="./ufs.js?v=1c3efed956"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
 <script type="module" src="./ufs-app.js?v=9c6c50759a"></script>

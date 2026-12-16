@@ -123,6 +123,7 @@ const PASSI = [
   { id: "rivestimento", titolo: "Che rivestimento va nel coperchio?", aiuto: "Il coperchio può prendere lo stesso materiale del pavimento, così a torretta chiusa quasi non si vede. Serve lo spessore del rivestimento." },
   { id: "uso", titolo: "Che cosa ci passa sopra e come si pulisce?", aiuto: "Servono per scegliere la resistenza al carico e il grado di protezione dall'acqua." },
 ];
+const ND_TESTO = "Non disponibile con le scelte già fatte: nessun sistema le soddisfa insieme";
 const RIVESTIMENTI = [["0", "Nessuno", "coperchio a vista"], ["5", "Fino a 5 mm", "moquette, PVC, linoleum"], ["10", "10 mm", "gres, parquet sottile"], ["15", "15 mm", "parquet, gres spesso"], ["20", "20 mm", "pietra, marmo"], ["25", "25 mm", "pietra spessa"]];
 const ALTEZZE = [60, 80, 100, 120, 150, 200];
 // tipo di rivestimento: spessore tipico (colla compresa) e consiglio; serve solo ad aiutare, filtra lo spessore
@@ -135,9 +136,9 @@ const TIPI_RIV = [
   ["nessuno", "Nessun rivestimento", "0", "coperchio a vista", "Il coperchio resta in vista (plastica, inox o ottone secondo il modello)."],
 ];
 
-function Scelta({ attiva, onClick, titolo, testo, children, larga }) {
+function Scelta({ attiva, onClick, titolo, testo, children, larga, nd }) {
   return (
-    <button type="button" className={"g-scelta" + (attiva ? " attiva" : "") + (larga ? " larga" : "")} aria-pressed={attiva} onClick={onClick}>
+    <button type="button" className={"g-scelta" + (attiva ? " attiva" : "") + (larga ? " larga" : "") + (nd ? " nd" : "")} aria-pressed={attiva} onClick={onClick} disabled={!!nd} title={nd ? ND_TESTO : undefined}>
       {children && <div className="g-fig">{children}</div>}
       <div className="g-riga"><span className="g-spunta" aria-hidden="true">✓</span><div className="g-st"><b>{titolo}</b>{testo && <small>{testo}</small>}</div></div>
     </button>
@@ -151,6 +152,9 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
     const r = sistemi.map(({ key, ...s }) => punteggio(key, s, filtri));
     return { ok: r.filter((x) => !x.problemi.length && !x.rinunce.length), parziali: r.filter((x) => !x.problemi.length && x.rinunce.length), ko: r.filter((x) => x.problemi.length) };
   }, [filtri]);
+  // le opzioni delle domande si adattano alle risposte già date: se con quella scelta (e le altre) nessun sistema è adatto, la opzione si spegne
+  const poss = (patch) => sistemi.some(({ key, ...x }) => !punteggio(key, x, { ...filtri, ...patch }).problemi.length);
+  const nd = (patch, attiva) => !attiva && !poss(patch);
   const adatti = ris.ok.length + ris.parziali.length, fine = passo >= PASSI.length, P = PASSI[passo];
   // alternative (come i configuratori che non bloccano: dicono cosa cambiare): per ogni risposta data, quanti sistemi in più senza di lei
   const TOGLI = { prese: { moduli: "", tipoPrese: "" }, forma: { forma: "" }, pavimento: { pavimento: "" }, altezza: { altezza: "" }, rivestimento: { rivestimento: "", tipoRiv: "" }, uso: { carico: "", lavaggio: "", acustica: "" } };
@@ -195,9 +199,9 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
   const corpo = (id) => {
     if (id === "pavimento") return (
               <div className="g-griglia tre">
-                <Scelta attiva={filtri.pavimento === "massetto"} onClick={() => set("pavimento", "massetto")} titolo="Massetto" testo="Il pavimento è posato su un getto pieno: la scatola resta annegata nel massetto."><DisegnoPavimento tipo="massetto" compatto /></Scelta>
-                <Scelta attiva={filtri.pavimento === "flottante"} onClick={() => set("pavimento", "flottante")} titolo="Flottante (sospeso)" testo="Pannelli appoggiati su piedini, con il vuoto sotto per i cavi."><DisegnoPavimento tipo="flottante" compatto /></Scelta>
-                <Scelta attiva={filtri.pavimento === "seminato"} onClick={() => set("pavimento", "seminato")} titolo="Seminato o resina colata" testo="Pavimento colato e levigato in opera sopra il massetto."><DisegnoPavimento tipo="seminato" compatto /></Scelta>
+                <Scelta nd={nd({ pavimento: "massetto" }, filtri.pavimento === "massetto")} attiva={filtri.pavimento === "massetto"} onClick={() => set("pavimento", "massetto")} titolo="Massetto" testo="Il pavimento è posato su un getto pieno: la scatola resta annegata nel massetto."><DisegnoPavimento tipo="massetto" compatto /></Scelta>
+                <Scelta nd={nd({ pavimento: "flottante" }, filtri.pavimento === "flottante")} attiva={filtri.pavimento === "flottante"} onClick={() => set("pavimento", "flottante")} titolo="Flottante (sospeso)" testo="Pannelli appoggiati su piedini, con il vuoto sotto per i cavi."><DisegnoPavimento tipo="flottante" compatto /></Scelta>
+                <Scelta nd={nd({ pavimento: "seminato" }, filtri.pavimento === "seminato")} attiva={filtri.pavimento === "seminato"} onClick={() => set("pavimento", "seminato")} titolo="Seminato o resina colata" testo="Pavimento colato e levigato in opera sopra il massetto."><DisegnoPavimento tipo="seminato" compatto /></Scelta>
               </div>
     );
     if (id === "altezza") return (
@@ -206,7 +210,7 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
                 <div className="g-campi">
                   <label htmlFor="g-altezza">Altezza H in millimetri</label>
                   <div className="g-num"><input className="g" id="g-altezza" type="number" inputMode="numeric" min="30" max="600" placeholder="es. 120" value={filtri.altezza} onChange={(e) => metti("altezza", e.target.value)} /><span>mm</span></div>
-                  <div className="g-rapide">{ALTEZZE.map((a) => <button type="button" key={a} className={"g-pill" + (String(filtri.altezza) === String(a) ? " attiva" : "")} onClick={() => metti("altezza", String(a))}>{a}</button>)}</div>
+                  <div className="g-rapide">{ALTEZZE.map((a) => <button type="button" key={a} className={"g-pill" + (String(filtri.altezza) === String(a) ? " attiva" : "") + (nd({ altezza: String(a) }, String(filtri.altezza) === String(a)) ? " nd" : "")} disabled={nd({ altezza: String(a) }, String(filtri.altezza) === String(a))} title={nd({ altezza: String(a) }, String(filtri.altezza) === String(a)) ? ND_TESTO : undefined} onClick={() => metti("altezza", String(a))}>{a}</button>)}</div>
                   <p className="g-suggerimento">Non la conosci ancora? Lascia vuoto: vedrai per ogni sistema l'altezza minima che richiede.</p>
                 </div>
               </div>
@@ -216,10 +220,10 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
                 <div className="g-tavola"><DisegnoRivestimento mm={filtri.rivestimento} /></div>
                 <div className="g-campi">
                   <label>Che pavimento è</label>
-                  <div className="g-griglia due">{TIPI_RIV.map(([v, t, mm, d]) => <Scelta key={v} larga attiva={filtri.tipoRiv === v} onClick={() => setFiltri((p) => p.tipoRiv === v ? { ...p, tipoRiv: "" } : { ...p, tipoRiv: v, rivestimento: p.rivestimento === "" || p.tipoRiv ? mm : p.rivestimento })} titolo={t} testo={d} />)}</div>
+                  <div className="g-griglia due">{TIPI_RIV.map(([v, t, mm, d]) => <Scelta key={v} larga nd={nd({ rivestimento: mm }, filtri.tipoRiv === v)} attiva={filtri.tipoRiv === v} onClick={() => setFiltri((p) => p.tipoRiv === v ? { ...p, tipoRiv: "" } : { ...p, tipoRiv: v, rivestimento: p.rivestimento === "" || p.tipoRiv ? mm : p.rivestimento })} titolo={t} testo={d} />)}</div>
                   {filtri.tipoRiv && <p className="g-suggerimento"><IconaComune nome="consiglio" size={16} stile={{ verticalAlign: "-3px", marginRight: 6 }} />{TIPI_RIV.find((t) => t[0] === filtri.tipoRiv)[4]}</p>}
                   <label>Spessore del rivestimento</label>
-                  <div className="g-rapide">{RIVESTIMENTI.map(([v, t]) => <button type="button" key={v} className={"g-pill" + (filtri.rivestimento === v ? " attiva" : "")} onClick={() => set("rivestimento", v)}>{t}</button>)}</div>
+                  <div className="g-rapide">{RIVESTIMENTI.map(([v, t]) => <button type="button" key={v} className={"g-pill" + (filtri.rivestimento === v ? " attiva" : "") + (nd({ rivestimento: v }, filtri.rivestimento === v) ? " nd" : "")} disabled={nd({ rivestimento: v }, filtri.rivestimento === v)} title={nd({ rivestimento: v }, filtri.rivestimento === v) ? ND_TESTO : undefined} onClick={() => set("rivestimento", v)}>{t}</button>)}</div>
                   <label htmlFor="g-riv">Oppure scrivi lo spessore</label>
                   <div className="g-num"><input className="g" id="g-riv" type="number" inputMode="numeric" min="0" max="60" placeholder="es. 12" value={filtri.rivestimento} onChange={(e) => metti("rivestimento", e.target.value)} /><span>mm</span></div>
                 </div>
@@ -248,7 +252,7 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
                       <output aria-live="polite">{nPrese || "—"}</output>
                       <button type="button" aria-label="Un modulo in più" onClick={() => metti("moduli", String(Math.min(16, nPrese + 1)))}>+</button>
                     </div>
-                    <div className="g-rapide">{[2, 4, 6, 8, 9, 12].map((a) => <button type="button" key={a} className={"g-pill" + (nPrese === a ? " attiva" : "")} onClick={() => metti("moduli", String(a))}>{a}</button>)}</div>
+                    <div className="g-rapide">{[2, 4, 6, 8, 9, 12].map((a) => <button type="button" key={a} className={"g-pill" + (nPrese === a ? " attiva" : "") + (nd({ moduli: String(a) }, nPrese === a) ? " nd" : "")} disabled={nd({ moduli: String(a) }, nPrese === a)} title={nd({ moduli: String(a) }, nPrese === a) ? ND_TESTO : undefined} onClick={() => metti("moduli", String(a))}>{a}</button>)}</div>
                   </> : <p className="g-suggerimento">Scegli il sistema: cambiano i supporti, il numero di frutti e il disegno.</p>}
                 </div>
               </div>
@@ -257,9 +261,9 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
               <div className="g-campi larghi">
                 <label>Che cosa passa sopra la torretta</label>
                 <div className="g-griglia tre">
-                  <Scelta attiva={filtri.carico === "1.5"} onClick={() => set("carico", "1.5")} titolo="Solo persone" testo="uffici, sale riunioni, abitazioni"><Icona d={ICONE.persona} /></Scelta>
-                  <Scelta attiva={filtri.carico === "3"} onClick={() => set("carico", "3")} titolo="Carrelli e arredi pesanti" testo="negozi, hall, sale espositive"><Icona d={ICONE.carrello} /></Scelta>
-                  <Scelta attiva={filtri.carico === "20"} onClick={() => set("carico", "20")} titolo="Veicoli e carichi pesanti" testo="showroom auto, stazioni, aeroporti (20 kN)"><Icona d={ICONE.auto} /></Scelta>
+                  <Scelta nd={nd({ carico: "1.5" }, filtri.carico === "1.5")} attiva={filtri.carico === "1.5"} onClick={() => set("carico", "1.5")} titolo="Solo persone" testo="uffici, sale riunioni, abitazioni"><Icona d={ICONE.persona} /></Scelta>
+                  <Scelta nd={nd({ carico: "3" }, filtri.carico === "3")} attiva={filtri.carico === "3"} onClick={() => set("carico", "3")} titolo="Carrelli e arredi pesanti" testo="negozi, hall, sale espositive"><Icona d={ICONE.carrello} /></Scelta>
+                  <Scelta nd={nd({ carico: "20" }, filtri.carico === "20")} attiva={filtri.carico === "20"} onClick={() => set("carico", "20")} titolo="Veicoli e carichi pesanti" testo="showroom auto, stazioni, aeroporti (20 kN)"><Icona d={ICONE.auto} /></Scelta>
                 </div>
                 <label>Come si pulisce il pavimento</label>
                 <div className="g-griglia due">
@@ -276,8 +280,8 @@ export default function Guida({ sistemi, punteggio, famiglie, foto, Caratteristi
     );
     if (id === "forma") return (
               <div className="g-griglia tre">
-                <Scelta attiva={filtri.forma === "quadrata"} onClick={() => set("forma", "quadrata")} titolo="Quadrata" testo="segue le fughe di piastrelle e pannelli"><Icona d={ICONE.quadrata} /></Scelta>
-                <Scelta attiva={filtri.forma === "rotonda"} onClick={() => set("forma", "rotonda")} titolo="Rotonda" testo="si taglia con una fresa a tazza: adatta a pietra e legno"><Icona d={ICONE.rotonda} /></Scelta>
+                <Scelta nd={nd({ forma: "quadrata" }, filtri.forma === "quadrata")} attiva={filtri.forma === "quadrata"} onClick={() => set("forma", "quadrata")} titolo="Quadrata" testo="segue le fughe di piastrelle e pannelli"><Icona d={ICONE.quadrata} /></Scelta>
+                <Scelta nd={nd({ forma: "rotonda" }, filtri.forma === "rotonda")} attiva={filtri.forma === "rotonda"} onClick={() => set("forma", "rotonda")} titolo="Rotonda" testo="si taglia con una fresa a tazza: adatta a pietra e legno"><Icona d={ICONE.rotonda} /></Scelta>
                 <Scelta attiva={!filtri.forma || filtri.forma === "indifferente"} onClick={() => metti("forma", "")} titolo="È lo stesso" testo="mostrami tutte e due"><Icona d={ICONE.boh} /></Scelta>
               </div>
     );

@@ -3554,8 +3554,9 @@ function punteggio(key, s, filtri) {
     if (rv === "Non rivestibile" && riv > 0) {
       problemi.push({ campo: "Rivestimento", motivo: `Non rivestibile (richiesto: ${riv} mm)` });
     } else {
-      const m = rv.match(/(\d+)/g);
-      const maxRiv = m ? Math.max(...m.map(Number)) : null;
+      // contano solo i numeri seguiti da «mm»: in «10 mm (5 mm System55)» il 55 è il nome del sistema, non uno spessore
+      const m = rv.match(/(\d+)\s*mm/gi);
+      const maxRiv = m ? Math.max(...m.map(x => parseInt(x, 10))) : null;
       if (maxRiv !== null && riv > maxRiv) {
         problemi.push({ campo: "Rivestimento", motivo: `Rivestimento max: ${maxRiv} mm (richiesto: ${riv} mm)` });
       }
