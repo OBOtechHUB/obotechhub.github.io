@@ -7,6 +7,7 @@
 import { CONFIG } from "../config.js";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { leggiCartella } from "./cartella.js";
+import { creaXlsx, righeDati } from "./esporta-excel.js";
 import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggruppaAziende, chiaveAzienda, normReg, IMPOSTAZIONI } from "./calcolo.js";
 
 /* ===== utilità ===== */
@@ -234,7 +235,7 @@ function renderView(){
   if (!isA) S.sub = 'prog';
   const head = `<div class="vhead"><div><h2>${esc(T.name)} <span class="muted">· ${fmt(list.length)} progetti</span></h2><p class="muted">${esc(T.desc)}</p></div>
     <div class="actions">${isA ? `<div class="seg"><button data-sub="prog" aria-pressed="${S.sub === 'prog'}">Progetti</button><button data-sub="az" aria-pressed="${S.sub === 'az'}">Aziende da visitare</button></div>` : ''}
-    <button class="btn" id="export" ${list.length ? '' : 'disabled'}>Esporta CSV</button></div></div>`;
+    <button class="btn" id="export" title="Un unico file Excel con tutti i gruppi: foglio Dashboard con filtri e foglio Dati con tutte le informazioni" ${list.length ? '' : 'disabled'}>Esporta Excel</button></div></div>`;
   let body;
   if (!list.length) body = '<div class="empty">Nessun progetto con questi filtri.</div>';
   else if (isA && S.sub === 'az') body = renderAziende(list);
@@ -347,24 +348,20 @@ function spiega(id){
 }
 
 /* ===== esportazione ===== */
-function csvCell(v){ const s = String(v == null ? '' : v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
-function downloadCSV(rows, name){
-  const txt = '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'}));
-  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-}
-function exportCurrent(){
-  const list = currentList(), stamp = new Date().toISOString().slice(0, 10);
-  const lab = (c, p) => `${c.RAGSOC} [${c.RUOLO || ''}] ${normReg(c.REGIONE_NOME)} ${c.COMUNE_NOME || ''} ${c.TEL || ''} ${c.EMAIL || ''}` + (rubTesto(RUB.r[rubKey(p.id, c)], RUB.c[chiaveAzienda(c)]) ? ' · rif. ' + rubTesto(RUB.r[rubKey(p.id, c)], RUB.c[chiaveAzienda(c)]) : '');
-  if (S.tab === 'A' && S.sub === 'az'){
-    const rows = [['Azienda', 'Ruoli', 'Indirizzo', 'CAP', 'Comune', 'Prov', 'Regione', 'Telefono', 'Email', 'Web', 'P.IVA', 'Riferimento (a mano)', 'Cellulare (a mano)', 'Email (a mano)', 'N. progetti', 'Valore progetti', 'ID progetti']];
-    for (const e of raggruppaAziende(list)){ const c = e.c; rows.push([c.RAGSOC, [...e.ruoli].join(', '), c.INDIR_NOME, c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME, normReg(c.REGIONE_NOME), c.TEL, c.EMAIL, c.WEB, c.PIVA, (RUB.c[e.k] || {}).n || '', (RUB.c[e.k] || {}).t || '', (RUB.c[e.k] || {}).m || '', e.n, Math.round(e.val), [...e.projs.keys()].join(' ')]); }
-    return downloadCSV(rows, `aziende-da-visitare-${stamp}.csv`);
-  }
-  const rows = [['Gruppo', 'ID progetto', 'Titolo', 'Valore stimato', 'Regione', 'Provincia', 'Comune', 'Avanzamento', 'Fase', 'Data', 'Fine lavori', 'BDS', 'Aziende in area', 'Aziende fuori area']];
-  for (const p of ordina(list, S.sort)){ const r = p.rep;
-    rows.push([TIERS[p.tier].name, p.id, r.TITOLO, Math.round(p.val), normReg(r.REGIONE_C), r.PR_C, r.COMUNE_C, r.AVANZAMENTO, r.FASE, fmtDate(r.dt), r.FINE_LAVORI, r.bds || r.SETTORE, p.inA.map(c => lab(c, p)).join(' | '), p.outA.map(c => lab(c, p)).join(' | ')]); }
-  downloadCSV(rows, `progetti-${S.tab}-${stamp}.csv`);
+async function exportExcel(){
+  if (!S.R || !S.R.list.length) return;
+  setStatus('Creo il file Excel…'); await tick();
+  try {
+    const nomi = {A: TIERS.A.name, B: TIERS.B.name, C: TIERS.C.name};
+    const righe = righeDati(S.R.list, {nomiGruppi: nomi, aset: S.R.aset, normReg, tsData: r => r.dt,
+      rub: (pid, c) => { const k = chiaveAzienda(c); return Object.assign({}, RUB.c[k], RUB.r[pid + '|' + k]); }});
+    const buf = await creaXlsx(righe, {gruppi: [nomi.A, nomi.B, nomi.C]});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    a.download = 'progetti-in-area-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    setStatus(`Excel creato: ${fmt(S.R.list.length)} progetti, ${fmt(righe.length)} righe`); setTimeout(() => setStatus(''), 3500);
+  } catch (e) { console.error(e); setStatus('Non riesco a creare il file Excel: ' + (e.message || e)); setTimeout(() => setStatus(''), 6000); }
 }
 
 /* ===== eventi ===== */
@@ -382,7 +379,7 @@ function bindUi(){
   const view = $('#view');
   view.addEventListener('click', e => {
     const sub = e.target.closest('[data-sub]'); if (sub){ S.sub = sub.dataset.sub; S.page = 1; return renderView(); }
-    if (e.target.closest('#export')) return exportCurrent();
+    if (e.target.closest('#export')) return exportExcel();
     if (e.target.closest('#more')){ S.page++; return renderView(); }
     const h = e.target.closest('th[data-sort]');
     if (h){ const k = h.dataset.sort; S.sort = S.sort.k === k ? {k, dir: -S.sort.dir} : {k, dir: k === 'val' || k === 'data' || k === 'az' ? -1 : 1}; return renderView(); }
