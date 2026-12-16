@@ -192,7 +192,7 @@ async function dettaglioLettura(p, box) {
   const corpo = encodeURIComponent(`Ciao, puoi condividere con me il progetto ${[p.codice, p.nome].filter(Boolean).join(" · ")}? (Progettazione LPS → Progetti → Condividi)`);
   box.innerHTML = `<h2>${esc([p.codice, p.nome].filter(Boolean).join(" · "))}</h2>
     <p class="nota" style="margin-top:-4px">${esc(p.comune || "Comune non indicato")} · di ${esc(p.proprietario)} · aggiornato il ${data(p.data_modifica)}</p>
-    <p class="avviso"><b>Sola lettura.</b> Il progetto è di ${esc(p.proprietario)}: per aprirlo e lavorarci chiedi di condividerlo con te.${p.email ? ` <a href="mailto:${esc(p.email)}?subject=${oggetto}&body=${corpo}">Chiedi la condivisione</a>` : ""}</p>
+    <p class="avviso"><b>Sola lettura.</b> Il progetto è di ${esc(p.proprietario)}: lo puoi aprire e guardare; per modificarlo chiedi di condividerlo con te. <a href="${CONFIG.lps}progetti?apri=${encodeURIComponent(p.id)}">Apri in Progettazione LPS (sola lettura)</a>${p.email ? ` <a href="mailto:${esc(p.email)}?subject=${oggetto}&body=${corpo}">Chiedi la condivisione</a>` : ""}</p>
     <div class="app"><h3>${icona("lps")}Progettazione LPS</h3><p class="nota" style="margin:4px 0 0">${p.lps ? "Progetto LPS presente." : "Ancora nessun dato LPS."}</p></div>
     <div class="app"><h3>${icona("zavorra")}Zavorra telai inverter WRR <span class="nota">(${gruppo("zavorra").length})</span></h3>${elencoApp("zavorra")}</div>
     <div class="app"><h3>${icona("torrette")}Configuratore torrette <span class="nota">(${gruppo("torrette").length})</span></h3>${elencoApp("torrette")}</div>
