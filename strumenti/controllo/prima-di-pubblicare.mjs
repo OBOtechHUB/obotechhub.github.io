@@ -65,7 +65,7 @@ for (const f of files.filter((f) => TESTO.test(f))) {
   const radice = new URL("../../", import.meta.url).pathname;
   const { existsSync, readdirSync: leggi } = await import("node:fs");
   const { spawnSync } = await import("node:child_process");
-  const prove = ["zavorra-wrr", "spd", "mappa-carichi", "torrette", "comune"].flatMap((c) => existsSync(radice + c) ? leggi(radice + c).filter((n) => n.endsWith(".test.js")).map((n) => radice + c + "/" + n) : []);
+  const prove = ["zavorra-wrr", "spd", "mappa-carichi", "torrette", "comune", "progetti-area"].flatMap((c) => existsSync(radice + c) ? leggi(radice + c).filter((n) => n.endsWith(".test.js")).map((n) => radice + c + "/" + n) : []);
   if (prove.length) {
     const r = spawnSync(process.execPath, ["--test", ...prove], { encoding: "utf8" });
     if (r.status !== 0) problemi.push("Test dei calcoli falliti:\n" + String(r.stdout || "").split("\n").filter((l) => /^not ok|^# fail|expected|actual/.test(l.trim())).slice(0, 12).join("\n"));
@@ -138,7 +138,7 @@ if (chromium) {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const BASE = `http://127.0.0.1:${server.address().port}`;
   const b = await chromium.launch();
-  const PAGINE = ["/", "/novita.html", "/privacy.html", "/condizioni.html", "/hub/progetti.html", "/progetti.html", "/mappa-carichi/", "/prodotti/", "/torrette/", "/zavorra-wrr/", "/spd/"]
+  const PAGINE = ["/", "/novita.html", "/privacy.html", "/condizioni.html", "/hub/progetti.html", "/progetti.html", "/mappa-carichi/", "/prodotti/", "/torrette/", "/zavorra-wrr/", "/spd/", "/progetti-area/"]
     .filter((p) => existsSync(join(SITE, p.endsWith("/") ? p + "index.html" : p)));
   for (const percorso of PAGINE) {
     const ctx = await b.newContext({ serviceWorkers: "block" });

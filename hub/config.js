@@ -123,6 +123,16 @@ export const APP = [
     abilitataSe: (sezioni) => sezioni.includes("app_antincendio"),
   },
   {
+    id: "progetti-area",
+    nome: "Progetti in area",
+    nome_en: "Projects in my area",
+    descrizione: "Progetti del report 06-BI-505 nella mia area, con le aziende che posso andare a trovare. I file restano nel browser.",
+    descrizione_en: "Projects from report 06-BI-505 in my area, with the companies I can visit. Files stay in the browser.",
+    icona: "cartella",
+    url: "progetti-area/",
+    soloAdmin: true,
+  },
+  {
     id: "manutenzione",
     nome: "Manutenzione app",
     nome_en: "App maintenance",
