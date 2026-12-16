@@ -267,7 +267,16 @@ function spiega(id){
   const comps = D.azById.get(id) || [], inA = comps.filter(c => aset.has(c.regKey)), outA = comps.filter(c => !aset.has(c.regKey));
   const motivi = [];
   if (!pset.has(rep.regKey)) motivi.push(`la regione del progetto (${esc(normReg(rep.REGIONE_C) || 'n.d.')}) non è tra le «Regioni dei progetti» selezionate`);
-  if (st.avanz && rep.avKey !== String(st.avanz).toLowerCase()) motivi.push(`l'avanzamento è «${esc(rep.AVANZAMENTO || 'n.d.')}», diverso da «${esc(st.avanz)}»: così può stare solo tra gli «Importanti, aziende fuori area» (serve valore ≥ soglia, nessuna azienda in area e il filtro dedicato che lo ammette)`);
+  const altroAv = st.avanz && rep.avKey !== String(st.avanz).toLowerCase();
+  if (altroAv){
+    const avB = st.avanzB === '__no' ? null : String(st.avanzB || '').toLowerCase();
+    const r = [];
+    if (avB === null || (avB !== '' && rep.avKey !== avB)) r.push(`il filtro «Avanzamento dei progetti importanti» non ammette «${esc(rep.AVANZAMENTO || 'n.d.')}»`);
+    if (inA.length) r.push(`ha ${inA.length} azienda/e in area ma non è «${esc(st.avanz)}», quindi non può stare tra le aziende in area`);
+    if (!comps.length) r.push('non ha aziende nel foglio Aziende');
+    if (rep.val < st.soglia && !(st.grande && isGrande(rep.GRANDE_PROGETTO))) r.push(`il valore ${fmt(rep.val)} è sotto la soglia ${fmt(st.soglia)}`);
+    motivi.push(`l'avanzamento è «${esc(rep.AVANZAMENTO || 'n.d.')}»: lì conta solo come «importante con aziende fuori area» e` + (r.length ? ' ' + r.join('; ') : ' dovrebbe esserci'));
+  }
   if (st.sett && rep.SETTORE !== st.sett) motivi.push(`il settore è «${esc(rep.SETTORE || 'n.d.')}», filtro «${esc(st.sett)}»`);
   if (st.bds && rep.bds !== st.bds) motivi.push(`il BDS è «${esc(rep.bds || 'n.d.')}», filtro «${esc(st.bds)}»`);
   if (st.cat && rep.CATEGORIA !== st.cat) motivi.push(`la categoria è «${esc(rep.CATEGORIA || 'n.d.')}», filtro «${esc(st.cat)}»`);
