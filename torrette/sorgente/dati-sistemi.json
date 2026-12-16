@@ -1456,7 +1456,15 @@
    "flottante": "riv. 20mm: 105–150mm  |  riv. 25mm: 110–155mm",
    "massetto": "riv. 20mm: 105–150mm  |  riv. 25mm: 110–155mm"
   },
-  "acustica": "sì (testata)"
+  "acustica": "sì (testata)",
+  "accessorio_obbligatorio_per_uscita": {
+   "tubo": {
+    "codice": "7428140",
+    "tipo": "Coperchio tubo telescopico TUK2 GV",
+    "desc": "Obbligatorio con la versione a tubo telescopico",
+    "qty": 1
+   }
+  }
  },
  "CASS_LIV_9": {
   "label": "Cassetta livellabile 9 / R9",
@@ -1956,6 +1964,14 @@
   "altezze": {
    "flottante": "riv. 20mm: 105–150mm  |  riv. 25mm: 110–155mm",
    "massetto": "riv. 20mm: 105–150mm  |  riv. 25mm: 110–155mm"
+  },
+  "accessorio_obbligatorio_per_uscita": {
+   "tubo": {
+    "codice": "7428140",
+    "tipo": "Coperchio tubo telescopico TUK2 GV",
+    "desc": "Obbligatorio con la versione a tubo telescopico",
+    "qty": 1
+   }
   }
  },
  "DISACC_4": {
@@ -2096,7 +2112,25 @@
     "desc": "Obbligatorio con la versione a tubo telescopico",
     "qty": 1
    }
-  }
+  },
+  "box": [
+   {
+    "codice": "7407577",
+    "tipo": "MT4 6I",
+    "desc": "Fino a 6 Modul45®",
+    "pavimenti_ok": [
+     "flottante"
+    ]
+   },
+   {
+    "codice": "7429194",
+    "tipo": "GTI 4",
+    "desc": "Fino a 4 dispositivi standard Italia",
+    "pavimenti_ok": [
+     "flottante"
+    ]
+   }
+  ]
  },
  "DISACC_9": {
   "label": "Cassetta disaccoppiata 9",
@@ -2236,7 +2270,25 @@
     "desc": "Obbligatorio con la versione a tubo telescopico",
     "qty": 1
    }
-  }
+  },
+  "box": [
+   {
+    "codice": "7407579",
+    "tipo": "MT9 12I",
+    "desc": "3 file da 4 Modul45® (12 totali)",
+    "pavimenti_ok": [
+     "flottante"
+    ]
+   },
+   {
+    "codice": "7429196",
+    "tipo": "GTI 14",
+    "desc": "Fino a 14 dispositivi standard Italia: 2 supporti 506, uno per lato, 6 o 7 per lato secondo la serie",
+    "pavimenti_ok": [
+     "flottante"
+    ]
+   }
+  ]
  },
  "SEMINATO": {
   "label": "Cassetta pav. seminato",
