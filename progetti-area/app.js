@@ -237,6 +237,32 @@ function renderDiag(){
   <p class="muted small">Le aziende senza regione contano come fuori area. Il valore di un progetto è quello della riga più recente (data, poi NUM più alto).</p>`;
 }
 
+
+/* ===== verifica di un progetto: dice in quale gruppo cade e, se manca, quale filtro lo esclude ===== */
+function spiega(id){
+  const D = S.D, st = S.set; id = String(id || '').trim();
+  if (!id) return '';
+  const rows = D.opp.filter(r => r.id === id);
+  if (!rows.length) return `<b>#${esc(id)}</b>: non c'è nei file letti (nemmeno tra le versioni più recenti). Controlla l'ID o che il file del mese giusto sia nella cartella.`;
+  const rep = rows.slice().sort((a, b) => b.dt - a.dt || (+b.NUM || 0) - (+a.NUM || 0))[0];
+  const pset = new Set(st.regProj), aset = new Set(st.azSame ? st.regProj : st.regAz);
+  const comps = D.azById.get(id) || [], inA = comps.filter(c => aset.has(c.regKey)), outA = comps.filter(c => !aset.has(c.regKey));
+  const motivi = [];
+  if (!pset.has(rep.regKey)) motivi.push(`la regione del progetto (${esc(normReg(rep.REGIONE_C) || 'n.d.')}) non è tra le «Regioni dei progetti» selezionate`);
+  if (st.avanz && rep.avKey !== String(st.avanz).toLowerCase()) motivi.push(`l'avanzamento è «${esc(rep.AVANZAMENTO || 'n.d.')}», ma il filtro Avanzamento è «${esc(st.avanz)}»`);
+  if (st.sett && rep.SETTORE !== st.sett) motivi.push(`il settore è «${esc(rep.SETTORE || 'n.d.')}», filtro «${esc(st.sett)}»`);
+  if (st.bds && rep.bds !== st.bds) motivi.push(`il BDS è «${esc(rep.bds || 'n.d.')}», filtro «${esc(st.bds)}»`);
+  if (st.cat && rep.CATEGORIA !== st.cat) motivi.push(`la categoria è «${esc(rep.CATEGORIA || 'n.d.')}», filtro «${esc(st.cat)}»`);
+  const trovato = S.R.list.find(p => p.id === id);
+  let esito;
+  if (trovato) esito = `è nel gruppo <b>${esc(TIERS[trovato.tier].name)}</b>` + (trovato.tier === 'C' && trovato.comps.length && !trovato.inA.length ? ` (valore ${fmt(trovato.val)} sotto la soglia ${fmt(st.soglia)})` : '');
+  else if (motivi.length) esito = '<b>non è in elenco</b> perché ' + motivi.join('; ');
+  else esito = '<b>non è in elenco</b> per i filtri «Ruolo» o «Cerca»';
+  const cl = c => `${esc(c.RAGSOC)} (${esc(c.RUOLO || '–')}, ${esc(normReg(c.REGIONE_NOME) || 'regione n.d.')}) ${aset.has(c.regKey) ? '→ in area' : '→ fuori area'}`;
+  return `<b>#${esc(id)} ${esc(rep.TITOLO)}</b><br>Regione ${esc(normReg(rep.REGIONE_C))} · avanzamento ${esc(rep.AVANZAMENTO || 'n.d.')} · valore ${fmt(rep.val)} · ${rows.length} riga/e nel file<br>`
+    + `Aziende: ${comps.length} (${inA.length} in area, ${outA.length} fuori area)${comps.length ? '<br>' + comps.map(cl).join('<br>') : ' — nessuna azienda trovata per questo ID nel foglio Aziende'}<br>Risultato: ${esito}.`;
+}
+
 /* ===== esportazione ===== */
 function csvCell(v){ const s = String(v == null ? '' : v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function downloadCSV(rows, name){
@@ -261,6 +287,7 @@ function exportCurrent(){
 /* ===== eventi ===== */
 function bindUi(){
   bindFilters();
+  $('#chk').addEventListener('input', e => { $('#chkOut').innerHTML = S.D ? spiega(e.target.value) : ''; });
   $('#forget').addEventListener('click', async () => {
     if (!confirm('Cancello i dati salvati in questo browser? I filtri restano.')) return;
     try { indexedDB.deleteDatabase('progetti-area'); } catch (e) {}
