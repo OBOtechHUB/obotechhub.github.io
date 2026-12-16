@@ -641,6 +641,7 @@
     ultimoProfilo = profilo;
     const griglia = $("griglia"); griglia.innerHTML = "";
     const mie = profilo ? ordinaApp(APP.filter((a) => puoAprire(a, profilo))) : [];
+    try { localStorage.setItem("obo-app-ids", JSON.stringify(mie.map((a) => a.id))); } catch {} // le novità mostrano solo le app che hai
     cerca.imposta(profilo, mie);
     $("titolo-app").classList.toggle("nascosto", !mie.length);
     for (const app of mie) {

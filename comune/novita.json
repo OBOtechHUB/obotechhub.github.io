@@ -1,5 +1,5 @@
 {
- "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
+ "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'. Ogni utente vede solo le novità delle app che può usare (campo app; per le voci «tutte» il campo facoltativo per: elenco delle app interessate, ne basta una). Le voci «hub» sono per tutti. Mai novità su funzioni da amministratore.",
  "aggiornamenti": [
   {
    "id": "2026-12-16-torrette-2",
@@ -30,6 +30,11 @@
     "Nel sopralluogo di Torrette, Progettazione LPS e Antincendio, aprendo i dettagli di una foto ci sono due pulsanti nuovi.",
     "«Rifai la foto»: se la foto non ti piace ne scatti un'altra anche dopo averla salvata; didascalia, nota e vocali restano.",
     "«Elimina la foto»: toglie la foto dal sopralluogo insieme alla sua nota e ai suoi messaggi vocali, dopo una conferma."
+   ],
+   "per": [
+    "torrette",
+    "lps",
+    "antincendio"
    ]
   },
   {
@@ -342,6 +347,9 @@
     "In OBO Products a misspelt word is searched with the right spelling, and the app tells you",
     "Same in the project search (WRR ballast, workload map): a name with a typo still finds the project",
     "Numbers are never corrected: article codes and CRM numbers must be exact"
+   ],
+   "per": [
+    "prodotti"
    ]
   },
   {
@@ -357,6 +365,9 @@
    "voci_en": [
     "In WRR ballast the «Project» field is a search: type CRM number, name or town and pick from the list",
     "In the workload map the «Project» filter works the same way (CRM, name, person)"
+   ],
+   "per": [
+    "zavorra"
    ]
   },
   {
@@ -419,6 +430,9 @@
     "Zavorra WRR: se hai cambiato il calcolo e non l'hai ancora salvato nel progetto (sezione 5), uscendo dall'app compare l'avviso con «Resta qui», «Salva ed esci» o «Esci senza salvare»",
     "Mappa carichi: lo stesso avviso se esci con un progetto o un daily task scritto ma non salvato",
     "Vale per i link verso OBO Hub e le altre app; se chiudi o ricarichi la scheda avvisa il browser"
+   ],
+   "per": [
+    "zavorra"
    ]
   },
   {
@@ -489,6 +503,9 @@
     "Stessa barra, colori e accesso delle altre app di OBO Hub; i quattro telai con foto e link a obo.it",
     "Nella sezione Prodotti OBO le schede dei telai WRR hanno «Calcola la zavorra», che apre l'app con il telaio già scelto",
     "Archivio dei calcoli con il tuo account (serve il SQL 14 zavorra-wrr.sql); i calcoli salvati non si cancellano"
+   ],
+   "per": [
+    "zavorra"
    ]
   },
   {

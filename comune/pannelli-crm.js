@@ -44,6 +44,14 @@
 
   /* ---------- notifiche = novità delle app ---------- */
   var novita = null, attese = [];
+  /* solo le novità delle app che l'utente può usare (le ricorda la pagina iniziale): «hub» è per tutti, «tutte» con «per» solo se ne ha una, niente funzioni da amministratore */
+  function appMie() { try { var l = JSON.parse(localStorage.getItem("obo-app-ids") || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function perMe(n, ids) {
+    if (n.admin || n.solo_admin) return false;
+    if (n.app === "hub") return true;
+    if (n.per && n.per.length) return n.per.some(function (i) { return ids.indexOf(i) >= 0; });
+    return n.app === "tutte" || ids.indexOf(n.app) >= 0;
+  }
   function caricaNovita(cb) {
     if (novita) return cb(novita);
     attese.push(cb); if (attese.length > 1) return;
@@ -51,7 +59,8 @@
     var fine = function () {
       if (++fatti < 2) return;
       tutte.sort(function (a, b) { return String(b.data).localeCompare(String(a.data)) || String(b.id).localeCompare(String(a.id)); });
-      novita = tutte.slice(0, 12); var a = attese; attese = []; a.forEach(function (f) { f(novita); });
+      var ids = appMie(); novita = tutte.filter(function (n) { return perMe(n, ids); }).slice(0, 5);   // poche e sobrie: le 5 più recenti che ti riguardano
+      var a = attese; attese = []; a.forEach(function (f) { f(novita); });
     };
     [radice + "novita.json", radice + "appOBOtechHUB/novita.json"].forEach(function (u) {
       try {

@@ -126,6 +126,11 @@
   Promise.all(FONTI.map(function (f) { return fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }))
     .then(function (js) {
       js.forEach(function (j) { if (j && j.aggiornamenti) tutte = tutte.concat(j.aggiornamenti); });
+      var ids = []; try { ids = JSON.parse(localStorage.getItem("obo-app-ids") || "[]") || []; } catch (e) {}
+      if (ids.indexOf("admin") < 0) {          // chi non è amministratore vede solo le novità delle sue app
+        tutte = tutte.filter(function (a) { return !(a.admin || a.solo_admin) && (a.app === "hub" || (a.per && a.per.length ? a.per.some(function (i) { return ids.indexOf(i) >= 0; }) : (a.app === "tutte" || ids.indexOf(a.app) >= 0))); });
+        Array.prototype.slice.call($("app").options).forEach(function (o) { if (o.value && o.value !== "hub" && ids.indexOf(o.value) < 0) o.remove(); });
+      }
       tutte.sort(function (a, b) { return a.data < b.data ? 1 : a.data > b.data ? -1 : (a.id < b.id ? 1 : -1); });
       disegna();
     });
