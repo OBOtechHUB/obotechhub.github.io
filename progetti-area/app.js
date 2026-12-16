@@ -52,17 +52,27 @@ function formatTel(v){
 function formatMail(v){ return String(v || '').trim().toLowerCase().replace(/\s+/g, ''); }
 const FORMATO = {n: formatNome, t: formatTel, m: formatMail};
 const RUB = Object.assign({c: {}, r: {}}, lsGet('pa.contatti', {}));
-const rubKey = (pid, c) => pid + '|' + chiaveAzienda(c);
-function rubSet(scope, key, field, val){
+const nomeAz = c => String(c.RAGSOC || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+/* il riferimento di riga si aggancia al NUMERO DI PROGETTO + azienda. Se la chiave dell'azienda cambia da un mese all'altro
+ * (P.IVA aggiunta, comune corretto), lo ritrovo dal numero di progetto e dal nome dell'azienda (campo «a»). */
+function rubKey(pid, c){
+  const k = pid + '|' + chiaveAzienda(c);
+  if (RUB.r[k]) return k;
+  const a = nomeAz(c), pre = pid + '|';
+  if (a) for (const [kk, o] of Object.entries(RUB.r)) if (kk.startsWith(pre) && o.a === a) return kk;
+  return k;
+}
+function rubSet(scope, key, field, val, nome){
   val = String(val || '').trim().slice(0, 80);
   const o = RUB[scope][key] || (RUB[scope][key] = {});
   if (val) o[field] = val; else delete o[field];
+  if (scope === 'r' && nome) o.a = nome;
   if (!o.n && !o.t && !o.m) delete RUB[scope][key];
   lsSet('pa.contatti', RUB); pianificaRub();
 }
-function rubCell(scope, key, ph){
+function rubCell(scope, key, ph, nomeCorr){
   const o = RUB[scope][key] || {}, p = ph || {};
-  const inp = (f, tipo, label, pl) => `<input type="${tipo}" class="rub-i" data-s="${scope}" data-k="${esc(key)}" data-f="${f}" maxlength="80" aria-label="${label}" placeholder="${esc(pl)}" value="${esc(o[f] || '')}">`;
+  const inp = (f, tipo, label, pl) => `<input type="${tipo}" class="rub-i" data-s="${scope}" data-k="${esc(key)}" data-a="${esc(nomeCorr || '')}" data-f="${f}" maxlength="80" aria-label="${label}" placeholder="${esc(pl)}" value="${esc(o[f] || '')}">`;
   return `<div class="rub">${inp('n', 'text', 'Nome di riferimento', p.n || 'Nome COGNOME')}${inp('t', 'tel', 'Cellulare', p.t || 'Cellulare')}${inp('m', 'email', 'Email', p.m || 'Email')}`
     + `${o.t ? `<a class="s" href="tel:${esc(o.t.replace(/[^\d+]/g, ''))}">chiama</a>` : ''}${o.m ? `<a class="s" href="mailto:${esc(o.m)}">scrivi</a>` : ''}</div>`;
 }
@@ -75,7 +85,7 @@ function rubEsporta(){
 async function rubImporta(file){
   try {
     const d = JSON.parse(await file.text()); let n = 0;
-    for (const sc of ['c', 'r']) for (const [k, o] of Object.entries(d[sc] || {})) { for (const f of ['n', 't', 'm']) if (o && o[f]) { rubSet(sc, k, f, o[f]); n++; } }
+    for (const sc of ['c', 'r']) for (const [k, o] of Object.entries(d[sc] || {})) { for (const f of ['n', 't', 'm']) if (o && o[f]) { rubSet(sc, k, f, o[f], o.a); n++; } }
     setStatus(`Rubrica caricata: ${n} voci aggiunte o aggiornate`); setTimeout(() => setStatus(''), 3000); renderView();
   } catch (e) { setStatus('File della rubrica non valido'); setTimeout(() => setStatus(''), 3000); }
 }
@@ -213,7 +223,7 @@ function companyTable(p, aset){
   return `<table><thead><tr><th>Ruolo</th><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento, cellulare, email (a mano)</th><th>Area</th></tr></thead><tbody>${cs.map(c => `<tr>
     <td>${esc(c.RUOLO)}</td><td><b>${esc(c.RAGSOC)}</b>${c.PRESSO ? `<div class="s">${esc(c.PRESSO)}</div>` : ''}${c.PIVA ? `<div class="s">P.IVA ${esc(c.PIVA)}</div>` : ''}</td>
     <td>${esc(c.INDIR_NOME)}<div class="s">${esc([c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME ? '(' + c.PROV_NOME + ')' : ''].filter(Boolean).join(' '))} · ${esc(normReg(c.REGIONE_NOME) || 'regione n.d.')}</div></td>
-    <td>${contacts(c)}</td><td>${rubCell('r', rubKey(p.id, c), RUB.c[chiaveAzienda(c)])}</td><td>${aset.has(c.regKey) ? '<span class="tag in">in area</span>' : '<span class="tag">fuori area</span>'}</td></tr>`).join('')}</tbody></table>`;
+    <td>${contacts(c)}</td><td>${rubCell('r', rubKey(p.id, c), RUB.c[chiaveAzienda(c)], nomeAz(c))}</td><td>${aset.has(c.regKey) ? '<span class="tag in">in area</span>' : '<span class="tag">fuori area</span>'}</td></tr>`).join('')}</tbody></table>`;
 }
 function contacts(c){
   const out = [];
@@ -264,7 +274,7 @@ function renderAziende(list){
   const comps = raggruppaAziende(list), shown = comps.slice(0, S.page * PAGE);
   const rows = shown.map(e => {
     const c = e.c, open = S.open.has('c' + e.k);
-    const det = open ? `<tr class="drow"><td colspan="6"><table><thead><tr><th>Progetto</th><th>Dove</th><th>Ruolo dell'azienda</th><th class="num">Valore</th></tr></thead><tbody>${[...e.projs.values()].sort((a, b) => b.p.val - a.p.val).map(x => `<tr><td><b>${esc(x.p.rep.TITOLO)}</b><div class="s">#${esc(x.p.id)} · ${esc(x.p.rep.AVANZAMENTO)}</div></td><td>${esc(x.p.rep.COMUNE_C)} ${x.p.rep.PR_C ? '(' + esc(x.p.rep.PR_C) + ')' : ''}</td><td>${esc([...x.ruoli].join(', '))}</td><td class="num">${fmt(x.p.val)}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
+    const det = open ? `<tr class="drow"><td colspan="6"><table><thead><tr><th>Progetto</th><th>Dove</th><th>Ruolo dell'azienda</th><th>Riferimento per questo progetto (a mano)</th><th class="num">Valore</th></tr></thead><tbody>${[...e.projs.values()].sort((a, b) => b.p.val - a.p.val).map(x => `<tr><td><b>${esc(x.p.rep.TITOLO)}</b><div class="s">#${esc(x.p.id)} · ${esc(x.p.rep.AVANZAMENTO)}</div></td><td>${esc(x.p.rep.COMUNE_C)} ${x.p.rep.PR_C ? '(' + esc(x.p.rep.PR_C) + ')' : ''}</td><td>${esc([...x.ruoli].join(', '))}</td><td>${rubCell('r', rubKey(x.p.id, e.c), RUB.c[e.k], nomeAz(e.c))}</td><td class="num">${fmt(x.p.val)}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
     return `<tr class="prow${open ? ' open' : ''}" data-cid="${esc(e.k)}" tabindex="0" aria-expanded="${open}">
       <td><div class="t">${esc(c.RAGSOC)}</div><div class="s">${esc([...e.ruoli].join(', '))}</div></td>
       <td>${esc(c.INDIR_NOME)}<div class="s">${esc([c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME ? '(' + c.PROV_NOME + ')' : ''].filter(Boolean).join(' '))} · ${esc(normReg(c.REGIONE_NOME))}</div></td>
@@ -357,7 +367,7 @@ async function exportExcel(){
   try {
     const nomi = {A: TIERS.A.name, B: TIERS.B.name, C: TIERS.C.name};
     const righe = righeDati(currentList(), {nomiGruppi: nomi, aset: S.R.aset, normReg, soloInArea: S.tab === 'A' && S.sub === 'az', tsData: r => r.dt,
-      rub: (pid, c) => { const k = chiaveAzienda(c); return Object.assign({}, RUB.c[k], RUB.r[pid + '|' + k]); }});
+      rub: (pid, c) => Object.assign({}, RUB.c[chiaveAzienda(c)], RUB.r[rubKey(pid, c)])});
     const st = S.set, trova = (k, v) => { const w = String(v || '').toLowerCase(); const r = righe.find(x => String(x[k] || '').toLowerCase() === w); return r ? r[k] : ''; };
     const inizio = {gruppo: nomi[S.tab]}, note = [];
     if (st.regProj.length === 1) inizio.regione = trova('regione', st.regProj[0]);
@@ -406,7 +416,7 @@ function bindUi(){
     const y = view.scrollTop; renderView(); view.scrollTop = y;
   });
   view.addEventListener('change', e => { const i = e.target.closest('input.rub-i'); if (!i) return;
-    const v = FORMATO[i.dataset.f](i.value); i.value = v; rubSet(i.dataset.s, i.dataset.k, i.dataset.f, v);
+    const v = FORMATO[i.dataset.f](i.value); i.value = v; rubSet(i.dataset.s, i.dataset.k, i.dataset.f, v, i.dataset.a);
     if (i.dataset.f !== 'n'){ const box = i.closest('.rub'); box.querySelectorAll('a').forEach(x => x.remove()); const o = RUB[i.dataset.s][i.dataset.k] || {};
       if (o.t) box.insertAdjacentHTML('beforeend', `<a class="s" href="tel:${esc(o.t.replace(/[^\\d+]/g, ''))}">chiama</a>`); if (o.m) box.insertAdjacentHTML('beforeend', `<a class="s" href="mailto:${esc(o.m)}">scrivi</a>`); } });
   view.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.prow')){ e.preventDefault(); e.target.click(); } });

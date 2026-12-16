@@ -74,7 +74,7 @@ export function unisciRubrica(locale, remota) {
   const out = { c: {}, r: {} };
   for (const sc of ["c", "r"]) {
     for (const src of [remota && remota[sc], locale && locale[sc]]) {      // l'ultimo vince sul campo, ma i campi mancanti si completano
-      for (const [k, o] of Object.entries(src || {})) { const t = out[sc][k] || (out[sc][k] = {}); for (const f of ["n", "t", "m"]) if (o && o[f]) t[f] = o[f]; }
+      for (const [k, o] of Object.entries(src || {})) { const t = out[sc][k] || (out[sc][k] = {}); for (const f of ["n", "t", "m", "a"]) if (o && o[f]) t[f] = o[f]; }
     }
   }
   return out;
