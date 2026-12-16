@@ -318,3 +318,18 @@ export function raggruppaAziende(list) {
   return [...m.values()].map((e) => ({ ...e, n: e.projs.size, val: [...e.projs.values()].reduce((s, x) => s + x.p.val, 0) }))
     .sort((a, b) => b.val - a.val || b.n - a.n);
 }
+
+/* tutte le aziende (in area e fuori area) dei progetti dati, ognuna con i suoi lavori: la vista «al contrario» (per azienda).
+ * Prima le aziende in area, poi quelle con più progetti, poi per valore. */
+export function raggruppaTutte(list, aset) {
+  const m = new Map();
+  for (const p of list) for (const c of p.comps) {
+    const k = chiaveAzienda(c); let e = m.get(k);
+    if (!e) { e = { k, c, inArea: aset.has(c.regKey), projs: new Map(), ruoli: new Set() }; m.set(k, e); }
+    if (aset.has(c.regKey)) e.inArea = true;
+    e.ruoli.add(c.RUOLO || "–");
+    const pe = e.projs.get(p.id) || { p, ruoli: new Set() }; pe.ruoli.add(c.RUOLO || "–"); e.projs.set(p.id, pe);
+  }
+  return [...m.values()].map((e) => ({ ...e, n: e.projs.size, val: [...e.projs.values()].reduce((s, x) => s + x.p.val, 0) }))
+    .sort((a, b) => (b.inArea - a.inArea) || b.n - a.n || b.val - a.val || String(a.c.RAGSOC || "").localeCompare(String(b.c.RAGSOC || ""), "it"));
+}

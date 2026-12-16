@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import zlib from "node:zlib";
-import { versioneDaNome, normReg, regKey, parseDate, isGrande, leggiXlsx, unisci, preparaDati, calcola, ordina, raggruppaAziende, IMPOSTAZIONI } from "./calcolo.js";
+import { versioneDaNome, normReg, regKey, parseDate, isGrande, leggiXlsx, unisci, preparaDati, calcola, ordina, raggruppaAziende, raggruppaTutte, IMPOSTAZIONI } from "./calcolo.js";
 
 /* ---- xlsx minimo costruito qui (zip + xml), senza file nel repository ---- */
 function zip(files) {
@@ -164,4 +164,16 @@ test("ordinamento e aziende da visitare", async () => {
   const az = raggruppaAziende(R.list.filter((p) => p.tier === "A"));
   assert.deepEqual(az.map((e) => e.c.RAGSOC), ["Alfa Costruzioni", "Solo Marzo Spa"]);
   assert.equal(az[0].n, 1); assert.equal(az[0].val, 743437);
+});
+
+test("raggruppaTutte: ogni azienda con i suoi progetti, in area prima, i tre gruppi insieme", () => {
+  const aset = new Set(["piemonte"]);
+  const az = (nome, reg, piva) => ({ RAGSOC: nome, PIVA: piva, regKey: reg, RUOLO: "Appalto" });
+  const A = az("Alfa", "piemonte", "1"), L = az("Lazio Srl", "lazio", "2"), B = az("Beta", "piemonte", "3");
+  const p = (id, tier, val, comps) => ({ id, tier, val, comps, inA: comps.filter((c) => aset.has(c.regKey)), outA: comps.filter((c) => !aset.has(c.regKey)) });
+  const l = raggruppaTutte([p("1", "A", 100, [A, L]), p("2", "B", 500, [L]), p("3", "A", 50, [A, B]), p("4", "C", 10, [])], aset);
+  assert.deepEqual(l.map((e) => e.c.RAGSOC), ["Alfa", "Beta", "Lazio Srl"], "in area prima (Alfa ha 2 progetti), poi fuori area");
+  assert.deepEqual(l.map((e) => e.n), [2, 1, 2]);
+  assert.equal(l[2].inArea, false); assert.equal(l[2].val, 600); assert.deepEqual([...l[2].projs.keys()].sort(), ["1", "2"]);
+  assert.equal(l[0].val, 150);
 });

@@ -10,7 +10,7 @@ import { leggiCartella } from "./cartella.js";
 import { creaXlsx, righeDati } from "./esporta-excel.js";
 import * as SY from "./sync.js";
 import * as RB from "./rubrica.js";
-import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggruppaAziende, chiaveAzienda, normReg, IMPOSTAZIONI } from "./calcolo.js";
+import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggruppaAziende, raggruppaTutte, chiaveAzienda, normReg, IMPOSTAZIONI } from "./calcolo.js";
 
 /* ===== utilità ===== */
 const $ = (s, el = document) => el.querySelector(s);
@@ -189,13 +189,21 @@ function bindFilters(){
 const TIERS = {
   A: {name: 'Aziende in area', color: 'var(--a)', desc: 'Progetti nella tua area con almeno un\'azienda nella tua area: tutti, senza limiti.'},
   B: {name: 'Importanti, aziende fuori area', color: 'var(--b)', desc: 'Progetti importanti nella tua area le cui aziende sono tutte fuori area, anche se non ancora assegnati (l’avanzamento si sceglie nel filtro dedicato).'},
-  C: {name: 'Resto', color: 'var(--c)', desc: 'Gli altri progetti nella tua area: aziende solo fuori area (sotto soglia) o nessuna azienda indicata.'}
+  C: {name: 'Resto', color: 'var(--c)', desc: 'Gli altri progetti nella tua area: aziende solo fuori area (sotto soglia) o nessuna azienda indicata.'},
+  Z: {name: 'Per azienda', color: 'var(--muted, #6c757d)', desc: 'La vista al contrario: ogni azienda con tutti i suoi lavori, in area e fuori area, di tutti e tre i gruppi. Valgono gli stessi filtri e la stessa ricerca.'}
 };
 function refresh(){
-  S.R = calcola(S.D, S.set); S.page = 1;
+  S.R = calcola(S.D, S.set); S.page = 1; S.Z = null;
   const st = S.set;
   $('#grandeLbl').textContent = 'Conta come importante anche GRANDE_PROGETTO' + (!st.grande && S.R.grandeExtra ? ` (+${S.R.grandeExtra})` : '');
   renderKpis(); renderView(); renderDiag(); lsSet('pa.set', st);
+}
+const aziendeTutte = () => S.Z || (S.Z = raggruppaTutte(S.R.list, S.R.aset));
+function tileZ(){
+  const z = aziendeTutte(), dentro = z.filter(e => e.inArea).length;
+  return `<button class="kpi" role="tab" data-tier="Z" aria-selected="${S.tab === 'Z'}">
+      <div class="l"><span class="dot" style="background:${TIERS.Z.color}"></span>${esc(TIERS.Z.name)}</div>
+      <div class="n">${fmt(z.length)}</div><div class="kv">aziende · ${fmt(dentro)} in area · ${fmt(z.length - dentro)} fuori</div></button>`;
 }
 function renderKpis(){
   const R = S.R, T = R.tot, tot = R.total || 1;
@@ -204,7 +212,7 @@ function renderKpis(){
       <div class="l"><span class="dot" style="background:${TIERS[k].color}"></span>${esc(TIERS[k].name)}</div>
       <div class="n">${fmt(T[k].n)}</div><div class="kv">${pct(T[k].n)} · valore ${fmt(T[k].v)}</div></button>`;
   $('#kpis').innerHTML = `<div class="kpi"><div class="l">Progetti nella tua area</div><div class="n">${fmt(R.total)}</div>
-      <div class="kv">valore ${fmt(T.A.v + T.B.v + T.C.v)}</div></div>` + tile('A') + tile('B') + tile('C');
+      <div class="kv">valore ${fmt(T.A.v + T.B.v + T.C.v)}</div></div>` + tile('A') + tile('B') + tile('C') + tileZ();
   $('#split').innerHTML = ['A', 'B', 'C'].filter(k => T[k].n).map(k => `<i style="background:${TIERS[k].color};flex:${T[k].n}"></i>`).join('');
 }
 function aziendeCell(p){
@@ -245,15 +253,16 @@ function th(k, label, cls){
   const on = S.sort.k === k;
   return `<th data-sort="${k}" class="${cls || ''}${on ? ' sorted' + (S.sort.dir > 0 ? ' asc' : '') : ''}">${label}</th>`;
 }
-function currentList(){ return S.R.list.filter(p => p.tier === S.tab); }
+function currentList(){ return S.tab === 'Z' ? S.R.list : S.R.list.filter(p => p.tier === S.tab); }
 function renderView(){
-  const T = TIERS[S.tab], list = currentList(), isA = S.tab === 'A';
+  const T = TIERS[S.tab], list = currentList(), isA = S.tab === 'A', isZ = S.tab === 'Z';
   if (!isA) S.sub = 'prog';
-  const head = `<div class="vhead"><div><h2>${esc(T.name)} <span class="muted">· ${fmt(list.length)} progetti</span></h2><p class="muted">${esc(T.desc)}</p></div>
+  const head = `<div class="vhead"><div><h2>${esc(T.name)} <span class="muted">· ${isZ ? fmt(aziendeTutte().length) + ' aziende' : fmt(list.length) + ' progetti'}</span></h2><p class="muted">${esc(T.desc)}</p></div>
     <div class="actions">${isA ? `<div class="seg"><button data-sub="prog" aria-pressed="${S.sub === 'prog'}">Progetti</button><button data-sub="az" aria-pressed="${S.sub === 'az'}">Aziende da visitare</button></div>` : ''}
     <button class="btn" id="export" title="Excel con solo i dati di questa scheda e dei filtri impostati: foglio Dashboard con filtri e foglio Dati" ${list.length ? '' : 'disabled'}>Esporta Excel</button></div></div>`;
   let body;
   if (!list.length) body = '<div class="empty">Nessun progetto con questi filtri.</div>';
+  else if (isZ) body = renderAziende(list, true);
   else if (isA && S.sub === 'az') body = renderAziende(list);
   else body = renderProjects(list);
   $('#view').innerHTML = head + body;
@@ -273,18 +282,18 @@ function renderProjects(list){
   const more = sorted.length > shown.length ? `<button class="btn more" id="more">Mostra altri ${Math.min(PAGE, sorted.length - shown.length)} (restano ${fmt(sorted.length - shown.length)})</button>` : '';
   return `<div class="tw"><table><thead><tr>${th('val', 'Valore stimato', 'num')}${th('titolo', 'Progetto')}${th('luogo', 'Dove')}${th('avanz', 'Avanzamento / fase')}${th('data', 'Data')}${th('fine', 'Fine lavori')}${th('bds', 'BDS')}${th('az', 'Aziende')}</tr></thead><tbody>${rows}</tbody></table></div>${more}`;
 }
-function renderAziende(list){
-  const comps = raggruppaAziende(list), shown = comps.slice(0, S.page * PAGE);
+function renderAziende(list, tutte){
+  const comps = tutte ? aziendeTutte() : raggruppaAziende(list), shown = comps.slice(0, S.page * PAGE);
   const rows = shown.map(e => {
     const c = e.c, open = S.open.has('c' + e.k);
-    const det = open ? `<tr class="drow"><td colspan="6"><table><thead><tr><th>Progetto</th><th>Dove</th><th>Ruolo dell'azienda</th><th>Riferimento per questo progetto (a mano)</th><th class="num">Valore</th></tr></thead><tbody>${[...e.projs.values()].sort((a, b) => b.p.val - a.p.val).map(x => `<tr><td><b>${esc(x.p.rep.TITOLO)}</b><div class="s">#${esc(x.p.id)} · ${esc(x.p.rep.AVANZAMENTO)}</div></td><td>${esc(x.p.rep.COMUNE_C)} ${x.p.rep.PR_C ? '(' + esc(x.p.rep.PR_C) + ')' : ''}</td><td>${esc([...x.ruoli].join(', '))}</td><td>${rubCell('r', rubKey(x.p.id, e.c), nomeAz(e.c), e.k)}</td><td class="num">${fmt(x.p.val)}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
+    const det = open ? `<tr class="drow"><td colspan="6"><table><thead><tr><th>Progetto</th>${tutte ? '<th>Gruppo</th>' : ''}<th>Dove</th><th>Ruolo dell'azienda</th><th>Riferimento per questo progetto (a mano)</th><th class="num">Valore</th></tr></thead><tbody>${[...e.projs.values()].sort((a, b) => b.p.val - a.p.val).map(x => `<tr><td><b>${esc(x.p.rep.TITOLO)}</b><div class="s">#${esc(x.p.id)} · ${esc(x.p.rep.AVANZAMENTO)}</div></td>${tutte ? `<td><span class="tag"><span class="dot" style="background:${TIERS[x.p.tier].color}"></span> ${esc(TIERS[x.p.tier].name)}</span></td>` : ''}<td>${esc(x.p.rep.COMUNE_C)} ${x.p.rep.PR_C ? '(' + esc(x.p.rep.PR_C) + ')' : ''}</td><td>${esc([...x.ruoli].join(', '))}</td><td>${rubCell('r', rubKey(x.p.id, e.c), nomeAz(e.c), e.k)}</td><td class="num">${fmt(x.p.val)}</td></tr>`).join('')}</tbody></table></td></tr>` : '';
     return `<tr class="prow${open ? ' open' : ''}" data-cid="${esc(e.k)}" tabindex="0" aria-expanded="${open}">
-      <td><div class="t">${esc(c.RAGSOC)}</div><div class="s">${esc([...e.ruoli].join(', '))}</div></td>
+      <td><div class="t">${esc(c.RAGSOC)}</div>${tutte ? (e.inArea ? '<span class="tag in">in area</span> ' : '<span class="tag">fuori area</span> ') : ''}<span class="s">${esc([...e.ruoli].join(', '))}</span></td>
       <td>${esc(c.INDIR_NOME)}<div class="s">${esc([c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME ? '(' + c.PROV_NOME + ')' : ''].filter(Boolean).join(' '))} · ${esc(normReg(c.REGIONE_NOME))}</div></td>
       <td>${contacts(c)}</td><td>${rubCell('c', e.k, '', e.k)}</td><td class="num">${e.n}</td><td class="num">${fmt(e.val)}</td></tr>${det}`;
   }).join('');
   const more = comps.length > shown.length ? `<button class="btn more" id="more">Mostra altre (restano ${fmt(comps.length - shown.length)})</button>` : '';
-  return `<p class="muted small">${fmt(comps.length)} aziende in area legate ai progetti di questa scheda, ordinate per valore dei progetti. Il valore somma i progetti in cui compare l'azienda.</p>
+  return `<p class="muted small">${tutte ? `Prima le aziende in area, poi quelle con più progetti. Tocca un'azienda per vedere i suoi lavori.` : `${fmt(comps.length)} aziende in area legate ai progetti di questa scheda, ordinate per valore dei progetti.`} Il valore somma i progetti in cui compare l'azienda.</p>
     <div class="tw"><table style="min-width:980px"><thead><tr><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento, cellulare, email (a mano)</th><th class="num">Progetti</th><th class="num">Valore progetti</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
 }
 
