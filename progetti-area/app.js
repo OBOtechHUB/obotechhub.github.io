@@ -284,7 +284,12 @@ function spiega(id){
   let esito;
   if (trovato) esito = `è nel gruppo <b>${esc(TIERS[trovato.tier].name)}</b>` + (trovato.tier === 'C' && trovato.comps.length && !trovato.inA.length ? ` (valore ${fmt(trovato.val)} sotto la soglia ${fmt(st.soglia)})` : '');
   else if (motivi.length) esito = '<b>non è in elenco</b> perché ' + motivi.join('; ');
-  else esito = '<b>non è in elenco</b> per i filtri «Ruolo» o «Cerca»';
+  else {
+    const f = [];
+    if (st.q) f.push(`il campo <b>Cerca</b> contiene «${esc(st.q)}», che non corrisponde a questo progetto: svuotalo`);
+    if (st.roles.length) f.push(`il filtro <b>Ruolo</b> è attivo (${st.roles.map(esc).join(', ')})`);
+    esito = '<b>non è in elenco</b>' + (f.length ? ' perché ' + f.join('; ') : ' per un altro filtro');
+  }
   const cl = c => `${esc(c.RAGSOC)} (${esc(c.RUOLO || '–')}, ${esc(normReg(c.REGIONE_NOME) || 'regione n.d.')}) ${aset.has(c.regKey) ? '→ in area' : '→ fuori area'}`;
   return `<b>#${esc(id)} ${esc(rep.TITOLO)}</b><br>Regione ${esc(normReg(rep.REGIONE_C))} · avanzamento ${esc(rep.AVANZAMENTO || 'n.d.')} · valore ${fmt(rep.val)} · ${rows.length} riga/e nel file<br>`
     + `Aziende: ${comps.length} (${inA.length} in area, ${outA.length} fuori area)${comps.length ? '<br>' + comps.map(cl).join('<br>') : ' — nessuna azienda trovata per questo ID nel foglio Aziende'}<br>Risultato: ${esito}.`;
