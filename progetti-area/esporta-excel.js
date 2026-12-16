@@ -154,6 +154,7 @@ export async function creaXlsx(righe, opz) {
   add(RIGA_MIN, cStr("B" + RIGA_MIN, "Valore minimo del progetto", 5) + (inizio.min ? cNum("C" + RIGA_MIN, inizio.min, 12) : cBlank("C" + RIGA_MIN, 12)));
   add(RIGA_CERCA, cStr("B" + RIGA_CERCA, "Cerca (titolo, ID, azienda, comune)", 5) + (inizio.cerca ? cStr("C" + RIGA_CERCA, inizio.cerca, 6) : cBlank("C" + RIGA_CERCA, 6)));
   add(RIGA_CERCA + 2, cStr("B" + (RIGA_CERCA + 2), "Il valore minimo e i valori sono nella stessa unità del report.", 8));
+  if (opz.nota) add(RIGA_CERCA + 3, cStr("B" + (RIGA_CERCA + 3), opz.nota, 8));
   // KPI
   const media = totProg ? totVal / totProg : 0;
   add(4, cStr("E4", "Progetti", 13) + cStr("F4", "Valore progetti", 13) + cStr("G4", "Righe azienda", 13) + cStr("H4", "Valore medio", 13));

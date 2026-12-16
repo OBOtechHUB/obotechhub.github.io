@@ -355,7 +355,20 @@ async function exportExcel(){
     const nomi = {A: TIERS.A.name, B: TIERS.B.name, C: TIERS.C.name};
     const righe = righeDati(S.R.list, {nomiGruppi: nomi, aset: S.R.aset, normReg, tsData: r => r.dt,
       rub: (pid, c) => { const k = chiaveAzienda(c); return Object.assign({}, RUB.c[k], RUB.r[pid + '|' + k]); }});
-    const buf = await creaXlsx(righe, {gruppi: [nomi.A, nomi.B, nomi.C]});
+    const st = S.set, trova = (k, v) => { const w = String(v || '').toLowerCase(); const r = righe.find(x => String(x[k] || '').toLowerCase() === w); return r ? r[k] : ''; };
+    const inizio = {}, note = [];
+    if (st.regProj.length === 1) inizio.regione = trova('regione', st.regProj[0]);
+    if (st.sett) inizio.settore = trova('settore', st.sett);
+    if (st.bds) inizio.bds = trova('bds', st.bds);
+    if (st.roles.length === 1) inizio.ruolo = trova('ruolo', st.roles[0]);
+    if (st.soloSopra && st.soglia) inizio.min = +st.soglia;
+    if (st.q) inizio.cerca = st.q;
+    Object.keys(inizio).forEach(k => { if (!inizio[k]) delete inizio[k]; });
+    note.push('Regioni dei progetti: ' + st.regProj.map(r => r.replace(/\b\w/g, c => c.toUpperCase())).join(', '));
+    note.push('Soglia importanti: ' + punti(st.soglia));
+    if (st.cat) note.push('Categoria: ' + st.cat);
+    if (st.roles.length > 1) note.push('Ruoli: ' + st.roles.join(', '));
+    const buf = await creaXlsx(righe, {gruppi: [nomi.A, nomi.B, nomi.C], inizio, nota: 'Impostazioni dell\'app all\'esportazione – ' + note.join(' · ')});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
     a.download = 'progetti-in-area-' + new Date().toISOString().slice(0, 10) + '.xlsx';
