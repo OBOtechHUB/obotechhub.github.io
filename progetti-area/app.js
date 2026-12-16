@@ -89,7 +89,7 @@ function buildFilters(){
   fillSelect($('#f-cat'), S.D.opts.cat, st.cat, 'Tutte');
   $('#w-bds').hidden = !S.D.opts.bds.length;
   $('#f-azsame').checked = st.azSame;
-  $('#f-soglia').value = st.soglia;
+  $('#f-soglia').value = fmt(st.soglia);
   $('#f-grande').checked = st.grande;
   $('#f-q').value = st.q;
   drawChips($('#c-proj'), S.D.opts.regProj, new Set(st.regProj), k => { toggleIn(st.regProj, k); if (st.azSame) st.regAz = st.regProj.slice(); buildChips(); refresh(); });
@@ -112,7 +112,10 @@ function bindFilters(){
   const bind = (id, key) => $(id).addEventListener('change', e => { st[key] = e.target.value; S.open.clear(); refresh(); });
   bind('#f-avanz', 'avanz'); bind('#f-avanzB', 'avanzB'); bind('#f-sett', 'sett'); bind('#f-bds', 'bds'); bind('#f-cat', 'cat');
   $('#f-azsame').addEventListener('change', e => { st.azSame = e.target.checked; if (st.azSame) st.regAz = st.regProj.slice(); buildChips(); refresh(); });
-  $('#f-soglia').addEventListener('input', e => { st.soglia = Math.max(0, +e.target.value || 0); refresh(); });
+  $('#f-soglia').addEventListener('input', e => {   // si scrive anche con i punti (2.000.000): li tolgo, calcolo e rimetto i punti
+    const n = parseInt(String(e.target.value).replace(/\D/g, ''), 10) || 0;
+    st.soglia = n; e.target.value = n ? n.toLocaleString('it-IT') : ''; refresh();
+  });
   $('#f-grande').addEventListener('change', e => { st.grande = e.target.checked; refresh(); });
   let t; $('#f-q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; S.open.clear(); refresh(); }, 200); });
   $('#roles').addEventListener('change', e => { const r = e.target.dataset.role; if (r == null) return; toggleIn(st.roles, r); roleCount(); refresh(); });
