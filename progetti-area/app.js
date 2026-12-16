@@ -35,23 +35,36 @@ const PAGE = 150;
 
 /* ===== rubrica a mano: nome di riferimento e cellulare, per azienda (c) e per azienda dentro un progetto (r) =====
  * Resta solo in questo browser (localStorage), separata dai dati dei file: «Dimentica i dati» non la tocca. Si può salvare in un file da «Controlli sui dati». */
+
+/* formati automatici: nome «Laura ROSSI» (regola comune di OBO Hub, ../nomi.js), cellulare «347 555 5555», email in minuscolo */
+function formatNome(v){ v = String(v || '').trim(); return window.oboNome ? window.oboNome(v) : v; }
+function formatTel(v){
+  v = String(v || '').trim(); if (!v) return '';
+  let d = v.replace(/[^\d+]/g, ''), pre = '';
+  if (d.startsWith('+39') || d.startsWith('0039')) { pre = '+39 '; d = d.replace(/^(\+39|0039)/, ''); }
+  else if (d.startsWith('+')) return v.replace(/\s+/g, ' ');       // numero estero: lo lascio come scritto
+  d = d.replace(/\D/g, '');
+  if (d.length < 6) return v;                                        // troppo corto per capirlo
+  return pre + (d.length === 10 ? d.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3') : d.replace(/^(\d{3})(\d{3})(\d+)$/, '$1 $2 $3'));
+}
+function formatMail(v){ return String(v || '').trim().toLowerCase().replace(/\s+/g, ''); }
+const FORMATO = {n: formatNome, t: formatTel, m: formatMail};
 const RUB = Object.assign({c: {}, r: {}}, lsGet('pa.contatti', {}));
 const rubKey = (pid, c) => pid + '|' + chiaveAzienda(c);
 function rubSet(scope, key, field, val){
   val = String(val || '').trim().slice(0, 80);
   const o = RUB[scope][key] || (RUB[scope][key] = {});
   if (val) o[field] = val; else delete o[field];
-  if (!o.n && !o.t) delete RUB[scope][key];
+  if (!o.n && !o.t && !o.m) delete RUB[scope][key];
   lsSet('pa.contatti', RUB);
 }
 function rubCell(scope, key, ph){
   const o = RUB[scope][key] || {}, p = ph || {};
-  const tel = o.t || '';
-  return `<div class="rub"><input type="text" class="rub-i" data-s="${scope}" data-k="${esc(key)}" data-f="n" maxlength="80" aria-label="Nome di riferimento" placeholder="${esc(p.n || 'Nome riferimento')}" value="${esc(o.n || '')}">`
-    + `<input type="tel" inputmode="tel" class="rub-i" data-s="${scope}" data-k="${esc(key)}" data-f="t" maxlength="80" aria-label="Cellulare" placeholder="${esc(p.t || 'Cellulare')}" value="${esc(tel)}">`
-    + `${tel ? `<a class="s" href="tel:${esc(tel.replace(/[^\d+]/g, ''))}">chiama</a>` : ''}</div>`;
+  const inp = (f, tipo, label, pl) => `<input type="${tipo}" class="rub-i" data-s="${scope}" data-k="${esc(key)}" data-f="${f}" maxlength="80" aria-label="${label}" placeholder="${esc(pl)}" value="${esc(o[f] || '')}">`;
+  return `<div class="rub">${inp('n', 'text', 'Nome di riferimento', p.n || 'Nome COGNOME')}${inp('t', 'tel', 'Cellulare', p.t || 'Cellulare')}${inp('m', 'email', 'Email', p.m || 'Email')}`
+    + `${o.t ? `<a class="s" href="tel:${esc(o.t.replace(/[^\d+]/g, ''))}">chiama</a>` : ''}${o.m ? `<a class="s" href="mailto:${esc(o.m)}">scrivi</a>` : ''}</div>`;
 }
-const rubTesto = (...liste) => { for (const o of liste) if (o && (o.n || o.t)) return [o.n, o.t].filter(Boolean).join(' '); return ''; };
+const rubTesto = (...liste) => { for (const o of liste) if (o && (o.n || o.t || o.m)) return [o.n, o.t, o.m].filter(Boolean).join(' '); return ''; };
 function rubEsporta(){
   const blob = new Blob([JSON.stringify({versione: 1, salvato: new Date().toISOString(), c: RUB.c, r: RUB.r}, null, 1)], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rubrica-progetti-area-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -60,7 +73,7 @@ function rubEsporta(){
 async function rubImporta(file){
   try {
     const d = JSON.parse(await file.text()); let n = 0;
-    for (const sc of ['c', 'r']) for (const [k, o] of Object.entries(d[sc] || {})) { for (const f of ['n', 't']) if (o && o[f]) { rubSet(sc, k, f, o[f]); n++; } }
+    for (const sc of ['c', 'r']) for (const [k, o] of Object.entries(d[sc] || {})) { for (const f of ['n', 't', 'm']) if (o && o[f]) { rubSet(sc, k, f, o[f]); n++; } }
     setStatus(`Rubrica caricata: ${n} voci aggiunte o aggiornate`); setTimeout(() => setStatus(''), 3000); renderView();
   } catch (e) { setStatus('File della rubrica non valido'); setTimeout(() => setStatus(''), 3000); }
 }
@@ -193,7 +206,7 @@ function aziendeCell(p){
 function companyTable(p, aset){
   const cs = p.comps.slice().sort((a, b) => (aset.has(b.regKey) - aset.has(a.regKey)) || coll.compare(a.RUOLO || '', b.RUOLO || ''));
   if (!cs.length) return '<p class="muted">Nessuna azienda indicata per questo progetto.</p>';
-  return `<table><thead><tr><th>Ruolo</th><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento e cellulare (a mano)</th><th>Area</th></tr></thead><tbody>${cs.map(c => `<tr>
+  return `<table><thead><tr><th>Ruolo</th><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento, cellulare, email (a mano)</th><th>Area</th></tr></thead><tbody>${cs.map(c => `<tr>
     <td>${esc(c.RUOLO)}</td><td><b>${esc(c.RAGSOC)}</b>${c.PRESSO ? `<div class="s">${esc(c.PRESSO)}</div>` : ''}${c.PIVA ? `<div class="s">P.IVA ${esc(c.PIVA)}</div>` : ''}</td>
     <td>${esc(c.INDIR_NOME)}<div class="s">${esc([c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME ? '(' + c.PROV_NOME + ')' : ''].filter(Boolean).join(' '))} · ${esc(normReg(c.REGIONE_NOME) || 'regione n.d.')}</div></td>
     <td>${contacts(c)}</td><td>${rubCell('r', rubKey(p.id, c), RUB.c[chiaveAzienda(c)])}</td><td>${aset.has(c.regKey) ? '<span class="tag in">in area</span>' : '<span class="tag">fuori area</span>'}</td></tr>`).join('')}</tbody></table>`;
@@ -255,7 +268,7 @@ function renderAziende(list){
   }).join('');
   const more = comps.length > shown.length ? `<button class="btn more" id="more">Mostra altre (restano ${fmt(comps.length - shown.length)})</button>` : '';
   return `<p class="muted small">${fmt(comps.length)} aziende in area legate ai progetti di questa scheda, ordinate per valore dei progetti. Il valore somma i progetti in cui compare l'azienda.</p>
-    <div class="tw"><table style="min-width:980px"><thead><tr><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento e cellulare (a mano)</th><th class="num">Progetti</th><th class="num">Valore progetti</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
+    <div class="tw"><table style="min-width:980px"><thead><tr><th>Azienda</th><th>Sede</th><th>Contatti</th><th>Riferimento, cellulare, email (a mano)</th><th class="num">Progetti</th><th class="num">Valore progetti</th></tr></thead><tbody>${rows}</tbody></table></div>${more}`;
 }
 
 /* righe e valore del report con i filtri attuali, contando ogni riga (ID+NUM), per confrontare con il numero di Power BI */
@@ -344,8 +357,8 @@ function exportCurrent(){
   const list = currentList(), stamp = new Date().toISOString().slice(0, 10);
   const lab = (c, p) => `${c.RAGSOC} [${c.RUOLO || ''}] ${normReg(c.REGIONE_NOME)} ${c.COMUNE_NOME || ''} ${c.TEL || ''} ${c.EMAIL || ''}` + (rubTesto(RUB.r[rubKey(p.id, c)], RUB.c[chiaveAzienda(c)]) ? ' · rif. ' + rubTesto(RUB.r[rubKey(p.id, c)], RUB.c[chiaveAzienda(c)]) : '');
   if (S.tab === 'A' && S.sub === 'az'){
-    const rows = [['Azienda', 'Ruoli', 'Indirizzo', 'CAP', 'Comune', 'Prov', 'Regione', 'Telefono', 'Email', 'Web', 'P.IVA', 'Riferimento (a mano)', 'Cellulare (a mano)', 'N. progetti', 'Valore progetti', 'ID progetti']];
-    for (const e of raggruppaAziende(list)){ const c = e.c; rows.push([c.RAGSOC, [...e.ruoli].join(', '), c.INDIR_NOME, c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME, normReg(c.REGIONE_NOME), c.TEL, c.EMAIL, c.WEB, c.PIVA, (RUB.c[e.k] || {}).n || '', (RUB.c[e.k] || {}).t || '', e.n, Math.round(e.val), [...e.projs.keys()].join(' ')]); }
+    const rows = [['Azienda', 'Ruoli', 'Indirizzo', 'CAP', 'Comune', 'Prov', 'Regione', 'Telefono', 'Email', 'Web', 'P.IVA', 'Riferimento (a mano)', 'Cellulare (a mano)', 'Email (a mano)', 'N. progetti', 'Valore progetti', 'ID progetti']];
+    for (const e of raggruppaAziende(list)){ const c = e.c; rows.push([c.RAGSOC, [...e.ruoli].join(', '), c.INDIR_NOME, c.CAP_NOME, c.COMUNE_NOME, c.PROV_NOME, normReg(c.REGIONE_NOME), c.TEL, c.EMAIL, c.WEB, c.PIVA, (RUB.c[e.k] || {}).n || '', (RUB.c[e.k] || {}).t || '', (RUB.c[e.k] || {}).m || '', e.n, Math.round(e.val), [...e.projs.keys()].join(' ')]); }
     return downloadCSV(rows, `aziende-da-visitare-${stamp}.csv`);
   }
   const rows = [['Gruppo', 'ID progetto', 'Titolo', 'Valore stimato', 'Regione', 'Provincia', 'Comune', 'Avanzamento', 'Fase', 'Data', 'Fine lavori', 'BDS', 'Aziende in area', 'Aziende fuori area']];
@@ -379,7 +392,10 @@ function bindUi(){
     if (S.open.has(id)) S.open.delete(id); else S.open.add(id);
     const y = view.scrollTop; renderView(); view.scrollTop = y;
   });
-  view.addEventListener('change', e => { const i = e.target.closest('input.rub-i'); if (i) rubSet(i.dataset.s, i.dataset.k, i.dataset.f, i.value); });
+  view.addEventListener('change', e => { const i = e.target.closest('input.rub-i'); if (!i) return;
+    const v = FORMATO[i.dataset.f](i.value); i.value = v; rubSet(i.dataset.s, i.dataset.k, i.dataset.f, v);
+    if (i.dataset.f !== 'n'){ const box = i.closest('.rub'); box.querySelectorAll('a').forEach(x => x.remove()); const o = RUB[i.dataset.s][i.dataset.k] || {};
+      if (o.t) box.insertAdjacentHTML('beforeend', `<a class="s" href="tel:${esc(o.t.replace(/[^\\d+]/g, ''))}">chiama</a>`); if (o.m) box.insertAdjacentHTML('beforeend', `<a class="s" href="mailto:${esc(o.m)}">scrivi</a>`); } });
   view.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.prow')){ e.preventDefault(); e.target.click(); } });
 }
 
