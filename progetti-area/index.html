@@ -97,6 +97,8 @@
   .drow td { background:var(--grigio); padding:12px 16px 16px; }
   .drow p { margin:0 0 10px; max-width:980px; }
   .facts { display:flex; flex-wrap:wrap; gap:4px 18px; margin-bottom:10px; font-size:12px; color:var(--tenue); }
+  .rub { display:flex; gap:6px; align-items:center; flex-wrap:wrap; min-width:230px; }
+  .rub .rub-i { width:110px; flex:1 1 100px; min-height:28px; padding:3px 8px; background:var(--grigio); border:1px solid transparent; border-radius:2px; }
   .drow table { min-width:0; background:var(--carta); }
   .drow th { position:static; cursor:default; }
   a { color:inherit; }
@@ -169,6 +171,9 @@
       <details class="blocco" id="diag"><summary>Controlli sui dati</summary>
         <label class="f" style="margin-top:10px"><span>Perché un progetto è (o non è) in elenco? Scrivi l'ID</span><input type="search" id="chk" placeholder="es. 554712"></label>
         <div id="chkOut" class="small" style="margin:8px 0"></div>
+        <div class="vazioni" style="margin:8px 0"><span class="small muted">Rubrica scritta a mano (resta solo in questo browser):</span>
+          <button class="btn" id="rubSalva" type="button">Salva in un file</button>
+          <label class="btn">Carica da file<input type="file" id="rubCarica" accept=".json,application/json" hidden></label></div>
         <div id="diagbody"></div></details>
     </div>
   </main>
