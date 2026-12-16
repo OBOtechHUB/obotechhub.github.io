@@ -35,26 +35,6 @@ function setStatus(msg){ const el = $('#status'); el.textContent = msg || ''; el
 function prepara(){ S.D = preparaDati(S.grezzi, S.bds); }
 
 /* ===== caricamento file ===== */
-async function loadFiles(list){
-  const files = [...list].filter(f => /\.xlsx$/i.test(f.name));
-  if (!files.length){ setStatus('Servono file .xlsx'); setTimeout(() => setStatus(''), 2500); return; }
-  const lista = [], infos = []; let bdsRows = [];
-  try {
-    for (let i = 0; i < files.length; i++){
-      const f = files[i];
-      setStatus(`Leggo ${f.name} (${i + 1}/${files.length})…`); await tick();
-      const w = await leggiXlsx(await f.arrayBuffer());
-      let ver = versioneDaNome(f.name), guessed = false;
-      if (ver == null){ ver = f.lastModified; guessed = true; }
-      lista.push({ver, opp: w.opp, az: w.az});
-      if (w.bds.length) bdsRows = w.bds;
-      infos.push({name: f.name, ver, guessed, opp: w.opp.length, az: w.az.length, bds: w.bds.length, sheets: w.fogli});
-    }
-  } catch (e){
-    console.error(e); setStatus('Errore: ' + e.message); setTimeout(() => setStatus(''), 6000); return;
-  }
-  await elabora(lista, infos, bdsRows);
-}
 async function elabora(lista, infos, bdsRows){
   const gotData = infos.some(i => i.opp || i.az);
   if (!gotData && bdsRows.length && S.grezzi){           // solo il file BDS: aggiorno la mappa, tengo il resto
@@ -281,11 +261,6 @@ function exportCurrent(){
 /* ===== eventi ===== */
 function bindUi(){
   bindFilters();
-  const pick = e => { if (e.target.files.length) loadFiles(e.target.files); e.target.value = ''; };
-  $('#file').addEventListener('change', pick); $('#file2').addEventListener('change', pick);
-  for (const ev of ['dragenter', 'dragover']) document.addEventListener(ev, e => { e.preventDefault(); $('#drop').classList.add('over'); });
-  for (const ev of ['dragleave', 'drop']) document.addEventListener(ev, e => { e.preventDefault(); $('#drop').classList.remove('over'); });
-  document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files); });
   $('#forget').addEventListener('click', async () => {
     if (!confirm('Cancello i dati salvati in questo browser? I filtri restano.')) return;
     try { indexedDB.deleteDatabase('progetti-area'); } catch (e) {}
@@ -348,7 +323,7 @@ async function aggiornaCartella(gesto){
   }
 }
 async function avviaCartella(){
-  if (!haCartella){ $('#collega').hidden = true; statoCartella('Per l\'aggiornamento dalla cartella serve Chrome o Edge: puoi sempre caricare i file a mano.'); return; }
+  if (!haCartella){ $('#collega2').disabled = true; statoCartella('Per scegliere la cartella serve Chrome o Edge su computer.'); return; }
   $('#collega').hidden = false;
   try { dirH = await idb.get('cartella') || null; } catch (e) { dirH = null; }
   if (dirH){ $('#aggiorna').hidden = false; const a = lsGet('pa.agg', null); if (a) statoCartella('Ultimo aggiornamento dalla cartella: ' + a.quando + '.'); await aggiornaCartella(false); }
@@ -367,7 +342,7 @@ async function accesso(){
   } catch (e) { return msg('Non riesco a verificare l\'accesso. Riprova da OBO Hub.'); }
   $('#cancello').hidden = true; $('#app').hidden = false;
   bindUi();
-  $('#collega').addEventListener('click', collegaCartella);
+  $('#collega').addEventListener('click', collegaCartella); $('#collega2').addEventListener('click', collegaCartella);
   $('#aggiorna').addEventListener('click', () => aggiornaCartella(true));
   await restore();
   avviaCartella();

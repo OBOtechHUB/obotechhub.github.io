@@ -127,18 +127,16 @@
       </div>
       <div class="vazioni">
         <button class="btn btn-primario" id="aggiorna" hidden>Aggiorna dalla cartella</button>
-        <button class="btn" id="collega" hidden>Collega cartella (VPN)</button>
-        <label class="btn" id="loadBtn">Carica file<input type="file" id="file" accept=".xlsx" multiple hidden></label>
+        <button class="btn" id="collega" hidden>Cambia cartella</button>
         <button class="btn" id="forget" hidden>Dimentica i dati</button>
       </div>
     </div>
 
     <section class="drop" id="drop">
-      <h2>Carica i file mensili del report</h2>
-      <p>Trascina qui i file <b>OBOBETT1__Mese_Anno.XLSX</b>. Puoi caricarne più di uno: per ogni progetto tengo la versione del mese più recente, come fa la query di Power BI.</p>
-      <p class="muted">Se vuoi anche il BDS, aggiungi <b>Transcodifica_Categorie_BDS.xlsx</b>. I file e i dati delle aziende restano solo in questo browser: non vengono inviati né salvati online.</p>
-      <p class="muted">Con la VPN aziendale puoi collegare una volta la cartella <b>File incrementali</b> con «Collega cartella (VPN)»: poi i file nuovi si leggono da soli a ogni apertura.</p>
-      <p><label class="btn btn-primario">Scegli i file<input type="file" id="file2" accept=".xlsx" multiple hidden></label></p>
+      <h2>Scegli la cartella dei file mensili</h2>
+      <p>Con la VPN aziendale attiva, scegli la cartella <b>File incrementali</b> (quella con i file <b>OBOBETT1__Mese_Anno.XLSX</b>). La scelta si fa una volta sola: poi i file nuovi si leggono da soli a ogni apertura.</p>
+      <p class="muted">Per ogni progetto tengo la versione del mese più recente, come fa la query di Power BI. Se nella cartella c'è anche <b>Transcodifica_Categorie_BDS.xlsx</b>, uso anche il BDS. I dati restano solo in questo browser: non vengono inviati né salvati online.</p>
+      <p><button class="btn btn-primario" id="collega2">Scegli la cartella</button></p>
     </section>
 
     <div id="dati" hidden>
