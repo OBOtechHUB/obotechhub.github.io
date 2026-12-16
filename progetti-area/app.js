@@ -12,7 +12,8 @@ import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggru
 /* ===== utilità ===== */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => (n == null || isNaN(n)) ? '–' : Math.round(n).toLocaleString('it-IT');
+const punti = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');   // sempre i punti delle migliaia (it-IT non li mette sotto 10.000)
+const fmt = n => (n == null || isNaN(n)) ? '–' : punti(n);
 const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('it-IT', {timeZone: 'UTC'}) : '';
 const tick = () => new Promise(r => setTimeout(r, 0));
 const coll = new Intl.Collator('it', {numeric: true, sensitivity: 'base'});
@@ -115,7 +116,7 @@ function bindFilters(){
   $('#f-solosopra').addEventListener('change', e => { st.soloSopra = e.target.checked; refresh(); });
   $('#f-soglia').addEventListener('input', e => {   // si scrive anche con i punti (2.000.000): li tolgo, calcolo e rimetto i punti
     const n = parseInt(String(e.target.value).replace(/\D/g, ''), 10) || 0;
-    st.soglia = n; e.target.value = n ? n.toLocaleString('it-IT') : ''; refresh();
+    st.soglia = n; e.target.value = n ? punti(n) : ''; refresh();
   });
   $('#f-grande').addEventListener('change', e => { st.grande = e.target.checked; refresh(); });
   let t; $('#f-q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; S.open.clear(); refresh(); }, 200); });
