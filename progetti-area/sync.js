@@ -69,13 +69,5 @@ export async function leggi(sb, head, chiave) {
   return decifra(d.map((x) => x.dati).join(""), chiave);
 }
 
-/* ===== rubrica: unione, non sostituzione (così non si perde niente) ===== */
-export function unisciRubrica(locale, remota) {
-  const out = { c: {}, r: {} };
-  for (const sc of ["c", "r"]) {
-    for (const src of [remota && remota[sc], locale && locale[sc]]) {      // l'ultimo vince sul campo, ma i campi mancanti si completano
-      for (const [k, o] of Object.entries(src || {})) { const t = out[sc][k] || (out[sc][k] = {}); for (const f of ["n", "t", "m", "a"]) if (o && o[f]) t[f] = o[f]; }
-    }
-  }
-  return out;
-}
+/* rubrica: unione, non sostituzione (così non si perde niente) – vedi rubrica.js */
+export { unisci as unisciRubrica } from "./rubrica.js";

@@ -50,12 +50,11 @@ test("dividi: pezzi che rimettono insieme il testo", () => {
   assert.deepEqual(p.map((x) => x.length), [1000, 1000, 500]); assert.equal(p.join(""), s); assert.deepEqual(dividi("", 10), [""]);
 });
 
-test("unisciRubrica: niente si perde, i campi mancanti si completano", () => {
-  const rem = { c: { a: { n: "Laura ROSSI", t: "347 555 5555" } }, r: { "1|a": { m: "x@y.it" } } };
-  const loc = { c: { a: { m: "l@r.it" }, b: { n: "Mario BIANCHI" } }, r: {} };
+test("unisciRubrica: niente si perde tra i dispositivi", () => {
+  const rem = { c: { a: { p: [{ i: "x1", n: "Laura ROSSI", t: "347 555 5555", m: "", u: 5 }] } }, r: {} };
+  const loc = { c: { a: { p: [{ i: "x2", n: "Mario BIANCHI", t: "", m: "", u: 6 }] }, b: { n: "Paolo NERI" } }, r: {} };
   const u = unisciRubrica(loc, rem);
-  assert.deepEqual(u.c.a, { n: "Laura ROSSI", t: "347 555 5555", m: "l@r.it" });
-  assert.deepEqual(u.c.b, { n: "Mario BIANCHI" }); assert.deepEqual(u.r["1|a"], { m: "x@y.it" });
+  assert.deepEqual(u.c.a.p.map((p) => p.n), ["Laura ROSSI", "Mario BIANCHI"]); assert.equal(u.c.b.p[0].n, "Paolo NERI");
   assert.deepEqual(unisciRubrica(null, undefined), { c: {}, r: {} });
 });
 
