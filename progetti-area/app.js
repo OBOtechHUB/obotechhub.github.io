@@ -8,6 +8,7 @@ import { CONFIG } from "../config.js";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
 import { leggiCartella } from "./cartella.js";
 import { creaXlsx, righeDati } from "./esporta-excel.js";
+import * as SY from "./sync.js";
 import { leggiXlsx, versioneDaNome, unisci, preparaDati, calcola, ordina, raggruppaAziende, chiaveAzienda, normReg, IMPOSTAZIONI } from "./calcolo.js";
 
 /* ===== utilità ===== */
@@ -57,7 +58,7 @@ function rubSet(scope, key, field, val){
   const o = RUB[scope][key] || (RUB[scope][key] = {});
   if (val) o[field] = val; else delete o[field];
   if (!o.n && !o.t && !o.m) delete RUB[scope][key];
-  lsSet('pa.contatti', RUB);
+  lsSet('pa.contatti', RUB); pianificaRub();
 }
 function rubCell(scope, key, ph){
   const o = RUB[scope][key] || {}, p = ph || {};
@@ -98,8 +99,9 @@ async function elabora(lista, infos, bdsRows){
   prepara(); buildFilters(); refresh(); showApp();
   setStatus('');
 }
-async function persist(){
+async function persist(daCloud){
   try { await idb.set('data', {opp: S.grezzi.opp, az: S.grezzi.az, bds: [...S.bds], files: S.files, savedAt: Date.now()}); } catch (e) { console.warn('Salvataggio nel browser non riuscito', e); }
+  if (!daCloud){ lsSet('pa.sporco', true); pianificaSync(); }
 }
 async function restore(){
   try {
@@ -110,6 +112,7 @@ async function restore(){
   } catch (e) { return false; }
 }
 function showApp(){
+  renderSync();
   $('#drop').hidden = true; $('#dati').hidden = false; $('#forget').hidden = false;
   const vers = S.files.filter(f => !f.guessed && f.ver).map(f => f.ver);
   const last = vers.length ? new Date(Math.max(...vers)).toLocaleDateString('it-IT', {month: 'long', year: 'numeric', timeZone: 'UTC'}) : '';
@@ -455,11 +458,115 @@ async function avviaCartella(){
   if (dirH){ $('#aggiorna').hidden = false; const a = lsGet('pa.agg', null); if (a) statoCartella('Ultimo aggiornamento dalla cartella: ' + a.quando + '.'); await aggiornaCartella(false); }
 }
 
+
+/* ===== sincronizzazione cifrata tra i dispositivi (Supabase) =====
+ * I dati si cifrano qui nel browser con la password dei dati: in Supabase c'è solo testo cifrato. Ogni salvataggio è una nuova versione (le vecchie restano). */
+let sb = null, CH = null, headDati = null, syncMsg = '', syncOcc = false, tSync = null, tRub = null;
+const datiCloud = () => ({opp: S.grezzi.opp, az: S.grezzi.az, bds: [...S.bds], files: S.files});
+async function chiaveSalvata(){ try { return await idb.get('chiave') || null; } catch (e) { return null; } }
+function quando(iso){ return iso ? new Date(iso).toLocaleString('it-IT', {dateStyle: 'short', timeStyle: 'short'}) : ''; }
+function renderSync(){
+  const el = $('#sync'); if (!sb) { el.hidden = true; return; }
+  el.hidden = false;
+  const tieni = ['syPw', 'syPw2'].map(i => $('#' + i) ? $('#' + i).value : '');       // non cancello quello che stai scrivendo
+  const pw = (id, ph) => `<input type="password" id="${id}" autocomplete="${id === 'syPw2' ? 'new-password' : 'current-password'}" placeholder="${ph}" style="min-width:220px">`;
+  let h = '<h2>Sincronizzazione cifrata tra i tuoi dispositivi</h2>';
+  if (CH) h += `<p class="small">I dati sono <b>cifrati</b> e sincronizzati${headDati ? ' (ultimo salvataggio nel cloud: ' + esc(quando(headDati.creato_at)) + ')' : ''}. Su ogni dispositivo serve la password dei dati.</p>
+    <div class="vazioni"><button class="btn btn-primario" data-sy="ora" ${syncOcc ? 'disabled' : ''}>Sincronizza ora</button><button class="btn" data-sy="scarica" ${headDati && !syncOcc ? '' : 'disabled'}>Scarica dal cloud</button><button class="btn" data-sy="blocca">Dimentica la password su questo dispositivo</button></div>`;
+  else if (headDati) h += `<p class="small">Nel cloud ci sono dati cifrati. Scrivi la <b>password dei dati</b> per vederli su questo dispositivo.</p>
+    <div class="vazioni">${pw('syPw', 'Password dei dati')}<label class="chk"><input type="checkbox" id="syRicorda" checked> Ricorda su questo dispositivo</label><button class="btn btn-primario" data-sy="sblocca" ${syncOcc ? 'disabled' : ''}>Sblocca</button></div>`;
+  else if (S.grezzi) h += `<p class="small">Attiva la sincronizzazione: scegli una <b>password dei dati</b> (almeno 10 caratteri). Serve per vedere i dati sull'iPhone o su altri computer. <b>Non si può recuperare</b>: se la perdi, i dati nel cloud non si leggono più (quelli già in questo browser restano). Niente viene cancellato: ogni salvataggio è una nuova versione.</p>
+    <div class="vazioni">${pw('syPw', 'Password dei dati')}${pw('syPw2', 'Ripetila')}<button class="btn btn-primario" data-sy="attiva" ${syncOcc ? 'disabled' : ''}>Attiva</button></div>`;
+  else h += '<p class="small">Nel cloud non ci sono ancora dati. Da un computer con la VPN scegli la cartella dei file: poi qui potrai attivare la sincronizzazione.</p>';
+  if (syncMsg) h += `<p class="small" role="status"><b>${esc(syncMsg)}</b></p>`;
+  el.innerHTML = h;
+  ['syPw', 'syPw2'].forEach((i, k) => { if ($('#' + i) && tieni[k]) $('#' + i).value = tieni[k]; });
+}
+function sincMsg(m){ syncMsg = m || ''; renderSync(); }
+async function sincIniziale(){
+  CH = await chiaveSalvata();
+  try { headDati = await SY.ultima(sb, 'dati'); } catch (e) { headDati = null; syncMsg = 'Cloud non raggiungibile: uso i dati salvati in questo browser.'; }
+  renderSync();
+  if (CH) await sincronizza();
+}
+async function attiva(){
+  const p1 = $('#syPw').value, p2 = $('#syPw2').value;
+  if (p1.length < 10) return sincMsg('La password deve avere almeno 10 caratteri.');
+  if (p1 !== p2) return sincMsg('Le due password non coincidono.');
+  syncOcc = true; sincMsg('Attivo e salvo i dati cifrati…');
+  try {
+    const sale = SY.nuovoSale(), iter = 250000;
+    CH = {key: await SY.derivaChiave(p1, sale, iter), sale, iter};
+    try { await idb.set('chiave', CH); } catch (e) {}
+    await sincronizza(false, true);
+  } catch (e) { CH = null; sincMsg('Non riesco ad attivare: ' + (e.message || e)); }
+  syncOcc = false; renderSync();
+}
+async function sblocca(){
+  const p = $('#syPw').value; if (!p) return sincMsg('Scrivi la password dei dati.');
+  syncOcc = true; sincMsg('Controllo la password…');
+  try {
+    CH = {key: await SY.derivaChiave(p, headDati.sale, headDati.iterazioni), sale: headDati.sale, iter: headDati.iterazioni};
+    await SY.leggi(sb, headDati, CH.key);                              // se la password è sbagliata, qui dà errore
+    if ($('#syRicorda').checked) { try { await idb.set('chiave', CH); } catch (e) {} }
+    await sincronizza(true);
+  } catch (e) { CH = null; sincMsg(e.code === 'PASSWORD_ERRATA' ? 'Password errata.' : 'Non riesco: ' + (e.message || e)); }
+  syncOcc = false; renderSync();
+}
+async function scaricaDalCloud(head){
+  setStatus('Scarico e decifro i dati…'); await tick();
+  const d = await SY.leggi(sb, head, CH.key);
+  S.grezzi = {opp: d.opp, az: d.az || []}; S.bds = new Map(d.bds || []); S.files = d.files || [];
+  await persist(true); lsSet('pa.sincId', head.id); lsSet('pa.sporco', false);
+  prepara(); buildFilters(); refresh(); showApp(); setStatus('');
+}
+/* un solo giro: se qui ci sono dati nuovi li salvo nel cloud, se nel cloud c'è di più lo scarico */
+async function sincronizza(forzaPull, primo){
+  if (!sb || !CH) return;
+  const occ = syncOcc; syncOcc = true; syncMsg = 'Sincronizzo…'; renderSync();
+  try {
+    const head = await SY.ultima(sb, 'dati'), sincId = lsGet('pa.sincId', null);
+    if (S.grezzi && (lsGet('pa.sporco', false) || !head || primo) && !forzaPull) {
+      const r = await SY.salva(sb, 'dati', datiCloud(), {chiave: CH.key, sale: CH.sale, iterazioni: CH.iter, nota: 'Progetti in area'});
+      lsSet('pa.sincId', r.id); lsSet('pa.sporco', false);
+    } else if (head && (head.id !== sincId || forzaPull || !S.grezzi)) await scaricaDalCloud(head);
+    await sincRubrica();
+    headDati = await SY.ultima(sb, 'dati');
+    syncMsg = 'Sincronizzato il ' + quando(new Date().toISOString()) + '.';
+  } catch (e) {
+    if (e.code === 'PASSWORD_ERRATA') { CH = null; try { await idb.del('chiave'); } catch (x) {} syncMsg = 'La password salvata non vale più: scrivila di nuovo.'; }
+    else syncMsg = 'Sincronizzazione non riuscita (i dati in questo browser sono al sicuro): ' + (e.message || e);
+    setStatus('');
+  }
+  syncOcc = occ; renderSync();
+}
+async function sincRubrica(){
+  if (!sb || !CH) return;
+  const head = await SY.ultima(sb, 'rubrica'); let remota = null;
+  if (head) remota = await SY.leggi(sb, head, CH.key);
+  const m = SY.unisciRubrica(RUB, remota);
+  const cambiata = JSON.stringify(m) !== JSON.stringify({c: RUB.c, r: RUB.r});
+  if (cambiata){ RUB.c = m.c; RUB.r = m.r; lsSet('pa.contatti', RUB); if (S.R) renderView(); }
+  if (Object.keys(m.c).length || Object.keys(m.r).length) await SY.salva(sb, 'rubrica', m, {chiave: CH.key, sale: CH.sale, iterazioni: CH.iter, nota: 'Rubrica a mano'});
+}
+function pianificaSync(){ if (!sb || !CH) return; clearTimeout(tSync); tSync = setTimeout(() => sincronizza(), 1500); }
+function pianificaRub(){ if (!sb || !CH) return; clearTimeout(tRub); tRub = setTimeout(async () => { try { await sincRubrica(); } catch (e) { syncMsg = 'Rubrica non sincronizzata: ' + (e.message || e); renderSync(); } }, 4000); }
+function bindSync(){
+  $('#sync').addEventListener('click', async e => {
+    const b = e.target.closest('[data-sy]'); if (!b) return; const k = b.dataset.sy;
+    if (k === 'attiva') return attiva();
+    if (k === 'sblocca') return sblocca();
+    if (k === 'ora') return sincronizza();
+    if (k === 'scarica') return sincronizza(true);
+    if (k === 'blocca'){ CH = null; try { await idb.del('chiave'); } catch (x) {} sincMsg('Password dimenticata su questo dispositivo: i dati nel cloud restano intatti.'); }
+  });
+}
+
 /* ===== accesso: solo amministratore, con Microsoft Authenticator ===== */
 async function accesso(){
   const msg = t => { $('#cancelloMsg').innerHTML = t; $('#cancelloBtn').hidden = false; };
   try {
-    const supabase = createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth: {persistSession: true, autoRefreshToken: true}});
+    const supabase = sb = createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {auth: {persistSession: true, autoRefreshToken: true}});
     const {data: s} = await supabase.auth.getSession();
     if (!s.session) return msg('Questa pagina è solo per gli amministratori. Entra da OBO Hub.');
     const {data: aal} = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
@@ -470,7 +577,8 @@ async function accesso(){
   bindUi();
   $('#collega').addEventListener('click', collegaCartella); $('#collega2').addEventListener('click', collegaCartella);
   $('#aggiorna').addEventListener('click', () => aggiornaCartella(true));
-  await restore();
+  bindSync(); await restore();
+  sincIniziale();
   avviaCartella();
 }
 accesso();
