@@ -2,6 +2,16 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'.",
   "aggiornamenti": [
     {
+      "id": "2026-12-16-torrette-1",
+      "data": "2026-12-16",
+      "app": "torrette",
+      "titolo": "Torrette: risultati più giusti e scelte che si adattano",
+      "voci": [
+        "Corretto il limite di rivestimento della GES 9: arriva a 10 mm, non più a 55. Con 20 mm di pietra o marmo la GES 9 non viene più proposta.",
+        "Nella guida «Trova la torretta giusta» le opzioni che con le risposte già date non hanno nessun sistema (altezze, numero di moduli, rivestimento, carico, pavimento, forma) si mostrano spente, con la spiegazione al passaggio del mouse."
+      ]
+    },
+    {
       "id": "2026-12-14-tutte-1",
       "data": "2026-12-14",
       "app": "tutte",
