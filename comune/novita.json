@@ -2,23 +2,13 @@
  "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'. Ogni utente vede solo le novità delle app che può usare (campo app; per le voci «tutte» il campo facoltativo per: elenco delle app interessate, ne basta una). Le voci «hub» sono per tutti. Mai novità su funzioni da amministratore.",
  "aggiornamenti": [
   {
-   "id": "2026-12-16-torrette-2",
-   "data": "2026-12-16",
-   "app": "torrette",
-   "titolo": "Torrette: cassette con box portafrutti e coperchio tubo automatico",
-   "voci": [
-    "Cassette disaccoppiate: ora si sceglie il box portafrutti (MT4 6I o GTI 4 per la dimensione 4; MT9 12I o GTI 14 per la dimensione 9).",
-    "Con il tubo telescopico il coperchio TUK2 GV (art. 7428140) entra da solo in distinta su tutte le cassette: disaccoppiate, livellabili e telaio."
-   ]
-  },
-  {
    "id": "2026-12-16-torrette-1",
    "data": "2026-12-16",
    "app": "torrette",
-   "titolo": "Torrette: risultati più giusti e scelte che si adattano",
+   "titolo": "Torrette: guida più precisa",
    "voci": [
-    "Corretto il limite di rivestimento della GES 9: arriva a 10 mm, non più a 55. Con 20 mm di pietra o marmo la GES 9 non viene più proposta.",
-    "Nella guida «Trova la torretta giusta» le opzioni che con le risposte già date non hanno nessun sistema (altezze, numero di moduli, rivestimento, carico, pavimento, forma) si mostrano spente, con la spiegazione al passaggio del mouse."
+    "La guida propone solo sistemi compatibili con le risposte già date; corretto il limite di rivestimento della GES 9.",
+    "Cassette: box portafrutti per le disaccoppiate e coperchio tubo (7428140) automatico in distinta."
    ]
   },
   {
