@@ -8,6 +8,18 @@
   var SB = "https://qzfosidvjsyivaibnadf.supabase.co";
   var CHIAVE = "sb_publishable_4ZA8X-l1eNBTfhLahViHdg_Ih3aO38L";
   var tag = document.currentScript;
+  // Niente zoom del browser (Marco 17/12/2026): le pagine hanno già la loro scala e con lo zoom si spostavano di lato.
+  // Si fermano Ctrl + rotella (anche il pizzico sul trackpad), Ctrl e + / - / 0 e il pizzico su iPad/iPhone.
+  // Il testo si ingrandisce con «Testo» in alto a destra.
+  try {
+    addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+    addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "_" || e.key === "0")) e.preventDefault();
+    }, true);
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (n) { addEventListener(n, function (e) { e.preventDefault(); }, { passive: false }); });
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp && !/user-scalable/.test(vp.content)) vp.content += ", maximum-scale=1, user-scalable=no";
+  } catch (e) {}
   // Regole di sicurezza del browser (CSP, Marco 08/12/2026): la pagina può caricare codice solo da qui e da jsDelivr
   // e può mandare dati solo a Supabase e ai pochi servizi usati (indirizzi, quota del terreno). Così un codice estraneo
   // finito nella pagina non riesce a spedire dati altrove. Se si aggiunge un servizio esterno va aggiunto qui.
