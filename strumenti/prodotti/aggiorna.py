@@ -493,9 +493,11 @@ def main() -> int:
             conteggio_date[r[5]] = conteggio_date.get(r[5], 0) + 1
     in_blocco = {d for d, n in conteggio_date.items() if n > 300}
     limite = (dt.date.today() - dt.timedelta(days=GIORNI_NOVITA)).isoformat()
+    # novità segnalate a mano da Marco (codice -> data): per prodotti che OBO non data o che c'erano già al primo avvio dell'indice
+    manuali = leggi_json("novita-manuali.json", {})
     def data_novita(r):
         da = r[5] if r[5] and r[5] not in in_blocco else ""
-        return max(da, r[6] or "")
+        return max(da, r[6] or "", manuali.get(r[0], ""))
     nuovi = [r for r in elenco if data_novita(r) >= limite]
     nuovi.sort(key=data_novita, reverse=True)
     adesso = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
