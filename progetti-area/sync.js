@@ -46,10 +46,16 @@ export const dividi = (s, n = PEZZO) => { const p = []; for (let i = 0; i < s.le
 /* ===== Supabase ===== */
 const ok = (r) => { if (r.error) throw new Error(r.error.message || String(r.error)); return r.data; };
 
-/* ultima versione di un tipo (solo intestazione) o null */
+/* una versione è valida solo se ha tutti i suoi pezzi (la testata si scrive per prima, i pezzi dopo) */
+async function completa(sb, head) {
+  const d = ok(await sb.from("app_pa_pezzo").select("n").eq("versione_id", head.id));
+  return !!d && d.length === head.n_pezzi;
+}
+/* ultima versione COMPLETA di un tipo (solo intestazione) o null; una versione rimasta a metà si salta */
 export async function ultima(sb, tipo) {
-  const d = ok(await sb.from("app_pa_versione").select("id,tipo,creato_at,n_pezzi,byte,sale,iterazioni,impronta,nota").eq("tipo", tipo).order("creato_at", { ascending: false }).limit(1));
-  return d && d.length ? d[0] : null;
+  const d = ok(await sb.from("app_pa_versione").select("id,tipo,creato_at,n_pezzi,byte,sale,iterazioni,impronta,nota").eq("tipo", tipo).order("creato_at", { ascending: false }).limit(10));
+  for (const h of d || []) if (await completa(sb, h)) return h;
+  return null;
 }
 /* salva una nuova versione cifrata. impronta uguale all'ultima → non salva (evita doppioni). Ritorna {salvata, id} */
 export async function salva(sb, tipo, oggetto, { chiave, sale, iterazioni, nota }) {
@@ -57,9 +63,9 @@ export async function salva(sb, tipo, oggetto, { chiave, sale, iterazioni, nota 
   const last = await ultima(sb, tipo);
   if (last && last.impronta === imp) return { salvata: false, id: last.id };
   const testo = await cifra(oggetto, chiave), pezzi = dividi(testo), id = crypto.randomUUID();
-  for (let i = 0; i < pezzi.length; i++) ok(await sb.from("app_pa_pezzo").insert({ versione_id: id, n: i, dati: pezzi[i] }));
-  // l'intestazione si scrive per ultima: chi legge vede solo versioni complete
+  // prima la testata (i pezzi la richiedono), poi i pezzi: chi legge usa solo versioni con tutti i pezzi
   ok(await sb.from("app_pa_versione").insert({ id, tipo, n_pezzi: pezzi.length, byte: testo.length, sale, iterazioni: iterazioni || ITER, impronta: imp, nota: nota || null }));
+  for (let i = 0; i < pezzi.length; i++) ok(await sb.from("app_pa_pezzo").insert({ versione_id: id, n: i, dati: pezzi[i] }));
   return { salvata: true, id };
 }
 /* legge e decifra una versione (intestazione già letta con ultima()) */

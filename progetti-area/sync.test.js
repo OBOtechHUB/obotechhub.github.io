@@ -10,7 +10,10 @@ function finto() {
   return { t, from(nome) {
     const q = { f: [], ord: null, lim: null };
     const o = {
-      insert: async (r) => { t[nome].push({ ...r, creato_at: new Date(Date.now() + ++n).toISOString() }); return { data: null, error: null }; },
+      insert: async (r) => {
+        if (nome === "app_pa_pezzo" && !t.app_pa_versione.some((v) => v.id === r.versione_id))   // come il database vero
+          return { data: null, error: { message: 'insert or update on table "app_pa_pezzo" violates foreign key constraint "app_pa_pezzo_versione_id_fkey"' } };
+        t[nome].push({ ...r, creato_at: new Date(Date.now() + ++n).toISOString() }); return { data: null, error: null }; },
       select: () => o, eq: (k, v) => { q.f.push([k, v]); return o; }, order: (k, a) => { q.ord = [k, a.ascending]; return o; }, limit: (l) => { q.lim = l; return o; },
       then: (res, rej) => { let r = t[nome].filter((x) => q.f.every(([k, v]) => x[k] === v));
         if (q.ord) r = r.sort((a, b) => (a[q.ord[0]] < b[q.ord[0]] ? -1 : 1) * (q.ord[1] ? 1 : -1)); if (q.lim) r = r.slice(0, q.lim);
@@ -43,6 +46,15 @@ test("salva a pezzi, rilegge uguale; stesso contenuto non crea una seconda versi
   assert.equal(sb.t.app_pa_versione.length, 2, "la versione vecchia resta");
   assert.deepEqual(await leggi(sb, await ultima(sb, "dati"), chiave), nuovo);
   assert.equal(await ultima(sb, "rubrica"), null);
+});
+
+test("versione rimasta a metà (testata senza tutti i pezzi): si salta e si salva di nuovo", async () => {
+  const sb = finto(), sale = nuovoSale(), chiave = await derivaChiave("pw lunga 12345", sale, ITER), o = { chiave, sale, iterazioni: ITER };
+  const imp = await impronta(JSON.stringify(grande));
+  await sb.from("app_pa_versione").insert({ id: "rotta", tipo: "dati", n_pezzi: 2, byte: 1, sale, iterazioni: ITER, impronta: imp });
+  assert.equal(await ultima(sb, "dati"), null, "senza pezzi non è valida");
+  assert.equal((await salva(sb, "dati", grande, o)).salvata, true, "non deve fermarsi per l'impronta della versione rotta");
+  assert.deepEqual(await leggi(sb, await ultima(sb, "dati"), chiave), grande);
 });
 
 test("dividi: pezzi che rimettono insieme il testo", () => {
