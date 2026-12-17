@@ -85,7 +85,7 @@ let INDICE = []; // testo normalizzato per prodotto
 async function carica() {
   const j = (f) => fetch(`dati/${f}.json?v=${Math.floor(Date.now() / 36e5)}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   // le notizie OBO non si mostrano più (richiesta di Marco): nuovi prodotti da OBO.global (evidenza.json)
-  const [p, c, pg, nv, st, ev] = await Promise.all(["prodotti", "categorie", "pagine", "novita", "stato", "evidenza"].map(j));
+  const [p, c, pg, nv, st, ev, si] = await Promise.all(["prodotti", "categorie", "pagine", "novita", "stato", "evidenza", "siti"].map(j));
   PRODOTTI = p ?? []; CATEGORIE = c ?? []; NOTIZIE = []; PAGINE = pg ?? []; NOVITA = nv ?? NOVITA; STATO = st; EVIDENZA = ev ?? EVIDENZA;
   // novità = solo i nuovi prodotti di OBO.global (in evidenza ora e in passato)
   const globali = [...(EVIDENZA.prodotti ?? []), ...(EVIDENZA.storico ?? [])];
@@ -104,10 +104,22 @@ async function carica() {
     aggiunti.add(x.codice);
     PRODOTTI.push([x.codice, x.nome || x.nomeEn || x.codice, x.descrizione || x.descrizioneEn || "", x.url || x.urlGlobal || "", x.immagine || "", "", "OBO.global"]);
   }
+  // OBO.global: elenco dei prodotti presenti anche (o solo) sul sito globale; quelli senza pagina su obo.it entrano nella ricerca
+  SU_GLOBAL = new Map(Object.entries(si?.g ?? {}));
+  const baseG = si?.base || "https://www.obo-bettermann.com";
+  for (const [codice, [percorso, nome]] of SU_GLOBAL) if (!presenti.has(codice) && !aggiunti.has(codice)) {
+    aggiunti.add(codice);
+    PRODOTTI.push([codice, nome || codice, "", baseG + percorso, "", "", "OBO.global"]);
+  }
   INDICE = PRODOTTI.map((r) => norm(`${r[0]} ${r[1]} ${r[2]}`));
   NOMI_CAT = new Map(CATEGORIE.map((c) => [c[0], c[1]]));
 }
 let NOMI_CAT = new Map();
+/** Codici presenti su OBO.global (da siti.json, aggiornato ogni notte): codice → [indirizzo, nome]. */
+let SU_GLOBAL = new Map();
+/** Dove si trova il prodotto: obo.it (pagina italiana) e/o OBO.global. */
+const sitiDi = (r) => ({ it: r[6] !== "OBO.global" && !!r[3], global: r[6] === "OBO.global" || SU_GLOBAL.has(r[0]) });
+const badgeSiti = (r) => { const s = sitiDi(r); return `<span class="siti">${s.it ? '<span class="sito it">obo.it</span>' : ''}${s.global ? '<span class="sito gl">OBO.global</span>' : ''}</span>`; };
 /** Foto: quella grande (sitemap o pagina prodotto), altrimenti l'icona. */
 const fotoDi = (r) => r[7] || r[4] || "";
 /** Categoria del prodotto (ultimo livello) e suoi livelli sotto /prodotti/ (1 = famiglia, 2 = gruppo). */
@@ -163,7 +175,7 @@ function rigaProdotto(r, q = "", dataNuovo = "") {
   const cat = NOMI_CAT.get(catDi(r));
   return `<a class="prodotto" href="${esc(url(r[3]))}" target="_blank" rel="noopener">${img}
     <span>${cat ? `<span class="cat">${esc(cat)}</span>` : ""}<h3>${evidenzia(r[1], q)}${nuovo}</h3>${r[2] ? `<p>${evidenzia(r[2], q)}</p>` : ""}${WRR.includes(r[0]) ? `<span class="zavlink" role="link" tabindex="0" data-zav="${esc(r[0])}">${T("Calcola la zavorra", "Calculate ballast")} →</span>` : ""}</span>
-    <span class="art">${cod(r[0], { evidenzia: evidenzia(r[0], q), pagina: url(r[3]) })}${dataNuovo ? `<small>${T("nuovo dal", "new since")} ${dataIt(dataNuovo)}</small>` : r[5] ? `<small>${T("dal", "since")} ${dataIt(r[5])}</small>` : ""}</span></a>`;
+    <span class="art">${cod(r[0], { evidenzia: evidenzia(r[0], q), pagina: url(r[3]) })}${badgeSiti(r)}${dataNuovo ? `<small>${T("nuovo dal", "new since")} ${dataIt(dataNuovo)}</small>` : r[5] ? `<small>${T("dal", "since")} ${dataIt(r[5])}</small>` : ""}</span></a>`;
 }
 /** Codice articolo con l'aspetto comune di OBO Hub (comune/codice.js); senza quel file resta il codice scritto. */
 function cod(codice, opzioni) { return window.oboCodice ? window.oboCodice.html(codice, opzioni) : (opzioni && opzioni.evidenzia) || esc(codice); }
@@ -278,8 +290,8 @@ function vistaRicerca(q, daCorrezione) {
 function tabellaCodici(codici) {
   const per = new Map(PRODOTTI.map((r) => [r[0], r]));
   const righe = codici.map((c) => { const r = per.get(c); return r
-    ? `<tr><td class="art">${cod(c, { pagina: url(r[3]) })}</td><td><a href="${esc(url(r[3]))}" target="_blank" rel="noopener">${esc(r[1])}</a>${NUOVI.has(c) ? `<span class="nuovo">${T("NUOVO", "NEW")}</span>` : ""}<br><small>${esc(r[2] || "")}</small></td><td>${fotoDi(r) ? `<img src="${esc(fotoDi(r))}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#fff;border-radius:6px">` : ""}</td></tr>`
-    : `<tr><td class="art">${cod(c)}</td><td class="ko" colspan="2">${T("Non trovato su obo.it: codice errato o non più a catalogo in Italia.", "Not found on obo.it: wrong code or no longer in the Italian catalogue.")}</td></tr>`; }).join("");
+    ? `<tr><td class="art">${cod(c, { pagina: url(r[3]) })}</td><td><a href="${esc(url(r[3]))}" target="_blank" rel="noopener">${esc(r[1])}</a>${NUOVI.has(c) ? `<span class="nuovo">${T("NUOVO", "NEW")}</span>` : ""}<br><small>${esc(r[2] || "")}</small><br>${badgeSiti(r)}</td><td>${fotoDi(r) ? `<img src="${esc(fotoDi(r))}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#fff;border-radius:6px">` : ""}</td></tr>`
+    : `<tr><td class="art">${cod(c)}</td><td class="ko" colspan="2">${T("Non trovato né su obo.it né su OBO.global: codice errato o non più a catalogo.", "Not found on obo.it or OBO.global: wrong code or no longer in the catalogue.")}</td></tr>`; }).join("");
   const trovati = codici.filter((c) => per.has(c)).length;
   return `<h2>${T("Ricerca di più codici", "Multiple code search")} <small>${T(`${trovati} trovati su ${codici.length}`, `${trovati} found out of ${codici.length}`)}</small></h2>
     <table class="codici"><thead><tr><th>${T("Articolo", "Item")}</th><th>${T("Prodotto", "Product")}</th><th></th></tr></thead><tbody>${righe}</tbody></table>
@@ -416,16 +428,16 @@ async function scaricaProdotti(nome, righe) {
   const lis = await caricaListino();
   const conEtim = [...lis.righe.values()].some((l) => l.etim);
   const testa = en()
-    ? ["Item", "Name", "Description", "Category", "Area", "Family", "Group", "Subgroup", "Active since", "New since", "Discount family (price list)", "Strat ID 1", "Strat ID 2", ...(conEtim ? ["ETIM"] : []), `In price list ${lis.versione}`.trim(), "obo.it page"]
-    : ["Articolo", "Nome", "Descrizione", "Categoria", "Settore", "Famiglia", "Gruppo", "Sottogruppo", "Attivo dal", "Novità dal", "Famiglia sconto (listino)", "Strat ID 1", "Strat ID 2", ...(conEtim ? ["ETIM"] : []), `Nel listino ${lis.versione}`.trim(), "Pagina obo.it"];
+    ? ["Item", "Name", "Description", "Category", "Area", "Family", "Group", "Subgroup", "Active since", "New since", "Discount family (price list)", "Strat ID 1", "Strat ID 2", ...(conEtim ? ["ETIM"] : []), `In price list ${lis.versione}`.trim(), "Available on", "obo.it page"]
+    : ["Articolo", "Nome", "Descrizione", "Categoria", "Settore", "Famiglia", "Gruppo", "Sottogruppo", "Attivo dal", "Novità dal", "Famiglia sconto (listino)", "Strat ID 1", "Strat ID 2", ...(conEtim ? ["ETIM"] : []), `Nel listino ${lis.versione}`.trim(), "Presente su", "Pagina obo.it"];
   const daListino = (cod) => { const l = lis.righe.get(String(cod)); return l ? [l.famiglia_sconto, ...stratId(l.famiglia_sconto), ...(conEtim ? [l.etim || ""] : []), T("sì", "yes")] : ["", "", "", ...(conEtim ? [""] : []), lis.righe.size ? T("no", "no") : ""]; };
   // livelli della categoria di obo.it in colonne separate, per filtrare in Excel
   const livelli = (c) => { const parti = (c || "").split("/").filter(Boolean).slice(1); return [1, 2, 3, 4].map((n) => (parti.length >= n ? NOMI_CAT.get(`/${["prodotti", ...parti.slice(0, n)].join("/")}/`) || parti[n - 1].replace(/-/g, " ") : "")); };
   // testo pulito: niente "Scopri di più su … adesso!" e niente a capo
   const pulisci = (t) => String(t || "").replace(/Scopri di più su[\s\S]*?adesso!/g, "").replace(/\s+/g, " ").replace(/•/g, " • ").replace(/\s+/g, " ").trim();
   const data = (d) => (d ? d.split("-").reverse().join("/") : "");
-  const corpo = righe.map(([r, d]) => [String(r[0]), pulisci(r[1]), pulisci(r[2]), NOMI_CAT.get(catDi(r)) || "", ...livelli(catDi(r)), data(r[5]), data(d ?? DATA_NOVITA.get(r[0])), ...daListino(r[0]), r[3] ? url(r[3]) : ""]);
-  const larghezze = [11, 34, 60, 28, 20, 24, 24, 26, 11, 11, 13, 9, 9, ...(conEtim ? [11] : []), 10, 46];
+  const corpo = righe.map(([r, d]) => [String(r[0]), pulisci(r[1]), pulisci(r[2]), NOMI_CAT.get(catDi(r)) || "", ...livelli(catDi(r)), data(r[5]), data(d ?? DATA_NOVITA.get(r[0])), ...daListino(r[0]), (() => { const x = sitiDi(r); return [x.it && "obo.it", x.global && "OBO.global"].filter(Boolean).join(" + ") || T("non trovato", "not found"); })(), r[3] ? url(r[3]) : ""]);
+  const larghezze = [11, 34, 60, 28, 20, 24, 24, 26, 11, 11, 13, 9, 9, ...(conEtim ? [11] : []), 10, 22, 46];
   const blob = scriviXlsx([{ nome: T("Prodotti OBO", "OBO products"), intestazione: testa, righe: corpo, larghezze, link: [testa.length - 1] }]);
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${nome}-${new Date().toISOString().slice(0, 10)}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -468,7 +480,7 @@ $("vista").addEventListener("click", (e) => {
   else if (t.id === "scaricaRicerca") scaricaProdotti(T("prodotti-obo-ricerca", "obo-products-search"), ultimiTrovati.map((r) => [r]));
   else if (t.id === "scaricaSoloListino") void scaricaSoloListino();
   else if (t.id === "scaricaCatalogo") scaricaProdotti(T("catalogo-prodotti-obo", "obo-product-catalogue"), PRODOTTI.map((r) => [r]));
-  else if (t.id === "scaricaCodici") { const per = new Map(PRODOTTI.map((r) => [r[0], r])); scaricaProdotti(T("prodotti-obo-codici", "obo-products-codes"), (soloCodici(Q()) ?? []).map((c) => [per.get(c) ?? [c, T("non trovato su obo.it", "not found on obo.it"), "", "", "", "", "", "", ""]])); }
+  else if (t.id === "scaricaCodici") { const per = new Map(PRODOTTI.map((r) => [r[0], r])); scaricaProdotti(T("prodotti-obo-codici", "obo-products-codes"), (soloCodici(Q()) ?? []).map((c) => [per.get(c) ?? [c, T("non trovato su obo.it né su OBO.global", "not found on obo.it or OBO.global"), "", "", "", "", "", "", ""]])); }
   else if (t.dataset.vai) { vista = t.dataset.vai; disegna(); salvaUrl(); scrollTo({ top: 0 }); }
   else if (t.dataset.radice) { radiceAperta = radiceAperta === t.dataset.radice ? null : t.dataset.radice; disegna(); }
   else if (t.id === "cercaCodici") { const c = $("elencoCodici").value.match(/\d{6,8}/g) ?? []; $("q").value = [...new Set(c)].join(", "); disegna(); salvaUrl(); }

@@ -428,12 +428,44 @@ def aggiorna_pagine(vecchie: dict[str, dict]) -> dict[str, dict]:
 
 # ------------------------------------------------------------------ uscita
 
+# ------------------------------------------------------------------ OBO.global
+
+GLOBALE = "https://www.obo-bettermann.com"          # OBO.global rimanda qui (www.obo.global → 302)
+SITEMAP_GLOBALE = f"{GLOBALE}/en-xi/sitemap.xml"
+
+
+def aggiorna_global(vecchio: dict) -> dict:
+    """
+    Prodotti presenti su OBO.global (sitemap dei prodotti, solo lettura, nessuna pagina /search/).
+    Restituisce {codice: [indirizzo senza dominio, nome dall'indirizzo]}; se il sito non risponde resta il file della notte prima.
+    """
+    log("OBO.global: sitemap")
+    voci = [v for v in urls_sitemap(SITEMAP_GLOBALE) if "/products/" in v["url"] and RE_ART.search(v["url"])]
+    nuovo: dict[str, list] = {}
+    for v in voci:
+        m = RE_ART.search(v["url"])
+        if not m:
+            continue
+        percorso = urllib.parse.urlsplit(v["url"]).path
+        slug = percorso.rsplit("/", 1)[-1][: -len(m.group(0))]
+        nuovo[m.group(1)] = [percorso, da_slug(slug)]
+    log(f"  {len(nuovo)} prodotti su OBO.global")
+    if not nuovo:
+        log("  OBO.global non risponde o senza prodotti: resta l'elenco precedente")
+        return vecchio
+    return nuovo
+
+
 def main() -> int:
     os.makedirs(CARTELLA, exist_ok=True)
     prodotti, tolti = aggiorna_prodotti(leggi_json("prodotti-cache.json", {}))
     categorie = aggiorna_categorie(leggi_json("categorie-cache.json", {}))
     notizie = aggiorna_notizie(leggi_json("notizie-cache.json", {}))
     pagine = aggiorna_pagine(leggi_json("pagine-cache.json", {}))
+    try:
+        globale = aggiorna_global(leggi_json("siti.json", {}).get("g", {}))
+    except Exception as e:  # OBO.global non deve fermare l'aggiornamento di obo.it
+        log("  OBO.global: errore", e); globale = leggi_json("siti.json", {}).get("g", {})
 
     # cache complete (per i prossimi giri)
     scrivi_json("prodotti-cache.json", prodotti)
@@ -450,6 +482,7 @@ def main() -> int:
     lista_notizie = sorted(([u, n.get("t", ""), n.get("d", ""), n.get("im", ""), n.get("data", "")] for u, n in notizie.items()),
                            key=lambda x: x[4], reverse=True)
     scrivi_json("notizie.json", lista_notizie)
+    scrivi_json("siti.json", {"aggiornato": OGGI, "fonte": "obo.it e OBO.global (obo-bettermann.com/en-xi)", "base": GLOBALE, "g": globale})
     scrivi_json("pagine.json", [[u, p.get("t", ""), p.get("d", ""), p.get("s", "")] for u, p in sorted(pagine.items())])
 
     # novità: attivi da meno di GIORNI_NOVITA giorni secondo OBO, oppure comparsi da poco nelle sitemap.
@@ -475,7 +508,7 @@ def main() -> int:
     con_data = sum(1 for p in prodotti.values() if p.get("as"))
     stato = {"aggiornato": adesso, "prodotti": len(elenco), "conDettagli": con_dettagli, "conData": con_data, "categorie": len(albero),
              "notizie": len(lista_notizie), "pagine": len(pagine), "nuovi": len(nuovi), "tolti": len(tolti),
-             "dateInBlocco": sorted(in_blocco), "fonte": "obo.it (sitemap e pagine prodotto) e API pubblica del sito OBO"}
+             "dateInBlocco": sorted(in_blocco), "suGlobal": len(globale), "soloGlobal": sum(1 for c in globale if c not in prodotti), "fonte": "obo.it (sitemap e pagine prodotto) e API pubblica del sito OBO"}
     scrivi_json("stato.json", stato)
     log("Fatto:", json.dumps(stato, ensure_ascii=False))
     return 0 if elenco else 1
