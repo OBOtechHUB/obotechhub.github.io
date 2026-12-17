@@ -256,6 +256,8 @@
       v.push({ chiave: "s0", go: "s0", etichetta: en ? "Find the right floor box" : "Trova la torretta giusta", icona: IC.cerca, testo: /trova la torretta/i });
       v.push({ chiave: "s1", go: "s1", etichetta: en ? "Choose from the catalogue" : "Scegli dal catalogo", icona: IC.pagina, testo: /scegli dal catalogo/i });
       v.push({ chiave: "s2", etichetta: "Sopralluogo", icona: IC.foto, href: "sopralluogo.html" });
+    } else if (/\/progetti-area\//.test(p)) {
+      v.push({ chiave: "s0", etichetta: "Progetti in area", icona: IC.cerca, href: "./" });   // così la pagina si può fissare
     } else if (/\/torrette\/sopralluogo/.test(p)) {
       v.push({ chiave: "s0", etichetta: "Configuratore torrette", icona: IC.cerca, href: "./" });
     }
@@ -273,7 +275,7 @@
     if (sez.length) gruppi.push({ id: "pagina", titolo: en ? "This app" : "In questa app", icona: IC.pagina, voci: sez });
     if (app.length) {
       var av = [];
-      for (k = 0; k < app.length && k < 12; k++) av.push({ chiave: "app" + k, etichetta: app[k].n, icona: pulisciIcona(app[k].i), href: app[k].h });
+      for (k = 0; k < app.length && k < 40; k++) av.push({ chiave: "app" + k, etichetta: app[k].n, icona: pulisciIcona(app[k].i), href: app[k].h });
       gruppi.push({ id: "app", titolo: en ? "Your apps" : "Le tue app", icona: IC.app, voci: av });
     }
     gruppi.push({ id: "hub", titolo: "OBO Hub", icona: IC.casa, voci: hubVoci });
