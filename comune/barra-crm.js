@@ -82,6 +82,15 @@
     l.innerHTML = LENTE + '<input type="search" name="cerca-barra" autocomplete="off" data-lpignore="true" data-1p-ignore="true" spellcheck="false">';
     var i = l.querySelector("input");
     i.placeholder = segnaposto; i.setAttribute("aria-label", segnaposto);
+    // il browser non deve riempirla da solo (con un campo password in pagina ci mette l'email): sola lettura finché non la tocchi,
+    // e se compare un'email che non hai scritto tu si toglie
+    i.readOnly = true;
+    var sblocca = function () { i.readOnly = false; };
+    i.addEventListener("focus", sblocca); i.addEventListener("pointerdown", sblocca); i.addEventListener("touchstart", sblocca);
+    var scritto = false; i.addEventListener("keydown", function () { scritto = true; });
+    var pulisci = function () { if (!scritto && document.activeElement !== i && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)) { i.value = ""; if (scrive) scrive(""); } };
+    [300, 1000, 2500, 6000].forEach(function (ms) { setTimeout(pulisci, ms); });
+    window.addEventListener("pageshow", function () { setTimeout(pulisci, 200); });
     i.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); var v = i.value.trim(); if (v && invio) invio(v); }
       if (e.key === "Escape") { i.value = ""; if (scrive) scrive(""); i.blur(); }
