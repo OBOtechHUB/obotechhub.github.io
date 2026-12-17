@@ -45,3 +45,19 @@ test('Ribaltamento indicativo: peso del telaio dalla scheda OBO, zavorra OBO suf
   assert.ok(vf.ok && vf.zavMin < Math.ceil(rf.total));
   assert.equal(ribaltamento({ ...f, frame: 'W1500' }, compute({ ...f, frame: 'W1500' })), null);
 });
+
+import { pioggiaDiTraverso } from './calc.js';
+test('pioggia di traverso: solo telai D, gronda dal disegno OBO (447 mm, montante 10 mm)', () => {
+  const inv = { w: 640, h: 530, p: 270, kg: 49, q: 1, side: 'A' };
+  const d = pioggiaDiTraverso(compute(base([inv], { frame: 'D1000' })));
+  assert.equal(d.applicabile, true);
+  // sporgenza = 447 − 10 − 270 = 167 mm; vento 50 km/h, pioggia 6 m/s → tanθ = 2,315 → riparati 72 mm
+  assert.equal(Math.round(d.righe[0].sporg), 167);
+  assert.equal(Math.round(d.righe[0].protetto), 72);
+  assert.equal(d.righe[0].vLim, Infinity); // prima fila: il bordo alto è alla gronda
+  assert.equal(Math.round(d.righe[0].esposto), 530 - 72);
+  assert.equal(pioggiaDiTraverso(compute(base([inv], { frame: 'F1500' }))).applicabile, false);
+  // inverter più profondo della gronda: nessuna protezione sulla faccia
+  const fondo = pioggiaDiTraverso(compute(base([{ ...inv, p: 450 }], { frame: 'D1000' })));
+  assert.ok(fondo.righe[0].sporg < 0);
+});

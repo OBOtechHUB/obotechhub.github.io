@@ -1,952 +1,961 @@
 {
- "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'. Ogni utente vede solo le novità delle app che può usare (campo app; per le voci «tutte» il campo facoltativo per: elenco delle app interessate, ne basta una). Le voci «hub» sono per tutti. Mai novità su funzioni da amministratore.",
- "aggiornamenti": [
-  {
-   "id": "2026-12-17-hub-1",
-   "data": "2026-12-17",
-   "app": "hub",
-   "titolo": "Nascondi le app che non usi",
-   "voci": [
-    "Nella pagina iniziale, tasto destro su un'app e «Nascondi app». Sotto i riquadri trovi «Mostra» per rivederle."
-   ]
-  },
-  {
-   "id": "2026-12-16-torrette-1",
-   "data": "2026-12-16",
-   "app": "torrette",
-   "titolo": "Torrette: guida più precisa",
-   "voci": [
-    "La guida propone solo sistemi compatibili con le risposte già date; corretto il limite di rivestimento della GES 9.",
-    "Cassette: box portafrutti per le disaccoppiate e coperchio tubo (7428140) automatico in distinta."
-   ]
-  },
-  {
-   "id": "2026-12-14-tutte-1",
-   "data": "2026-12-14",
-   "app": "tutte",
-   "titolo": "Sopralluogo: rifai o elimina una foto",
-   "voci": [
-    "Nel sopralluogo di Torrette, Progettazione LPS e Antincendio, aprendo i dettagli di una foto ci sono due pulsanti nuovi.",
-    "«Rifai la foto»: se la foto non ti piace ne scatti un'altra anche dopo averla salvata; didascalia, nota e vocali restano.",
-    "«Elimina la foto»: toglie la foto dal sopralluogo insieme alla sua nota e ai suoi messaggi vocali, dopo una conferma."
-   ],
-   "per": [
-    "torrette",
-    "lps",
-    "antincendio"
-   ]
-  },
-  {
-   "id": "2026-12-14-antincendio-1",
-   "data": "2026-12-14",
-   "app": "antincendio",
-   "titolo": "Nuova app: Antincendio",
-   "voci": [
-    "C'è una nuova app, Antincendio, con il sopralluogo da telefono o tablet: funziona anche senza rete, come quello di Progettazione LPS.",
-    "Le foto si dividono per tipo: attraversamenti da sigillare, compartimentazioni esistenti, canaline e cavi, particolari da ricordare, impianti esistenti e altro. Ogni foto ha didascalia e nota, scritta o dettata, e messaggi vocali.",
-    "Il sopralluogo si salva nello stesso progetto (stesso numero CRM) delle altre app; se il progetto non c'è ancora si crea da lì. L'app si chiede dalla pagina iniziale di OBO Hub."
-   ]
-  },
-  {
-   "id": "2026-12-13-zavorra-1",
-   "data": "2026-12-13",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: si parte dalle apparecchiature",
-   "voci": [
-    "I passi del calcolo hanno un ordine nuovo: prima le apparecchiature da montare, poi il vento del posto, poi il telaio. Risultato, relazione e progetto restano dopo."
-   ]
-  },
-  {
-   "id": "2026-12-12-mappa-1",
-   "data": "2026-12-12",
-   "app": "mappa",
-   "titolo": "Mappa carichi: ordina i progetti per data",
-   "voci": [
-    "Nella barra dei filtri c'è «Ordina»: puoi mettere i progetti in ordine di data di inizio o di data di fine, dalle più vicine o dalle più lontane.",
-    "Vale in tutti gli elenchi di progetti (tabella dei progetti, colonne delle priorità, dettaglio del giorno) e resta scelto finché non lo cambi; «Come adesso» riporta l'ordine di prima.",
-    "Nel menu a sinistra non ci sono più «Novità» e la lingua: si trovano solo in alto a destra."
-   ]
-  },
-  {
-   "id": "2026-12-11-torrette-1",
-   "data": "2026-12-11",
-   "app": "torrette",
-   "titolo": "Torrette: cassette disaccoppiate con i codici giusti",
-   "voci": [
-    "Le cassette disaccoppiate (dimensione 4 e 9) hanno ora tutti i codici: inox con uscita laterale o con tubo telescopico, ottone con uscita laterale, per rivestimento di 20 o 25 mm.",
-    "Sono solo quadrate e solo per pavimento flottante: la versione rotonda non c'è più e per il massetto l'app indica la cassetta livellabile.",
-    "In distinta entra da solo il coperchio di montaggio DUG, obbligatorio sul flottante, e con il tubo telescopico anche il coperchio art. 7428140."
-   ]
-  },
-  {
-   "id": "2026-12-10-mappa-1",
-   "data": "2026-12-10",
-   "app": "mappa",
-   "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
-   "voci": [
-    "A inizio settimana, se non sono stati caricati i dati del CRM della settimana scorsa, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso che dice fino a che giorno arrivano i dati e fino a quando servono.",
-    "Resta aperto solo «Report CRM»: lì si carica l'export «Closed Activities» del CRM con «Importa». Basta che lo faccia una persona; appena i dati ci sono, la Mappa si sblocca da sola per tutti."
-   ]
-  },
-  {
-   "id": "2026-12-10-hub-1",
-   "data": "2026-12-10",
-   "app": "hub",
-   "titolo": "Ricerca a voce",
-   "voci": [
-    "Nella casella di ricerca in alto c'è un microfono: lo premi, dici cosa cerchi e il testo compare nella casella come se lo avessi scritto. Premi di nuovo per fermarlo.",
-    "Funziona con Chrome, Edge e Safari (la prima volta il browser chiede il permesso per il microfono); dove non è disponibile il microfono non compare. Dal telefono compare dopo aver toccato la lente."
-   ]
-  },
-  {
-   "id": "2026-12-08-hub-1",
-   "data": "2026-12-08",
-   "app": "hub",
-   "titolo": "Progetti: eliminare un progetto con i suoi file",
-   "voci": [
-    "Chi ha creato un progetto può eliminarlo dalla pagina Progetti (riquadro «Elimina progetto») e da Progettazione LPS → Progetti.",
-    "Insieme al progetto vengono cancellati per sempre anche i suoi file (documentazione e foto del sopralluogo, compresi quelli caricati dai colleghi): l'app mostra quanti sono e quanto pesano e chiede di confermare, perché non si possono recuperare."
-   ]
-  },
-  {
-   "id": "2026-12-06-spd-3",
-   "data": "2026-12-06",
-   "app": "spd",
-   "titolo": "Conversione SPD: alternative OBO da 280 V",
-   "voci": [
-    "Sulle reti 230/400 V (non IT) l'app propone anche gli SPD OBO da 280 V al posto di quelli di altre marche con Uc più alta (per esempio 335 V), e lo scrive nel commento della proposta.",
-    "Nella tabella condivisa, accanto a ogni SPD delle altre marche, ci sono ora l'alternativa OBO proposta, la corrispondenza e un commento con le differenze da controllare."
-   ]
-  },
-  {
-   "id": "2026-12-06-spd-2",
-   "data": "2026-12-06",
-   "app": "spd",
-   "titolo": "Conversione SPD: scegli lo SPD dall'impianto",
-   "voci": [
-    "Nuova linguetta «Scegli per impianto»: dici che cosa proteggi (rete trifase o monofase, colonnina di ricarica, fotovoltaico, corrente continua, linea dati), il sistema, dove va lo SPD e se c'è un parafulmine, e l'app ricava tipo, poli, Uc, Up e Iimp e propone gli SPD OBO adatti.",
-    "Gli SPD di DEHN, Zotup e Lovato vengono solo dai siti ufficiali dei produttori; le righe con dati presi da altri siti sono segnate «dati da verificare sul sito ufficiale».",
-    "Nella tabella ci sono ora 196 SPD di DEHN, Lovato e Zotup presi dai siti ufficiali; per ogni codice l'app propone, oltre agli SPD OBO, anche le alternative delle altre marche, tutte da controllare."
-   ]
-  },
-  {
-   "id": "2026-12-06-spd-1",
-   "data": "2026-12-06",
-   "app": "spd",
-   "titolo": "Torna la Conversione SPD",
-   "voci": [
-    "Nuova app in OBO Hub: scrivi o incolla il codice di uno scaricatore DEHN o di un'altra marca e trovi l'equivalente OBO, con il confronto voce per voce di tipo, poli, Uc, Up e correnti.",
-    "«Cerca per dati tecnici»: copi i valori dalla scheda di uno SPD che non c'è ancora e l'equivalente OBO compare mentre scrivi.",
-    "Gli SPD delle altre marche stanno in una tabella condivisa che i colleghi compilano; l'app la rilegge ogni giorno. Un equivalente confermato da una persona viene proposto per primo.",
-    "Si chiede dalla pagina iniziale di OBO Hub e la abilita l'amministratore."
-   ]
-  },
-  {
-   "id": "2026-12-04-hub-1",
-   "data": "2026-12-04",
-   "app": "hub",
-   "titolo": "Progetti: il numero CRM non è obbligatorio",
-   "voci": [
-    "In Progetti, Zavorra WRR, Torrette e Progettazione LPS un progetto nuovo si crea anche senza numero CRM: basta il nome. Se il numero c'è, si scrive identico a quello del CRM; si può aggiungere anche dopo."
-   ]
-  },
-  {
-   "id": "2026-12-04-torrette-3",
-   "data": "2026-12-04",
-   "app": "torrette",
-   "titolo": "Torrette: si salva anche senza numero CRM",
-   "voci": [
-    "Per salvare una configurazione in un progetto nuovo il numero CRM non serve: basta il nome del progetto o il cliente (c'è il campo «Cliente»), più il comune se vuoi. Il numero CRM si può aggiungere dopo."
-   ]
-  },
-  {
-   "id": "2026-12-04-torrette-2",
-   "data": "2026-12-04",
-   "app": "torrette",
-   "titolo": "Torrette: indietro di un passo, GES 9 completata, distinta più chiara",
-   "voci": [
-    "Nel catalogo c'è il pulsante «← Indietro» in alto, per tornare al passo precedente (modello o famiglia).",
-    "GES 9 vuota: tra i box c'è anche il GTI 14I (14 dispositivi standard Italia) e tra le scatole da massetto la UZD 250-4 80–160 mm (art. 7410026), con il coperchio di montaggio 7400467 aggiunto da solo in distinta.",
-    "GES 9: nella scelta del modello la foto è quella della versione in plastica.",
-    "UDHOME 2 VT2: l'uscita dei cavi è indicata come tubo telescopico centrale, con il suo disegno. Nel disegno del tubo telescopico il tubo sporge meno dal coperchio.",
-    "«Copia codici e quantità» copia una tabella con le intestazioni (codice, quantità, descrizione dell'articolo).",
-    "La distinta in Excel riporta la descrizione completa dell'articolo dal catalogo OBO, più la colonna del componente."
-   ]
-  },
-  {
-   "id": "2026-12-04-zavorra-3",
-   "data": "2026-12-04",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: zavorra su tutta la passerella grigliata",
-   "voci": [
-    "Il risultato e la relazione dicono che la zavorra va distribuita su tutta la passerella grigliata (SGR) del telaio; la verifica a ribaltamento usa questa ipotesi."
-   ]
-  },
-  {
-   "id": "2026-12-04-torrette-1",
-   "data": "2026-12-04",
-   "app": "torrette",
-   "titolo": "Torrette: GRAF 9 con la sua famiglia, prese Modul45 in ordine",
-   "voci": [
-    "GRAF 9 non è più tra le Torrette GES: ha una famiglia tutta sua, «Torrette tonde GRAF 9».",
-    "Nella composizione del box Modul45, tra le prese di energia vengono prima la P40 UNEL, poi la P17/11 bipasso, poi USB, interruttori IMT/IMTD e infine la presa equipotenziale.",
-    "Il disegno dei frutti Modul45 mette i moduli su più file come nel box vero: 6 moduli su 2 file da 3, 8 su 2 file da 4, 12 su 3 file da 4."
-   ]
-  },
-  {
-   "id": "2026-12-04-zavorra-2",
-   "data": "2026-12-04",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: peso del telaio e verifica a ribaltamento",
-   "voci": [
-    "Il peso di ogni telaio WRR (articolo completo, tettoia compresa) è preso dalla scheda tecnica OBO ed entra nei carichi verticali e nel carico medio sul solaio; per i telai a parete la relazione indica il peso portato dalla parete.",
-    "Nella relazione c'è una verifica indicativa a ribaltamento: altezza della spinta del vento, momento ribaltante e stabilizzante, esito e zavorra minima, anche con la pressione di picco del sito. Le ipotesi sono scritte sotto la tabella."
-   ]
-  },
-  {
-   "id": "2026-12-04-zavorra-1",
-   "data": "2026-12-04",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: dati per le verifiche statiche nella relazione",
-   "voci": [
-    "La relazione ha una sezione nuova «Dati per le verifiche statiche»: ingombro del telaio (dalle istruzioni OBO), carichi verticali, carico medio sul solaio, spinta orizzontale del vento (anche con la pressione di picco del sito) e attrito minimo contro lo scorrimento.",
-    "Inverter e quadri di stringa proposti solo con le schede dei siti ufficiali dei costruttori."
-   ]
-  },
-  {
-   "id": "2026-12-03-zavorra-1",
-   "data": "2026-12-03",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: inverter e quadri di stringa delle marche più diffuse",
-   "voci": [
-    "Al passo «Apparecchiature» c'è «Aggiungi dall'elenco»: scegli Inverter o Quadro di stringa, poi la marca e poi il prodotto; la riga si aggiunge da sola. Inverter: 23 modelli di Huawei, SMA, Sungrow, Fronius, Solis e GoodWe con larghezza, altezza e peso presi solo dalle schede tecniche dei siti ufficiali dei costruttori (link alla scheda sotto la tabella).",
-    "Quadri di stringa: modelli Weidmüller, Phoenix Contact, Cabur e Italweber con misure (e peso, dove il costruttore lo indica) solo dalle schede dei siti ufficiali dei costruttori. Se il peso non è indicato resta 0, a favore di sicurezza.",
-    "I numeri restano modificabili; per un modello che non c'è restano «+ Inverter (dati a mano)» e «+ Altra apparecchiatura»."
-   ]
-  },
-  {
-   "id": "2026-12-03-torrette-1",
-   "data": "2026-12-03",
-   "app": "torrette",
-   "titolo": "Torrette: distinta con le quantità subito, GES R2 completa",
-   "voci": [
-    "Nel riepilogo di ogni configurazione c'è «Quante torrette così?»: la tabella mostra le quantità e la distinta si scarica in Excel o si copia subito, senza passare dal carrello.",
-    "GES R2: nella distinta ora ci sono anche il supporto MT R2 per 2 Modul45, la scatola da massetto (su massetto) e, se serve, la piastra per 2 prese dati; si possono scegliere le prese nel box.",
-    "GES R2: colori delle finiture corretti (nichel, ottone, cromo, rame, nichel ossidato, nero RAL 9005) e pavimento flottante descritto come «sospeso».",
-    "Nel carrello e nell'Excel le quantità contano anche i pezzi multipli dentro una configurazione (es. 2 prese nello stesso box).",
-    "Box per Modul45: nella scelta dei dispositivi ci sono ora tutti i frutti (prese P40 e P17/11, interruttori, presa equipotenziale, USB charger, HDMI, USB 3.0, antenna, supporti e moduli dati RJ45, ciechi) nei colori bianco, nero-grigio, alluminio e rosso, con il filtro per colore.",
-    "Cassetta per pavimento seminato: la scatola da massetto scelta ora compare nella distinta e il box MT9 9I non viene più proposto."
-   ]
-  },
-  {
-   "id": "2026-12-03-tutte-1",
-   "data": "2026-12-03",
-   "app": "tutte",
-   "titolo": "Barra e menu come nel CRM: icone che funzionano, Recenti e Fissati",
-   "voci": [
-    "In alto a destra, in tutte le app, le stesse icone del CRM: Assistente (novità da leggere, pagine fissate e recenti), Nuovo (crea un progetto, un calcolo zavorra, una configurazione torrette, un daily task, un'assenza), Notifiche (le novità delle app, da segnare come lette), Impostazioni (aspetto chiaro o scuro, dimensione del testo, lingua), Aiuto e il cerchio con le tue iniziali (nome, email, «Vedi account», «Esci»).",
-    "Nel menu a sinistra, in cima, ci sono «Recenti» (le ultime pagine aperte dal menu) e «Fissati»: passa su una voce e tocca la puntina per tenerla sempre a portata di mano. Valgono per tutte le app.",
-    "Sul computer le app hanno le stesse proporzioni del CRM (barra, testi e icone più piccoli). La dimensione del testo si cambia da Impostazioni."
-   ]
-  },
-  {
-   "id": "2026-12-02-mappa-2",
-   "data": "2026-12-02",
-   "app": "mappa",
-   "titolo": "Cruscotto: filtro Team",
-   "voci": [
-    "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team."
-   ]
-  },
-  {
-   "id": "2026-12-02-mappa-1",
-   "data": "2026-12-02",
-   "app": "mappa",
-   "titolo": "Cruscotto: singole persone, classifica e dati fino al giorno in cui ci sono",
-   "voci": [
-    "Nel Carico del team, con «Persona», si vedono riquadri e andamento di una sola persona, confrontati con il team. Anche un tocco su una persona nel confronto la sceglie.",
-    "«Confronto e classifica tra persone»: posizione 1°, 2°, 3°…, nuova misura «Email CRM» (al giorno) e la riga «In evidenza nel periodo» con chi ha più ore, più mail, più email nel CRM e l'occupazione più alta entro il 100%.",
-    "Il periodo in corso si conta fino a oggi: i giorni che devono ancora arrivare non abbassano più occupazione e medie («Mostra anche i giorni pianificati» per vederli).",
-    "Nuova sezione «Email del CRM e daily task»: avvisa se mancano giorni nell'export del CRM, conta le email solo nei giorni con i dati e segnala i giorni con email nel CRM ma senza daily task. Lo stesso avviso è in Report CRM.",
-    "Le stesse informazioni sono nella presentazione PowerPoint."
-   ]
-  },
-  {
-   "id": "2026-12-01-mappa-4",
-   "data": "2026-12-01",
-   "app": "mappa",
-   "titolo": "Festivi, consegne, pianificatore, ore fatte e competenze",
-   "voci": [
-    "Festivi italiani, Pasquetta, santo patrono e chiusure aziendali non contano più come giorni lavorativi: in Mappa compaiono come «FEST» e le ore disponibili scendono. I progetti a periodo che attraversano un festivo finiscono un giorno dopo.",
-    "Nel progetto si può scrivere la data di consegna promessa: nell'elenco e nel Cruscotto («Consegne e ritardi») si vede se il progetto finisce in tempo o in ritardo.",
-    "Nuova sezione «Pianifica»: si trascinano i progetti tra settimane e persone e si vedono subito le percentuali. Si salvano solo i propri progetti; per gli altri si copia la proposta.",
-    "Nuova sezione «Ore fatte»: ogni settimana ognuno conferma le ore lavorate (anche con «Uguali al pianificato»). Nel Cruscotto il confronto ore fatte / pianificate.",
-    "In «Persone» ognuno segna le proprie competenze; in Richieste e negli allarmi si vede chi ha spazio e cosa sa fare.",
-    "Nel Cruscotto: linea del tempo dei progetti e pulsante «Riepilogo della settimana» (testo da copiare o mandare per email, e presentazione della settimana).",
-    "La presentazione PowerPoint ha le nuove pagine Consegne e ritardi, Linea del tempo e Ore fatte."
-   ]
-  },
-  {
-   "id": "2026-12-01-mappa-3",
-   "data": "2026-12-01",
-   "app": "mappa",
-   "titolo": "Assenze, allarmi di sovraccarico e calendario dell'anno",
-   "voci": [
-    "Nuova sezione «Assenze» nel menu: ognuno segna ferie, permessi, trasferte e formazione (giornata intera o solo alcune ore). Nei giorni di assenza le ore disponibili si abbassano da sole in Mappa, Home, storico, Cruscotto e presentazione, quindi l'occupazione è quella vera. In Mappa i giorni di assenza sono rigati (FER, PER, TRA, FOR). Annullare un'assenza non la cancella.",
-    "Allarmi: per i prossimi 10 giorni lavorativi il Cruscotto mostra chi è oltre le ore disponibili (in rosso, con i giorni), chi è quasi pieno e chi ha spazio per nuovi lavori; in Home compare il riquadro «Attenzione ai carichi» quando qualcuno è in sovraccarico.",
-    "Calendario dell'anno nel Cruscotto: un quadretto per ogni giorno lavorativo, colorato con le ore pianificate sulle ore disponibili, per tutto il team o per una persona.",
-    "I «giorni oltre» ora contano le ore disponibili vere (per esempio ore pianificate in un giorno di ferie).",
-    "Anche nella presentazione PowerPoint: ore disponibili con le assenze tolte, nuove diapositive «Sovraccarichi e spazio libero», «Calendario del periodo» e «Assenze del periodo», colonna Assenze nel dettaglio per persona."
-   ]
-  },
-  {
-   "id": "2026-12-01-mappa-2",
-   "data": "2026-12-01",
-   "app": "mappa",
-   "titolo": "Cruscotto: andamenti a scelta e presentazione PowerPoint",
-   "voci": [
-    "Tocca un riquadro del Carico del team (ore, occupazione, quota daily task, progetti, daily task, difficoltà, giorni oltre 8 h): il grafico «Andamento» mostra la linea del suo andamento giorno per giorno, settimana per settimana o mese per mese, con la media del periodo e, per confronto, la linea del periodo precedente o dello stesso periodo dell'anno prima (sotto: media, massimo, minimo e differenza in %). Si può scegliere anche con i pulsanti sopra il grafico.",
-    "Nuovo pulsante «Presentazione PowerPoint»: scegli il periodo (questa settimana, mese scorso, trimestre… oppure dal–al) e scarichi un file .pptx con riepilogo, andamento delle ore, occupazione, carico per persona, dettaglio, progetti e daily task. Gli andamenti sono linee con la media del periodo e il periodo di confronto; i grafici si possono modificare in PowerPoint."
-   ]
-  },
-  {
-   "id": "2026-12-01-mappa-1",
-   "data": "2026-12-01",
-   "app": "mappa",
-   "titolo": "Report CRM: filtri che si toccano",
-   "voci": [
-    "Tocca il riquadro di un responsabile (o la sua riga nella tabella) per vedere sotto solo le sue attività: grafici, giorni, settimane, temi, dati e CSV. «Attività totali» o «Mostra tutti» tolgono il filtro.",
-    "Tocca «Giorno di picco» per vedere solo quel giorno.",
-    "Nuovo periodo «Ultima settimana»; il pulsante del periodo scelto resta evidenziato. I periodi partono dall'ultima attività importata («Mese di novembre» invece di «Mese in corso»)."
-   ]
-  },
-  {
-   "id": "2026-11-29-mappa-1",
-   "data": "2026-11-29",
-   "app": "mappa",
-   "titolo": "Mappa carichi: nuovo menu laterale",
-   "voci": [
-    "Da computer: a sinistra c'è sempre una colonna di icone con tutte le sezioni; passandoci sopra si allarga e mostra i nomi. Con la puntina in alto resta aperta.",
-    "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti» e «Ufficio tecnico».",
-    "È lo stesso menu di Progettazione LPS."
-   ]
-  },
-  {
-   "id": "2026-11-28-tutte-2",
-   "data": "2026-11-28",
-   "app": "tutte",
-   "titolo": "La ricerca perdona gli errori di battitura",
-   "voci": [
-    "In Prodotti OBO, se una parola è scritta male («casetta livelabile», «udhmoe») l'app cerca con la parola giusta e te lo dice",
-    "Lo stesso nella ricerca del progetto (Zavorra WRR, Mappa carichi): un nome scritto con un errore trova comunque il progetto",
-    "I numeri non vengono mai corretti: codici articolo e numeri CRM devono essere esatti"
-   ],
-   "titolo_en": "Search forgives typos",
-   "voci_en": [
-    "In OBO Products a misspelt word is searched with the right spelling, and the app tells you",
-    "Same in the project search (WRR ballast, workload map): a name with a typo still finds the project",
-    "Numbers are never corrected: article codes and CRM numbers must be exact"
-   ],
-   "per": [
-    "prodotti"
-   ]
-  },
-  {
-   "id": "2026-11-28-tutte-1",
-   "data": "2026-11-28",
-   "app": "tutte",
-   "titolo": "Cerca il progetto per numero CRM, nome o comune",
-   "voci": [
-    "In Zavorra WRR il campo «Progetto» è una ricerca: scrivi numero CRM, nome o comune e scegli dall'elenco",
-    "Nella Mappa carichi il filtro «Progetto» si cerca allo stesso modo (CRM, nome, persona)"
-   ],
-   "titolo_en": "Find the project by CRM number, name or town",
-   "voci_en": [
-    "In WRR ballast the «Project» field is a search: type CRM number, name or town and pick from the list",
-    "In the workload map the «Project» filter works the same way (CRM, name, person)"
-   ],
-   "per": [
-    "zavorra"
-   ]
-  },
-  {
-   "id": "2026-11-27-zavorra-5",
-   "data": "2026-11-27",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: luogo dell'impianto, stemma e vento nella relazione",
-   "voci": [
-    "Cerchi il comune o l'indirizzo dell'impianto: l'app trova da sola zona di vento e altitudine e calcola la raffica di picco del sito",
-    "Nella relazione per il cliente compaiono comune, stemma del Comune e la tabella con i valori del vento del sito",
-    "Nel risultato vedi il disegno in scala del telaio con le apparecchiature"
-   ],
-   "titolo_en": "WRR ballast: site location, coat of arms and wind in the report",
-   "voci_en": [
-    "Search the town or address of the plant: the app finds wind zone and altitude and computes the site peak gust",
-    "The customer report shows town, municipal coat of arms and the table with the site wind values",
-    "The result shows a scale drawing of the frame with the equipment"
-   ]
-  },
-  {
-   "id": "2026-11-27-zavorra-4",
-   "data": "2026-11-27",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: vento dal luogo e passi più chiari",
-   "voci": [
-    "Se non conosci la velocità del vento, la calcoli dal luogo: zona d'Italia, altitudine, altezza del telaio dal suolo e tipo di zona intorno (NTC 2018), poi la usi con un tocco",
-    "Titoli dei passi riscritti (scegli il telaio e il vento, cosa monti, quanta zavorra serve) e risultato con il conto in chiaro: tabella OBO meno peso delle apparecchiature",
-    "Spiegato da dove vengono i numeri: tabelle OBO delle istruzioni di montaggio"
-   ],
-   "titolo_en": "WRR ballast: wind from the site and clearer steps",
-   "voci_en": [
-    "If you don't know the wind speed, compute it from the site: Italian wind zone, altitude, frame height above ground and surroundings (NTC 2018), then use it with one tap",
-    "Step titles rewritten and result with the sum spelled out: OBO table minus equipment weight",
-    "Explains where the numbers come from: the OBO tables in the mounting instructions"
-   ]
-  },
-  {
-   "id": "2026-11-27-hub-13",
-   "data": "2026-11-27",
-   "app": "hub",
-   "titolo": "Tutte le app visibili e richiesta di accesso",
-   "voci": [
-    "Nella pagina iniziale vedi anche le app di OBO Hub che non hai ancora: un lucchetto le distingue",
-    "Toccando una di queste app leggi cosa puoi fare e mandi la richiesta di accesso all'amministratore, anche con una nota",
-    "Dopo l'invio la scheda mostra «Richiesta inviata» con la data; quando l'amministratore approva, l'app si apre normalmente"
-   ],
-   "titolo_en": "All apps visible and access request",
-   "voci_en": [
-    "The home page also shows the OBO Hub apps you don't have yet, marked with a padlock",
-    "Tap one of them to read what it does and send an access request to the administrator, with an optional note",
-    "After sending, the card shows «Request sent» with the date; once the administrator approves, the app opens normally"
-   ]
-  },
-  {
-   "id": "2026-11-27-tutte-1",
-   "data": "2026-11-27",
-   "app": "tutte",
-   "titolo": "Avviso «Attenzione: perderai i dati» quando esci senza salvare",
-   "voci": [
-    "Zavorra WRR: se hai cambiato il calcolo e non l'hai ancora salvato nel progetto (sezione 5), uscendo dall'app compare l'avviso con «Resta qui», «Salva ed esci» o «Esci senza salvare»",
-    "Mappa carichi: lo stesso avviso se esci con un progetto o un daily task scritto ma non salvato",
-    "Vale per i link verso OBO Hub e le altre app; se chiudi o ricarichi la scheda avvisa il browser"
-   ],
-   "per": [
-    "zavorra"
-   ]
-  },
-  {
-   "id": "2026-11-25-zavorra-3",
-   "data": "2026-11-25",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: relazione da mandare al cliente",
-   "voci": [
-    "Nuova sezione «Relazione per il cliente»: cliente, impianto, luogo, numero progetto e note",
-    "«Apri relazione» crea il documento OBO da stampare o salvare in PDF; «Scarica Word» lo scarica in .docx da modificare",
-    "La relazione contiene telaio, apparecchiature, metodo, risultato, zavorra per tutte le velocità del vento e le verifiche a cura del progettista",
-    "Le apparecchiature montate sul telaio sono elencate numerate con pesi e aree totali e disegnate in scala sotto la tettoia (lato A e lato B per i telai bifacciali)",
-    "I dati della relazione si salvano insieme al calcolo nel progetto"
-   ],
-   "titolo_en": "WRR ballast: report for the customer",
-   "voci_en": [
-    "New «Customer report» section: customer, installation, place, project number and notes",
-    "«Open report» creates the OBO document to print or save as PDF; «Download Word» saves it as .docx",
-    "The report includes frame, devices, method, result, ballast for every wind speed and the checks left to the designer",
-    "Devices mounted on the frame are listed with numbers, total weights and areas, and drawn to scale under the canopy (side A and B for double-sided frames)",
-    "Report data is saved with the calculation in the project"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-6",
-   "data": "2026-11-24",
-   "app": "hub",
-   "titolo": "Progetti: anche quelli dei colleghi, in sola lettura",
-   "voci": [
-    "Nella pagina Progetti si vedono anche i progetti dei colleghi non condivisi con te, in sola lettura (soluzioni, calcoli zavorra, torrette, carichi della Mappa)",
-    "Di base sono filtrati solo i tuoi: filtri «I miei», «Condivisi con me», «Dei colleghi», «Tutti», insieme ai filtri per app",
-    "Su un progetto di un collega «Chiedi la condivisione» prepara la mail al proprietario"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-5",
-   "data": "2026-11-24",
-   "app": "hub",
-   "titolo": "Progetto unico per tutte le app",
-   "voci": [
-    "Nuova app «Progetti» in OBO Hub: un solo progetto con il numero CRM contiene le soluzioni di tutte le app",
-    "Per ogni progetto: apri in Progettazione LPS, calcoli della zavorra WRR, configurazioni delle torrette e carichi della Mappa con lo stesso CRM; da qui si crea anche un calcolo o una configurazione nuovi",
-    "Configuratore torrette: la configurazione si salva da sola nel progetto scelto (prima restava solo nel browser)",
-    "Zavorra WRR: il calcolo si collega al progetto unico; «Tutti i progetti» porta alla pagina del progetto",
-    "I progetti condivisi con i colleghi mostrano a tutti le stesse soluzioni",
-    "Progetti: filtri per app (Progettazione LPS, Zavorra WRR, Torrette, Condivisi con me) con il numero di progetti, e icone delle soluzioni su ogni progetto dell'elenco"
-   ]
-  },
-  {
-   "id": "2026-11-24-zavorra-2",
-   "data": "2026-11-24",
-   "app": "zavorra",
-   "titolo": "Zavorra WRR: 6 telai e calcoli nei progetti",
-   "voci": [
-    "Aggiunti i telai a parete WRR W1000 (5904005) e WRR W1500 (5904007): non si zavorrano, l'app dà la spinta del vento sulle apparecchiature per scegliere i tasselli",
-    "Ogni calcolo è un progetto: numero CRM, nome, cliente e collegamento a un progetto di Progettazione LPS (anche condiviso)",
-    "Il calcolo aperto si salva da solo e si riapre dove l'avevi lasciato, su qualsiasi dispositivo; ogni versione precedente resta nello storico",
-    "Ricerca nei calcoli salvati; dalla sezione Prodotti anche i telai a parete aprono il calcolatore"
-   ]
-  },
-  {
-   "id": "2026-11-24-zavorra-1",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Nuova app: Zavorra telai inverter WRR",
-   "voci": [
-    "Calcolo della zavorra dei telai OBO Magic PV Mount WRR F1000, F1500, D1000, D1500 (cap. 11 e tabelle 5–8 delle istruzioni OBO): vento, apparecchiature, controllo del telaio, tabella per tutte le velocità e testo per email",
-    "Stessa barra, colori e accesso delle altre app di OBO Hub; i quattro telai con foto e link a obo.it",
-    "Nella sezione Prodotti OBO le schede dei telai WRR hanno «Calcola la zavorra», che apre l'app con il telaio già scelto",
-    "Archivio dei calcoli con il tuo account (serve il SQL 14 zavorra-wrr.sql); i calcoli salvati non si cancellano"
-   ],
-   "per": [
-    "zavorra"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-4",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Novità visibili a tutti",
-   "voci": [
-    "Pulsante «Novità» nella barra di OBO Hub (anche per visitatori e prima dell'accesso), nel Menu della Mappa carichi, nel Configuratore torrette e nel Menu di Progettazione LPS",
-    "La pagina Novità mostra tutti gli aggiornamenti pubblicati, dal più recente; il testo da inviare per email è in fondo, da aprire"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-2",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Nomi delle persone uniformi",
-   "voci": [
-    "In OBO Hub e nella Mappa carichi i nomi delle persone si vedono con il COGNOME tutto maiuscolo e il Nome con solo l'iniziale maiuscola (es. Marco LO VETERE); anche il saluto usa il nome scritto correttamente",
-    "Cambia solo come i nomi si vedono: persone, progetti e dati salvati restano com'erano"
-   ]
-  },
-  {
-   "id": "2026-11-23-prodotti-2",
-   "data": "2026-11-23",
-   "app": "prodotti",
-   "titolo": "Prodotti OBO: Excel con categoria, famiglia di listino e Strat ID",
-   "voci": [
-    "I download sono ora veri file Excel (.xlsx) in stile OBO: intestazione colorata, prima riga bloccata, filtri già attivi, descrizioni pulite",
-    "Colonne nuove Settore, Famiglia, Gruppo e Sottogruppo di obo.it",
-    "Famiglia sconto del listino METEL, Strat ID 1 e Strat ID 2 (es. 0210 → 2 e 100, 1110 → 11 e 100), ETIM e se l'articolo è nel listino: scegli il file del listino con \"Scegli listino METEL dal PC\" (resta salvato sul dispositivo)",
-    "Nuovo download \"Nel listino ma non su obo.it\" nella vista Novità, per vedere gli articoli da aggiungere"
-   ],
-   "titolo_en": "OBO products: Excel with category, price-list family and Strat ID",
-   "voci_en": [
-    "Downloads are now real Excel files (.xlsx) in OBO style: coloured header, frozen first row, filters on, clean descriptions",
-    "New columns Area, Family, Group and Subgroup from obo.it",
-    "METEL discount family, Strat ID 1 and Strat ID 2 (e.g. 0210 → 2 and 100, 1110 → 11 and 100), ETIM and whether the item is in the price list: choose the price list file with \"Choose METEL price list\" (kept on the device)",
-    "New download \"In price list, not on obo.it\" in the New view"
-   ]
-  },
-  {
-   "id": "2026-11-20-prodotti-1",
-   "data": "2026-11-20",
-   "app": "prodotti",
-   "titolo": "Novità prodotti con lo storico e download in Excel",
-   "voci": [
-    "Corretto: la sezione Novità e il riquadro \"Nuovi prodotti OBO\" della pagina iniziale ora si vedono",
-    "In Novità, oltre ai prodotti in evidenza su OBO.global, l'elenco dei nuovi prodotti del catalogo divisi per mese, con scelta del periodo (3 mesi, 6 mesi, 1 anno, 2 anni, tutti)",
-    "Pulsante \"Scarica Excel\" per le novità, per i risultati di una ricerca, per la ricerca di più codici e per il catalogo completo",
-    "Il riquadro della pagina iniziale mostra i prodotti in evidenza e gli ultimi arrivati su obo.it"
-   ]
-  },
-  {
-   "id": "2026-11-19-hub-2",
-   "data": "2026-11-19",
-   "app": "tutte",
-   "titolo": "Cambio password ogni 90 giorni",
-   "voci": [
-    "La password di OBO Hub scade dopo 90 giorni dall'ultimo cambio: al primo accesso dopo la scadenza viene chiesta una nuova password, diversa da quella attuale",
-    "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS)"
-   ],
-   "titolo_en": "Password change every 90 days",
-   "voci_en": [
-    "OBO Hub passwords expire 90 days after the last change: at the first sign-in after expiry a new password is required",
-    "Applies to all apps; admins can choose 60, 90, 180 days or no expiry"
-   ]
-  },
-  {
-   "id": "2026-11-19-hub-1",
-   "data": "2026-11-19",
-   "app": "hub",
-   "titolo": "Prodotti OBO: novità solo da OBO.global",
-   "voci": [
-    "In Prodotti OBO le novità sono ora solo i nuovi prodotti presentati su OBO.global, con la pagina italiana di obo.it quando c'è",
-    "Un nuovo prodotto di OBO.global che non ha ancora la pagina italiana si trova lo stesso con la ricerca, con l'etichetta NUOVO e il link a OBO.global",
-    "Il filtro \"Solo novità\" e l'etichetta NUOVO seguono gli stessi prodotti"
-   ],
-   "titolo_en": "OBO Products: new items only from OBO.global",
-   "voci_en": [
-    "In OBO Products the new items are now only the new products presented on OBO.global, with the Italian obo.it page when available",
-    "A new OBO.global product without an Italian page yet can still be found with the search, labelled NEW and linked to OBO.global",
-    "The \"New only\" filter and the NEW label follow the same products"
-   ]
-  },
-  {
-   "id": "2026-11-18-mappa-1",
-   "data": "2026-11-18",
-   "app": "mappa",
-   "titolo": "Cruscotto del team e ore dei daily task in evidenza",
-   "voci": [
-    "Nuova pagina Cruscotto: in un'unica pagina il carico del team per settimana, mese, trimestre o anno, con confronto tra persone per ore, occupazione, progetti, numero di daily task, mail, difficoltà, priorità e giorni oltre 8 ore, andamento nel tempo e tabella da copiare in Excel o Teams",
-    "Mappa carichi: la parte di ore dedicata ai daily task si vede con una banda verde in ogni cella; si può scegliere di vedere tutto, solo i progetti o solo i daily task, e il totale mostra progetti (P) e daily task (D)",
-    "Carico per persona: ora anche per settimana, con le barre divise tra progetti e daily task",
-    "Daily task: il tempo di gestione si scrive in minuti, con qualsiasi valore (es. 7, 25, 95)"
-   ],
-   "titolo_en": "Team dashboard and daily task hours highlighted",
-   "voci_en": [
-    "New Dashboard page: team workload by week, month, quarter or year in one place, comparing people by hours, occupancy, projects, number of daily tasks, emails, difficulty, priority and days over 8 hours, with trend and a table to copy into Excel or Teams",
-    "Workload map: the share of daily task hours shows as a green band in each cell; view everything, projects only or daily tasks only, and the total shows projects (P) and daily tasks (D)",
-    "Workload per person: now also by week, with bars split between projects and daily tasks",
-    "Daily task: handling time is entered in minutes, any value (e.g. 7, 25, 95)"
-   ]
-  },
-  {
-   "id": "2026-11-17-hub-1",
-   "data": "2026-11-17",
-   "app": "hub",
-   "titolo": "Nuovi prodotti OBO in prima pagina",
-   "voci": [
-    "Il riquadro della pagina iniziale ora mostra i nuovi prodotti in evidenza su OBO.global, con la pagina italiana di obo.it",
-    "Tolte le notizie OBO dal riquadro, dalla ricerca e da Prodotti OBO"
-   ],
-   "titolo_en": "New OBO products on the home page",
-   "voci_en": [
-    "The home page box now shows the new products highlighted on OBO.global, with the Italian obo.it page",
-    "OBO news removed from the box, the search and OBO Products"
-   ]
-  },
-  {
-   "id": "2026-11-17-mappa-2",
-   "data": "2026-11-17",
-   "app": "mappa",
-   "titolo": "Daily task: tempo di gestione e grafico del carico",
-   "voci": [
-    "Ogni attività del Daily task ha il tempo di gestione: queste ore contano anche nella Mappa dei carichi",
-    "Report per settimana o per mese, con un grafico come la mappa (persona per giorno) e le ore tecniche e commerciali",
-    "Filtri in alto per persone, progetto, priorità e stato su dashboard, mappa ed elenco progetti",
-    "Pagina Persone: spiegate le ore dei progetti e aggiunte le mail e le ore dei daily task degli ultimi 30 giorni"
-   ],
-   "titolo_en": "Daily tasks: handling time and workload chart",
-   "voci_en": [
-    "Every daily task has its handling time: these hours also count in the workload map",
-    "Weekly or monthly report, with a map-style chart (person by day) and technical and commercial hours",
-    "Filters at the top for people, project, priority and status on dashboard, map and project list",
-    "People page: project hours explained, plus emails and daily-task hours of the last 30 days"
-   ]
-  },
-  {
-   "id": "2026-11-16-mappa-1",
-   "data": "2026-11-16",
-   "app": "mappa",
-   "titolo": "Nuova sezione Daily task e nuovo progetto vuoto",
-   "voci": [
-    "Nuova voce Daily task: registra ogni giorno quante e quali mail tecniche o commerciali hai gestito, con priorità e difficoltà",
-    "Report settimanale scaricabile in CSV",
-    "\"+ Nuovo progetto\" si apre vuoto: periodo, date e ore li scegli tu"
-   ],
-   "titolo_en": "New Daily tasks section and empty new project",
-   "voci_en": [
-    "New Daily tasks entry: record every day how many and which technical or commercial emails you handled, with priority and difficulty",
-    "Weekly report downloadable as CSV",
-    "\"+ New project\" opens empty: you choose period, dates and hours"
-   ]
-  },
-  {
-   "id": "2026-11-11-hub-1",
-   "data": "2026-11-11",
-   "app": "hub",
-   "titolo": "Filtri nella ricerca di OBO Hub",
-   "voci": [
-    "In cima ai risultati i filtri Tutto, App e sezioni, Progetti, Prodotti e Notizie, con il numero di risultati",
-    "Scegliendo un filtro si vede l'elenco completo di quel tipo (fino a 30 prodotti)"
-   ],
-   "titolo_en": "Filters in the OBO Hub search",
-   "voci_en": [
-    "At the top of the results: All, Apps and sections, Projects, Products and News filters, with the number of results",
-    "Choosing a filter shows the full list of that type (up to 30 products)"
-   ]
-  },
-  {
-   "id": "2026-11-10-tutte-2",
-   "data": "2026-11-10",
-   "app": "tutte",
-   "titolo": "Stesso aspetto in tutte le app, privacy e condizioni d'uso",
-   "voci": [
-    "Stessa barra con il logo, stesso pulsante \"Aspetto\" e stesso piè di pagina nelle app di OBO Hub",
-    "Nuove pagine Privacy e Condizioni d'uso, collegate in fondo a ogni app"
-   ],
-   "titolo_en": "Same look in every app, privacy and terms of use",
-   "voci_en": [
-    "Same bar with the logo, same \"Display\" button and same footer in the OBO Hub apps",
-    "New Privacy and Terms of use pages, linked at the bottom of every app"
-   ]
-  },
-  {
-   "id": "2026-11-10-hub-2",
-   "data": "2026-11-10",
-   "app": "hub",
-   "titolo": "Ricerca unica in OBO Hub",
-   "voci": [
-    "Nella pagina iniziale una sola casella cerca in app e sezioni, prodotti e notizie OBO e nei tuoi progetti salvati di Progettazione LPS",
-    "Il numero d'articolo esatto compare per primo; \"Tutti i risultati\" apre la ricerca completa in Prodotti OBO",
-    "Un progetto trovato si apre direttamente in Progettazione LPS",
-    "Premi / sulla tastiera per andare subito alla ricerca"
-   ],
-   "titolo_en": "One search box in OBO Hub",
-   "voci_en": [
-    "On the home page one box searches apps and sections, OBO products and news, and your saved LPS Design projects",
-    "The exact article number comes first; \"All results\" opens the full search in OBO products",
-    "A project you find opens directly in LPS Design",
-    "Press / on the keyboard to jump to the search"
-   ]
-  },
-  {
-   "id": "2026-11-10-prodotti-2",
-   "data": "2026-11-10",
-   "app": "prodotti",
-   "titolo": "Prodotti OBO: foto, descrizioni e filtri per famiglia",
-   "voci": [
-    "Foto per tutti i prodotti, anche nell'elenco dei risultati",
-    "Descrizione completa e categoria lette dalla pagina di ogni prodotto su obo.it",
-    "Nuovi filtri Famiglia e Gruppo nella ricerca, con il numero di prodotti",
-    "Nella copia per Excel dei codici c'è anche la categoria"
-   ],
-   "titolo_en": "OBO products: photos, descriptions and family filters",
-   "voci_en": [
-    "Photos for every product, also in the results list",
-    "Full description and category read from each product page on obo.it",
-    "New Family and Group filters in the search, with product counts",
-    "The code list copied for Excel now includes the category"
-   ]
-  },
-  {
-   "id": "2026-11-10-hub-1",
-   "data": "2026-11-10",
-   "app": "hub",
-   "titolo": "Nuova app Prodotti OBO e novità in evidenza",
-   "titolo_en": "New OBO products app and highlighted news",
-   "voci": [
-    "Nuova app \"Prodotti OBO\": tutto il catalogo di obo.it (oltre 10.000 prodotti), aggiornato ogni notte",
-    "Ricerca in un'unica casella su prodotti, articoli e notizie, come sul sito OBO, con le parole cercate evidenziate",
-    "Più codici d'articolo insieme: incolla un elenco e copia il risultato per Excel",
-    "Nella pagina iniziale di OBO Hub: prodotti nuovi e ultime notizie OBO"
-   ],
-   "voci_en": [
-    "New \"OBO products\" app: the whole obo.it catalogue (over 10,000 products), updated every night",
-    "One search box for products, articles and news, as on the OBO website, with matches highlighted",
-    "Several article codes at once: paste a list and copy the result for Excel",
-    "On the OBO Hub home page: new products and latest OBO news"
-   ]
-  },
-  {
-   "id": "2026-11-09-tutte-1",
-   "data": "2026-11-09",
-   "app": "tutte",
-   "titolo": "Novità degli aggiornamenti sempre visibili",
-   "titolo_en": "Update notes always visible",
-   "voci": [
-    "Quando esce una versione nuova la barra \"Aggiorna app\" mostra anche cosa cambia",
-    "Dopo l'aggiornamento le novità compaiono una volta in un riquadro, finché non premi \"Ho capito\""
-   ],
-   "voci_en": [
-    "When a new version is out the \"Update app\" bar also shows what changes",
-    "After updating, the news appears once in a box until you press \"Got it\""
-   ]
-  },
-  {
-   "id": "2026-11-09-hub-1",
-   "data": "2026-11-09",
-   "app": "hub",
-   "titolo": "Uscita e aspetto",
-   "titolo_en": "Sign-out and appearance",
-   "voci": [
-    "\"Esci\" chiude la sessione di tutte le app e riporta alla schermata di accesso",
-    "Scorrimento con la rotellina del mouse sistemato nell'app installata su PC",
-    "Dimensione del testo solo nel menu \"Aspetto\""
-   ],
-   "voci_en": [
-    "\"Sign out\" closes the session of all apps and returns to the sign-in screen",
-    "Mouse wheel scrolling fixed in the installed PC app",
-    "Text size only in the \"Display\" menu"
-   ]
-  },
-  {
-   "id": "2026-11-09-mappa-1",
-   "data": "2026-11-09",
-   "app": "mappa",
-   "titolo": "Aspetto e uscita",
-   "titolo_en": "Appearance and sign-out",
-   "voci": [
-    "Dimensione del testo, tema e lingua nel menu \"Aspetto\", uguali a OBO Hub",
-    "\"Esci\" riporta alla schermata di accesso di OBO Hub"
-   ],
-   "voci_en": [
-    "Text size, theme and language in the \"Display\" menu, same as OBO Hub",
-    "\"Sign out\" returns to the OBO Hub sign-in screen"
-   ]
+  "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'. Ogni utente vede solo le novità delle app che può usare (campo app; per le voci «tutte» il campo facoltativo per: elenco delle app interessate, ne basta una). Le voci «hub» sono per tutti. Mai novità su funzioni da amministratore.",
+  "aggiornamenti": [
+    {
+      "id": "2026-12-17-zavorra-1",
+      "data": "2026-12-17",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: controllo della pioggia di traverso",
+      "voci": [
+        "Con i telai bifacciali D il controllo del telaio dice se la tettoia ripara la faccia frontale di inverter e quadri dalla pioggia di traverso. Lo trovi anche nella relazione. È una verifica indicativa; per i telai F serve ancora il disegno quotato."
+      ]
+    },
+    {
+      "id": "2026-12-17-hub-1",
+      "data": "2026-12-17",
+      "app": "hub",
+      "titolo": "Nascondi le app che non usi",
+      "voci": [
+        "Nella pagina iniziale, tasto destro su un'app e «Nascondi app». Sotto i riquadri trovi «Mostra» per rivederle."
+      ]
+    },
+    {
+      "id": "2026-12-16-torrette-1",
+      "data": "2026-12-16",
+      "app": "torrette",
+      "titolo": "Torrette: guida più precisa",
+      "voci": [
+        "La guida propone solo sistemi compatibili con le risposte già date; corretto il limite di rivestimento della GES 9.",
+        "Cassette: box portafrutti per le disaccoppiate e coperchio tubo (7428140) automatico in distinta."
+      ]
+    },
+    {
+      "id": "2026-12-14-tutte-1",
+      "data": "2026-12-14",
+      "app": "tutte",
+      "titolo": "Sopralluogo: rifai o elimina una foto",
+      "voci": [
+        "Nel sopralluogo di Torrette, Progettazione LPS e Antincendio, aprendo i dettagli di una foto ci sono due pulsanti nuovi.",
+        "«Rifai la foto»: se la foto non ti piace ne scatti un'altra anche dopo averla salvata; didascalia, nota e vocali restano.",
+        "«Elimina la foto»: toglie la foto dal sopralluogo insieme alla sua nota e ai suoi messaggi vocali, dopo una conferma."
+      ],
+      "per": [
+        "torrette",
+        "lps",
+        "antincendio"
+      ]
+    },
+    {
+      "id": "2026-12-14-antincendio-1",
+      "data": "2026-12-14",
+      "app": "antincendio",
+      "titolo": "Nuova app: Antincendio",
+      "voci": [
+        "C'è una nuova app, Antincendio, con il sopralluogo da telefono o tablet: funziona anche senza rete, come quello di Progettazione LPS.",
+        "Le foto si dividono per tipo: attraversamenti da sigillare, compartimentazioni esistenti, canaline e cavi, particolari da ricordare, impianti esistenti e altro. Ogni foto ha didascalia e nota, scritta o dettata, e messaggi vocali.",
+        "Il sopralluogo si salva nello stesso progetto (stesso numero CRM) delle altre app; se il progetto non c'è ancora si crea da lì. L'app si chiede dalla pagina iniziale di OBO Hub."
+      ]
+    },
+    {
+      "id": "2026-12-13-zavorra-1",
+      "data": "2026-12-13",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: si parte dalle apparecchiature",
+      "voci": [
+        "I passi del calcolo hanno un ordine nuovo: prima le apparecchiature da montare, poi il vento del posto, poi il telaio. Risultato, relazione e progetto restano dopo."
+      ]
+    },
+    {
+      "id": "2026-12-12-mappa-1",
+      "data": "2026-12-12",
+      "app": "mappa",
+      "titolo": "Mappa carichi: ordina i progetti per data",
+      "voci": [
+        "Nella barra dei filtri c'è «Ordina»: puoi mettere i progetti in ordine di data di inizio o di data di fine, dalle più vicine o dalle più lontane.",
+        "Vale in tutti gli elenchi di progetti (tabella dei progetti, colonne delle priorità, dettaglio del giorno) e resta scelto finché non lo cambi; «Come adesso» riporta l'ordine di prima.",
+        "Nel menu a sinistra non ci sono più «Novità» e la lingua: si trovano solo in alto a destra."
+      ]
+    },
+    {
+      "id": "2026-12-11-torrette-1",
+      "data": "2026-12-11",
+      "app": "torrette",
+      "titolo": "Torrette: cassette disaccoppiate con i codici giusti",
+      "voci": [
+        "Le cassette disaccoppiate (dimensione 4 e 9) hanno ora tutti i codici: inox con uscita laterale o con tubo telescopico, ottone con uscita laterale, per rivestimento di 20 o 25 mm.",
+        "Sono solo quadrate e solo per pavimento flottante: la versione rotonda non c'è più e per il massetto l'app indica la cassetta livellabile.",
+        "In distinta entra da solo il coperchio di montaggio DUG, obbligatorio sul flottante, e con il tubo telescopico anche il coperchio art. 7428140."
+      ]
+    },
+    {
+      "id": "2026-12-10-mappa-1",
+      "data": "2026-12-10",
+      "app": "mappa",
+      "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
+      "voci": [
+        "A inizio settimana, se non sono stati caricati i dati del CRM della settimana scorsa, la Mappa carichi è temporaneamente bloccata per tutti: compare un avviso che dice fino a che giorno arrivano i dati e fino a quando servono.",
+        "Resta aperto solo «Report CRM»: lì si carica l'export «Closed Activities» del CRM con «Importa». Basta che lo faccia una persona; appena i dati ci sono, la Mappa si sblocca da sola per tutti."
+      ]
+    },
+    {
+      "id": "2026-12-10-hub-1",
+      "data": "2026-12-10",
+      "app": "hub",
+      "titolo": "Ricerca a voce",
+      "voci": [
+        "Nella casella di ricerca in alto c'è un microfono: lo premi, dici cosa cerchi e il testo compare nella casella come se lo avessi scritto. Premi di nuovo per fermarlo.",
+        "Funziona con Chrome, Edge e Safari (la prima volta il browser chiede il permesso per il microfono); dove non è disponibile il microfono non compare. Dal telefono compare dopo aver toccato la lente."
+      ]
+    },
+    {
+      "id": "2026-12-08-hub-1",
+      "data": "2026-12-08",
+      "app": "hub",
+      "titolo": "Progetti: eliminare un progetto con i suoi file",
+      "voci": [
+        "Chi ha creato un progetto può eliminarlo dalla pagina Progetti (riquadro «Elimina progetto») e da Progettazione LPS → Progetti.",
+        "Insieme al progetto vengono cancellati per sempre anche i suoi file (documentazione e foto del sopralluogo, compresi quelli caricati dai colleghi): l'app mostra quanti sono e quanto pesano e chiede di confermare, perché non si possono recuperare."
+      ]
+    },
+    {
+      "id": "2026-12-06-spd-3",
+      "data": "2026-12-06",
+      "app": "spd",
+      "titolo": "Conversione SPD: alternative OBO da 280 V",
+      "voci": [
+        "Sulle reti 230/400 V (non IT) l'app propone anche gli SPD OBO da 280 V al posto di quelli di altre marche con Uc più alta (per esempio 335 V), e lo scrive nel commento della proposta.",
+        "Nella tabella condivisa, accanto a ogni SPD delle altre marche, ci sono ora l'alternativa OBO proposta, la corrispondenza e un commento con le differenze da controllare."
+      ]
+    },
+    {
+      "id": "2026-12-06-spd-2",
+      "data": "2026-12-06",
+      "app": "spd",
+      "titolo": "Conversione SPD: scegli lo SPD dall'impianto",
+      "voci": [
+        "Nuova linguetta «Scegli per impianto»: dici che cosa proteggi (rete trifase o monofase, colonnina di ricarica, fotovoltaico, corrente continua, linea dati), il sistema, dove va lo SPD e se c'è un parafulmine, e l'app ricava tipo, poli, Uc, Up e Iimp e propone gli SPD OBO adatti.",
+        "Gli SPD di DEHN, Zotup e Lovato vengono solo dai siti ufficiali dei produttori; le righe con dati presi da altri siti sono segnate «dati da verificare sul sito ufficiale».",
+        "Nella tabella ci sono ora 196 SPD di DEHN, Lovato e Zotup presi dai siti ufficiali; per ogni codice l'app propone, oltre agli SPD OBO, anche le alternative delle altre marche, tutte da controllare."
+      ]
+    },
+    {
+      "id": "2026-12-06-spd-1",
+      "data": "2026-12-06",
+      "app": "spd",
+      "titolo": "Torna la Conversione SPD",
+      "voci": [
+        "Nuova app in OBO Hub: scrivi o incolla il codice di uno scaricatore DEHN o di un'altra marca e trovi l'equivalente OBO, con il confronto voce per voce di tipo, poli, Uc, Up e correnti.",
+        "«Cerca per dati tecnici»: copi i valori dalla scheda di uno SPD che non c'è ancora e l'equivalente OBO compare mentre scrivi.",
+        "Gli SPD delle altre marche stanno in una tabella condivisa che i colleghi compilano; l'app la rilegge ogni giorno. Un equivalente confermato da una persona viene proposto per primo.",
+        "Si chiede dalla pagina iniziale di OBO Hub e la abilita l'amministratore."
+      ]
+    },
+    {
+      "id": "2026-12-04-hub-1",
+      "data": "2026-12-04",
+      "app": "hub",
+      "titolo": "Progetti: il numero CRM non è obbligatorio",
+      "voci": [
+        "In Progetti, Zavorra WRR, Torrette e Progettazione LPS un progetto nuovo si crea anche senza numero CRM: basta il nome. Se il numero c'è, si scrive identico a quello del CRM; si può aggiungere anche dopo."
+      ]
+    },
+    {
+      "id": "2026-12-04-torrette-3",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: si salva anche senza numero CRM",
+      "voci": [
+        "Per salvare una configurazione in un progetto nuovo il numero CRM non serve: basta il nome del progetto o il cliente (c'è il campo «Cliente»), più il comune se vuoi. Il numero CRM si può aggiungere dopo."
+      ]
+    },
+    {
+      "id": "2026-12-04-torrette-2",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: indietro di un passo, GES 9 completata, distinta più chiara",
+      "voci": [
+        "Nel catalogo c'è il pulsante «← Indietro» in alto, per tornare al passo precedente (modello o famiglia).",
+        "GES 9 vuota: tra i box c'è anche il GTI 14I (14 dispositivi standard Italia) e tra le scatole da massetto la UZD 250-4 80–160 mm (art. 7410026), con il coperchio di montaggio 7400467 aggiunto da solo in distinta.",
+        "GES 9: nella scelta del modello la foto è quella della versione in plastica.",
+        "UDHOME 2 VT2: l'uscita dei cavi è indicata come tubo telescopico centrale, con il suo disegno. Nel disegno del tubo telescopico il tubo sporge meno dal coperchio.",
+        "«Copia codici e quantità» copia una tabella con le intestazioni (codice, quantità, descrizione dell'articolo).",
+        "La distinta in Excel riporta la descrizione completa dell'articolo dal catalogo OBO, più la colonna del componente."
+      ]
+    },
+    {
+      "id": "2026-12-04-zavorra-3",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: zavorra su tutta la passerella grigliata",
+      "voci": [
+        "Il risultato e la relazione dicono che la zavorra va distribuita su tutta la passerella grigliata (SGR) del telaio; la verifica a ribaltamento usa questa ipotesi."
+      ]
+    },
+    {
+      "id": "2026-12-04-torrette-1",
+      "data": "2026-12-04",
+      "app": "torrette",
+      "titolo": "Torrette: GRAF 9 con la sua famiglia, prese Modul45 in ordine",
+      "voci": [
+        "GRAF 9 non è più tra le Torrette GES: ha una famiglia tutta sua, «Torrette tonde GRAF 9».",
+        "Nella composizione del box Modul45, tra le prese di energia vengono prima la P40 UNEL, poi la P17/11 bipasso, poi USB, interruttori IMT/IMTD e infine la presa equipotenziale.",
+        "Il disegno dei frutti Modul45 mette i moduli su più file come nel box vero: 6 moduli su 2 file da 3, 8 su 2 file da 4, 12 su 3 file da 4."
+      ]
+    },
+    {
+      "id": "2026-12-04-zavorra-2",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: peso del telaio e verifica a ribaltamento",
+      "voci": [
+        "Il peso di ogni telaio WRR (articolo completo, tettoia compresa) è preso dalla scheda tecnica OBO ed entra nei carichi verticali e nel carico medio sul solaio; per i telai a parete la relazione indica il peso portato dalla parete.",
+        "Nella relazione c'è una verifica indicativa a ribaltamento: altezza della spinta del vento, momento ribaltante e stabilizzante, esito e zavorra minima, anche con la pressione di picco del sito. Le ipotesi sono scritte sotto la tabella."
+      ]
+    },
+    {
+      "id": "2026-12-04-zavorra-1",
+      "data": "2026-12-04",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: dati per le verifiche statiche nella relazione",
+      "voci": [
+        "La relazione ha una sezione nuova «Dati per le verifiche statiche»: ingombro del telaio (dalle istruzioni OBO), carichi verticali, carico medio sul solaio, spinta orizzontale del vento (anche con la pressione di picco del sito) e attrito minimo contro lo scorrimento.",
+        "Inverter e quadri di stringa proposti solo con le schede dei siti ufficiali dei costruttori."
+      ]
+    },
+    {
+      "id": "2026-12-03-zavorra-1",
+      "data": "2026-12-03",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: inverter e quadri di stringa delle marche più diffuse",
+      "voci": [
+        "Al passo «Apparecchiature» c'è «Aggiungi dall'elenco»: scegli Inverter o Quadro di stringa, poi la marca e poi il prodotto; la riga si aggiunge da sola. Inverter: 23 modelli di Huawei, SMA, Sungrow, Fronius, Solis e GoodWe con larghezza, altezza e peso presi solo dalle schede tecniche dei siti ufficiali dei costruttori (link alla scheda sotto la tabella).",
+        "Quadri di stringa: modelli Weidmüller, Phoenix Contact, Cabur e Italweber con misure (e peso, dove il costruttore lo indica) solo dalle schede dei siti ufficiali dei costruttori. Se il peso non è indicato resta 0, a favore di sicurezza.",
+        "I numeri restano modificabili; per un modello che non c'è restano «+ Inverter (dati a mano)» e «+ Altra apparecchiatura»."
+      ]
+    },
+    {
+      "id": "2026-12-03-torrette-1",
+      "data": "2026-12-03",
+      "app": "torrette",
+      "titolo": "Torrette: distinta con le quantità subito, GES R2 completa",
+      "voci": [
+        "Nel riepilogo di ogni configurazione c'è «Quante torrette così?»: la tabella mostra le quantità e la distinta si scarica in Excel o si copia subito, senza passare dal carrello.",
+        "GES R2: nella distinta ora ci sono anche il supporto MT R2 per 2 Modul45, la scatola da massetto (su massetto) e, se serve, la piastra per 2 prese dati; si possono scegliere le prese nel box.",
+        "GES R2: colori delle finiture corretti (nichel, ottone, cromo, rame, nichel ossidato, nero RAL 9005) e pavimento flottante descritto come «sospeso».",
+        "Nel carrello e nell'Excel le quantità contano anche i pezzi multipli dentro una configurazione (es. 2 prese nello stesso box).",
+        "Box per Modul45: nella scelta dei dispositivi ci sono ora tutti i frutti (prese P40 e P17/11, interruttori, presa equipotenziale, USB charger, HDMI, USB 3.0, antenna, supporti e moduli dati RJ45, ciechi) nei colori bianco, nero-grigio, alluminio e rosso, con il filtro per colore.",
+        "Cassetta per pavimento seminato: la scatola da massetto scelta ora compare nella distinta e il box MT9 9I non viene più proposto."
+      ]
+    },
+    {
+      "id": "2026-12-03-tutte-1",
+      "data": "2026-12-03",
+      "app": "tutte",
+      "titolo": "Barra e menu come nel CRM: icone che funzionano, Recenti e Fissati",
+      "voci": [
+        "In alto a destra, in tutte le app, le stesse icone del CRM: Assistente (novità da leggere, pagine fissate e recenti), Nuovo (crea un progetto, un calcolo zavorra, una configurazione torrette, un daily task, un'assenza), Notifiche (le novità delle app, da segnare come lette), Impostazioni (aspetto chiaro o scuro, dimensione del testo, lingua), Aiuto e il cerchio con le tue iniziali (nome, email, «Vedi account», «Esci»).",
+        "Nel menu a sinistra, in cima, ci sono «Recenti» (le ultime pagine aperte dal menu) e «Fissati»: passa su una voce e tocca la puntina per tenerla sempre a portata di mano. Valgono per tutte le app.",
+        "Sul computer le app hanno le stesse proporzioni del CRM (barra, testi e icone più piccoli). La dimensione del testo si cambia da Impostazioni."
+      ]
+    },
+    {
+      "id": "2026-12-02-mappa-2",
+      "data": "2026-12-02",
+      "app": "mappa",
+      "titolo": "Cruscotto: filtro Team",
+      "voci": [
+        "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team."
+      ]
+    },
+    {
+      "id": "2026-12-02-mappa-1",
+      "data": "2026-12-02",
+      "app": "mappa",
+      "titolo": "Cruscotto: singole persone, classifica e dati fino al giorno in cui ci sono",
+      "voci": [
+        "Nel Carico del team, con «Persona», si vedono riquadri e andamento di una sola persona, confrontati con il team. Anche un tocco su una persona nel confronto la sceglie.",
+        "«Confronto e classifica tra persone»: posizione 1°, 2°, 3°…, nuova misura «Email CRM» (al giorno) e la riga «In evidenza nel periodo» con chi ha più ore, più mail, più email nel CRM e l'occupazione più alta entro il 100%.",
+        "Il periodo in corso si conta fino a oggi: i giorni che devono ancora arrivare non abbassano più occupazione e medie («Mostra anche i giorni pianificati» per vederli).",
+        "Nuova sezione «Email del CRM e daily task»: avvisa se mancano giorni nell'export del CRM, conta le email solo nei giorni con i dati e segnala i giorni con email nel CRM ma senza daily task. Lo stesso avviso è in Report CRM.",
+        "Le stesse informazioni sono nella presentazione PowerPoint."
+      ]
+    },
+    {
+      "id": "2026-12-01-mappa-4",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Festivi, consegne, pianificatore, ore fatte e competenze",
+      "voci": [
+        "Festivi italiani, Pasquetta, santo patrono e chiusure aziendali non contano più come giorni lavorativi: in Mappa compaiono come «FEST» e le ore disponibili scendono. I progetti a periodo che attraversano un festivo finiscono un giorno dopo.",
+        "Nel progetto si può scrivere la data di consegna promessa: nell'elenco e nel Cruscotto («Consegne e ritardi») si vede se il progetto finisce in tempo o in ritardo.",
+        "Nuova sezione «Pianifica»: si trascinano i progetti tra settimane e persone e si vedono subito le percentuali. Si salvano solo i propri progetti; per gli altri si copia la proposta.",
+        "Nuova sezione «Ore fatte»: ogni settimana ognuno conferma le ore lavorate (anche con «Uguali al pianificato»). Nel Cruscotto il confronto ore fatte / pianificate.",
+        "In «Persone» ognuno segna le proprie competenze; in Richieste e negli allarmi si vede chi ha spazio e cosa sa fare.",
+        "Nel Cruscotto: linea del tempo dei progetti e pulsante «Riepilogo della settimana» (testo da copiare o mandare per email, e presentazione della settimana).",
+        "La presentazione PowerPoint ha le nuove pagine Consegne e ritardi, Linea del tempo e Ore fatte."
+      ]
+    },
+    {
+      "id": "2026-12-01-mappa-3",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Assenze, allarmi di sovraccarico e calendario dell'anno",
+      "voci": [
+        "Nuova sezione «Assenze» nel menu: ognuno segna ferie, permessi, trasferte e formazione (giornata intera o solo alcune ore). Nei giorni di assenza le ore disponibili si abbassano da sole in Mappa, Home, storico, Cruscotto e presentazione, quindi l'occupazione è quella vera. In Mappa i giorni di assenza sono rigati (FER, PER, TRA, FOR). Annullare un'assenza non la cancella.",
+        "Allarmi: per i prossimi 10 giorni lavorativi il Cruscotto mostra chi è oltre le ore disponibili (in rosso, con i giorni), chi è quasi pieno e chi ha spazio per nuovi lavori; in Home compare il riquadro «Attenzione ai carichi» quando qualcuno è in sovraccarico.",
+        "Calendario dell'anno nel Cruscotto: un quadretto per ogni giorno lavorativo, colorato con le ore pianificate sulle ore disponibili, per tutto il team o per una persona.",
+        "I «giorni oltre» ora contano le ore disponibili vere (per esempio ore pianificate in un giorno di ferie).",
+        "Anche nella presentazione PowerPoint: ore disponibili con le assenze tolte, nuove diapositive «Sovraccarichi e spazio libero», «Calendario del periodo» e «Assenze del periodo», colonna Assenze nel dettaglio per persona."
+      ]
+    },
+    {
+      "id": "2026-12-01-mappa-2",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Cruscotto: andamenti a scelta e presentazione PowerPoint",
+      "voci": [
+        "Tocca un riquadro del Carico del team (ore, occupazione, quota daily task, progetti, daily task, difficoltà, giorni oltre 8 h): il grafico «Andamento» mostra la linea del suo andamento giorno per giorno, settimana per settimana o mese per mese, con la media del periodo e, per confronto, la linea del periodo precedente o dello stesso periodo dell'anno prima (sotto: media, massimo, minimo e differenza in %). Si può scegliere anche con i pulsanti sopra il grafico.",
+        "Nuovo pulsante «Presentazione PowerPoint»: scegli il periodo (questa settimana, mese scorso, trimestre… oppure dal–al) e scarichi un file .pptx con riepilogo, andamento delle ore, occupazione, carico per persona, dettaglio, progetti e daily task. Gli andamenti sono linee con la media del periodo e il periodo di confronto; i grafici si possono modificare in PowerPoint."
+      ]
+    },
+    {
+      "id": "2026-12-01-mappa-1",
+      "data": "2026-12-01",
+      "app": "mappa",
+      "titolo": "Report CRM: filtri che si toccano",
+      "voci": [
+        "Tocca il riquadro di un responsabile (o la sua riga nella tabella) per vedere sotto solo le sue attività: grafici, giorni, settimane, temi, dati e CSV. «Attività totali» o «Mostra tutti» tolgono il filtro.",
+        "Tocca «Giorno di picco» per vedere solo quel giorno.",
+        "Nuovo periodo «Ultima settimana»; il pulsante del periodo scelto resta evidenziato. I periodi partono dall'ultima attività importata («Mese di novembre» invece di «Mese in corso»)."
+      ]
+    },
+    {
+      "id": "2026-11-29-mappa-1",
+      "data": "2026-11-29",
+      "app": "mappa",
+      "titolo": "Mappa carichi: nuovo menu laterale",
+      "voci": [
+        "Da computer: a sinistra c'è sempre una colonna di icone con tutte le sezioni; passandoci sopra si allarga e mostra i nomi. Con la puntina in alto resta aperta.",
+        "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti» e «Ufficio tecnico».",
+        "È lo stesso menu di Progettazione LPS."
+      ]
+    },
+    {
+      "id": "2026-11-28-tutte-2",
+      "data": "2026-11-28",
+      "app": "tutte",
+      "titolo": "La ricerca perdona gli errori di battitura",
+      "voci": [
+        "In Prodotti OBO, se una parola è scritta male («casetta livelabile», «udhmoe») l'app cerca con la parola giusta e te lo dice",
+        "Lo stesso nella ricerca del progetto (Zavorra WRR, Mappa carichi): un nome scritto con un errore trova comunque il progetto",
+        "I numeri non vengono mai corretti: codici articolo e numeri CRM devono essere esatti"
+      ],
+      "titolo_en": "Search forgives typos",
+      "voci_en": [
+        "In OBO Products a misspelt word is searched with the right spelling, and the app tells you",
+        "Same in the project search (WRR ballast, workload map): a name with a typo still finds the project",
+        "Numbers are never corrected: article codes and CRM numbers must be exact"
+      ],
+      "per": [
+        "prodotti"
+      ]
+    },
+    {
+      "id": "2026-11-28-tutte-1",
+      "data": "2026-11-28",
+      "app": "tutte",
+      "titolo": "Cerca il progetto per numero CRM, nome o comune",
+      "voci": [
+        "In Zavorra WRR il campo «Progetto» è una ricerca: scrivi numero CRM, nome o comune e scegli dall'elenco",
+        "Nella Mappa carichi il filtro «Progetto» si cerca allo stesso modo (CRM, nome, persona)"
+      ],
+      "titolo_en": "Find the project by CRM number, name or town",
+      "voci_en": [
+        "In WRR ballast the «Project» field is a search: type CRM number, name or town and pick from the list",
+        "In the workload map the «Project» filter works the same way (CRM, name, person)"
+      ],
+      "per": [
+        "zavorra"
+      ]
+    },
+    {
+      "id": "2026-11-27-zavorra-5",
+      "data": "2026-11-27",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: luogo dell'impianto, stemma e vento nella relazione",
+      "voci": [
+        "Cerchi il comune o l'indirizzo dell'impianto: l'app trova da sola zona di vento e altitudine e calcola la raffica di picco del sito",
+        "Nella relazione per il cliente compaiono comune, stemma del Comune e la tabella con i valori del vento del sito",
+        "Nel risultato vedi il disegno in scala del telaio con le apparecchiature"
+      ],
+      "titolo_en": "WRR ballast: site location, coat of arms and wind in the report",
+      "voci_en": [
+        "Search the town or address of the plant: the app finds wind zone and altitude and computes the site peak gust",
+        "The customer report shows town, municipal coat of arms and the table with the site wind values",
+        "The result shows a scale drawing of the frame with the equipment"
+      ]
+    },
+    {
+      "id": "2026-11-27-zavorra-4",
+      "data": "2026-11-27",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: vento dal luogo e passi più chiari",
+      "voci": [
+        "Se non conosci la velocità del vento, la calcoli dal luogo: zona d'Italia, altitudine, altezza del telaio dal suolo e tipo di zona intorno (NTC 2018), poi la usi con un tocco",
+        "Titoli dei passi riscritti (scegli il telaio e il vento, cosa monti, quanta zavorra serve) e risultato con il conto in chiaro: tabella OBO meno peso delle apparecchiature",
+        "Spiegato da dove vengono i numeri: tabelle OBO delle istruzioni di montaggio"
+      ],
+      "titolo_en": "WRR ballast: wind from the site and clearer steps",
+      "voci_en": [
+        "If you don't know the wind speed, compute it from the site: Italian wind zone, altitude, frame height above ground and surroundings (NTC 2018), then use it with one tap",
+        "Step titles rewritten and result with the sum spelled out: OBO table minus equipment weight",
+        "Explains where the numbers come from: the OBO tables in the mounting instructions"
+      ]
+    },
+    {
+      "id": "2026-11-27-hub-13",
+      "data": "2026-11-27",
+      "app": "hub",
+      "titolo": "Tutte le app visibili e richiesta di accesso",
+      "voci": [
+        "Nella pagina iniziale vedi anche le app di OBO Hub che non hai ancora: un lucchetto le distingue",
+        "Toccando una di queste app leggi cosa puoi fare e mandi la richiesta di accesso all'amministratore, anche con una nota",
+        "Dopo l'invio la scheda mostra «Richiesta inviata» con la data; quando l'amministratore approva, l'app si apre normalmente"
+      ],
+      "titolo_en": "All apps visible and access request",
+      "voci_en": [
+        "The home page also shows the OBO Hub apps you don't have yet, marked with a padlock",
+        "Tap one of them to read what it does and send an access request to the administrator, with an optional note",
+        "After sending, the card shows «Request sent» with the date; once the administrator approves, the app opens normally"
+      ]
+    },
+    {
+      "id": "2026-11-27-tutte-1",
+      "data": "2026-11-27",
+      "app": "tutte",
+      "titolo": "Avviso «Attenzione: perderai i dati» quando esci senza salvare",
+      "voci": [
+        "Zavorra WRR: se hai cambiato il calcolo e non l'hai ancora salvato nel progetto (sezione 5), uscendo dall'app compare l'avviso con «Resta qui», «Salva ed esci» o «Esci senza salvare»",
+        "Mappa carichi: lo stesso avviso se esci con un progetto o un daily task scritto ma non salvato",
+        "Vale per i link verso OBO Hub e le altre app; se chiudi o ricarichi la scheda avvisa il browser"
+      ],
+      "per": [
+        "zavorra"
+      ]
+    },
+    {
+      "id": "2026-11-25-zavorra-3",
+      "data": "2026-11-25",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: relazione da mandare al cliente",
+      "voci": [
+        "Nuova sezione «Relazione per il cliente»: cliente, impianto, luogo, numero progetto e note",
+        "«Apri relazione» crea il documento OBO da stampare o salvare in PDF; «Scarica Word» lo scarica in .docx da modificare",
+        "La relazione contiene telaio, apparecchiature, metodo, risultato, zavorra per tutte le velocità del vento e le verifiche a cura del progettista",
+        "Le apparecchiature montate sul telaio sono elencate numerate con pesi e aree totali e disegnate in scala sotto la tettoia (lato A e lato B per i telai bifacciali)",
+        "I dati della relazione si salvano insieme al calcolo nel progetto"
+      ],
+      "titolo_en": "WRR ballast: report for the customer",
+      "voci_en": [
+        "New «Customer report» section: customer, installation, place, project number and notes",
+        "«Open report» creates the OBO document to print or save as PDF; «Download Word» saves it as .docx",
+        "The report includes frame, devices, method, result, ballast for every wind speed and the checks left to the designer",
+        "Devices mounted on the frame are listed with numbers, total weights and areas, and drawn to scale under the canopy (side A and B for double-sided frames)",
+        "Report data is saved with the calculation in the project"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-6",
+      "data": "2026-11-24",
+      "app": "hub",
+      "titolo": "Progetti: anche quelli dei colleghi, in sola lettura",
+      "voci": [
+        "Nella pagina Progetti si vedono anche i progetti dei colleghi non condivisi con te, in sola lettura (soluzioni, calcoli zavorra, torrette, carichi della Mappa)",
+        "Di base sono filtrati solo i tuoi: filtri «I miei», «Condivisi con me», «Dei colleghi», «Tutti», insieme ai filtri per app",
+        "Su un progetto di un collega «Chiedi la condivisione» prepara la mail al proprietario"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-5",
+      "data": "2026-11-24",
+      "app": "hub",
+      "titolo": "Progetto unico per tutte le app",
+      "voci": [
+        "Nuova app «Progetti» in OBO Hub: un solo progetto con il numero CRM contiene le soluzioni di tutte le app",
+        "Per ogni progetto: apri in Progettazione LPS, calcoli della zavorra WRR, configurazioni delle torrette e carichi della Mappa con lo stesso CRM; da qui si crea anche un calcolo o una configurazione nuovi",
+        "Configuratore torrette: la configurazione si salva da sola nel progetto scelto (prima restava solo nel browser)",
+        "Zavorra WRR: il calcolo si collega al progetto unico; «Tutti i progetti» porta alla pagina del progetto",
+        "I progetti condivisi con i colleghi mostrano a tutti le stesse soluzioni",
+        "Progetti: filtri per app (Progettazione LPS, Zavorra WRR, Torrette, Condivisi con me) con il numero di progetti, e icone delle soluzioni su ogni progetto dell'elenco"
+      ]
+    },
+    {
+      "id": "2026-11-24-zavorra-2",
+      "data": "2026-11-24",
+      "app": "zavorra",
+      "titolo": "Zavorra WRR: 6 telai e calcoli nei progetti",
+      "voci": [
+        "Aggiunti i telai a parete WRR W1000 (5904005) e WRR W1500 (5904007): non si zavorrano, l'app dà la spinta del vento sulle apparecchiature per scegliere i tasselli",
+        "Ogni calcolo è un progetto: numero CRM, nome, cliente e collegamento a un progetto di Progettazione LPS (anche condiviso)",
+        "Il calcolo aperto si salva da solo e si riapre dove l'avevi lasciato, su qualsiasi dispositivo; ogni versione precedente resta nello storico",
+        "Ricerca nei calcoli salvati; dalla sezione Prodotti anche i telai a parete aprono il calcolatore"
+      ]
+    },
+    {
+      "id": "2026-11-24-zavorra-1",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Nuova app: Zavorra telai inverter WRR",
+      "voci": [
+        "Calcolo della zavorra dei telai OBO Magic PV Mount WRR F1000, F1500, D1000, D1500 (cap. 11 e tabelle 5–8 delle istruzioni OBO): vento, apparecchiature, controllo del telaio, tabella per tutte le velocità e testo per email",
+        "Stessa barra, colori e accesso delle altre app di OBO Hub; i quattro telai con foto e link a obo.it",
+        "Nella sezione Prodotti OBO le schede dei telai WRR hanno «Calcola la zavorra», che apre l'app con il telaio già scelto",
+        "Archivio dei calcoli con il tuo account (serve il SQL 14 zavorra-wrr.sql); i calcoli salvati non si cancellano"
+      ],
+      "per": [
+        "zavorra"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-4",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Novità visibili a tutti",
+      "voci": [
+        "Pulsante «Novità» nella barra di OBO Hub (anche per visitatori e prima dell'accesso), nel Menu della Mappa carichi, nel Configuratore torrette e nel Menu di Progettazione LPS",
+        "La pagina Novità mostra tutti gli aggiornamenti pubblicati, dal più recente; il testo da inviare per email è in fondo, da aprire"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-2",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Nomi delle persone uniformi",
+      "voci": [
+        "In OBO Hub e nella Mappa carichi i nomi delle persone si vedono con il COGNOME tutto maiuscolo e il Nome con solo l'iniziale maiuscola (es. Marco LO VETERE); anche il saluto usa il nome scritto correttamente",
+        "Cambia solo come i nomi si vedono: persone, progetti e dati salvati restano com'erano"
+      ]
+    },
+    {
+      "id": "2026-11-23-prodotti-2",
+      "data": "2026-11-23",
+      "app": "prodotti",
+      "titolo": "Prodotti OBO: Excel con categoria, famiglia di listino e Strat ID",
+      "voci": [
+        "I download sono ora veri file Excel (.xlsx) in stile OBO: intestazione colorata, prima riga bloccata, filtri già attivi, descrizioni pulite",
+        "Colonne nuove Settore, Famiglia, Gruppo e Sottogruppo di obo.it",
+        "Famiglia sconto del listino METEL, Strat ID 1 e Strat ID 2 (es. 0210 → 2 e 100, 1110 → 11 e 100), ETIM e se l'articolo è nel listino: scegli il file del listino con \"Scegli listino METEL dal PC\" (resta salvato sul dispositivo)",
+        "Nuovo download \"Nel listino ma non su obo.it\" nella vista Novità, per vedere gli articoli da aggiungere"
+      ],
+      "titolo_en": "OBO products: Excel with category, price-list family and Strat ID",
+      "voci_en": [
+        "Downloads are now real Excel files (.xlsx) in OBO style: coloured header, frozen first row, filters on, clean descriptions",
+        "New columns Area, Family, Group and Subgroup from obo.it",
+        "METEL discount family, Strat ID 1 and Strat ID 2 (e.g. 0210 → 2 and 100, 1110 → 11 and 100), ETIM and whether the item is in the price list: choose the price list file with \"Choose METEL price list\" (kept on the device)",
+        "New download \"In price list, not on obo.it\" in the New view"
+      ]
+    },
+    {
+      "id": "2026-11-20-prodotti-1",
+      "data": "2026-11-20",
+      "app": "prodotti",
+      "titolo": "Novità prodotti con lo storico e download in Excel",
+      "voci": [
+        "Corretto: la sezione Novità e il riquadro \"Nuovi prodotti OBO\" della pagina iniziale ora si vedono",
+        "In Novità, oltre ai prodotti in evidenza su OBO.global, l'elenco dei nuovi prodotti del catalogo divisi per mese, con scelta del periodo (3 mesi, 6 mesi, 1 anno, 2 anni, tutti)",
+        "Pulsante \"Scarica Excel\" per le novità, per i risultati di una ricerca, per la ricerca di più codici e per il catalogo completo",
+        "Il riquadro della pagina iniziale mostra i prodotti in evidenza e gli ultimi arrivati su obo.it"
+      ]
+    },
+    {
+      "id": "2026-11-19-hub-2",
+      "data": "2026-11-19",
+      "app": "tutte",
+      "titolo": "Cambio password ogni 90 giorni",
+      "voci": [
+        "La password di OBO Hub scade dopo 90 giorni dall'ultimo cambio: al primo accesso dopo la scadenza viene chiesta una nuova password, diversa da quella attuale",
+        "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS)"
+      ],
+      "titolo_en": "Password change every 90 days",
+      "voci_en": [
+        "OBO Hub passwords expire 90 days after the last change: at the first sign-in after expiry a new password is required",
+        "Applies to all apps; admins can choose 60, 90, 180 days or no expiry"
+      ]
+    },
+    {
+      "id": "2026-11-19-hub-1",
+      "data": "2026-11-19",
+      "app": "hub",
+      "titolo": "Prodotti OBO: novità solo da OBO.global",
+      "voci": [
+        "In Prodotti OBO le novità sono ora solo i nuovi prodotti presentati su OBO.global, con la pagina italiana di obo.it quando c'è",
+        "Un nuovo prodotto di OBO.global che non ha ancora la pagina italiana si trova lo stesso con la ricerca, con l'etichetta NUOVO e il link a OBO.global",
+        "Il filtro \"Solo novità\" e l'etichetta NUOVO seguono gli stessi prodotti"
+      ],
+      "titolo_en": "OBO Products: new items only from OBO.global",
+      "voci_en": [
+        "In OBO Products the new items are now only the new products presented on OBO.global, with the Italian obo.it page when available",
+        "A new OBO.global product without an Italian page yet can still be found with the search, labelled NEW and linked to OBO.global",
+        "The \"New only\" filter and the NEW label follow the same products"
+      ]
+    },
+    {
+      "id": "2026-11-18-mappa-1",
+      "data": "2026-11-18",
+      "app": "mappa",
+      "titolo": "Cruscotto del team e ore dei daily task in evidenza",
+      "voci": [
+        "Nuova pagina Cruscotto: in un'unica pagina il carico del team per settimana, mese, trimestre o anno, con confronto tra persone per ore, occupazione, progetti, numero di daily task, mail, difficoltà, priorità e giorni oltre 8 ore, andamento nel tempo e tabella da copiare in Excel o Teams",
+        "Mappa carichi: la parte di ore dedicata ai daily task si vede con una banda verde in ogni cella; si può scegliere di vedere tutto, solo i progetti o solo i daily task, e il totale mostra progetti (P) e daily task (D)",
+        "Carico per persona: ora anche per settimana, con le barre divise tra progetti e daily task",
+        "Daily task: il tempo di gestione si scrive in minuti, con qualsiasi valore (es. 7, 25, 95)"
+      ],
+      "titolo_en": "Team dashboard and daily task hours highlighted",
+      "voci_en": [
+        "New Dashboard page: team workload by week, month, quarter or year in one place, comparing people by hours, occupancy, projects, number of daily tasks, emails, difficulty, priority and days over 8 hours, with trend and a table to copy into Excel or Teams",
+        "Workload map: the share of daily task hours shows as a green band in each cell; view everything, projects only or daily tasks only, and the total shows projects (P) and daily tasks (D)",
+        "Workload per person: now also by week, with bars split between projects and daily tasks",
+        "Daily task: handling time is entered in minutes, any value (e.g. 7, 25, 95)"
+      ]
+    },
+    {
+      "id": "2026-11-17-hub-1",
+      "data": "2026-11-17",
+      "app": "hub",
+      "titolo": "Nuovi prodotti OBO in prima pagina",
+      "voci": [
+        "Il riquadro della pagina iniziale ora mostra i nuovi prodotti in evidenza su OBO.global, con la pagina italiana di obo.it",
+        "Tolte le notizie OBO dal riquadro, dalla ricerca e da Prodotti OBO"
+      ],
+      "titolo_en": "New OBO products on the home page",
+      "voci_en": [
+        "The home page box now shows the new products highlighted on OBO.global, with the Italian obo.it page",
+        "OBO news removed from the box, the search and OBO Products"
+      ]
+    },
+    {
+      "id": "2026-11-17-mappa-2",
+      "data": "2026-11-17",
+      "app": "mappa",
+      "titolo": "Daily task: tempo di gestione e grafico del carico",
+      "voci": [
+        "Ogni attività del Daily task ha il tempo di gestione: queste ore contano anche nella Mappa dei carichi",
+        "Report per settimana o per mese, con un grafico come la mappa (persona per giorno) e le ore tecniche e commerciali",
+        "Filtri in alto per persone, progetto, priorità e stato su dashboard, mappa ed elenco progetti",
+        "Pagina Persone: spiegate le ore dei progetti e aggiunte le mail e le ore dei daily task degli ultimi 30 giorni"
+      ],
+      "titolo_en": "Daily tasks: handling time and workload chart",
+      "voci_en": [
+        "Every daily task has its handling time: these hours also count in the workload map",
+        "Weekly or monthly report, with a map-style chart (person by day) and technical and commercial hours",
+        "Filters at the top for people, project, priority and status on dashboard, map and project list",
+        "People page: project hours explained, plus emails and daily-task hours of the last 30 days"
+      ]
+    },
+    {
+      "id": "2026-11-16-mappa-1",
+      "data": "2026-11-16",
+      "app": "mappa",
+      "titolo": "Nuova sezione Daily task e nuovo progetto vuoto",
+      "voci": [
+        "Nuova voce Daily task: registra ogni giorno quante e quali mail tecniche o commerciali hai gestito, con priorità e difficoltà",
+        "Report settimanale scaricabile in CSV",
+        "\"+ Nuovo progetto\" si apre vuoto: periodo, date e ore li scegli tu"
+      ],
+      "titolo_en": "New Daily tasks section and empty new project",
+      "voci_en": [
+        "New Daily tasks entry: record every day how many and which technical or commercial emails you handled, with priority and difficulty",
+        "Weekly report downloadable as CSV",
+        "\"+ New project\" opens empty: you choose period, dates and hours"
+      ]
+    },
+    {
+      "id": "2026-11-11-hub-1",
+      "data": "2026-11-11",
+      "app": "hub",
+      "titolo": "Filtri nella ricerca di OBO Hub",
+      "voci": [
+        "In cima ai risultati i filtri Tutto, App e sezioni, Progetti, Prodotti e Notizie, con il numero di risultati",
+        "Scegliendo un filtro si vede l'elenco completo di quel tipo (fino a 30 prodotti)"
+      ],
+      "titolo_en": "Filters in the OBO Hub search",
+      "voci_en": [
+        "At the top of the results: All, Apps and sections, Projects, Products and News filters, with the number of results",
+        "Choosing a filter shows the full list of that type (up to 30 products)"
+      ]
+    },
+    {
+      "id": "2026-11-10-tutte-2",
+      "data": "2026-11-10",
+      "app": "tutte",
+      "titolo": "Stesso aspetto in tutte le app, privacy e condizioni d'uso",
+      "voci": [
+        "Stessa barra con il logo, stesso pulsante \"Aspetto\" e stesso piè di pagina nelle app di OBO Hub",
+        "Nuove pagine Privacy e Condizioni d'uso, collegate in fondo a ogni app"
+      ],
+      "titolo_en": "Same look in every app, privacy and terms of use",
+      "voci_en": [
+        "Same bar with the logo, same \"Display\" button and same footer in the OBO Hub apps",
+        "New Privacy and Terms of use pages, linked at the bottom of every app"
+      ]
+    },
+    {
+      "id": "2026-11-10-hub-2",
+      "data": "2026-11-10",
+      "app": "hub",
+      "titolo": "Ricerca unica in OBO Hub",
+      "voci": [
+        "Nella pagina iniziale una sola casella cerca in app e sezioni, prodotti e notizie OBO e nei tuoi progetti salvati di Progettazione LPS",
+        "Il numero d'articolo esatto compare per primo; \"Tutti i risultati\" apre la ricerca completa in Prodotti OBO",
+        "Un progetto trovato si apre direttamente in Progettazione LPS",
+        "Premi / sulla tastiera per andare subito alla ricerca"
+      ],
+      "titolo_en": "One search box in OBO Hub",
+      "voci_en": [
+        "On the home page one box searches apps and sections, OBO products and news, and your saved LPS Design projects",
+        "The exact article number comes first; \"All results\" opens the full search in OBO products",
+        "A project you find opens directly in LPS Design",
+        "Press / on the keyboard to jump to the search"
+      ]
+    },
+    {
+      "id": "2026-11-10-prodotti-2",
+      "data": "2026-11-10",
+      "app": "prodotti",
+      "titolo": "Prodotti OBO: foto, descrizioni e filtri per famiglia",
+      "voci": [
+        "Foto per tutti i prodotti, anche nell'elenco dei risultati",
+        "Descrizione completa e categoria lette dalla pagina di ogni prodotto su obo.it",
+        "Nuovi filtri Famiglia e Gruppo nella ricerca, con il numero di prodotti",
+        "Nella copia per Excel dei codici c'è anche la categoria"
+      ],
+      "titolo_en": "OBO products: photos, descriptions and family filters",
+      "voci_en": [
+        "Photos for every product, also in the results list",
+        "Full description and category read from each product page on obo.it",
+        "New Family and Group filters in the search, with product counts",
+        "The code list copied for Excel now includes the category"
+      ]
+    },
+    {
+      "id": "2026-11-10-hub-1",
+      "data": "2026-11-10",
+      "app": "hub",
+      "titolo": "Nuova app Prodotti OBO e novità in evidenza",
+      "titolo_en": "New OBO products app and highlighted news",
+      "voci": [
+        "Nuova app \"Prodotti OBO\": tutto il catalogo di obo.it (oltre 10.000 prodotti), aggiornato ogni notte",
+        "Ricerca in un'unica casella su prodotti, articoli e notizie, come sul sito OBO, con le parole cercate evidenziate",
+        "Più codici d'articolo insieme: incolla un elenco e copia il risultato per Excel",
+        "Nella pagina iniziale di OBO Hub: prodotti nuovi e ultime notizie OBO"
+      ],
+      "voci_en": [
+        "New \"OBO products\" app: the whole obo.it catalogue (over 10,000 products), updated every night",
+        "One search box for products, articles and news, as on the OBO website, with matches highlighted",
+        "Several article codes at once: paste a list and copy the result for Excel",
+        "On the OBO Hub home page: new products and latest OBO news"
+      ]
+    },
+    {
+      "id": "2026-11-09-tutte-1",
+      "data": "2026-11-09",
+      "app": "tutte",
+      "titolo": "Novità degli aggiornamenti sempre visibili",
+      "titolo_en": "Update notes always visible",
+      "voci": [
+        "Quando esce una versione nuova la barra \"Aggiorna app\" mostra anche cosa cambia",
+        "Dopo l'aggiornamento le novità compaiono una volta in un riquadro, finché non premi \"Ho capito\""
+      ],
+      "voci_en": [
+        "When a new version is out the \"Update app\" bar also shows what changes",
+        "After updating, the news appears once in a box until you press \"Got it\""
+      ]
+    },
+    {
+      "id": "2026-11-09-hub-1",
+      "data": "2026-11-09",
+      "app": "hub",
+      "titolo": "Uscita e aspetto",
+      "titolo_en": "Sign-out and appearance",
+      "voci": [
+        "\"Esci\" chiude la sessione di tutte le app e riporta alla schermata di accesso",
+        "Scorrimento con la rotellina del mouse sistemato nell'app installata su PC",
+        "Dimensione del testo solo nel menu \"Aspetto\""
+      ],
+      "voci_en": [
+        "\"Sign out\" closes the session of all apps and returns to the sign-in screen",
+        "Mouse wheel scrolling fixed in the installed PC app",
+        "Text size only in the \"Display\" menu"
+      ]
+    },
+    {
+      "id": "2026-11-09-mappa-1",
+      "data": "2026-11-09",
+      "app": "mappa",
+      "titolo": "Aspetto e uscita",
+      "titolo_en": "Appearance and sign-out",
+      "voci": [
+        "Dimensione del testo, tema e lingua nel menu \"Aspetto\", uguali a OBO Hub",
+        "\"Esci\" riporta alla schermata di accesso di OBO Hub"
+      ],
+      "voci_en": [
+        "Text size, theme and language in the \"Display\" menu, same as OBO Hub",
+        "\"Sign out\" returns to the OBO Hub sign-in screen"
+      ]
+    }
+  ],
+  "grafica_non_mostrata": [
+    {
+      "id": "2026-11-25-hub-12",
+      "data": "2026-11-25",
+      "app": "hub",
+      "titolo": "La sigla d'apertura compare ogni volta che riapri l'app",
+      "voci": [
+        "La sigla di 2-3 secondi (per OBO Hub le particelle che formano l'icona e «Building Connections») ora parte ogni volta che apri l'app, non più solo la prima volta",
+        "Riparte anche quando riprendi l'app dallo sfondo dopo almeno 15 secondi",
+        "Non ricompare quando passi da una pagina all'altra della stessa app; un tocco la chiude subito"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-11",
+      "data": "2026-11-24",
+      "app": "hub",
+      "titolo": "Introduzione di OBO Hub: rete di connessioni e poi sparisce",
+      "voci": [
+        "Il primo capitolo («Un unico posto») è ora la rete di punti collegati con gli impulsi arancioni, che si raccoglie nell'icona di OBO Hub; poi le altre scene come prima",
+        "Quando l'hai scorsa fino in fondo (o premi «Vai alle app» / «Salta l'introduzione») l'introduzione sparisce e la pagina riparte dalle app",
+        "Ricompare alla prossima apertura dell'app"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-10",
+      "data": "2026-11-24",
+      "app": "hub",
+      "titolo": "Tornata l'introduzione di OBO Hub, con le tue app",
+      "voci": [
+        "Nella pagina iniziale di OBO Hub torna l'introduzione da scorrere (particelle → icona → app → un solo progetto), dopo la sigla di 2-3 secondi",
+        "Le app nel cerchio sono quelle che vedi tu, con la loro icona e il loro nome (ognuno ha le sue); prima dell'accesso compaiono app generiche",
+        "Una volta per sessione, poi «Rivedi l'introduzione»; «Vai alle app» e «Salta l'introduzione» portano subito alle app"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-9",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Sigla d'apertura di 2-3 secondi",
+      "voci": [
+        "All'apertura di ogni app una sigla breve a tutto schermo, poi sparisce: tempesta e fulmine sull'asta (Progettazione LPS), particelle che formano l'icona (OBO Hub), app che confluiscono nel progetto (Progetti), raffica di vento sul telaio (Zavorra WRR), anelli dal pavimento (Torrette), calendario che si accende (Mappa carichi), griglia di prodotti (Prodotti)",
+        "Una volta per sessione per ogni app; un tocco o un tasto la chiudono subito",
+        "Tolte le introduzioni lunghe da scorrere e le animazioni dentro le fasce delle pagine"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-8",
+      "data": "2026-11-24",
+      "app": "hub",
+      "titolo": "Introduzione cinematografica di OBO Hub",
+      "voci": [
+        "Nella pagina iniziale, scorrendo: le particelle formano l'icona di OBO Hub, l'icona si apre nelle app dell'ufficio tecnico, le app si collegano a un unico progetto e la telecamera entra nel progetto fino alle app",
+        "Quattro capitoli con titoli grandi; «Vai alle app» e «Salta l'introduzione» portano subito alle app",
+        "Si vede una volta per sessione; poi nella fascia in alto c'è «Rivedi l'introduzione». Spenta con «riduci movimento»"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-7",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Grafica futuristica in tutte le app",
+      "voci": [
+        "Fasce in cima alle pagine con aurora arancio in movimento e griglia tecnica (OBO Hub, Progetti, Novità, Prodotti, Torrette, Zavorra WRR, Mappa carichi, Progettazione LPS)",
+        "Fasce «cinema» animate e mosse dallo scorrimento, una scena per app: connessioni che si accendono (OBO Hub, Progetti, Novità), griglia di prodotti (Prodotti), linee di vento sui telai (Zavorra WRR), anelli dal pavimento (Torrette), calendario come mappa di calore (Mappa carichi)",
+        "Schede di vetro con luce che segue il puntatore e bordo arancio che si accende",
+        "Contenuti che compaiono allo scorrimento, barra di avanzamento della pagina, pulsanti principali con riflesso, barra in alto trasparente",
+        "Si spegne da solo con «riduci movimento» del sistema e in stampa"
+      ]
+    },
+    {
+      "id": "2026-11-24-hub-3",
+      "data": "2026-11-24",
+      "app": "tutte",
+      "titolo": "Barra in alto più compatta, OBO Hub sempre in evidenza",
+      "voci": [
+        "Mappa carichi: nella barra restano OBO Hub, Home, Inserisci, Mappa, Progetti e Menu; Cruscotto, Daily task, Richieste, Persone, Admin, Offerte, Download e lingua sono nel Menu",
+        "In tutte le app (Mappa carichi, Prodotti, Torrette, Novità, Privacy, Condizioni, Progettazione LPS) il pulsante arancione «OBO Hub» riporta sempre alla pagina iniziale",
+        "Il nome nel profilo della Mappa usa il COGNOME maiuscolo"
+      ]
+    },
+    {
+      "id": "2026-11-23-hub-1",
+      "data": "2026-11-23",
+      "app": "mappa",
+      "titolo": "Grafici con lo stesso stile in tutte le app",
+      "voci": [
+        "Mappa carichi: barre e colonne arancio OBO arrotondate che crescono con un'animazione, come nei grafici di Progettazione LPS; daily task in grigio-azzurro OBO, oltre le ore disponibili in rosso",
+        "OBO Hub, Prodotti e Torrette: pagine che compaiono con una dissolvenza morbida e schede delle app che entrano una dopo l'altra (spente se nel sistema è attivo \"riduci movimento\")"
+      ],
+      "titolo_en": "Same chart style in every app",
+      "voci_en": [
+        "Workload map: rounded OBO-orange bars and columns that grow with an animation, as in the LPS design charts; daily tasks in OBO blue-grey, over the available hours in red",
+        "OBO Hub, Products and Floor boxes: pages fade in smoothly and app tiles appear one after another (off when \"reduce motion\" is enabled)"
+      ]
+    },
+    {
+      "id": "2026-11-16-tutte-1",
+      "data": "2026-11-16",
+      "app": "tutte",
+      "titolo": "Saluto all'apertura",
+      "voci": [
+        "Quando torni nelle app dopo almeno 30 minuti compare un'animazione con il saluto e il tuo nome"
+      ],
+      "titolo_en": "Greeting on opening",
+      "voci_en": [
+        "When you come back to the apps after at least 30 minutes an animation greets you by name"
+      ]
+    },
+    {
+      "id": "2026-11-11-tutte-1",
+      "data": "2026-11-11",
+      "app": "tutte",
+      "titolo": "Pagine ferme di lato e testo regolabile in alto",
+      "voci": [
+        "Su telefono e tablet le pagine non scorrono più di lato: si muovono solo su e giù",
+        "Pulsanti A− e A+ in alto anche nelle pagine Novità, Privacy e Condizioni d'uso; in Progettazione LPS c'è il pulsante \"Testo\" nella barra"
+      ],
+      "titolo_en": "Pages locked sideways and text size at the top",
+      "voci_en": [
+        "On phones and tablets pages no longer move sideways: only up and down",
+        "A− and A+ buttons at the top also on What's new, Privacy and Terms of use; in LPS Design there is the \"Text\" button in the bar"
+      ]
+    }
+  ],
+  "admin_non_mostrate": {
+    "nota": "Voci (o parti di voci) che riguardano solo gli amministratori: tolte dalle novità su richiesta di Marco (12/12/2026) e conservate qui. Non si mostrano.",
+    "voci": [
+      {
+        "id": "2026-12-10-mappa-1",
+        "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
+        "voce_originale": "Amministratori e referenti non sono bloccati: vedono in alto una striscia con lo stato dei dati."
+      },
+      {
+        "id": "2026-12-02-mappa-2",
+        "titolo": "Cruscotto: filtro Team",
+        "voce_originale": "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team. I team li crea l'amministratore."
+      },
+      {
+        "id": "2026-11-29-mappa-1",
+        "titolo": "Mappa carichi: nuovo menu laterale",
+        "voce_originale": "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti», «Ufficio tecnico» e «Amministrazione»."
+      },
+      {
+        "id": "2026-11-24-zavorra-1",
+        "titolo": "Nuova app: Zavorra telai inverter WRR",
+        "voce_originale": "Si abilita per persona: Amministrazione → Utenti → Cambia sezioni → Zavorra telai inverter WRR"
+      },
+      {
+        "id": "2026-11-19-hub-2",
+        "titolo": "Cambio password ogni 90 giorni",
+        "voce_originale": "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS); gli amministratori possono scegliere 60, 90, 180 giorni o nessuna scadenza"
+      }
+    ]
   }
- ],
- "grafica_non_mostrata": [
-  {
-   "id": "2026-11-25-hub-12",
-   "data": "2026-11-25",
-   "app": "hub",
-   "titolo": "La sigla d'apertura compare ogni volta che riapri l'app",
-   "voci": [
-    "La sigla di 2-3 secondi (per OBO Hub le particelle che formano l'icona e «Building Connections») ora parte ogni volta che apri l'app, non più solo la prima volta",
-    "Riparte anche quando riprendi l'app dallo sfondo dopo almeno 15 secondi",
-    "Non ricompare quando passi da una pagina all'altra della stessa app; un tocco la chiude subito"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-11",
-   "data": "2026-11-24",
-   "app": "hub",
-   "titolo": "Introduzione di OBO Hub: rete di connessioni e poi sparisce",
-   "voci": [
-    "Il primo capitolo («Un unico posto») è ora la rete di punti collegati con gli impulsi arancioni, che si raccoglie nell'icona di OBO Hub; poi le altre scene come prima",
-    "Quando l'hai scorsa fino in fondo (o premi «Vai alle app» / «Salta l'introduzione») l'introduzione sparisce e la pagina riparte dalle app",
-    "Ricompare alla prossima apertura dell'app"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-10",
-   "data": "2026-11-24",
-   "app": "hub",
-   "titolo": "Tornata l'introduzione di OBO Hub, con le tue app",
-   "voci": [
-    "Nella pagina iniziale di OBO Hub torna l'introduzione da scorrere (particelle → icona → app → un solo progetto), dopo la sigla di 2-3 secondi",
-    "Le app nel cerchio sono quelle che vedi tu, con la loro icona e il loro nome (ognuno ha le sue); prima dell'accesso compaiono app generiche",
-    "Una volta per sessione, poi «Rivedi l'introduzione»; «Vai alle app» e «Salta l'introduzione» portano subito alle app"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-9",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Sigla d'apertura di 2-3 secondi",
-   "voci": [
-    "All'apertura di ogni app una sigla breve a tutto schermo, poi sparisce: tempesta e fulmine sull'asta (Progettazione LPS), particelle che formano l'icona (OBO Hub), app che confluiscono nel progetto (Progetti), raffica di vento sul telaio (Zavorra WRR), anelli dal pavimento (Torrette), calendario che si accende (Mappa carichi), griglia di prodotti (Prodotti)",
-    "Una volta per sessione per ogni app; un tocco o un tasto la chiudono subito",
-    "Tolte le introduzioni lunghe da scorrere e le animazioni dentro le fasce delle pagine"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-8",
-   "data": "2026-11-24",
-   "app": "hub",
-   "titolo": "Introduzione cinematografica di OBO Hub",
-   "voci": [
-    "Nella pagina iniziale, scorrendo: le particelle formano l'icona di OBO Hub, l'icona si apre nelle app dell'ufficio tecnico, le app si collegano a un unico progetto e la telecamera entra nel progetto fino alle app",
-    "Quattro capitoli con titoli grandi; «Vai alle app» e «Salta l'introduzione» portano subito alle app",
-    "Si vede una volta per sessione; poi nella fascia in alto c'è «Rivedi l'introduzione». Spenta con «riduci movimento»"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-7",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Grafica futuristica in tutte le app",
-   "voci": [
-    "Fasce in cima alle pagine con aurora arancio in movimento e griglia tecnica (OBO Hub, Progetti, Novità, Prodotti, Torrette, Zavorra WRR, Mappa carichi, Progettazione LPS)",
-    "Fasce «cinema» animate e mosse dallo scorrimento, una scena per app: connessioni che si accendono (OBO Hub, Progetti, Novità), griglia di prodotti (Prodotti), linee di vento sui telai (Zavorra WRR), anelli dal pavimento (Torrette), calendario come mappa di calore (Mappa carichi)",
-    "Schede di vetro con luce che segue il puntatore e bordo arancio che si accende",
-    "Contenuti che compaiono allo scorrimento, barra di avanzamento della pagina, pulsanti principali con riflesso, barra in alto trasparente",
-    "Si spegne da solo con «riduci movimento» del sistema e in stampa"
-   ]
-  },
-  {
-   "id": "2026-11-24-hub-3",
-   "data": "2026-11-24",
-   "app": "tutte",
-   "titolo": "Barra in alto più compatta, OBO Hub sempre in evidenza",
-   "voci": [
-    "Mappa carichi: nella barra restano OBO Hub, Home, Inserisci, Mappa, Progetti e Menu; Cruscotto, Daily task, Richieste, Persone, Admin, Offerte, Download e lingua sono nel Menu",
-    "In tutte le app (Mappa carichi, Prodotti, Torrette, Novità, Privacy, Condizioni, Progettazione LPS) il pulsante arancione «OBO Hub» riporta sempre alla pagina iniziale",
-    "Il nome nel profilo della Mappa usa il COGNOME maiuscolo"
-   ]
-  },
-  {
-   "id": "2026-11-23-hub-1",
-   "data": "2026-11-23",
-   "app": "mappa",
-   "titolo": "Grafici con lo stesso stile in tutte le app",
-   "voci": [
-    "Mappa carichi: barre e colonne arancio OBO arrotondate che crescono con un'animazione, come nei grafici di Progettazione LPS; daily task in grigio-azzurro OBO, oltre le ore disponibili in rosso",
-    "OBO Hub, Prodotti e Torrette: pagine che compaiono con una dissolvenza morbida e schede delle app che entrano una dopo l'altra (spente se nel sistema è attivo \"riduci movimento\")"
-   ],
-   "titolo_en": "Same chart style in every app",
-   "voci_en": [
-    "Workload map: rounded OBO-orange bars and columns that grow with an animation, as in the LPS design charts; daily tasks in OBO blue-grey, over the available hours in red",
-    "OBO Hub, Products and Floor boxes: pages fade in smoothly and app tiles appear one after another (off when \"reduce motion\" is enabled)"
-   ]
-  },
-  {
-   "id": "2026-11-16-tutte-1",
-   "data": "2026-11-16",
-   "app": "tutte",
-   "titolo": "Saluto all'apertura",
-   "voci": [
-    "Quando torni nelle app dopo almeno 30 minuti compare un'animazione con il saluto e il tuo nome"
-   ],
-   "titolo_en": "Greeting on opening",
-   "voci_en": [
-    "When you come back to the apps after at least 30 minutes an animation greets you by name"
-   ]
-  },
-  {
-   "id": "2026-11-11-tutte-1",
-   "data": "2026-11-11",
-   "app": "tutte",
-   "titolo": "Pagine ferme di lato e testo regolabile in alto",
-   "voci": [
-    "Su telefono e tablet le pagine non scorrono più di lato: si muovono solo su e giù",
-    "Pulsanti A− e A+ in alto anche nelle pagine Novità, Privacy e Condizioni d'uso; in Progettazione LPS c'è il pulsante \"Testo\" nella barra"
-   ],
-   "titolo_en": "Pages locked sideways and text size at the top",
-   "voci_en": [
-    "On phones and tablets pages no longer move sideways: only up and down",
-    "A− and A+ buttons at the top also on What's new, Privacy and Terms of use; in LPS Design there is the \"Text\" button in the bar"
-   ]
-  }
- ],
- "admin_non_mostrate": {
-  "nota": "Voci (o parti di voci) che riguardano solo gli amministratori: tolte dalle novità su richiesta di Marco (12/12/2026) e conservate qui. Non si mostrano.",
-  "voci": [
-   {
-    "id": "2026-12-10-mappa-1",
-    "titolo": "Mappa carichi: bloccata finché mancano i dati del CRM",
-    "voce_originale": "Amministratori e referenti non sono bloccati: vedono in alto una striscia con lo stato dei dati."
-   },
-   {
-    "id": "2026-12-02-mappa-2",
-    "titolo": "Cruscotto: filtro Team",
-    "voce_originale": "Nel Carico del team c'è il filtro «Team»: riquadri, andamento, classifica, tabella e presentazione PowerPoint contano solo le persone di quel team. I team li crea l'amministratore."
-   },
-   {
-    "id": "2026-11-29-mappa-1",
-    "titolo": "Mappa carichi: nuovo menu laterale",
-    "voce_originale": "Da telefono e tablet: «Menu» apre il menu da sinistra con tutte le sezioni, divise in «Carichi e progetti», «Ufficio tecnico» e «Amministrazione»."
-   },
-   {
-    "id": "2026-11-24-zavorra-1",
-    "titolo": "Nuova app: Zavorra telai inverter WRR",
-    "voce_originale": "Si abilita per persona: Amministrazione → Utenti → Cambia sezioni → Zavorra telai inverter WRR"
-   },
-   {
-    "id": "2026-11-19-hub-2",
-    "titolo": "Cambio password ogni 90 giorni",
-    "voce_originale": "Vale per tutte le app (Hub, Mappa carichi, Prodotti, Torrette, Progettazione LPS); gli amministratori possono scegliere 60, 90, 180 giorni o nessuna scadenza"
-   }
-  ]
- }
 }

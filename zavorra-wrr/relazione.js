@@ -1,7 +1,7 @@
 // Relazione per il cliente del calcolo della zavorra (OBO Magic PV Mount WRR).
 // Modulo puro: dai dati del calcolo prepara un "documento" (blocchi) e lo scrive come pagina HTML da stampare/salvare
 // in PDF oppure come file Word (.docx) senza librerie. Nessun testo delle istruzioni OBO è copiato: solo valori e riferimenti.
-import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable, pressioneVento, disposizione, ribaltamento, SOTTO_TETTOIA, GAMMA_STB, GAMMA_Q } from './calc.js';
+import { COLS, SPEEDS, FRAMES, TABNO, MODE_LABELS, FRAME_HEIGHT, fmt, compute, windTable, pressioneVento, disposizione, ribaltamento, pioggiaDiTraverso, PIOGGIA, TETTOIA_D, SOTTO_TETTOIA, GAMMA_STB, GAMMA_Q } from './calc.js';
 
 export const FONTE_URL = 'https://www.obo-bettermann.com/out/media/01-100_MA_Magic_PV_Mount_Wechselrichterrahmen_EN_2026-07-28.pdf';
 const SOCIETA = 'OBO Bettermann S.r.l. · Via C. Ferrero 16 · 10098 Rivoli (TO) · Tel. +39 011 9548 811 · tecnico@obo.it · www.obo.it';
@@ -75,6 +75,12 @@ export function documento(d) {
     B.push({ t: 'p', x: `Disposizione indicativa delle apparecchiature sotto ${fr.wall ? 'il telaio' : 'la tettoia'} (vista frontale in scala, i numeri corrispondono alla tabella; la posizione reale si definisce in fase di montaggio):` });
     B.push({ t: 'disegno', viste: dis });
     if (dis.some((d) => d.fuori)) B.push({ t: 'p', x: 'Attenzione: con questa disposizione le apparecchiature non stanno nell\'ingombro del telaio; verificare il telaio scelto o la disposizione.' });
+  }
+  const pg = pioggiaDiTraverso(r);
+  if (pg.applicabile && pg.righe.length) {
+    B.push({ t: 'p', x: `Protezione dalla pioggia di traverso (verifica indicativa): tettoia a doppia falda larga ${fmt(TETTOIA_D.semiLarghezza * 2)} mm, gronda ${fmt(TETTOIA_D.quotaGronda)} mm sotto il colmo (dal disegno quotato OBO). Pioggia di riferimento ${PIOGGIA.caduta} m/s spinta da un vento di ${PIOGGIA.vento} km/h; la faccia frontale è bagnata dove la profondità sotto la gronda supera la sporgenza della gronda diviso tan θ. Le facce laterali restano aperte e non sono coperte dalla tettoia.` });
+    B.push({ t: 'tab', sx: 3, col: [650, 3200, 800, 1300, 1500, 1300, 1500], intest: ['N.', 'Apparecchiatura', 'Lato', 'Profondità mm', 'Gronda davanti mm', 'Riparati mm', 'Esposta %'], num: true,
+      righe: pg.righe.map((x) => [String(x.n), x.nome, x.lato, fmt(x.prof), fmt(x.sporg), fmt(x.protetto), fmt(x.perc)]) });
   }
   B.push({ t: 'p', x: fr.double
     ? `Area frontale: lato A ${fmt(r.sideArea.A)} cm², lato B ${fmt(r.sideArea.B)} cm²; nel calcolo si considera il lato più caricato (${fmt(r.area)} cm²). Peso totale delle apparecchiature: ${kg(r.weight, 1)}.`

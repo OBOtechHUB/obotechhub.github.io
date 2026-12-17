@@ -588,7 +588,7 @@ export function mountZavorra(root, { supabase = null, title = 'Zavorra telai inv
   };
   q('elProdotto').onchange = (e) => {
     const E = ELENCHI_APP[tipoElenco], x = E.lista[Number(e.target.value)]; e.target.value = ''; if (!x) return;
-    state.devs.push({ d: `${E.prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, kg: x.kg || 0, q: 1 }); renderDevs(); update();
+    state.devs.push({ d: `${E.prefisso}${x.marca} ${x.modello}`, side: 'A', w: x.w, h: x.h, ...(x.p ? { p: x.p } : {}), kg: x.kg || 0, q: 1 }); renderDevs(); update();
     const f = q('fonteInv'); f.hidden = false;
     f.innerHTML = `Aggiunto ${esc(x.marca)} ${esc(x.modello)}: ${x.w} × ${x.h} mm, ${x.kg ? `${String(x.kg).replace('.', ',')} kg` : '<strong>peso non indicato dal costruttore</strong> (con 0 kg la zavorra risulta più alta, a favore di sicurezza: scrivilo se lo conosci)'} dalla <a href="${esc(x.fonte)}" target="_blank" rel="noopener">scheda tecnica</a> (controllata il ${esc(x.verificato.split('-').reverse().join('/'))})${x.nota ? ` – ${esc(x.nota)}` : ''}. Se il modello è diverso, correggi i numeri nella riga.`;
   };
