@@ -185,16 +185,17 @@ export function frameFit(r) {
   }
   const pg = pioggiaDiTraverso(r);
   if (pg.applicabile && pg.righe.length) {
-    const peggio = pg.righe.reduce((a, b) => (b.perc > a.perc ? b : a));
-    const sporgMin = Math.min(...pg.righe.map((x) => x.sporg));
-    if (sporgMin <= 0) {
+    const rif = `pioggia ${PIOGGIA.caduta} m/s con vento ${PIOGGIA.vento} km/h`;
+    const noP = pg.righe.filter((x) => x.stato !== 'protetta');
+    if (pg.wall) {
       if (level === 'ok') level = 'warn';
-      msgs.push(`! Pioggia di traverso: l'apparecchiatura più profonda (${fmt(Math.max(...pg.righe.map((x) => x.prof)))} mm) arriva fino alla gronda della tettoia (${fmt(TETTOIA_D.semiLarghezza - TETTOIA_D.spessoreMontante)} mm dal montante): la faccia frontale non è riparata. Verifica con OBO o prevedi una protezione.`);
-    } else if (peggio.perc > 0.5) {
+      msgs.push(`! Pioggia di traverso: il telaio a parete non ha la tettoia, le apparecchiature non sono riparate dal telaio. Prevedi una protezione (tettuccio o riparo della parete).`);
+    } else if (noP.length) {
       if (level === 'ok') level = 'warn';
-      msgs.push(`! Pioggia di traverso (indicativa, pioggia ${PIOGGIA.caduta} m/s con vento ${PIOGGIA.vento} km/h): la tettoia ripara i primi ${fmt(peggio.protetto)} mm sotto la gronda; l'apparecchiatura n. ${peggio.n} resta esposta per circa ${fmt(peggio.esposto)} mm di altezza (${fmt(peggio.perc)} %). Le facce laterali restano aperte.`);
+      const p0 = noP.reduce((a, b) => (b.perc > a.perc ? b : a));
+      msgs.push(`! Pioggia di traverso (${rif}${pg.assunta ? '; sezione della tettoia F assunta come quella del D, da confermare con OBO' : ''}): ${noP.length} apparecchiature su ${pg.righe.length} non riparate del tutto. La più esposta è la n. ${p0.n}: ${fmt(p0.perc)} % della faccia bagnata (da ${fmt(p0.da)} a ${fmt(p0.a)} mm sotto la gronda). Le facce laterali restano aperte.`);
     } else {
-      msgs.push(`✓ Pioggia di traverso (indicativa, pioggia ${PIOGGIA.caduta} m/s con vento ${PIOGGIA.vento} km/h): la faccia frontale di tutte le apparecchiature è riparata dalla tettoia. Le facce laterali restano aperte.`);
+      msgs.push(`✓ Pioggia di traverso (${rif}${pg.assunta ? '; sezione della tettoia F assunta come quella del D, da confermare con OBO' : ''}): la faccia frontale di tutte le apparecchiature è riparata dalla tettoia. Le facce laterali restano aperte.`);
     }
   }
   return { level, msgs, switchTo, note: `Altezza: apparecchiatura più alta ${fmt(r.maxH)} mm. Il telaio è alto ${fmt(H)} mm${fr.wall ? '' : ' compresi piedi e tettoia'}; l'altezza utile ${fr.wall ? 'del telaio' : 'sotto la tettoia'} non è dichiarata da OBO, quindi va verificata.` };
@@ -222,39 +223,43 @@ export function disposizione(devs, larghezza) {
 
 
 /**
- * Sezione della tettoia dei telai bifacciali (D), misurata sul disegno quotato OBO del D1000 (17/12/2026, Marco):
+ * Sezione della tettoia dei telai autoportanti. D: misurata sul disegno quotato OBO del D1000 (17/12/2026, Marco):
  * tettoia a doppia falda larga 894 mm (447 mm per lato dall'asse del montante), gronda 433 mm sotto il colmo (circa 45°).
- * Telai F e W: manca il disegno quotato, la verifica non si fa.
+ * F: manca il disegno quotato, si assume la stessa sezione per lato (da confermare con OBO). W (a parete): senza tettoia.
  */
 export const TETTOIA_D = { semiLarghezza: 447, quotaGronda: 433, spessoreMontante: 10 };
 /** Pioggia di riferimento per la verifica indicativa: velocità di caduta (m/s) e vento che la spinge di traverso (km/h). */
 export const PIOGGIA = { caduta: 6, vento: 50 };
 
 /**
- * Verifica indicativa della protezione dalla pioggia di traverso sotto la tettoia (telai D).
+ * Verifica indicativa della protezione dalla pioggia di traverso sotto la tettoia (tutti i telai).
  * Sulla faccia frontale di un'apparecchiatura, a profondità z sotto la gronda, la pioggia arriva se z · tanθ supera
- * la sporgenza della gronda davanti alla faccia (tanθ = vento ÷ velocità di caduta). Le facciate laterali restano aperte:
+ * la sporgenza della gronda davanti alla faccia (tanθ = vento ÷ velocità di caduta). Le facce laterali restano aperte:
  * la pioggia dai lati non è coperta dalla tettoia. Profondità dell'apparecchiatura mancante: 250 mm (da inserire).
+ * Per ogni apparecchiatura: zona non protetta (da/a mm sotto la gronda) e vento oltre il quale il bordo alto (vLim)
+ * e la faccia intera (vTot) si bagnano.
  */
 export function pioggiaDiTraverso(r, pioggia = PIOGGIA) {
   const fr = r.fr;
-  if (!fr || !fr.double) return { applicabile: false, motivo: fr && fr.wall ? 'telaio a parete' : 'manca il disegno quotato della tettoia dei telai F' };
+  if (!fr) return { applicabile: false, motivo: 'telaio non scelto' };
+  const wall = !!fr.wall;
   const T = TETTOIA_D, tan = pioggia.vento / 3.6 / pioggia.caduta;
   const righe = [];
-  ['A', 'B'].forEach((lato) => {
-    const devs = r.devs.filter((d) => (d.side || 'A') === lato);
+  (fr.double ? ['A', 'B'] : ['A']).forEach((lato) => {
+    const devs = r.devs.filter((d) => !fr.double || (d.side || 'A') === lato);
     disposizione(devs, fr.w).posti.forEach((p) => {
       const prof = p.prof || 250;
-      const sporg = T.semiLarghezza - T.spessoreMontante - prof;       // gronda davanti alla faccia frontale
-      const protetto = sporg > 0 ? sporg / tan : 0;                    // profondità sotto la gronda riparata
-      const z0 = p.y, z1 = p.y + p.h;                                  // dalla gronda al bordo alto e basso
-      const esposto = Math.max(0, Math.min(p.h, z1 - Math.max(z0, protetto)));
-      // velocità del vento oltre la quale il bordo alto si bagna
-      const vLim = z0 <= 0 ? Infinity : (sporg > 0 ? (sporg / z0) * pioggia.caduta * 3.6 : 0);
-      righe.push({ n: p.n, nome: p.nome, lato, prof, sporg, protetto, esposto, perc: p.h ? (esposto / p.h) * 100 : 0, vLim });
+      const sporg = wall ? -Infinity : T.semiLarghezza - T.spessoreMontante - prof; // gronda davanti alla faccia frontale
+      const protetto = sporg > 0 ? sporg / tan : 0;                                // profondità sotto la gronda riparata
+      const z0 = p.y, z1 = p.y + p.h;                                              // dalla gronda al bordo alto e basso
+      const da = Math.max(z0, protetto), esposto = Math.max(0, z1 - da);
+      const vDi = (z) => (z <= 0 ? Infinity : sporg > 0 ? (sporg / z) * pioggia.caduta * 3.6 : 0);
+      const stato = esposto <= 0.5 ? 'protetta' : esposto >= p.h - 0.5 ? 'esposta' : 'parziale';
+      righe.push({ n: p.n, nome: p.nome, lato, prof, sporg: wall ? null : sporg, protetto, esposto, da: esposto > 0 ? da : null, a: esposto > 0 ? z1 : null,
+        perc: p.h ? (esposto / p.h) * 100 : 0, vLim: vDi(z0), vTot: vDi(z1), stato });
     });
   });
-  return { applicabile: true, righe, pioggia, tan };
+  return { applicabile: true, wall, assunta: !fr.double && !wall, righe, pioggia, tan };
 }
 
 /** Distanza (mm) tra la sommità del telaio autoportante e la prima fila di apparecchiature (tettoia 90 mm + 40 mm), come nel disegno della relazione. */

@@ -47,7 +47,7 @@ test('Ribaltamento indicativo: peso del telaio dalla scheda OBO, zavorra OBO suf
 });
 
 import { pioggiaDiTraverso } from './calc.js';
-test('pioggia di traverso: solo telai D, gronda dal disegno OBO (447 mm, montante 10 mm)', () => {
+test('pioggia di traverso: gronda dal disegno OBO (447 mm, montante 10 mm), F assunto uguale, W senza tettoia', () => {
   const inv = { w: 640, h: 530, p: 270, kg: 49, q: 1, side: 'A' };
   const d = pioggiaDiTraverso(compute(base([inv], { frame: 'D1000' })));
   assert.equal(d.applicabile, true);
@@ -56,8 +56,17 @@ test('pioggia di traverso: solo telai D, gronda dal disegno OBO (447 mm, montant
   assert.equal(Math.round(d.righe[0].protetto), 72);
   assert.equal(d.righe[0].vLim, Infinity); // prima fila: il bordo alto è alla gronda
   assert.equal(Math.round(d.righe[0].esposto), 530 - 72);
-  assert.equal(pioggiaDiTraverso(compute(base([inv], { frame: 'F1500' }))).applicabile, false);
+  assert.equal(d.righe[0].stato, 'parziale');
+  // faccia intera asciutta fino a v = 167/530 × 6 × 3,6 ≈ 6,8 km/h
+  assert.equal(Math.round(d.righe[0].vTot * 10) / 10, 6.8);
+  const f = pioggiaDiTraverso(compute(base([inv], { frame: 'F1500' })));
+  assert.equal(f.applicabile, true); assert.equal(f.assunta, true);
+  const w = pioggiaDiTraverso(compute(base([inv], { frame: 'W1000' })));
+  assert.equal(w.wall, true); assert.equal(w.righe[0].stato, 'esposta');
   // inverter più profondo della gronda: nessuna protezione sulla faccia
   const fondo = pioggiaDiTraverso(compute(base([{ ...inv, p: 450 }], { frame: 'D1000' })));
-  assert.ok(fondo.righe[0].sporg < 0);
+  assert.ok(fondo.righe[0].sporg < 0); assert.equal(fondo.righe[0].stato, 'esposta');
+  // piccolo apparecchio vicino alla gronda e poco profondo: protetto
+  const picc = pioggiaDiTraverso(compute(base([{ w: 300, h: 40, p: 60, kg: 1, q: 1, side: 'A' }], { frame: 'D1000' })));
+  assert.equal(picc.righe[0].stato, 'protetta');
 });

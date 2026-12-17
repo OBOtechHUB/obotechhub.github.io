@@ -78,9 +78,17 @@ export function documento(d) {
   }
   const pg = pioggiaDiTraverso(r);
   if (pg.applicabile && pg.righe.length) {
-    B.push({ t: 'p', x: `Protezione dalla pioggia di traverso (verifica indicativa): tettoia a doppia falda larga ${fmt(TETTOIA_D.semiLarghezza * 2)} mm, gronda ${fmt(TETTOIA_D.quotaGronda)} mm sotto il colmo (dal disegno quotato OBO). Pioggia di riferimento ${PIOGGIA.caduta} m/s spinta da un vento di ${PIOGGIA.vento} km/h; la faccia frontale è bagnata dove la profondità sotto la gronda supera la sporgenza della gronda diviso tan θ. Le facce laterali restano aperte e non sono coperte dalla tettoia.` });
-    B.push({ t: 'tab', sx: 3, col: [650, 3200, 800, 1300, 1500, 1300, 1500], intest: ['N.', 'Apparecchiatura', 'Lato', 'Profondità mm', 'Gronda davanti mm', 'Riparati mm', 'Esposta %'], num: true,
-      righe: pg.righe.map((x) => [String(x.n), x.nome, x.lato, fmt(x.prof), fmt(x.sporg), fmt(x.protetto), fmt(x.perc)]) });
+    const km = (v) => (v === Infinity ? 'sempre riparato' : `${fmt(v)} km/h`);
+    B.push({ t: 'h2', x: 'Protezione dalla pioggia di traverso' });
+    B.push({ t: 'p', x: pg.wall
+      ? 'Il telaio a parete non ha la tettoia: la faccia delle apparecchiature non è riparata dalla pioggia di traverso. Va prevista una protezione (tettuccio o riparo della parete).'
+      : `Verifica indicativa. ${fr.double ? `Tettoia a doppia falda larga ${fmt(TETTOIA_D.semiLarghezza * 2)} mm, gronda ${fmt(TETTOIA_D.quotaGronda)} mm sotto il colmo (dal disegno quotato OBO).` : 'Per il telaio monofacciale la sezione della tettoia è assunta uguale a quella del telaio bifacciale (manca il disegno quotato): da confermare con OBO.'} Pioggia di riferimento ${PIOGGIA.caduta} m/s spinta da un vento di ${PIOGGIA.vento} km/h. La faccia frontale è bagnata dove la profondità sotto la gronda supera la sporgenza della gronda davanti all'apparecchiatura divisa per tan θ (θ = inclinazione della pioggia). Le facce laterali restano aperte e non sono coperte dalla tettoia.` });
+    B.push({ t: 'tab', sx: 3, col: [500, 2300, 600, 900, 1000, 1000, 1500, 1200, 1200], intest: ['N.', 'Apparecchiatura', 'Lato', 'Prof. mm', 'Gronda davanti mm', 'Riparati mm', 'Zona non protetta (mm sotto la gronda)', 'Limite vento: bordo alto', 'Limite vento: faccia intera'], num: true,
+      righe: pg.righe.map((x) => [String(x.n), x.nome, x.lato, fmt(x.prof), x.sporg == null ? '–' : fmt(x.sporg), fmt(x.protetto), x.stato === 'protetta' ? 'nessuna: protetta' : `${fmt(x.da)} – ${fmt(x.a)} (${x.stato}, ${fmt(x.perc)} %)`, km(x.vLim), km(x.vTot)]) });
+    const non = pg.righe.filter((x) => x.stato !== 'protetta');
+    B.push({ t: 'p', x: non.length
+      ? `Apparecchiature non protette del tutto: ${non.map((x) => `n. ${x.n} (${x.stato})`).join(', ')}. Il limite di vento indica la velocità oltre la quale, con la pioggia di riferimento, si bagna il bordo alto (o l'intera faccia) dell'apparecchiatura. Per ripararle: apparecchiature più vicine alla gronda, prima fila più larga o protezione supplementare.`
+      : 'Tutte le apparecchiature risultano riparate sulla faccia frontale con la pioggia di riferimento; il limite di vento indica quando il bordo alto o la faccia intera iniziano a bagnarsi.' });
   }
   B.push({ t: 'p', x: fr.double
     ? `Area frontale: lato A ${fmt(r.sideArea.A)} cm², lato B ${fmt(r.sideArea.B)} cm²; nel calcolo si considera il lato più caricato (${fmt(r.area)} cm²). Peso totale delle apparecchiature: ${kg(r.weight, 1)}.`
