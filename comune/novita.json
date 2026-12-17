@@ -2,6 +2,15 @@
   "nota": "Registro degli aggiornamenti di OBO Hub, Mappa carichi e Configuratore torrette. Una voce per aggiornamento, la più recente per prima. app: hub | mappa | torrette | prodotti | zavorra | spd | antincendio | tutte. Le novità di Progettazione LPS stanno nel registro del suo repository (public/novita.json). Le novità solo grafiche (animazioni, sigle, aspetto) non si mostrano: restano conservate in 'grafica_non_mostrata'. Ogni utente vede solo le novità delle app che può usare (campo app; per le voci «tutte» il campo facoltativo per: elenco delle app interessate, ne basta una). Le voci «hub» sono per tutti. Mai novità su funzioni da amministratore.",
   "aggiornamenti": [
     {
+      "id": "2026-12-17-prodotti-1",
+      "data": "2026-12-17",
+      "app": "prodotti",
+      "titolo": "Prodotti: ora anche OBO.global",
+      "voci": [
+        "La ricerca controlla anche OBO.global, oltre a obo.it, e su ogni prodotto si vede su quale sito è presente. Compaiono anche i prodotti che esistono solo su OBO.global."
+      ]
+    },
+    {
       "id": "2026-12-17-zavorra-1",
       "data": "2026-12-17",
       "app": "zavorra",
