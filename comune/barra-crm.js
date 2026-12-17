@@ -79,7 +79,7 @@
   function casella(segnaposto, invio, scrive) {
     var l = document.createElement("label");
     l.className = "crm-cerca"; l.setAttribute("role", "search");
-    l.innerHTML = LENTE + '<input type="search" autocomplete="off" spellcheck="false">';
+    l.innerHTML = LENTE + '<input type="search" name="cerca-barra" autocomplete="off" data-lpignore="true" data-1p-ignore="true" spellcheck="false">';
     var i = l.querySelector("input");
     i.placeholder = segnaposto; i.setAttribute("aria-label", segnaposto);
     i.addEventListener("keydown", function (e) {

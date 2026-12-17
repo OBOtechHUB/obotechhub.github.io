@@ -500,7 +500,7 @@ function renderSync(){
   const el = $('#sync'); if (!sb) { el.hidden = true; return; }
   el.hidden = false;
   const tieni = ['syPw', 'syPw2'].map(i => $('#' + i) ? $('#' + i).value : '');       // non cancello quello che stai scrivendo
-  const pw = (id, ph) => `<input type="password" id="${id}" autocomplete="${id === 'syPw2' ? 'new-password' : 'current-password'}" placeholder="${ph}" style="min-width:220px">`;
+  const pw = (id, ph) => `<input type="password" id="${id}" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" name="${id}" placeholder="${ph}" style="min-width:220px">`;
   let h = '<h2>Sincronizzazione cifrata tra i tuoi dispositivi</h2>';
   if (CH) h += `<p class="small">I dati sono <b>cifrati</b> e sincronizzati${headDati ? ' (ultimo salvataggio nel cloud: ' + esc(quando(headDati.creato_at)) + ')' : ''}. Su ogni dispositivo serve la password dei dati.</p>
     <div class="vazioni"><button class="btn btn-primario" data-sy="ora" ${syncOcc ? 'disabled' : ''}>Sincronizza ora</button><button class="btn" data-sy="scarica" ${headDati && !syncOcc ? '' : 'disabled'}>Scarica dal cloud</button><button class="btn" data-sy="blocca">Dimentica la password su questo dispositivo</button></div>`;
