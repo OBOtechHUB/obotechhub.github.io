@@ -1,0 +1,23 @@
+name: Prova OBO.global
+on:
+  push:
+    branches: [prova-global]
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          cd strumenti/prodotti
+          python3 - <<'PY'
+          import aggiorna as a, json
+          g = a.aggiorna_global({})
+          print("TOTALE", len(g))
+          for k in list(g)[:5]: print(k, g[k])
+          it = {r[0] for r in json.load(open("../../prodotti/dati/prodotti.json"))}
+          print("su entrambi", len(set(g) & it), "solo global", len(set(g) - it), "solo obo.it", len(it - set(g)))
+          PY
