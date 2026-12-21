@@ -64,7 +64,9 @@
   .kpi .n { font-size:28px; font-weight:600; line-height:1.15; }
   .kpi .l { font-size:13px; color:var(--tenue); }
   @media (max-width:560px) { .kpis { grid-template-columns:1fr 1fr; } .kpis .kpi:first-child { grid-column:1/-1; } }
-  #drop { border:2px dashed var(--bordo); border-radius:4px; background:var(--carta); padding:16px; margin:12px 0; display:flex; gap:12px; align-items:center; }
+  #drop { border:2px dashed var(--bordo); border-radius:4px; background:var(--carta); padding:16px; margin:12px 0; display:flex; gap:12px; align-items:center; cursor:pointer; }
+  #drop .tel { display:none; }
+  @media (pointer:coarse) { #drop .tel { display:block; } #drop .pc { display:none; } #bDir { display:none; } #drop { padding:20px 16px; } }
   #drop svg { width:28px; height:28px; flex:none; stroke:var(--tenue); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
   #drop.on { border-color:var(--arancio); background:var(--scelto); }
   #drop p { margin:0; }
@@ -130,11 +132,11 @@
     </div>
     <div class="comandi">
       <button class="btn" id="bDay"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Nuova giornata</button>
-      <button class="btn" id="bPdf"><svg viewBox="0 0 16 16"><path d="M8 11V3M5 6l3-3 3 3M3 13h10"/></svg>Importa PDF</button>
+      <button class="btn" id="bPdf"><svg viewBox="0 0 16 16"><path d="M8 11V3M5 6l3-3 3 3M3 13h10"/></svg>Carica ricevute</button>
       <button class="btn" id="bDir"><svg viewBox="0 0 16 16"><path d="M2 4.5h4l1.5 1.5H14v6.5H2z"/></svg>Importa cartella</button>
       <a class="btn" href="#excel"><svg viewBox="0 0 16 16"><path d="M8 3v8M5 8l3 3 3-3M3 13h10"/></svg>Scarica Excel</a>
       <button class="btn dx" id="bClear"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg>Svuota mese</button>
-      <input type="file" id="fPdf" accept="application/pdf,.pdf" multiple hidden>
+      <input type="file" id="fPdf" accept="application/pdf,.pdf,image/*" multiple hidden>
       <input type="file" id="fDir" webkitdirectory multiple hidden>
     </div>
     <div class="kpis">
@@ -143,9 +145,9 @@
       <div class="kpi"><div class="n" id="kDays">0</div><div class="l">Giornate (massimo 15)</div></div>
     </div>
     <div id="lock" class="blocco" hidden style="box-shadow:inset 3px 0 0 var(--arancio),0 1px 2px rgba(0,0,0,.08)"><b id="lockTxt"></b></div>
-    <div id="drop">
+    <div id="drop" role="button" tabindex="0" aria-label="Carica le ricevute">
       <svg viewBox="0 0 28 28"><path d="M8 3.5h9l5 5v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z"/><path d="M17 3.5v5h5M14.5 20v-7M11.5 16l3-3 3 3"/></svg>
-      <div><p><b>Trascina qui i PDF o la cartella OneDrive delle spese</b></p><p class="small">Vanno nella nota del mese scelto in alto, anche se le ricevute sono del mese prima. L'app legge data, fornitore, importo e tipo di spesa; i PDF restano sul tuo PC.</p></div>
+      <div><p class="pc"><b>Trascina qui i PDF o la cartella OneDrive delle spese, oppure clicca per sceglierli</b></p><p class="tel"><b>Tocca qui per caricare le ricevute da OneDrive, dai File o con una foto</b></p><p class="small tel">Su iPhone: Sfoglia → OneDrive (serve l'app OneDrive sul telefono). Su Android: menu ☰ → OneDrive. Puoi sceglierne più di una insieme.</p><p class="small">Vanno nella nota del mese scelto in alto, anche se le ricevute sono del mese prima. L'app legge data, fornitore, importo e tipo di spesa; i file restano sul dispositivo.</p></div>
     </div>
     <div id="log" class="small"></div>
     <div id="days" class="days"></div>

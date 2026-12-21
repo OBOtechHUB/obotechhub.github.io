@@ -232,17 +232,21 @@ function guess(lines,name){
 }
 async function addFiles(list){
  if(bloccata()){log('Questa nota è confermata: scegli in alto il mese della nota in cui inserire le spese.');return}
- const pdfs=[...list].filter(f=>/\.pdf$/i.test(f.name));
- if(!pdfs.length){log('Nessun PDF trovato.');return}
- if(!window.pdfjsLib){log('Lettore PDF non caricato: ricarica la pagina.');return}
+ const isImg=f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name);
+ const pdfs=[...list].filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf'||isImg(f));
+ if(!pdfs.length){log('Nessun PDF o foto trovato.');return}
+ if(!window.pdfjsLib&&pdfs.some(f=>!isImg(f))){log('Lettore PDF non caricato: ricarica la pagina.');return}
  const seen=new Set(S.days.flatMap(d=>d.items.map(i=>i.file+'|'+(i.size||''))));
  let ok=0,dub=0,skip=0;const nd=[];
  log(`Leggo ${pdfs.length} PDF…`);
  for(const f of pdfs){
   if(seen.has(f.name+'|'+f.size)){skip++;continue}
-  let g;try{g=guess(await pdfText(f),f.name)}catch(e){g={date:'',amount:'',type:'altre',vendor:'',txt:0}}
+  let g;
+  if(isImg(f)){const t=f.lastModified?new Date(f.lastModified):null;g={date:t?t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate()):'',amount:'',type:'altre',vendor:'',txt:0,img:true}}
+  else try{g=guess(await pdfText(f),f.name)}catch(e){g={date:'',amount:'',type:'altre',vendor:'',txt:0}}
   const it={id:uid(),type:g.type,amount:g.amount,with:'',note:g.vendor,company:false,rapp:false,file:f.name,size:f.size,flag:''};
-  if(g.txt<20)it.flag='PDF senza testo (scansione): inserisci importo e data a mano';
+  if(g.img)it.flag='Foto: controlla la data (è quella della foto) e inserisci tipo e importo';
+  else if(g.txt<20)it.flag='PDF senza testo (scansione): inserisci importo e data a mano';
   else if(!g.amount||!g.date)it.flag='Controlla '+[!g.date&&'data',!g.amount&&'importo'].filter(Boolean).join(' e ');
   if(it.flag)dub++;else ok++;
   files.set(it.id,f);
@@ -252,7 +256,7 @@ async function addFiles(list){
   if(g.date)nd.push(g.date);
  }
  const prima=nd.filter(x=>x.slice(0,7)<ym()).length;
- log(`Letti ${ok+dub} PDF nella nota di ${nomeMese(ym()).toLowerCase()}: ${ok} completi, ${dub} da controllare${prima?`, ${prima} con data dei mesi precedenti`:''}${skip?`, ${skip} già presenti`:''}.`);
+ log(`Lette ${ok+dub} ricevute nella nota di ${nomeMese(ym()).toLowerCase()}: ${ok} completi, ${dub} da controllare${prima?`, ${prima} con data dei mesi precedenti`:''}${skip?`, ${skip} già presenti`:''}.`);
  changed();render();
 }
 function log(t){$('log').textContent=t}
@@ -267,7 +271,8 @@ dz.addEventListener('drop',async e=>{
  }else out.push(...e.dataTransfer.files);
  addFiles(out);
 });
-$('bPdf').onclick=()=>$('fPdf').click();$('bDir').onclick=()=>$('fDir').click();
+$('bPdf').onclick=()=>$('fPdf').click();
+dz.addEventListener('click',()=>{if(!bloccata())$('fPdf').click()});dz.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!bloccata()){e.preventDefault();$('fPdf').click()}});$('bDir').onclick=()=>$('fDir').click();
 $('fPdf').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('fDir').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 
