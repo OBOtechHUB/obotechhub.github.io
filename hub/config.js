@@ -123,6 +123,21 @@ export const APP = [
     abilitataSe: (sezioni) => sezioni.includes("app_antincendio"),
   },
   {
+    id: "antisismico",
+    nome: "Antisismico",
+    nome_en: "Seismic bracing",
+    descrizione: "Azione sismica sugli impianti sospesi (NTC 2018): forza sismica, controventi, disposizione lungo il tratto e carichi sugli ancoranti, con relazione Word.",
+    descrizione_en: "Seismic action on suspended services (NTC 2018): seismic force, bracing, layout along the run and anchor loads, with Word report.",
+    icona: "onda",
+    // vive nel sito di Progettazione LPS, con barra e menu suoi (Marco 21/12/2026); in prova: amministratore e chi viene abilitato
+    url: "/appOBOtechHUB/antisismico",
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Antisismico)
+    richiesta: "antisismico",
+    intro: ["Dai dati sismici del sito alla forza sull'impianto.", "Controventi trasversali e longitudinali: sforzi, numero e posizioni.", "Carichi sugli ancoranti e relazione tecnica in Word."],
+    intro_en: ["From the site's seismic data to the force on the services.", "Transverse and longitudinal bracing: forces, number and positions.", "Anchor loads and technical report in Word."],
+    abilitataSe: (sezioni) => sezioni.includes("app_antisismico"),
+  },
+  {
     id: "progetti-area",
     nome: "Progetti in area",
     nome_en: "Projects in my area",
