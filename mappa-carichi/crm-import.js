@@ -36,11 +36,16 @@
     var m = nome.toLowerCase(), k; for (k in z.voci) if (k.toLowerCase() === m) return k;
     return null;
   }
+  /** Toglie il prefisso dello spazio dei nomi XML (il CRM scrive <x:row>, <x:c>, <x:sheet>… invece di <row>, <c>, <sheet>…). */
+  function senzaPrefisso(xml) {
+    var m = /<(\w+):(?:worksheet|workbook|sst|Relationships)\b/.exec(xml);
+    return m ? xml.replace(new RegExp('<(/?)' + m[1] + ':', 'g'), '<$1') : xml;
+  }
   function leggiVoce(z, nome) {
     nome = trovaVoce(z, nome);
     var v = nome && z.voci[nome]; if (!v) return Promise.resolve(null);
     var b = z.b, p = v.loc, dati = b.subarray(p + 30 + u16(b, p + 26) + u16(b, p + 28), p + 30 + u16(b, p + 26) + u16(b, p + 28) + v.comp);
-    return (v.metodo === 0 ? Promise.resolve(dati) : inflate(dati)).then(function (x) { return new TextDecoder().decode(x); });
+    return (v.metodo === 0 ? Promise.resolve(dati) : inflate(dati)).then(function (x) { return senzaPrefisso(new TextDecoder().decode(x)); });
   }
   function colIdx(ref) { var m = /^([A-Z]+)/.exec(ref), n = 0; for (var i = 0; i < m[1].length; i++) n = n * 26 + m[1].charCodeAt(i) - 64; return n - 1; }
   function testo(x) { return x.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (_, d) { return String.fromCharCode(+d); }).replace(/&amp;/g, '&'); }
