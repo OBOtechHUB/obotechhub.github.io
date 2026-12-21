@@ -58,6 +58,7 @@
   .comandi .btn { border-color:transparent; background:transparent; font-weight:400; }
   .comandi .btn:hover { background:var(--grigio); }
   .comandi .dx { margin-left:auto; }
+  .btn:disabled { opacity:.45; cursor:default; }
   .kpis { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
   .kpi { background:var(--carta); border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.08); padding:12px 16px; }
   .kpi .n { font-size:28px; font-weight:600; line-height:1.15; }
@@ -71,7 +72,7 @@
   .days { display:grid; gap:12px; }
   .day { margin:0; }
   .day.warn { box-shadow:inset 3px 0 0 var(--rosso), 0 1px 2px rgba(0,0,0,.08); }
-  .dh { display:grid; grid-template-columns:150px minmax(0,1fr) 100px 32px; gap:8px; align-items:end; }
+  .dh { display:grid; grid-template-columns:150px 150px minmax(0,1fr) 100px 32px; gap:8px; align-items:end; }
   .its { margin-top:10px; border-top:1px solid var(--bordo); }
   .it { display:grid; grid-template-columns:190px 110px minmax(0,1fr) minmax(0,1fr) 32px; gap:8px; align-items:end; padding:8px 0; border-bottom:1px solid var(--bordo); }
   .fl { display:flex; gap:16px; flex-wrap:wrap; align-items:center; grid-column:1/-1; }
@@ -141,9 +142,10 @@
       <div class="kpi"><div class="n" id="kKm">0</div><div class="l">Km nel mese</div></div>
       <div class="kpi"><div class="n" id="kDays">0</div><div class="l">Giornate (massimo 15)</div></div>
     </div>
+    <div id="lock" class="blocco" hidden style="box-shadow:inset 3px 0 0 var(--arancio),0 1px 2px rgba(0,0,0,.08)"><b id="lockTxt"></b></div>
     <div id="drop">
       <svg viewBox="0 0 28 28"><path d="M8 3.5h9l5 5v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z"/><path d="M17 3.5v5h5M14.5 20v-7M11.5 16l3-3 3 3"/></svg>
-      <div><p><b>Trascina qui i PDF o la cartella OneDrive delle spese</b></p><p class="small">L'app legge data, fornitore, importo e tipo di spesa. I PDF restano sul tuo PC.</p></div>
+      <div><p><b>Trascina qui i PDF o la cartella OneDrive delle spese</b></p><p class="small">Vanno nella nota del mese scelto in alto, anche se le ricevute sono del mese prima. L'app legge data, fornitore, importo e tipo di spesa; i PDF restano sul tuo PC.</p></div>
     </div>
     <div id="log" class="small"></div>
     <div id="days" class="days"></div>
@@ -161,6 +163,11 @@
         <div id="warn"></div>
         <div><button class="btn btn-primario" id="bXls">Scarica nota spese .xlsx</button></div>
         <div id="msg"></div>
+        <div id="confBox" style="border-top:1px solid var(--bordo);padding-top:12px">
+          <p class="small">Quando hai mandato la nota, confermala: da quel momento non si modifica più e le spese dimenticate vanno in una nota successiva.</p>
+          <button class="btn" id="bConf">Conferma la nota</button>
+        </div>
+        <p id="confOk" hidden style="margin:0;border-top:1px solid var(--bordo);padding-top:12px;font-weight:600"></p>
       </div>
       <div>
         <div class="blocco"><h2 id="pvT">Foglio</h2><div class="scroll"><table id="pv"></table></div></div>

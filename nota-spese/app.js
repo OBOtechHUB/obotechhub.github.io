@@ -34,21 +34,25 @@ let S={v:2,days:[],del:{},odo:{}};
 let U=(()=>{try{const u=JSON.parse(ls.get(K_UI));if(u&&u.mese)return u}catch(e){}const d=new Date();return{mese:d.getMonth()+1,anno:d.getFullYear()}})();
 const ym=()=>U.anno+'-'+pad(U.mese);
 function norm(x){
- if(!x||!Array.isArray(x.days))return{v:2,days:[],del:{},odo:{}};
- const o={v:2,days:x.days.map(d=>({id:d.id||uid(),date:d.date||'',desc:d.desc||'',km:d.km||'',u:d.u||0,items:(d.items||[]).map(i=>({id:i.id||uid(),type:i.type||'altre',amount:i.amount||'',with:i.with||'',note:i.note||'',company:!!i.company,rapp:!!i.rapp,rappTouched:!!i.rappTouched,file:i.file||'',size:i.size||0,flag:i.flag||''}))})),del:x.del||{},odo:{}};
+ if(!x||!Array.isArray(x.days))return{v:2,days:[],del:{},odo:{},conf:{}};
+ const o={v:2,days:x.days.map(d=>({id:d.id||uid(),date:d.date||'',nota:d.nota||(d.date?d.date.slice(0,7):''),desc:d.desc||'',km:d.km||'',u:d.u||0,items:(d.items||[]).map(i=>({id:i.id||uid(),type:i.type||'altre',amount:i.amount||'',with:i.with||'',note:i.note||'',company:!!i.company,rapp:!!i.rapp,rappTouched:!!i.rappTouched,file:i.file||'',size:i.size||0,flag:i.flag||''}))})),del:x.del||{},odo:{},conf:{...(x.conf||{})}};
  if(x.odo&&typeof x.odo==='object')for(const[k,v]of Object.entries(x.odo))o.odo[k]=typeof v==='object'?v:{v:String(v),u:0};
  else if(x.odo&&x.anno&&x.mese)o.odo[x.anno+'-'+pad(x.mese)]={v:String(x.odo),u:0};
  return o;
 }
-/* stessa logica di unione dello script Apps Script: vince la giornata modificata per ultima */
+/* unione tra dispositivi: vince la giornata modificata per ultima, ma una nota confermata non cambia più
+   (una modifica o una cancellazione fatta dopo la conferma, magari da un dispositivo non aggiornato, si scarta) */
 function merge(a,b){
  a=norm(a);if(!b)return a;b=norm(b);
+ const conf={...a.conf};for(const[k,v]of Object.entries(b.conf))if(!conf[k]||v.at<conf[k].at)conf[k]=v;
+ const dopoConf=d=>{const c=conf[d.nota];return!!c&&d.u>c.at};
  const del={...a.del};for(const[k,v]of Object.entries(b.del))del[k]=Math.max(del[k]||0,v);
- const m=new Map();for(const d of[...a.days,...b.days]){const o=m.get(d.id);if(!o||d.u>o.u)m.set(d.id,d)}
- const days=[...m.values()].filter(d=>!(del[d.id]>=d.u));
+ const ver=new Map();for(const d of[...a.days,...b.days]){if(!ver.has(d.id))ver.set(d.id,[]);ver.get(d.id).push(d)}
+ const days=[];for(const vs of ver.values()){vs.sort((x,y)=>y.u-x.u);const d=vs.find(v=>!dopoConf(v))||vs[vs.length-1];
+  const c=conf[d.nota];if(del[d.id]>=d.u&&!(c&&del[d.id]>c.at))continue;days.push(d)}
  const odo={...a.odo};for(const[k,v]of Object.entries(b.odo))if(!odo[k]||v.u>odo[k].u)odo[k]=v;
  const lim=Date.now()-120*864e5;for(const k in del)if(del[k]<lim)delete del[k];
- return{v:2,days,del,odo};
+ return{v:2,days,del,odo,conf};
 }
 function loadLocal(){
  try{const s=JSON.parse(ls.get(K_DATA));if(s&&s.days)return norm(s)}catch(e){}
@@ -60,25 +64,37 @@ const touch=d=>{if(d)d.u=Date.now();changed()};
 function changed(){saveLocal();queue()}
 
 /* ---------- interfaccia ---------- */
-function monthDays(){const p=ym();return S.days.filter(d=>!d.date||d.date.startsWith(p)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))}
+/* ogni giornata appartiene a una nota (mese della nota spese), che può essere diverso dal mese della data:
+   es. spese di fine dicembre nella nota di gennaio */
+const notaDi=d=>d.nota||(d.date?d.date.slice(0,7):ym());
+function monthDays(){const p=ym();return S.days.filter(d=>notaDi(d)===p).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))}
+const addMesi=(k,n)=>{const y=+k.slice(0,4),m=+k.slice(5,7)-1+n;return(y+Math.floor(m/12))+'-'+pad((m%12+12)%12+1)};
+const bloccata=k=>!!S.conf[k||ym()];
+const nomeMese=k=>{const m=MESI[+k.slice(5,7)-1];return m[0]+m.slice(1).toLowerCase()+' '+k.slice(0,4)};
 function render(){
  const fx=document.activeElement,fid=fx&&fx.id,sel=fx&&fx.selectionStart!=null?[fx.selectionStart,fx.selectionEnd]:null;
  /* anni: dal 2027 (primo anno della nota spese in app) fino all'anno in corso; a dicembre compare già l'anno nuovo */
  const ANNO_INIZIO=2027,ora=new Date(),ultimo=Math.max(ANNO_INIZIO,ora.getFullYear()+(ora.getMonth()===11?1:0));
  if(U.anno<ANNO_INIZIO){U.anno=ANNO_INIZIO;U.mese=1;saveLocal()}
- const anni=new Set([U.anno]);for(let a=ANNO_INIZIO;a<=ultimo;a++)anni.add(a);S.days.forEach(d=>d.date&&+d.date.slice(0,4)>=ANNO_INIZIO&&anni.add(+d.date.slice(0,4)));
+ const anni=new Set([U.anno]);for(let a=ANNO_INIZIO;a<=ultimo;a++)anni.add(a);S.days.forEach(d=>{const a=+notaDi(d).slice(0,4);if(a>=ANNO_INIZIO)anni.add(a)});
  $('anno').innerHTML=[...anni].sort((a,b)=>b-a).map(a=>`<option value="${a}">${a}</option>`).join('');
+ $('mese').innerHTML=MESI.map((m,i)=>`<option value="${i+1}">${m[0]+m.slice(1).toLowerCase()}${S.conf[U.anno+'-'+pad(i+1)]?' · confermata':''}</option>`).join('');
+ const note=[];for(let k=ANNO_INIZIO+'-01';k<=ultimo+'-12';k=addMesi(k,1))if(k===ym()||!S.conf[k])note.push(k);
+ const lock=bloccata();
+ $('lock').hidden=!lock;if(lock){const c=S.conf[ym()];$('lockTxt').textContent=`Nota di ${nomeMese(ym()).toLowerCase()} confermata il ${new Date(c.at).toLocaleDateString('it-IT')}: non si modifica più. Le spese dimenticate inseriscile nella nota di un mese successivo.`}
+ ['bDay','bPdf','bDir','bClear'].forEach(i=>$(i).disabled=lock);$('drop').hidden=lock;
  $('mese').value=U.mese;$('anno').value=U.anno;$('odo').value=S.odo[ym()]?.v||'';
  const opts=t=>TYPES.map(x=>`<option value="${x.k}"${x.k===t?' selected':''}>${x.l}</option>`).join('');
  const days=monthDays();
  $('days').innerHTML=days.map(d=>`<article class="day blocco${d.date?'':' warn'}" data-d="${d.id}">
   <div class="dh">
    <div><label for="dt-${d.id}">Data</label><input type="date" id="dt-${d.id}" data-f="date" value="${esc(d.date)}"></div>
+   <div><label for="nt-${d.id}">Nella nota di</label><select id="nt-${d.id}" data-f="nota">${note.map(k=>`<option value="${k}"${k===ym()?' selected':''}>${nomeMese(k)}</option>`).join('')}</select></div>
    <div><label for="ds-${d.id}">Viaggio / cliente</label><input id="ds-${d.id}" data-f="desc" value="${esc(d.desc)}" placeholder="es. Visita cliente X – Bergamo"></div>
    <div><label for="km-${d.id}">Km</label><input id="km-${d.id}" data-f="km" inputmode="numeric" value="${esc(d.km)}"></div>
    <button class="x" data-a="delDay" aria-label="Elimina giornata">×</button>
   </div>
-  ${d.date?'':'<p class="tag bad">Indica la data: senza data la giornata non va nel foglio.</p>'}
+  ${!d.date?'<p class="tag bad">Indica la data: senza data la giornata non va nel foglio.</p>':d.date.slice(0,7)<ym()?`<p class="tag">Spesa di ${nomeMese(d.date.slice(0,7)).toLowerCase()} inserita in questa nota.</p>`:d.date.slice(0,7)>ym()?`<p class="tag bad">La data è dopo ${nomeMese(ym()).toLowerCase()}: controlla che sia la nota giusta.</p>`:''}
   <div class="its">${d.items.map(it=>{const t=TT[it.type]||TT.altre;return `
    <div class="it" data-i="${it.id}">
     <div><label for="ty-${it.id}">Spesa</label><select id="ty-${it.id}" data-g="type">${opts(it.type)}</select></div>
@@ -95,15 +111,19 @@ function render(){
    </div>`}).join('')}</div>
   <button class="add ghost" data-a="addIt">+ Spesa</button>
  </article>`).join('')||`<p class="small">Nessuna giornata in ${MESI[U.mese-1].toLowerCase()} ${U.anno}: trascina i PDF o aggiungi una giornata.</p>`;
+ if(lock)$('days').querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
  preview();
  if(fid&&$(fid)){const e=$(fid);e.focus();if(sel&&e.setSelectionRange)try{e.setSelectionRange(sel[0],sel[1])}catch(x){}}
 }
 
 function build(){
  const p=ym(),rows=[],sr=[],t17={G:0},warn=[];
- const ds=S.days.filter(d=>d.date&&d.date.startsWith(p)).sort((a,b)=>a.date.localeCompare(b.date));
- const nd=S.days.filter(d=>!d.date).length;
+ const ds=S.days.filter(d=>d.date&&notaDi(d)===p).sort((a,b)=>a.date.localeCompare(b.date));
+ const nd=S.days.filter(d=>!d.date&&notaDi(d)===p).length;
  if(nd)warn.push(`${nd} giornat${nd>1?'e':'a'} senza data: esclus${nd>1?'e':'a'} dal foglio.`);
+ /* ogni spesa in una nota sola: avviso se la stessa spesa (data, tipo, importo) è anche in un'altra nota */
+ const altrove=new Map();for(const d of S.days)if(d.date&&notaDi(d)!==p)for(const it of d.items){const a=num(it.amount);if(a)altrove.set(d.date+'|'+it.type+'|'+a.toFixed(2),notaDi(d))}
+ for(const d of ds)for(const it of d.items){const a=num(it.amount),k=d.date+'|'+it.type+'|'+a.toFixed(2);if(a&&altrove.has(k))warn.push(`Possibile doppione: ${fmtD(d.date)} ${(TT[it.type]||TT.altre).l.toLowerCase()} ${eur(a)} è anche nella nota di ${nomeMese(altrove.get(k)).toLowerCase()}.`)}
  for(const d of ds){
   const r={date:d.date,desc:d.desc||'',km:num(d.km),v:Object.fromEntries(COLS.map(c=>[c,0])),O:0},extra=[];let pg2=false;
   for(const it of d.items){
@@ -135,14 +155,15 @@ function preview(){
  $('pv').innerHTML=`<thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${tr}${tp}</tbody><tfoot><tr><td></td><td>Totale da riscuotere</td><td>${b.km||''}</td><td colspan="10"></td><td>${n(b.tot)}</td></tr></tfoot>`;
  $('sr').innerHTML=b.sr.length?`<thead><tr><th>Data</th><th>Descrizione e motivazione</th><th>Spesa</th><th>Tipo</th><th>Importo</th></tr></thead><tbody>${b.sr.map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(s.descr)}</td><td>${esc(s.spesa)}</td><td>${s.tipo}</td><td>${n(s.imp)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="small">Nessuna spesa di rappresentanza o altra spesa.</td></tr></tbody>';
  $('warn').innerHTML=b.warn.map(w=>`<div>${esc(w)}</div>`).join('');
+ confRender();
 }
 
 /* ---------- eventi giornate ---------- */
 const findDay=el=>S.days.find(d=>d.id===el.closest('[data-d]')?.dataset.d);
 const findIt=(d,el)=>d?.items.find(i=>i.id===el.closest('[data-i]')?.dataset.i);
 $('days').addEventListener('input',e=>{
- const el=e.target,d=findDay(el);if(!d)return;
- if(el.dataset.f){d[el.dataset.f]=el.value;touch(d);if(el.dataset.f==='date'){if(el.value&&!el.value.startsWith(ym())){U.anno=+el.value.slice(0,4);U.mese=+el.value.slice(5,7)}render()}else preview();return}
+ const el=e.target,d=findDay(el);if(!d||bloccata())return;
+ if(el.dataset.f){d[el.dataset.f]=el.value;touch(d);if(el.dataset.f==='nota'){log(`Giornata ${fmtD(d.date)} spostata nella nota di ${nomeMese(el.value).toLowerCase()}.`);render()}else if(el.dataset.f==='date')render();else preview();return}
  const it=findIt(d,el);if(!it||!el.dataset.g)return;
  const k=el.dataset.g;it[k]=el.type==='checkbox'?el.checked:el.value;
  if(k==='with'&&el.value&&!it.rappTouched&&TT[it.type]?.meal){it.rapp=true;const c=$('rp-'+it.id);if(c)c.checked=true}
@@ -154,17 +175,17 @@ $('days').addEventListener('input',e=>{
 $('days').addEventListener('click',e=>{
  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
  const d=findDay(e.target);if(!d)return;
+ if(a!=='open'&&bloccata())return;
  if(a==='open'){e.preventDefault();const f=files.get(findIt(d,e.target)?.id);if(f){const u=URL.createObjectURL(f);if(!window.open(u,'_blank'))location.href=u}return}
  if(a==='delDay'){S.days=S.days.filter(x=>x!==d);S.del[d.id]=Date.now();changed()}
  if(a==='addIt'){d.items.push({id:uid(),type:'pranzo',amount:'',with:'',note:'',company:false,rapp:false,file:''});touch(d)}
  if(a==='delIt'){const it=findIt(d,e.target);d.items=d.items.filter(x=>x!==it);touch(d)}
  render();
 });
-$('bDay').onclick=()=>{const t=today();S.days.push({id:uid(),date:t.startsWith(ym())?t:ym()+'-01',desc:'',km:'',items:[],u:Date.now()});changed();render()};
+$('bDay').onclick=()=>{if(bloccata())return;const t=today();S.days.push({id:uid(),date:t.startsWith(ym())?t:ym()+'-01',nota:ym(),desc:'',km:'',items:[],u:Date.now()});changed();render()};
 let clr=0;const clrHTML=$('bClear').innerHTML;
-$('bClear').onclick=()=>{const b=$('bClear');if(!clr){clr=1;b.textContent='Conferma: svuota il mese';setTimeout(()=>{clr=0;b.innerHTML=clrHTML},4000);return}
+$('bClear').onclick=()=>{if(bloccata())return;const b=$('bClear');if(!clr){clr=1;b.textContent='Conferma: svuota il mese';setTimeout(()=>{clr=0;b.innerHTML=clrHTML},4000);return}
  clr=0;b.innerHTML=clrHTML;const now=Date.now();for(const d of monthDays())S.del[d.id]=now;const gone=new Set(monthDays());S.days=S.days.filter(d=>!gone.has(d));changed();render()};
-$('mese').innerHTML=MESI.map((m,i)=>`<option value="${i+1}">${m[0]+m.slice(1).toLowerCase()}</option>`).join('');
 $('mese').onchange=e=>{U.mese=+e.target.value;saveLocal();render()};
 $('anno').onchange=e=>{U.anno=+e.target.value||new Date().getFullYear();saveLocal();render()};
 $('odo').oninput=e=>{S.odo[ym()]={v:e.target.value,u:Date.now()};changed()};
@@ -210,6 +231,7 @@ function guess(lines,name){
  return{date,amount:a?a.toFixed(2).replace('.',','):'',type,vendor,txt:all.length};
 }
 async function addFiles(list){
+ if(bloccata()){log('Questa nota è confermata: scegli in alto il mese della nota in cui inserire le spese.');return}
  const pdfs=[...list].filter(f=>/\.pdf$/i.test(f.name));
  if(!pdfs.length){log('Nessun PDF trovato.');return}
  if(!window.pdfjsLib){log('Lettore PDF non caricato: ricarica la pagina.');return}
@@ -224,13 +246,13 @@ async function addFiles(list){
   else if(!g.amount||!g.date)it.flag='Controlla '+[!g.date&&'data',!g.amount&&'importo'].filter(Boolean).join(' e ');
   if(it.flag)dub++;else ok++;
   files.set(it.id,f);
-  let d=S.days.find(x=>g.date&&x.date===g.date);
-  if(!d){d={id:uid(),date:g.date,desc:'',km:'',items:[],u:0};S.days.push(d)}
+  let d=S.days.find(x=>g.date&&x.date===g.date&&notaDi(x)===ym());
+  if(!d){d={id:uid(),date:g.date,nota:ym(),desc:'',km:'',items:[],u:0};S.days.push(d)}
   d.items.push(it);d.u=Date.now();
   if(g.date)nd.push(g.date);
  }
- if(nd.length&&!nd.some(x=>x.startsWith(ym()))){const c={};nd.forEach(x=>c[x.slice(0,7)]=(c[x.slice(0,7)]||0)+1);const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];U.anno=+k.slice(0,4);U.mese=+k.slice(5,7)}
- log(`Letti ${ok+dub} PDF: ${ok} completi, ${dub} da controllare${skip?`, ${skip} già presenti`:''}.`);
+ const prima=nd.filter(x=>x.slice(0,7)<ym()).length;
+ log(`Letti ${ok+dub} PDF nella nota di ${nomeMese(ym()).toLowerCase()}: ${ok} completi, ${dub} da controllare${prima?`, ${prima} con data dei mesi precedenti`:''}${skip?`, ${skip} già presenti`:''}.`);
  changed();render();
 }
 function log(t){$('log').textContent=t}
@@ -335,6 +357,15 @@ async function download(blob,name){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
+/* ---------- conferma della nota: dopo non si modifica più ---------- */
+function confRender(){const c=S.conf[ym()],n=nomeMese(ym()).toLowerCase();
+ $('confBox').hidden=!!c;$('confOk').hidden=!c;$('bConf').textContent='Conferma la nota di '+n;
+ if(c)$('confOk').textContent=`Confermata il ${new Date(c.at).toLocaleDateString('it-IT')} alle ${new Date(c.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}: ${eur(c.tot)}, ${c.km.toLocaleString('it-IT')} km, ${c.n} giornate. Non si modifica più; puoi solo scaricarla di nuovo.`}
+let cfm=0;
+$('bConf').onclick=()=>{if(bloccata())return;const b=build();
+ if(!b.rows.length&&!b.t17.G){msg('Nella nota non ci sono giornate da confermare.','bad');return}
+ if(!cfm){cfm=1;$('bConf').textContent='Sì, conferma: dopo non si potrà più modificare';setTimeout(()=>{cfm=0;confRender()},5000);return}
+ cfm=0;S.conf[ym()]={at:Date.now(),tot:Math.round(b.tot*100)/100,km:b.km,n:b.rows.length};changed();render();msg('Nota confermata.','ok')};
 $('bXls').onclick=async()=>{try{msg('Preparo il file…');const{blob,name}=await makeXlsx();await download(blob,name);msg('Scaricato: '+name,'ok')}catch(e){msg(e.message||String(e),'bad')}};
 
 /* ---------- backup su file ---------- */
