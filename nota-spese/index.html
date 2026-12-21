@@ -53,7 +53,7 @@
 
   /* Giornate */
   .periodo { display:flex; gap:8px; }
-  .periodo select { width:140px; } .periodo input { width:84px; }
+  .periodo #mese { width:140px; } .periodo #anno { width:96px; }
   .comandi { display:flex; flex-wrap:wrap; gap:4px; background:var(--carta); box-shadow:0 1px 2px rgba(0,0,0,.08); border-radius:4px; padding:6px 8px; margin:12px 0; }
   .comandi .btn { border-color:transparent; background:transparent; font-weight:400; }
   .comandi .btn:hover { background:var(--grigio); }
@@ -124,7 +124,7 @@
       <div><h1>Giornate</h1><p>Spese e chilometri del mese, giorno per giorno.</p></div>
       <div class="periodo">
         <div><label for="mese">Mese</label><select id="mese"></select></div>
-        <div><label for="anno">Anno</label><input id="anno" inputmode="numeric"></div>
+        <div><label for="anno">Anno</label><select id="anno"></select></div>
       </div>
     </div>
     <div class="comandi">

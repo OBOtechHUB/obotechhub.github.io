@@ -63,6 +63,8 @@ function changed(){saveLocal();queue()}
 function monthDays(){const p=ym();return S.days.filter(d=>!d.date||d.date.startsWith(p)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))}
 function render(){
  const fx=document.activeElement,fid=fx&&fx.id,sel=fx&&fx.selectionStart!=null?[fx.selectionStart,fx.selectionEnd]:null;
+ const oggi=new Date().getFullYear(),anni=new Set([U.anno,oggi+1]);for(let a=oggi-2;a<=oggi;a++)anni.add(a);S.days.forEach(d=>d.date&&anni.add(+d.date.slice(0,4)));
+ $('anno').innerHTML=[...anni].sort((a,b)=>b-a).map(a=>`<option value="${a}">${a}</option>`).join('');
  $('mese').value=U.mese;$('anno').value=U.anno;$('odo').value=S.odo[ym()]?.v||'';
  const opts=t=>TYPES.map(x=>`<option value="${x.k}"${x.k===t?' selected':''}>${x.l}</option>`).join('');
  const days=monthDays();
