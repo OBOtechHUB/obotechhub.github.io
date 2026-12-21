@@ -30,7 +30,7 @@
       csp.content = [
         "default-src 'self'",
         "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
-        "connect-src 'self' data: blob: " + SB + " wss://qzfosidvjsyivaibnadf.supabase.co https://cdn.jsdelivr.net https://photon.komoot.io https://api.open-meteo.com https://www.obo.it",
+        "connect-src 'self' data: blob: " + SB + " wss://qzfosidvjsyivaibnadf.supabase.co https://cdn.jsdelivr.net https://photon.komoot.io https://api.open-meteo.com https://www.obo.it https://script.google.com https://script.googleusercontent.com",   // script.google: Nota spese (Apps Script nel Drive di Marco)
         "img-src 'self' data: blob: https:",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' data: https://fonts.gstatic.com",

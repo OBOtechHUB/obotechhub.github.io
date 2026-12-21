@@ -256,6 +256,10 @@
       v.push({ chiave: "s0", go: "s0", etichetta: en ? "Find the right floor box" : "Trova la torretta giusta", icona: IC.cerca, testo: /trova la torretta/i });
       v.push({ chiave: "s1", go: "s1", etichetta: en ? "Choose from the catalogue" : "Scegli dal catalogo", icona: IC.pagina, testo: /scegli dal catalogo/i });
       v.push({ chiave: "s2", etichetta: "Sopralluogo", icona: IC.foto, href: "sopralluogo.html" });
+    } else if (/\/nota-spese\//.test(p)) {
+      v.push({ chiave: "s0", etichetta: "Giornate", icona: IC.pagina, href: "#giornate" });
+      v.push({ chiave: "s1", etichetta: "Anteprima ed Excel", icona: IC.doc, href: "#excel" });
+      v.push({ chiave: "s2", etichetta: "Salvataggio e modello", icona: IC.cartella, href: "#salvataggio" });
     } else if (/\/progetti-area\//.test(p)) {
       v.push({ chiave: "s0", etichetta: "Progetti in area", icona: IC.cerca, href: "./" });   // così la pagina si può fissare
     } else if (/\/torrette\/sopralluogo/.test(p)) {

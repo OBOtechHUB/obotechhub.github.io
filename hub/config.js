@@ -133,6 +133,16 @@ export const APP = [
     soloAdmin: true,
   },
   {
+    id: "nota-spese",
+    nome: "Nota spese",
+    nome_en: "Expense report",
+    descrizione: "Nota spese mensile dai PDF delle ricevute, con il modello Excel aziendale compilato. Dati nel mio Google Drive.",
+    descrizione_en: "Monthly expense report from receipt PDFs, filled into the company Excel template. Data in my Google Drive.",
+    icona: "scontrino",
+    url: "nota-spese/",
+    soloAdmin: true,
+  },
+  {
     id: "manutenzione",
     nome: "Manutenzione app",
     nome_en: "App maintenance",

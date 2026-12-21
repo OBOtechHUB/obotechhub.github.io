@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<script src="../registro.js" data-app="nota-spese"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nota spese · OBO Hub</title>
+<meta name="theme-color" content="#000000">
+<script>try{var z=Number(localStorage.getItem("obo-zoom"));if(z)document.documentElement.style.setProperty("--zoom",String(z))}catch(e){}</script>
+<script>try{var t=localStorage.getItem("obo-tema");document.documentElement.dataset.theme=(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OBO Hub">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  /* Nota spese (solo amministratore): struttura come le altre app (comune/crm.css dà barra, menu e blocchi). Niente animazioni. */
+  :root { --arancio:#f39b00; --ardesia:#41525d; --testo:#212529; --tenue:#6c757d; --bordo:#dee2e6; --sfondo:#fafafa; --grigio:#f0f0f0; --carta:#fff; --scelto:#fff4e0; --rosso:#c50f1f; --verde:#107c10; --link:#115ea3;
+    --font:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif; }
+  :root[data-theme="dark"] { color-scheme:dark; --testo:#eef1f3; --tenue:#a7b4bc; --bordo:#3a454d; --sfondo:#1b1f23; --grigio:#2e353b; --ardesia:#2a3238; --carta:#242a2f; --scelto:#3d3020; --rosso:#ff6b6b; --verde:#54b054; --link:#6cb8f6; }
+  * { box-sizing:border-box; min-width:0; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; background:var(--sfondo); color:var(--testo); font-family:var(--font); }
+  body { font-size:calc(14px * var(--zoom,1)); padding-bottom:env(safe-area-inset-bottom); overflow-x:clip; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  a { color:var(--link); }
+  .contenitore { max-width:1500px; margin:0 auto; padding:0 16px; }
+  header.barra { position:sticky; top:0; z-index:10; background:var(--carta); padding-top:env(safe-area-inset-top); }
+  header.barra .contenitore { display:flex; align-items:center; justify-content:space-between; gap:8px; height:48px; }
+  .marchio { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; min-width:0; }
+  .marchio img { width:28px; height:28px; border-radius:4px; }
+  .marchio b { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .marchio small { display:block; font-size:11px; color:var(--tenue); }
+  .azioni { display:flex; gap:2px; align-items:center; }
+  .sync { font-size:12px; text-align:right; margin:10px 0 -8px; }
+  .testata { padding:16px 0 4px; display:flex; gap:12px; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; }
+  .testata h1 { margin:0; font-size:20px; font-weight:600; }
+  .testata p { margin:4px 0 0; color:var(--tenue); }
+  .blocco { background:var(--carta); border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.08); padding:12px 16px 16px; margin:12px 0; min-width:0; }
+  .blocco h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--tenue); }
+  .btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--bordo); border-radius:2px; padding:5px 12px; min-height:32px; background:var(--carta); color:var(--testo); font-weight:600; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .btn svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .btn-primario { background:var(--arancio); border-color:var(--arancio); color:#fff; }
+  input:not([type=checkbox]):not([type=file]), select { width:100%; min-height:32px; padding:5px 10px; background:var(--grigio); border:1px solid transparent; border-radius:2px; }
+  :focus-visible { outline:2px solid var(--arancio); outline-offset:1px; }
+  label { display:block; font-size:12px; color:var(--tenue); font-weight:600; margin-bottom:3px; }
+  .small, .muted { font-size:12px; color:var(--tenue); }
+  .cancello { max-width:440px; margin:12vh auto; text-align:center; padding:0 16px; }
+  .cancello img { width:64px; height:64px; border-radius:4px; }
+  @media (max-width:640px) { input:not([type=checkbox]):not([type=file]), select { font-size:16px; } }
+
+  /* Giornate */
+  .periodo { display:flex; gap:8px; }
+  .periodo select { width:140px; } .periodo input { width:84px; }
+  .comandi { display:flex; flex-wrap:wrap; gap:4px; background:var(--carta); box-shadow:0 1px 2px rgba(0,0,0,.08); border-radius:4px; padding:6px 8px; margin:12px 0; }
+  .comandi .btn { border-color:transparent; background:transparent; font-weight:400; }
+  .comandi .btn:hover { background:var(--grigio); }
+  .comandi .dx { margin-left:auto; }
+  .kpis { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .kpi { background:var(--carta); border-radius:4px; box-shadow:0 1px 2px rgba(0,0,0,.08); padding:12px 16px; }
+  .kpi .n { font-size:28px; font-weight:600; line-height:1.15; }
+  .kpi .l { font-size:13px; color:var(--tenue); }
+  @media (max-width:560px) { .kpis { grid-template-columns:1fr 1fr; } .kpis .kpi:first-child { grid-column:1/-1; } }
+  #drop { border:2px dashed var(--bordo); border-radius:4px; background:var(--carta); padding:16px; margin:12px 0; display:flex; gap:12px; align-items:center; }
+  #drop svg { width:28px; height:28px; flex:none; stroke:var(--tenue); fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+  #drop.on { border-color:var(--arancio); background:var(--scelto); }
+  #drop p { margin:0; }
+  #log { margin:-4px 0 12px; }
+  .days { display:grid; gap:12px; }
+  .day { margin:0; }
+  .day.warn { box-shadow:inset 3px 0 0 var(--rosso), 0 1px 2px rgba(0,0,0,.08); }
+  .dh { display:grid; grid-template-columns:150px minmax(0,1fr) 100px 32px; gap:8px; align-items:end; }
+  .its { margin-top:10px; border-top:1px solid var(--bordo); }
+  .it { display:grid; grid-template-columns:190px 110px minmax(0,1fr) minmax(0,1fr) 32px; gap:8px; align-items:end; padding:8px 0; border-bottom:1px solid var(--bordo); }
+  .fl { display:flex; gap:16px; flex-wrap:wrap; align-items:center; grid-column:1/-1; }
+  .fl label { display:inline-flex; gap:6px; align-items:center; color:var(--testo); font-size:14px; font-weight:400; margin:0; min-height:28px; }
+  .fl input[type=checkbox] { width:16px; height:16px; accent-color:var(--arancio); }
+  .tag { font-size:12px; color:var(--tenue); }
+  .tag.bad { color:var(--rosso); font-weight:600; }
+  .x { width:32px; height:32px; border:0; border-radius:2px; background:transparent; color:var(--tenue); cursor:pointer; font-size:20px; line-height:1; }
+  .x:hover { background:var(--grigio); color:var(--rosso); }
+  .add { margin-top:8px; border:0; background:transparent; color:var(--link); cursor:pointer; padding:6px 0; min-height:32px; }
+  @media (max-width:860px) { .dh { grid-template-columns:1fr 1fr; } .dh .x { justify-self:end; } .it { grid-template-columns:1fr 1fr; } .it > .x { order:2; grid-column:2; justify-self:end; } .it > .fl { order:1; grid-column:1; } }
+
+  /* Anteprima ed Excel */
+  .eg { display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:12px; align-items:start; }
+  .eg .blocco { margin:0 0 12px; }
+  .opt { display:grid; gap:12px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--bordo); text-align:right; white-space:nowrap; }
+  th { background:var(--grigio); font-size:12px; font-weight:600; color:var(--tenue); }
+  td:nth-child(2), th:nth-child(2), td:first-child, th:first-child { text-align:left; }
+  td:nth-child(2) { white-space:normal; min-width:200px; }
+  tfoot td { font-weight:600; border-bottom:0; }
+  #msg { min-height:20px; font-weight:600; }
+  #msg.bad { color:var(--rosso); } #msg.ok { color:var(--verde); }
+  #warn div { color:var(--rosso); font-size:12px; padding:2px 0; }
+  @media (max-width:900px) { .eg { grid-template-columns:1fr; } }
+
+  /* Salvataggio */
+  .sg { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; align-items:start; }
+  .sg .blocco { margin:0; }
+  .sg .r { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  #setMsg { font-weight:600; min-height:20px; margin:8px 0; }
+  @media (max-width:900px) { .sg { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="cancello" class="cancello"><img src="../icona-192.png" alt=""><h1>Nota spese</h1><p id="cancelloMsg">Accesso con OBO Hub in corso…</p><p><a class="btn btn-primario" id="cancelloBtn" href="../" hidden>Vai a OBO Hub</a></p></div>
+
+<div id="app" hidden>
+  <header class="barra"><div class="contenitore">
+    <a class="marchio" href="../" title="OBO Hub"><img src="../icona-192.png" alt=""><span><b>Nota spese</b><small>← OBO Hub</small></span></a>
+    <div class="azioni"></div>
+  </div></header>
+  <main class="contenitore">
+  <p id="sync" class="sync"><a href="#salvataggio">Salvataggio non collegato</a></p>
+
+  <section data-pagina="giornate">
+    <div class="testata">
+      <div><h1>Giornate</h1><p>Spese e chilometri del mese, giorno per giorno.</p></div>
+      <div class="periodo">
+        <div><label for="mese">Mese</label><select id="mese"></select></div>
+        <div><label for="anno">Anno</label><input id="anno" inputmode="numeric"></div>
+      </div>
+    </div>
+    <div class="comandi">
+      <button class="btn" id="bDay"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Nuova giornata</button>
+      <button class="btn" id="bPdf"><svg viewBox="0 0 16 16"><path d="M8 11V3M5 6l3-3 3 3M3 13h10"/></svg>Importa PDF</button>
+      <button class="btn" id="bDir"><svg viewBox="0 0 16 16"><path d="M2 4.5h4l1.5 1.5H14v6.5H2z"/></svg>Importa cartella</button>
+      <a class="btn" href="#excel"><svg viewBox="0 0 16 16"><path d="M8 3v8M5 8l3 3 3-3M3 13h10"/></svg>Scarica Excel</a>
+      <button class="btn dx" id="bClear"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg>Svuota mese</button>
+      <input type="file" id="fPdf" accept="application/pdf,.pdf" multiple hidden>
+      <input type="file" id="fDir" webkitdirectory multiple hidden>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kTot">€ 0,00</div><div class="l">Totale da riscuotere</div></div>
+      <div class="kpi"><div class="n" id="kKm">0</div><div class="l">Km nel mese</div></div>
+      <div class="kpi"><div class="n" id="kDays">0</div><div class="l">Giornate (massimo 15)</div></div>
+    </div>
+    <div id="drop">
+      <svg viewBox="0 0 28 28"><path d="M8 3.5h9l5 5v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z"/><path d="M17 3.5v5h5M14.5 20v-7M11.5 16l3-3 3 3"/></svg>
+      <div><p><b>Trascina qui i PDF o la cartella OneDrive delle spese</b></p><p class="small">L'app legge data, fornitore, importo e tipo di spesa. I PDF restano sul tuo PC.</p></div>
+    </div>
+    <div id="log" class="small"></div>
+    <div id="days" class="days"></div>
+  </section>
+
+  <section data-pagina="excel" hidden>
+    <div class="testata"><div><h1>Anteprima ed Excel</h1><p>Il foglio del mese come verrà scritto nel modello BASE_NOTA_SPESE.</p></div></div>
+    <div class="eg" style="margin-top:12px">
+      <div class="blocco opt">
+        <h2 style="margin:0">Scarica la nota spese</h2>
+        <div><label for="odo">Km contachilometri a fine mese (facoltativo, foglio Km)</label><input id="odo" inputmode="numeric" placeholder="es. 58230"></div>
+        <div><label for="base">Su quale file scrivere</label>
+          <select id="base"><option value="tpl">Modello BASE_NOTA_SPESE (nuovo file)</option><option value="mine">Il mio file annuale .xlsx</option></select></div>
+        <div id="mineBox" hidden><input type="file" id="fMine" accept=".xlsx,.xltx"><p class="small">Viene riscritto solo il foglio del mese scelto.</p></div>
+        <div id="warn"></div>
+        <div><button class="btn btn-primario" id="bXls">Scarica nota spese .xlsx</button></div>
+        <div id="msg"></div>
+      </div>
+      <div>
+        <div class="blocco"><h2 id="pvT">Foglio</h2><div class="scroll"><table id="pv"></table></div></div>
+        <div class="blocco"><h2>Pagina 2 · rappresentanza e altre spese</h2><div class="scroll"><table id="sr"></table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-pagina="salvataggio" hidden>
+    <div class="testata"><div><h1>Salvataggio e modello</h1><p>Dove restano i dati e il modello Excel.</p></div></div>
+    <div id="setMsg"></div>
+    <div class="sg">
+      <div class="blocco">
+        <h2>Google Drive</h2>
+        <p>I dati vengono salvati nella cartella “Nota spese app” del tuo Google Drive, tramite lo script Apps Script NOTA_SPESE: li ritrovi su PC e telefono. La chiave resta solo su questo dispositivo.</p>
+        <label for="key">Chiave (APP_KEY dello script)</label>
+        <input id="key" type="password" autocomplete="off">
+        <div class="r"><button class="btn btn-primario" id="bKey">Collega e sincronizza</button><button class="btn" id="bOut">Scollega questo dispositivo</button></div>
+      </div>
+      <div class="blocco">
+        <h2>Modello Excel</h2>
+        <p>Il modello aziendale non sta nel sito: lo carichi una volta e viene salvato nel tuo Drive. Sugli altri dispositivi l'app lo prende da lì con la chiave.</p>
+        <div class="r"><button class="btn" id="bTpl">Carica BASE_NOTA_SPESE</button></div>
+        <input type="file" id="fTpl" accept=".xltx,.xlsx" hidden>
+        <p id="tplSt" class="small" style="margin-top:8px"></p>
+      </div>
+      <div class="blocco">
+        <h2>Backup su file</h2>
+        <p>Un file .json con tutte le giornate di tutti i mesi, da tenere nella cartella OneDrive delle spese. Importandolo, i dati si uniscono a quelli presenti.</p>
+        <div class="r"><button class="btn" id="bExp">Esporta backup</button><button class="btn" id="bImp">Importa backup</button></div>
+        <input type="file" id="fImp" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+<script src="../manutenzione.js" data-sezione="app:nota-spese"></script>
+<script src="../aggiorna.js" data-versione="../version.json" data-app="nota-spese"></script>
+<script src="./impostazioni.js"></script>
+<script src="./vendor/jszip.min.js"></script>
+<script src="./vendor/pdf.min.js"></script>
+<script src="./app.js"></script>
+<script type="module" src="./accesso.js"></script>
+<script src="../piede.js"></script>
+</body>
+</html>
