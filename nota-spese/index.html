@@ -117,7 +117,7 @@
     <div class="azioni"></div>
   </div></header>
   <main class="contenitore">
-  <p id="sync" class="sync"><a href="#salvataggio">Salvataggio non collegato</a></p>
+  <p id="sync" class="sync"><a href="#salvataggio">Sincronizzo…</a></p>
 
   <section data-pagina="giornate">
     <div class="testata">
@@ -174,15 +174,13 @@
     <div id="setMsg"></div>
     <div class="sg">
       <div class="blocco">
-        <h2>Google Drive</h2>
-        <p>I dati vengono salvati nella cartella “Nota spese app” del tuo Google Drive, tramite lo script Apps Script NOTA_SPESE: li ritrovi su PC e telefono. La chiave resta solo su questo dispositivo.</p>
-        <label for="key">Chiave (APP_KEY dello script)</label>
-        <input id="key" type="password" autocomplete="off">
-        <div class="r"><button class="btn btn-primario" id="bKey">Collega e sincronizza</button><button class="btn" id="bOut">Scollega questo dispositivo</button></div>
+        <h2>Database di OBO Hub</h2>
+        <p>Ogni modifica si salva da sola nel database di OBO Hub, che solo l'amministratore può leggere: la ritrovi su PC e telefono entrando in OBO Hub. Ogni salvataggio è una nuova versione e le vecchie restano.</p>
+        <div class="r"><button class="btn btn-primario" id="bSync">Sincronizza ora</button></div>
       </div>
       <div class="blocco">
         <h2>Modello Excel</h2>
-        <p>Il modello aziendale non sta nel sito: lo carichi una volta e viene salvato nel tuo Drive. Sugli altri dispositivi l'app lo prende da lì con la chiave.</p>
+        <p>Il modello aziendale non sta nel sito: lo carichi una volta e viene salvato nel database di OBO Hub. Sugli altri dispositivi l'app lo prende da lì.</p>
         <div class="r"><button class="btn" id="bTpl">Carica BASE_NOTA_SPESE</button></div>
         <input type="file" id="fTpl" accept=".xltx,.xlsx" hidden>
         <p id="tplSt" class="small" style="margin-top:8px"></p>
@@ -200,7 +198,6 @@
 </div>
 <script src="../manutenzione.js" data-sezione="app:nota-spese"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="nota-spese"></script>
-<script src="./impostazioni.js"></script>
 <script src="./vendor/jszip.min.js"></script>
 <script src="./vendor/pdf.min.js"></script>
 <script src="./app.js"></script>

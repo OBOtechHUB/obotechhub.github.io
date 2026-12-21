@@ -1,8 +1,8 @@
 /* Nota spese (OBO Hub, solo amministratore) — app.js
-   Parte solo dopo il controllo dell'accesso (accesso.js chiama window.avviaNotaSpese).
-   Dati: localStorage (sempre) + Google Drive tramite Apps Script NOTA_SPESE (se collegato).
-   Modello Excel: nel Drive dell'utente (mai nel repository), copia sul dispositivo in localStorage. */
-window.avviaNotaSpese=function(){
+   Parte solo dopo il controllo dell'accesso (accesso.js chiama window.avviaNotaSpese(sb) con il client Supabase).
+   Dati: localStorage (sempre) + database di OBO Hub, tabella app_ns_versione (SQL 26): ogni salvataggio è una
+   nuova versione, le vecchie restano. Modello Excel: nel database (mai nel repository), copia sul dispositivo. */
+window.avviaNotaSpese=function(sb){
 const MESI=['GENNAIO','FEBBRAIO','MARZO','APRILE','MAGGIO','GIUGNO','LUGLIO','AGOSTO','SETTEMBRE','OTTOBRE','NOVEMBRE','DICEMBRE'];
 const TYPES=[
  {k:'pedaggio',l:'Pedaggio / parcheggio',c:'F'},
@@ -17,8 +17,7 @@ const TYPES=[
  {k:'telepass',l:'Telepass (riga 17)',c:'G',t17:1}];
 const TT=Object.fromEntries(TYPES.map(t=>[t.k,t]));
 const COLS=['F','G','H','I','J','K','L','M','N'];
-const K_DATA='notaSpese.v2',K_OLD='notaSpese.v1',K_UI='notaSpese.ui',K_KEY='notaSpese.key',K_TPL='notaSpese.tpl';
-const SCRIPT_URL=(window.NOTA_SPESE&&window.NOTA_SPESE.SCRIPT_URL)||'';
+const K_DATA='notaSpese.v2',K_OLD='notaSpese.v1',K_UI='notaSpese.ui',K_TPL='notaSpese.tpl';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -303,22 +302,26 @@ async function makeXlsx(){
  const out=await zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  return{blob:out,name:`Nota spese ${U.anno}-${pad(U.mese)} ${mn}.xlsx`};
 }
-/* modello: copia sul dispositivo, altrimenti dal Drive tramite lo script */
+/* ---------- database di OBO Hub (solo amministratore) ---------- */
+const okDb=r=>{if(r.error)throw new Error(r.error.message||String(r.error));return r.data};
+async function impronta(t){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)));return Array.from(h,x=>x.toString(16).padStart(2,'0')).join('')}
+async function ultima(tipo,col){const d=okDb(await sb.from('app_ns_versione').select(col).eq('tipo',tipo).order('creato_at',{ascending:false}).limit(1));return d&&d[0]||null}
+
+/* modello: copia sul dispositivo, altrimenti dal database */
 async function template(){
  const c=ls.get(K_TPL);if(c)return c;
- if(!SCRIPT_URL||!KEY)throw new Error('Manca il modello: collega Google Drive e carica BASE_NOTA_SPESE (sezione Salvataggio), oppure scegli “Il mio file”.');
- const j=await api('template');
- if(!j.b64)throw new Error('Nel Drive non c\'è il modello: caricalo dalla sezione Salvataggio.');
- ls.set(K_TPL,j.b64);tplLabel();return j.b64;
+ const v=await ultima('modello','contenuto');
+ if(!v)throw new Error('Manca il modello: caricalo da Salvataggio e modello, oppure scegli “Il mio file”.');
+ ls.set(K_TPL,v.contenuto);tplLabel();return v.contenuto;
 }
-function tplLabel(){$('tplSt').textContent=ls.get(K_TPL)?'Modello presente su questo dispositivo.':'Modello non ancora scaricato su questo dispositivo.'}
+function tplLabel(){$('tplSt').textContent=ls.get(K_TPL)?'Modello presente su questo dispositivo.':'Su questo dispositivo il modello si scarica dal database al primo export.'}
 const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
 $('bTpl').onclick=()=>$('fTpl').click();
 $('fTpl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const z=await JSZip.loadAsync(await f.arrayBuffer());const{sh}=await sheetPaths(z);if(!sh.some(s=>s.name.trim().toUpperCase()==='GENNAIO'))throw new Error('Il file non sembra il modello della nota spese (manca il foglio GENNAIO).');
-  const data=b64(await f.arrayBuffer());
-  if(SCRIPT_URL&&KEY){setMsg('Carico il modello sul Drive…');await api('putTemplate',{name:f.name,b64:data})}
-  ls.set(K_TPL,data);tplLabel();setMsg(SCRIPT_URL&&KEY?'Modello salvato sul tuo Drive e su questo dispositivo.':'Modello salvato su questo dispositivo (collega Google Drive per averlo anche altrove).','ok')}
+  const data=b64(await f.arrayBuffer());setMsg('Salvo il modello…');
+  okDb(await sb.from('app_ns_versione').insert({tipo:'modello',contenuto:data,impronta:await impronta(data),nome:f.name.slice(0,120)}));
+  ls.set(K_TPL,data);tplLabel();setMsg('Modello salvato nel database di OBO Hub e su questo dispositivo.','ok')}
  catch(err){setMsg(err.message||'Modello non valido.','bad')}};
 
 async function download(blob,name){
@@ -334,38 +337,28 @@ $('bExp').onclick=async()=>{try{await download(new Blob([JSON.stringify(S,null,1
 $('bImp').onclick=()=>$('fImp').click();
 $('fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.days))throw 0;const n=x.days.length;S=merge(S,x);changed();render();setMsg(`Backup importato: ${n} giornate unite ai dati presenti.`,'ok')}catch(err){setMsg('Il file non è un backup della nota spese.','bad')}};
-function setMsg(t,c){$('setMsg').textContent=t;$('setMsg').style.color=c==='bad'?'var(--red)':'var(--ok)'}
+function setMsg(t,c){$('setMsg').textContent=t;$('setMsg').style.color=c==='bad'?'var(--rosso)':c==='ok'?'var(--verde)':''}
 
-/* ---------- salvataggio su Google Drive (Apps Script) ---------- */
-let KEY=ls.get(K_KEY)||'',tmr=null,busy=false,again=false,lastOk=0;
+/* ---------- salvataggio nel database (unione per giornata, poi nuova versione se è cambiato qualcosa) ---------- */
+let tmr=null,busy=false,again=false,lastOk=0;
 function st(t){const p=$('sync');p.innerHTML='';const a=document.createElement('a');a.href='#salvataggio';a.textContent=t;p.appendChild(a)}
-async function api(action,data){
- const r=await fetch(SCRIPT_URL,{method:'POST',redirect:'follow',credentials:'omit',cache:'no-store',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:KEY,action,data})});
- const j=await r.json();if(!j.ok)throw new Error(j.error==='chiave'?'Chiave non valida':(j.error||'Errore dello script'));return j;
-}
-function queue(){if(!SCRIPT_URL||!KEY)return;clearTimeout(tmr);st('Salvataggio…');tmr=setTimeout(sync,1200)}
+function queue(){clearTimeout(tmr);st('Salvataggio…');tmr=setTimeout(sync,4000)}
 async function sync(){
- if(!SCRIPT_URL||!KEY)return;
  if(busy){again=true;return}busy=true;
  try{
-  const j=await api('sync',S);
-  const m=merge(S,j.data);
+  const v=await ultima('dati','contenuto,impronta');
+  let remoto=null;if(v){try{remoto=JSON.parse(v.contenuto)}catch(e){}}
+  const m=merge(S,remoto);
   if(JSON.stringify(m)!==JSON.stringify(S)){S=m;saveLocal();render()}
-  lastOk=Date.now();const d=new Date();st('Salvato su Google Drive alle '+pad(d.getHours())+':'+pad(d.getMinutes()));
+  const testo=JSON.stringify(S),imp=await impronta(testo);
+  const vuoto=!S.days.length&&!Object.keys(S.del).length&&!Object.keys(S.odo).length;
+  if(!(v?v.impronta===imp:vuoto))okDb(await sb.from('app_ns_versione').insert({tipo:'dati',contenuto:testo,impronta:imp}));
+  lastOk=Date.now();const d=new Date();st('Salvato in OBO Hub alle '+pad(d.getHours())+':'+pad(d.getMinutes()));
  }catch(e){st('Non salvato online ('+(e.message||'offline')+'): riprovo');clearTimeout(tmr);tmr=setTimeout(sync,30000)}
  finally{busy=false;if(again){again=false;sync()}}
 }
-function syncLabel(){if(!SCRIPT_URL)st('Salvataggio online non configurato (config.js)');else if(!KEY)st('Collega Google Drive per salvare online');else st('Sincronizzo…')}
-$('key').value=KEY;
-$('bKey').onclick=async()=>{
- if(!SCRIPT_URL){setMsg('Manca l\'indirizzo dello script in config.js.','bad');return}
- KEY=$('key').value.trim();if(!KEY){setMsg('Inserisci la chiave.','bad');return}
- setMsg('Collego…');
- try{const j=await api('sync',S);ls.set(K_KEY,KEY);S=merge(S,j.data);saveLocal();render();setMsg(`Collegato: ${S.days.length} giornate salvate su Google Drive.`,'ok');st('Salvato su Google Drive')}
- catch(e){KEY=ls.get(K_KEY)||'';setMsg('Collegamento non riuscito: '+e.message,'bad')}
-};
-$('bOut').onclick=()=>{ls.del(K_KEY);ls.del(K_TPL);tplLabel();KEY='';$('key').value='';syncLabel();setMsg('Questo dispositivo non salva più online. I dati su Google Drive restano.','ok')};
-addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastOk>20000)sync()});
+$('bSync').onclick=async()=>{setMsg('Sincronizzo…');await sync();setMsg(`Sincronizzato: ${S.days.length} giornate salvate in OBO Hub.`,'ok')};
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&tmr){clearTimeout(tmr);sync()}else if(document.visibilityState==='visible'&&Date.now()-lastOk>20000)sync()});
 
 /* ---------- pagine (le voci del menu comune sono in comune/barra-crm.js) ---------- */
 const PAGINE=['giornate','excel','salvataggio'];
@@ -376,5 +369,5 @@ pagina();
 
 /* ---------- avvio ---------- */
 S=loadLocal();
-render();syncLabel();tplLabel();sync();
+st('Sincronizzo…');render();tplLabel();sync();
 };
