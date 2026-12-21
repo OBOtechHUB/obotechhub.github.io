@@ -63,7 +63,10 @@ function changed(){saveLocal();queue()}
 function monthDays(){const p=ym();return S.days.filter(d=>!d.date||d.date.startsWith(p)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))}
 function render(){
  const fx=document.activeElement,fid=fx&&fx.id,sel=fx&&fx.selectionStart!=null?[fx.selectionStart,fx.selectionEnd]:null;
- const oggi=new Date().getFullYear(),anni=new Set([U.anno,oggi+1]);for(let a=oggi-2;a<=oggi;a++)anni.add(a);S.days.forEach(d=>d.date&&anni.add(+d.date.slice(0,4)));
+ /* anni: dal 2027 (primo anno della nota spese in app) fino all'anno in corso; a dicembre compare già l'anno nuovo */
+ const ANNO_INIZIO=2027,ora=new Date(),ultimo=Math.max(ANNO_INIZIO,ora.getFullYear()+(ora.getMonth()===11?1:0));
+ if(U.anno<ANNO_INIZIO){U.anno=ANNO_INIZIO;U.mese=1;saveLocal()}
+ const anni=new Set([U.anno]);for(let a=ANNO_INIZIO;a<=ultimo;a++)anni.add(a);S.days.forEach(d=>d.date&&+d.date.slice(0,4)>=ANNO_INIZIO&&anni.add(+d.date.slice(0,4)));
  $('anno').innerHTML=[...anni].sort((a,b)=>b-a).map(a=>`<option value="${a}">${a}</option>`).join('');
  $('mese').value=U.mese;$('anno').value=U.anno;$('odo').value=S.odo[ym()]?.v||'';
  const opts=t=>TYPES.map(x=>`<option value="${x.k}"${x.k===t?' selected':''}>${x.l}</option>`).join('');
