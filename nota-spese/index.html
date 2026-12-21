@@ -87,6 +87,50 @@
   .add { margin-top:8px; border:0; background:transparent; color:var(--link); cursor:pointer; padding:6px 0; min-height:32px; }
   @media (max-width:860px) { .dh { grid-template-columns:1fr 1fr; } .dh .x { justify-self:end; } .it { grid-template-columns:1fr 1fr; } .it > .x { order:2; grid-column:2; justify-self:end; } .it > .fl { order:1; grid-column:1; } }
 
+  /* Passi */
+  .passi { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0; background:var(--carta); box-shadow:0 1px 2px rgba(0,0,0,.08); border-radius:4px; margin:0 0 12px; overflow:hidden; }
+  .passo { display:flex; gap:10px; align-items:center; text-align:left; border:0; border-right:1px solid var(--bordo); background:transparent; padding:10px 12px; cursor:pointer; min-height:56px; }
+  .passo:last-child { border-right:0; }
+  .passo:hover { background:var(--grigio); }
+  .passo .num { flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--bordo); display:grid; place-items:center; font-weight:600; font-size:13px; color:var(--tenue); }
+  .passo .num svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .passo b { display:block; font-size:14px; } .passo small { display:block; font-size:12px; color:var(--tenue); }
+  .passo.fatto .num { background:var(--verde); border-color:var(--verde); }
+  .passo.ora { box-shadow:inset 0 -3px 0 var(--arancio); } .passo.ora .num { border-color:var(--arancio); color:var(--arancio); }
+  .passo.bad small { color:var(--rosso); font-weight:600; }
+  @media (max-width:760px) { .passi { grid-template-columns:1fr 1fr; } .passo:nth-child(2) { border-right:0; } .passo:nth-child(-n+2) { border-bottom:1px solid var(--bordo); } }
+  /* Per tipo */
+  .bar { display:grid; grid-template-columns:130px minmax(0,1fr) 92px; gap:10px; align-items:center; padding:3px 0; }
+  .bar i { display:block; height:10px; background:var(--grigio); border-radius:2px; overflow:hidden; } .bar em { display:block; height:100%; background:var(--arancio); }
+  .bar.az em { background:var(--tenue); } .bar b { text-align:right; font-weight:600; } .bar span { font-size:13px; }
+  /* Aggiunta veloce */
+  .tipi { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tipo { border:1px solid var(--bordo); background:var(--carta); border-radius:2px; padding:5px 10px; min-height:32px; cursor:pointer; }
+  .tipo:hover { background:var(--grigio); } .tipo.on { border-color:var(--arancio); background:var(--scelto); font-weight:600; }
+  .vg { display:grid; grid-template-columns:150px 120px minmax(0,1fr) minmax(0,1fr) auto; gap:8px; align-items:end; }
+  @media (max-width:760px) { .vg { grid-template-columns:1fr 1fr; } .vg > div:nth-child(n+3) { grid-column:1/-1; } .vb .btn { width:100%; justify-content:center; } }
+  .lnk { border:0; background:transparent; color:var(--link); cursor:pointer; padding:4px 0; font:inherit; }
+  .lnk:hover { text-decoration:underline; }
+  .filtri { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 8px; }
+  .filtri label { display:inline-flex; gap:6px; align-items:center; color:var(--testo); font-size:14px; font-weight:400; margin:0; }
+  .filtri input { width:16px; height:16px; accent-color:var(--arancio); }
+  /* Giornate a righe che si aprono */
+  .day { padding:0; }
+  .riga { display:grid; grid-template-columns:72px minmax(0,1fr) auto auto 16px; gap:12px; align-items:center; width:100%; border:0; background:transparent; text-align:left; padding:10px 16px; cursor:pointer; min-height:56px; }
+  .riga:hover { background:var(--grigio); }
+  .dd b { display:block; font-size:15px; } .dd small, .dk { font-size:12px; color:var(--tenue); }
+  .dc b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; } .dc i { color:var(--tenue); font-weight:400; }
+  .mini { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--tenue); }
+  .dt { text-align:right; font-weight:600; white-space:nowrap; } .dt small { display:block; font-size:12px; font-weight:600; } .dt .bad { color:var(--rosso); }
+  .frc { width:16px; height:16px; stroke:var(--tenue); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .aperta .frc { transform:rotate(180deg); }
+  .corpo { padding:4px 16px 16px; border-top:1px solid var(--bordo); }
+  .corpo .dh { margin-top:10px; }
+  .vuoto { text-align:center; padding:28px 16px; } .vuoto b { font-size:16px; }
+  @media (max-width:560px) { .riga { grid-template-columns:56px minmax(0,1fr) auto 16px; gap:8px; padding:10px 12px; } .dk { display:none; } }
+  .toast { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:50; background:#323130; color:#fff; border-radius:2px; padding:10px 16px; display:flex; gap:16px; align-items:center; box-shadow:0 6px 18px rgba(0,0,0,.25); max-width:calc(100vw - 32px); }
+  .toast .lnk { color:#ffb84d; font-weight:600; }
+
   /* Anteprima ed Excel */
   .eg { display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:12px; align-items:start; }
   .eg .blocco { margin:0 0 12px; }
@@ -139,6 +183,7 @@
       <input type="file" id="fPdf" accept="application/pdf,.pdf,image/*" multiple hidden>
       <input type="file" id="fDir" webkitdirectory multiple hidden>
     </div>
+    <div class="passi" id="passi"></div>
     <div class="kpis">
       <div class="kpi"><div class="n" id="kTot">€ 0,00</div><div class="l">Totale da riscuotere</div></div>
       <div class="kpi"><div class="n" id="kKm">0</div><div class="l">Km nel mese</div></div>
@@ -149,8 +194,25 @@
       <svg viewBox="0 0 28 28"><path d="M8 3.5h9l5 5v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z"/><path d="M17 3.5v5h5M14.5 20v-7M11.5 16l3-3 3 3"/></svg>
       <div><p class="pc"><b>Trascina qui i PDF o la cartella OneDrive delle spese, oppure clicca per sceglierli</b></p><p class="tel"><b>Tocca qui per caricare le ricevute da OneDrive, dai File o con una foto</b></p><p class="small tel">Su iPhone: Sfoglia → OneDrive (serve l'app OneDrive sul telefono). Su Android: menu ☰ → OneDrive. Puoi sceglierne più di una insieme.</p><p class="small">Vanno nella nota del mese scelto in alto, anche se le ricevute sono del mese prima. L'app legge data, fornitore, importo e tipo di spesa; i file restano sul dispositivo.</p></div>
     </div>
+    <div class="blocco" id="veloce">
+      <h2>Aggiungi una spesa</h2>
+      <div class="tipi" id="vTipi" role="group" aria-label="Tipo di spesa"></div>
+      <div class="vg">
+        <div><label for="vData">Data</label><input type="date" id="vData"></div>
+        <div><label for="vImp">Importo €</label><input id="vImp" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+        <div id="vConBox"><label for="vCon">Con chi</label><input id="vCon" placeholder="es. Tizio, Caio (cliente)" autocomplete="off"></div>
+        <div><label for="vNote">Note / fornitore</label><input id="vNote" autocomplete="off"></div>
+        <div class="vb"><button class="btn btn-primario" id="vAdd">Aggiungi</button></div>
+      </div>
+      <p id="vMsg" class="small" style="margin:8px 0 0;min-height:16px"></p>
+    </div>
     <div id="log" class="small"></div>
+    <div class="filtri" id="filtri" hidden>
+      <label><input type="checkbox" id="fCtrl"> Solo da controllare</label>
+      <span><button class="lnk" id="bApri">Apri tutte</button> · <button class="lnk" id="bChiudi">Chiudi tutte</button></span>
+    </div>
     <div id="days" class="days"></div>
+    <div class="blocco" id="perTipo" style="margin-top:12px" hidden><h2>Dove vanno i soldi</h2><div id="perTipoL"></div></div>
   </section>
 
   <section data-pagina="excel" hidden>
@@ -204,6 +266,7 @@
   </section>
 
   </main>
+  <div class="toast" id="toast" hidden role="status"><span id="toastTxt"></span><button class="lnk" id="toastBtn">Annulla</button></div>
 </div>
 <script src="../manutenzione.js" data-sezione="app:nota-spese"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="nota-spese"></script>
