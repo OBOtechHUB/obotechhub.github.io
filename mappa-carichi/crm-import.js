@@ -24,13 +24,21 @@
       if (u32(b, off) !== 0x02014b50) break;
       var metodo = u16(b, off + 10), comp = u32(b, off + 20), ln = u16(b, off + 28), lx = u16(b, off + 30), lc = u16(b, off + 32), loc = u32(b, off + 42);
       var nome = new TextDecoder().decode(b.subarray(off + 46, off + 46 + ln));
+      nome = nome.replace(/\\/g, '/').replace(/^\/+/, '');  // alcuni programmi scrivono i percorsi con \ o con / iniziale
       out[nome] = { metodo: metodo, comp: comp, loc: loc };
       off += 46 + ln + lx + lc;
     }
     return { b: b, voci: out };
   }
+  /** Cerca una voce dello zip ignorando maiuscole e minuscole. */
+  function trovaVoce(z, nome) {
+    if (z.voci[nome]) return nome;
+    var m = nome.toLowerCase(), k; for (k in z.voci) if (k.toLowerCase() === m) return k;
+    return null;
+  }
   function leggiVoce(z, nome) {
-    var v = z.voci[nome]; if (!v) return Promise.resolve(null);
+    nome = trovaVoce(z, nome);
+    var v = nome && z.voci[nome]; if (!v) return Promise.resolve(null);
     var b = z.b, p = v.loc, dati = b.subarray(p + 30 + u16(b, p + 26) + u16(b, p + 28), p + 30 + u16(b, p + 26) + u16(b, p + 28) + v.comp);
     return (v.metodo === 0 ? Promise.resolve(dati) : inflate(dati)).then(function (x) { return new TextDecoder().decode(x); });
   }
@@ -45,12 +53,17 @@
       // foglio: per nome, altrimenti il primo
       var target = 'xl/worksheets/sheet1.xml';
       if (r[1] && r[2]) {
-        var fogli = []; r[1].replace(/<sheet [^>]*name="([^"]*)"[^>]*r:id="([^"]*)"/g, function (_, n, id) { fogli.push([testo(n), id]); });
+        var fogli = []; r[1].replace(/<(?:\w+:)?sheet\s([^>]*?)\/?>/g, function (_, at) { var n = /\bname="([^"]*)"/.exec(at), id = /\b(?:\w+:)?id="([^"]*)"/.exec(at); if (n && id) fogli.push([testo(n[1]), id[1]]); });
         var scelto = fogli.filter(function (f) { return foglio ? f[0] === foglio : true; })[0] || fogli[0];
-        if (scelto) { var m = new RegExp('Id="' + scelto[1] + '"[^>]*Target="([^"]*)"').exec(r[2]) || new RegExp('Target="([^"]*)"[^>]*Id="' + scelto[1] + '"').exec(r[2]); if (m) target = 'xl/' + m[1].replace(/^\/?xl\//, ''); }
+        if (scelto) { var m = new RegExp('Id="' + scelto[1] + '"[^>]*Target="([^"]*)"').exec(r[2]) || new RegExp('Target="([^"]*)"[^>]*Id="' + scelto[1] + '"').exec(r[2]); if (m) target = 'xl/' + m[1].replace(/\\/g, '/').replace(/^\/?xl\//, ''); }
+      }
+      // se il percorso indicato non esiste, si prende il primo foglio presente nello zip
+      if (!trovaVoce(z, target)) {
+        var alt = Object.keys(z.voci).filter(function (k) { return /^xl\/worksheets\/[^\/]+\.xml$/i.test(k); }).sort()[0];
+        if (alt) target = alt;
       }
       return leggiVoce(z, target).then(function (xml) {
-        if (!xml) throw new Error('Foglio non trovato nel file.');
+        if (!xml) throw new Error('Foglio non trovato nel file (contiene: ' + Object.keys(z.voci).slice(0, 8).join(', ') + ').');
         var righe = [];
         xml.replace(/<row[^>]*>([\s\S]*?)<\/row>/g, function (_, row) {
           var r2 = [];
