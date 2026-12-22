@@ -204,23 +204,35 @@
   }
 
   var PASSI = [0.9, 1, 1.1, 1.2, 1.35, 1.5];
+  /* testo e tema si applicano subito, senza ricaricare: il pannello resta aperto e non si perde quello che si stava scrivendo */
+  function avvisa(chiave) { try { window.dispatchEvent(new StorageEvent("storage", { key: chiave, newValue: leggi(chiave) })); } catch (e) {} }
+  function applicaTesto(z) { var st = document.documentElement.style; st.setProperty("--zoom", String(z)); st.setProperty("--obo-zoom", String(z)); avvisa("obo-zoom"); }
+  function applicaTema(v) { var h = document.documentElement; h.dataset.theme = v; h.dataset.tema = v === "dark" ? "scuro" : "chiaro"; h.classList.toggle("dark", v === "dark"); avvisa("obo-tema"); }
   function pImpostazioni(el) {
     el.className += " obp-alto";
+    var corpo = document.createElement("div"); el.appendChild(corpo);
     var tema = leggi("obo-tema"), z = Number(leggi("obo-zoom")) || 1, iz = PASSI.indexOf(z) < 0 ? 1 : PASSI.indexOf(z);
-    el.innerHTML = "<h2>" + t("Impostazioni", "Settings") + "</h2><h3>" + t("Generale", "General") + '</h3>' +
+    function disegna() {
+    corpo.innerHTML = "<h2>" + t("Impostazioni", "Settings") + "</h2><h3>" + t("Generale", "General") + '</h3>' +
       '<a class="obp-riga" href="' + radice + 'novita.html">' + t("Informazioni e novità delle app", "About and what's new") + '</a><a class="obp-riga" href="' + radice + 'privacy.html">Privacy</a><a class="obp-riga" href="' + radice + 'condizioni.html">' + t("Condizioni d'uso", "Terms of use") + "</a>" +
       "<h3>" + t("Altre impostazioni", "More settings") + "</h3><div>" + t("Aspetto", "Theme") + '</div><div class="obp-scelte" data-tema><button data-v="light" aria-pressed="' + (tema !== "dark") + '">' + t("Chiaro (come il CRM)", "Light") + '</button><button data-v="dark" aria-pressed="' + (tema === "dark") + '">' + t("Scuro", "Dark") + "</button></div>" +
       '<div style="margin-top:10px">' + t("Dimensione del testo", "Text size") + '</div><div class="obp-scelte" data-zoom><button data-v="-"' + (iz <= 0 ? " disabled" : "") + '>A−</button><button disabled>' + Math.round(PASSI[iz] * 100) + '%</button><button data-v="+"' + (iz >= PASSI.length - 1 ? " disabled" : "") + ">A+</button></div>" +
       '<div style="margin-top:10px">' + t("Lingua", "Language") + '</div><div class="obp-scelte" data-lingua><button data-v="it" aria-pressed="' + !en + '">Italiano</button><button data-v="en" aria-pressed="' + en + '">English</button></div>' +
       (conf.impostazioni ? '<a class="obp-riga" style="margin-top:10px" href="' + esc(conf.impostazioni) + '">' + t("Impostazioni personali", "Personal settings") + "</a>" : "");
-    el.addEventListener("click", function (e) {
+    }
+    disegna();
+    corpo.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("button[data-v]"); if (!b) return;
       var g = b.parentNode, v = b.getAttribute("data-v");
-      if (g.hasAttribute("data-tema")) { scrivi("obo-tema", v); scrivi("obo-tema-crm", "1"); }
-      else if (g.hasAttribute("data-zoom")) scrivi("obo-zoom", String(PASSI[Math.max(0, Math.min(PASSI.length - 1, iz + (v === "+" ? 1 : -1)))]));
-      else if (g.hasAttribute("data-lingua")) scrivi("obo-lingua", v);
-      if (typeof conf.cambiato === "function" && conf.cambiato() === true) { chiudi(); return; }
-      location.reload();
+      var gruppo = g.hasAttribute("data-tema") ? "data-tema" : g.hasAttribute("data-zoom") ? "data-zoom" : "data-lingua";
+      if (gruppo === "data-lingua") {
+        scrivi("obo-lingua", v); try { sessionStorage.setItem("obo-riapri", "impostazioni"); } catch (e0) {}
+        location.reload(); return;
+      }
+      if (gruppo === "data-tema") { tema = v; scrivi("obo-tema", v); scrivi("obo-tema-crm", "1"); applicaTema(v); }
+      else { iz = Math.max(0, Math.min(PASSI.length - 1, iz + (v === "+" ? 1 : -1))); scrivi("obo-zoom", String(PASSI[iz])); applicaTesto(PASSI[iz]); }
+      disegna();
+      var f = corpo.querySelector("[" + gruppo + '] button[data-v="' + v + '"]'); if (f && !f.disabled) f.focus({ preventScroll: true }); else el.focus({ preventScroll: true });
     });
   }
 
@@ -292,4 +304,6 @@
 
   window.oboPannelli = { apri: apri, chiudi: chiudi, utente: utente, nonLette: nonLette, configura: function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) conf[k] = o[k]; } };
   try { document.dispatchEvent(new CustomEvent("obo-pannelli-pronti")); } catch (e) {}
+  // dopo il cambio di lingua la pagina si ricarica: le impostazioni si riaprono da sole
+  try { if (sessionStorage.getItem("obo-riapri") === "impostazioni") { sessionStorage.removeItem("obo-riapri"); setTimeout(function () { if (!aperto) apri("impostazioni", null); }, 600); } } catch (e) {}
 })();
