@@ -99,6 +99,17 @@
   .passo.ora { box-shadow:inset 0 -3px 0 var(--arancio); } .passo.ora .num { border-color:var(--arancio); color:var(--arancio); }
   .passo.bad small { color:var(--rosso); font-weight:600; }
   @media (max-width:760px) { .passi { grid-template-columns:1fr 1fr; } .passo:nth-child(2) { border-right:0; } .passo:nth-child(-n+2) { border-bottom:1px solid var(--bordo); } }
+  /* Calendario */
+  .calg { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+  .cw { font-size:12px; color:var(--tenue); text-align:center; padding:2px 0; }
+  .cg { border:1px solid var(--bordo); background:var(--carta); border-radius:2px; min-height:48px; padding:4px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; cursor:pointer; text-align:left; }
+  .cg:hover { background:var(--grigio); } .cg.fe { background:var(--grigio); }
+  .cg b { font-size:13px; font-weight:600; } .cg small { font-size:11px; font-weight:600; color:var(--testo); white-space:nowrap; }
+  .cg.pieno { border-color:var(--arancio); background:var(--scelto); }
+  .cg.bad { box-shadow:inset 0 -3px 0 var(--rosso); }
+  .cg.oggi b { color:var(--arancio); text-decoration:underline; }
+  .cg:disabled { cursor:default; opacity:.5; }
+  @media (max-width:560px) { .cg { min-height:42px; padding:3px; } .cg small { font-size:10px; } }
   /* Per tipo */
   .bar { display:grid; grid-template-columns:130px minmax(0,1fr) 92px; gap:10px; align-items:center; padding:3px 0; }
   .bar i { display:block; height:10px; background:var(--grigio); border-radius:2px; overflow:hidden; } .bar em { display:block; height:100%; background:var(--arancio); }
@@ -189,6 +200,7 @@
       <div class="kpi"><div class="n" id="kKm">0</div><div class="l">Km nel mese</div></div>
       <div class="kpi"><div class="n" id="kDays">0</div><div class="l">Giornate (massimo 15)</div></div>
     </div>
+    <div class="blocco" id="cal"><h2 id="calT">Calendario</h2><div class="calg" id="calG"></div><p class="small" id="calNota" style="margin:8px 0 0"></p></div>
     <div id="lock" class="blocco" hidden style="box-shadow:inset 3px 0 0 var(--arancio),0 1px 2px rgba(0,0,0,.08)"><b id="lockTxt"></b></div>
     <div id="drop" role="button" tabindex="0" aria-label="Carica le ricevute">
       <svg viewBox="0 0 28 28"><path d="M8 3.5h9l5 5v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-19a1 1 0 0 1 1-1z"/><path d="M17 3.5v5h5M14.5 20v-7M11.5 16l3-3 3 3"/></svg>

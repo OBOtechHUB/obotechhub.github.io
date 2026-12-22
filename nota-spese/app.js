@@ -126,7 +126,7 @@ function render(){
   </div>
  </article>`}).join('')||(soloCtrl?'<p class="small">Niente da controllare in questa nota.</p>':`<div class="vuoto blocco"><b>La nota di ${nomeMese(ym()).toLowerCase()} è vuota</b><p class="small">Carica le ricevute dal riquadro qui sopra, oppure scrivi una spesa in «Aggiungi una spesa».</p></div>`);
  if(lock)$('days').querySelectorAll('input,select,button:not([data-a=toggle])').forEach(x=>x.disabled=true);
- $('veloce').hidden=lock;vRender();
+ $('veloce').hidden=lock;vRender();calRender(tutte,lock);
  preview();
  if(fid&&$(fid)){const e=$(fid);e.focus();if(sel&&e.setSelectionRange)try{e.setSelectionRange(sel[0],sel[1])}catch(x){}}
 }
@@ -428,6 +428,23 @@ async function sync(){
 }
 $('bSync').onclick=async()=>{setMsg('Sincronizzo…');await sync();setMsg(`Sincronizzato: ${S.days.length} giornate salvate in OBO Hub.`,'ok')};
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&tmr){clearTimeout(tmr);sync()}else if(document.visibilityState==='visible'&&Date.now()-lastOk>20000)sync()});
+
+/* ---------- calendario del mese della nota: tocca un giorno per aprirlo o crearlo ---------- */
+function calRender(tutte,lock){
+ const p=ym(),y=+p.slice(0,4),m=+p.slice(5,7),n=new Date(y,m,0).getDate(),primo=(new Date(y,m-1,1).getDay()+6)%7,oggi=today();
+ const per={};for(const d of tutte)if(d.date&&d.date.startsWith(p)){const g=+d.date.slice(8,10);(per[g]=per[g]||[]).push(d)}
+ let h=['lun','mar','mer','gio','ven','sab','dom'].map(x=>`<span class="cw">${x}</span>`).join('')+'<span></span>'.repeat(primo);
+ for(let g=1;g<=n;g++){const ds=per[g]||[],tot=ds.reduce((s,d)=>s+d.items.reduce((a,i)=>a+num(i.amount),0),0),pr=ds.some(problemi),key=p+'-'+pad(g),fe=(primo+g-1)%7>4;
+  h+=`<button class="cg${ds.length?' pieno':''}${pr?' bad':''}${key===oggi?' oggi':''}${fe?' fe':''}" data-g="${key}"${lock&&!ds.length?' disabled':''} title="${ds.length?eur(tot):'Aggiungi una spesa'}"><b>${g}</b>${ds.length?`<small>${tot?Math.round(tot).toLocaleString('it-IT')+' €':'·'}</small>`:''}</button>`}
+ $('calG').innerHTML=h;
+ const prima=tutte.filter(d=>d.date&&d.date<p+'-01');
+ $('calNota').textContent=prima.length?`In più: ${prima.length} giornat${prima.length>1?'e':'a'} di mesi precedenti, nell'elenco qui sotto con la loro data.`:'Tocca un giorno per aggiungere o vedere le spese.';
+ $('calT').textContent='Calendario di '+nomeMese(p).toLowerCase();
+}
+$('calG').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const key=b.dataset.g;
+ const d=monthDays().find(x=>x.date===key);
+ if(d){aperte.add(d.id);soloCtrl=false;render();document.querySelector(`[data-d="${d.id}"]`)?.scrollIntoView({block:'center'});return}
+ if(bloccata())return;$('vData').value=key;$('veloce').scrollIntoView({block:'center'});$('vImp').focus();vMsg(`Data impostata al ${fmtD(key)}: scegli il tipo e scrivi l'importo.`,'ok')});
 
 /* ---------- aggiunta veloce, filtro, annulla ---------- */
 let vTipo='pranzo';
