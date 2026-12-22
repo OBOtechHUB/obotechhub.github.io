@@ -124,33 +124,18 @@ export const APP = [
   },
   {
     id: "staffaggi",
-    nome: "Staffaggi OBO",
-    nome_en: "OBO support systems",
-    descrizione: "Staffaggi con binari MS, mensole e passerelle OBO: configura il supporto, verifica i carichi e scarica distinta, relazione e tavole DXF/PDF.",
-    descrizione_en: "Supports with OBO MS rails, brackets and cable trays: configure the support, check the loads and download parts list, report and DXF/PDF drawings.",
+    nome: "Staffaggi e antisismico",
+    nome_en: "Supports and seismic bracing",
+    descrizione: "Staffaggi con binari MS, mensole e passerelle OBO, controventi antisismici (NTC 2018) e ancoraggio su calcestruzzo (EN 1992-4), con distinta, relazioni e tavole.",
+    descrizione_en: "Supports with OBO MS rails, brackets and cable trays, seismic bracing (NTC 2018) and concrete anchoring (EN 1992-4), with parts list, reports and drawings.",
     icona: "staffaggi",
-    // vive nel sito di Progettazione LPS, con barra e menu suoi; tolta il 22/11/2026, ripristinata il 22/12/2026 (Marco)
+    // vive nel sito di Progettazione LPS, con barra e menu suoi; tolta il 22/11/2026, ripristinata e unita ad Antisismico il 22/12/2026 (Marco)
     url: "/appOBOtechHUB/staffaggi",
-    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Staffaggi OBO)
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Staffaggi e antisismico)
     richiesta: "staffaggi",
-    intro: ["Scegli il tipo di supporto e i piani di passerelle.", "Verifica di profilati, mensole e pendini con le tabelle OBO.", "Distinta, relazione Word e tavole DXF e PDF."],
-    intro_en: ["Choose the support type and the cable tray levels.", "Rails, brackets and hangers checked with the OBO tables.", "Parts list, Word report and DXF and PDF drawings."],
+    intro: ["Scegli il tipo di supporto e i piani di passerelle.", "Verifica dei carichi con le tabelle OBO, controventi antisismici e ancoranti.", "Distinta, relazioni Word e tavole DXF e PDF."],
+    intro_en: ["Choose the support type and the cable tray levels.", "Load checks with the OBO tables, seismic bracing and anchors.", "Parts list, Word reports and DXF and PDF drawings."],
     abilitataSe: (sezioni) => sezioni.includes("app_staffaggi"),
-  },
-  {
-    id: "antisismico",
-    nome: "Antisismico",
-    nome_en: "Seismic bracing",
-    descrizione: "Azione sismica sugli impianti sospesi (NTC 2018): forza sismica, controventi, disposizione lungo il tratto e carichi sugli ancoranti, con relazione Word.",
-    descrizione_en: "Seismic action on suspended services (NTC 2018): seismic force, bracing, layout along the run and anchor loads, with Word report.",
-    icona: "onda",
-    // vive nel sito di Progettazione LPS, con barra e menu suoi (Marco 21/12/2026); in prova: amministratore e chi viene abilitato
-    url: "/appOBOtechHUB/antisismico",
-    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Antisismico)
-    richiesta: "antisismico",
-    intro: ["Dai dati sismici del sito alla forza sull'impianto.", "Controventi trasversali e longitudinali: sforzi, numero e posizioni.", "Carichi sugli ancoranti e relazione tecnica in Word."],
-    intro_en: ["From the site's seismic data to the force on the services.", "Transverse and longitudinal bracing: forces, number and positions.", "Anchor loads and technical report in Word."],
-    abilitataSe: (sezioni) => sezioni.includes("app_antisismico"),
   },
   {
     id: "progetti-area",
