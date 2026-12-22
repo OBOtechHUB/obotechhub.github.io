@@ -126,8 +126,8 @@ export const APP = [
     id: "staffaggi",
     nome: "Staffaggi e antisismico",
     nome_en: "Supports and seismic bracing",
-    descrizione: "Staffaggi con binari MS, mensole e passerelle OBO, controventi antisismici (NTC 2018) e ancoraggio su calcestruzzo (EN 1992-4), con distinta, relazioni e tavole.",
-    descrizione_en: "Supports with OBO MS rails, brackets and cable trays, seismic bracing (NTC 2018) and concrete anchoring (EN 1992-4), with parts list, reports and drawings.",
+    descrizione: "Staffaggi OBO per passerelle, verificati anche con il sisma: misure e codici a catalogo, distinta, relazione e tavole.",
+    descrizione_en: "OBO supports for cable trays, checked for earthquakes too: catalogue sizes and codes, parts list, report and drawings.",
     icona: "staffaggi",
     // vive nel sito di Progettazione LPS, con barra e menu suoi; tolta il 22/11/2026, ripristinata e unita ad Antisismico il 22/12/2026 (Marco)
     url: "/appOBOtechHUB/staffaggi",
