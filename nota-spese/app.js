@@ -406,7 +406,7 @@ $('bExp').onclick=async()=>{try{await download(new Blob([JSON.stringify(S,null,1
 $('bImp').onclick=()=>$('fImp').click();
 $('fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const x=JSON.parse(await f.text());if(!x||!Array.isArray(x.days))throw 0;const n=x.days.length;S=merge(S,x);changed();render();setMsg(`Backup importato: ${n} giornate unite ai dati presenti.`,'ok')}catch(err){setMsg('Il file non è un backup della nota spese.','bad')}};
-function setMsg(t,c){$('setMsg').textContent=t;$('setMsg').style.color=c==='bad'?'var(--rosso)':c==='ok'?'var(--verde)':''}
+function setMsg(t,c){$('setMsg').textContent=t;$('setMsg').style.color=c==='bad'?'var(--rosso)':c==='ok'?'var(--ok)':''}
 
 /* ---------- salvataggio nel database (unione per giornata, poi nuova versione se è cambiato qualcosa) ---------- */
 let tmr=null,busy=false,again=false,lastOk=0;
@@ -450,7 +450,7 @@ function vAggiungi(){
  vMsg(`Aggiunto: ${t.s.toLowerCase()}${con?' con '+con:''} ${eur(imp)} il ${fmtD(data)}${t.meal&&con?' (di rappresentanza)':''}.`,'ok');
  $('vImp').value='';$('vCon').value='';$('vNote').value='';render();$('vImp').focus();
 }
-function vMsg(t,c){$('vMsg').textContent=t;$('vMsg').style.color=c==='bad'?'var(--rosso)':'var(--verde)'}
+function vMsg(t,c){$('vMsg').textContent=t;$('vMsg').style.color=c==='bad'?'var(--rosso)':'var(--ok)'}
 $('vAdd').onclick=vAggiungi;
 ['vImp','vCon','vNote','vData'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vAggiungi()}}));
 $('fCtrl').onchange=e=>{soloCtrl=e.target.checked;render()};

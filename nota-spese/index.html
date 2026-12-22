@@ -17,9 +17,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <style>
   /* Nota spese (solo amministratore): struttura come le altre app (comune/crm.css dà barra, menu e blocchi). Niente animazioni. */
-  :root { --arancio:#f39b00; --ardesia:#41525d; --testo:#212529; --tenue:#6c757d; --bordo:#dee2e6; --sfondo:#fafafa; --grigio:#f0f0f0; --carta:#fff; --scelto:#fff4e0; --rosso:#c50f1f; --verde:#107c10; --link:#115ea3;
+  :root { --arancio:#f39b00; --ardesia:#41525d; --testo:#212529; --tenue:#6c757d; --bordo:#dee2e6; --sfondo:#fafafa; --grigio:#f0f0f0; --carta:#fff; --scelto:#fff4e0; --rosso:#c50f1f; --ok:#41525d; --link:#115ea3;
     --font:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif; }
-  :root[data-theme="dark"] { color-scheme:dark; --testo:#eef1f3; --tenue:#a7b4bc; --bordo:#3a454d; --sfondo:#1b1f23; --grigio:#2e353b; --ardesia:#2a3238; --carta:#242a2f; --scelto:#3d3020; --rosso:#ff6b6b; --verde:#54b054; --link:#6cb8f6; }
+  :root[data-theme="dark"] { color-scheme:dark; --testo:#eef1f3; --tenue:#a7b4bc; --bordo:#3a454d; --sfondo:#1b1f23; --grigio:#2e353b; --ardesia:#2a3238; --carta:#242a2f; --scelto:#3d3020; --rosso:#ff6b6b; --ok:#7694a4; --link:#6cb8f6; }
   * { box-sizing:border-box; min-width:0; }
   [hidden] { display:none !important; }
   html, body { margin:0; background:var(--sfondo); color:var(--testo); font-family:var(--font); }
@@ -95,7 +95,7 @@
   .passo .num { flex:none; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--bordo); display:grid; place-items:center; font-weight:600; font-size:13px; color:var(--tenue); }
   .passo .num svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .passo b { display:block; font-size:14px; } .passo small { display:block; font-size:12px; color:var(--tenue); }
-  .passo.fatto .num { background:var(--verde); border-color:var(--verde); }
+  .passo.fatto .num { background:var(--ok); border-color:var(--ok); }
   .passo.ora { box-shadow:inset 0 -3px 0 var(--arancio); } .passo.ora .num { border-color:var(--arancio); color:var(--arancio); }
   .passo.bad small { color:var(--rosso); font-weight:600; }
   @media (max-width:760px) { .passi { grid-template-columns:1fr 1fr; } .passo:nth-child(2) { border-right:0; } .passo:nth-child(-n+2) { border-bottom:1px solid var(--bordo); } }
@@ -143,7 +143,7 @@
   td:nth-child(2) { white-space:normal; min-width:200px; }
   tfoot td { font-weight:600; border-bottom:0; }
   #msg { min-height:20px; font-weight:600; }
-  #msg.bad { color:var(--rosso); } #msg.ok { color:var(--verde); }
+  #msg.bad { color:var(--rosso); } #msg.ok { color:var(--ok); }
   #warn div { color:var(--rosso); font-size:12px; padding:2px 0; }
   @media (max-width:900px) { .eg { grid-template-columns:1fr; } }
 

@@ -1312,14 +1312,14 @@ const FAMIGLIE = [
     tag: ["All-in-one","Inox/Ottone","Hotel","Residenziale","Filo pavimento"],
   },
   {
-    id: "Cassette livellabili", label: "Cassette livellabili", colore: "#2E7D32",
+    id: "Cassette livellabili", label: "Cassette livellabili", colore: "#41525d",
     sistemi: ["CASS_LIV_4","CASS_LIV_9"],
     icona: "livella",
     descrizione: "Cassette con piedini di regolazione per una perfetta integrazione in pavimentazioni di pregio: marmo, cotto, legno, seminato alla veneziana. Altezza min. 105 mm. IP66 con tubo telescopico. Versione heavy-duty fino a 20 kN (2.000 kg) per showroom, stazioni e aeroporti.",
     tag: ["Con piedini","Lavaggio secco/umido","Carichi pesanti","Pavimenti di pregio","Massetto","Filo pavimento"],
   },
   {
-    id: "Cassette telaio", label: "Cassette telaio", colore: "#00695C",
+    id: "Cassette telaio", label: "Cassette telaio", colore: "#7694a4",
     sistemi: ["CASS_TEL"],
     icona: "telaio",
     descrizione: "Cassette a telaio inox per pavimento massetto. Coperchio 288×288mm rivestibile. " +
@@ -1342,7 +1342,7 @@ const FAMIGLIE = [
     tag: ["Massetto","Riv. 25 mm","Levigato","Filo pavimento"],
   },
   {
-    id: "GES R2", label: "Torrette tonde GES R2", colore: "#006060",
+    id: "GES R2", label: "Torrette tonde GES R2", colore: "#282a31",
     sistemi: ["GES_R2"],
     icona: "rotonda",
     descrizione: "Torretta rotonda compatta Ø 140 mm: aspetto discreto, capacità di carico elevatissima e design ricercato. Metallo: IP66, 20 kN, 6 finiture pregiate (cromo, nichel, ottone, rame, nero, nichel ossidato). Plastica: IP40, 500 N. Ideale per showroom, supermercati e spazi comuni.",
@@ -1401,11 +1401,11 @@ function DevLegenda({ righe, sistemaKey }) {
       >
         <span style={{ letterSpacing: 1.5, textTransform: "uppercase", fontSize: 10 }}>
           🛠 Dev — Stato sistema{" "}
-          <span style={{ color: stato.ok ? "#66BB6A" : "#FFCA28", fontWeight: 700 }}>
+          <span style={{ color: stato.ok ? "#c5d9de" : "#FFCA28", fontWeight: 700 }}>
             {stato.ok ? "✓ COMPLETO" : "⚠ INCOMPLETO"}
           </span>
           {" "}·{" "}
-          <span style={{ color: "#66BB6A" }}>{verificati} verificati</span>
+          <span style={{ color: "#c5d9de" }}>{verificati} verificati</span>
           {daVerif > 0 && <span style={{ color: "#FFCA28" }}> · {daVerif} da verificare</span>}
         </span>
         <span style={{ color: "#888" }}>{aperto ? "▲" : "▼"}</span>
@@ -1414,14 +1414,14 @@ function DevLegenda({ righe, sistemaKey }) {
       {aperto && (
         <div style={{ background: "#282a31", padding: "10px 14px", color: "#7694a4", lineHeight: 2 }}>
           {/* Nota sistema */}
-          <div style={{ marginBottom: 8, color: stato.ok ? "#66BB6A" : "#FFCA28" }}>
+          <div style={{ marginBottom: 8, color: stato.ok ? "#c5d9de" : "#FFCA28" }}>
             {stato.note}
           </div>
 
           {/* Legenda pill */}
           <div style={{ display: "flex", gap: 20, flexWrap: "wrap", borderTop: "1px solid #222", paddingTop: 8 }}>
             <span>
-              <span style={{ background: "#1B3A20", border: "1px solid #2E7D32", padding: "1px 7px", borderRadius: 3, color: "#81C784" }}>1234567</span>
+              <span style={{ background: "#41525d", border: "1px solid #7694a4", padding: "1px 7px", borderRadius: 3, color: "#c5d9de" }}>1234567</span>
               {" "}= codice verificato sul listino
             </span>
             <span>
@@ -1440,9 +1440,9 @@ function DevLegenda({ righe, sistemaKey }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {Object.entries(DEV_STATO).map(([key, s]) => (
                 <span key={key} style={{
-                  background: key === sistemaKey ? (s.ok ? "#1B3A20" : "#3A2800") : "#282a31",
-                  border: `1px solid ${key === sistemaKey ? (s.ok ? "#2E7D32" : "#FFCA28") : "#41525d"}`,
-                  color: s.ok ? "#66BB6A" : "#FFCA28",
+                  background: key === sistemaKey ? (s.ok ? "#41525d" : "#3A2800") : "#282a31",
+                  border: `1px solid ${key === sistemaKey ? (s.ok ? "#7694a4" : "#FFCA28") : "#41525d"}`,
+                  color: s.ok ? "#c5d9de" : "#FFCA28",
                   padding: "2px 9px", borderRadius: 3,
                   fontWeight: key === sistemaKey ? 700 : 400,
                 }}>
@@ -1461,7 +1461,7 @@ function DevLegenda({ righe, sistemaKey }) {
 
 function Badge({ children, variant = "ok" }) {
   const styles = {
-    ok:      { bg: "#E6F4EA", color: "#1B5E20", border: "#81C784" },
+    ok:      { bg: "#e4ebed", color: "#282a31", border: "#7694a4" },
     warn:    { bg: "#FFF8E1", color: "#7A4F00", border: "#FFD54F" },
     neutral: { bg: "#e8e8e8", color: "#444",    border: "#CCC" },
     red:     { bg: "#FFEBEE", color: "#8B0000", border: "#EF9A9A" },
@@ -2114,28 +2114,28 @@ const DISPOSITIVI_M45 = [
   // ── DATI / MULTIMEDIALE ────────────────────────────────────────
   { id: "m6104805", cat: "dati", label: "HDMI", tipo: "MTG-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104805", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
   { id: "m6104817", cat: "dati", label: "HDMI", tipo: "MTS-HD S SWGR1", desc: "Supporto multimediale, HDMI, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104817", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
-  { id: "hdmi", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104826", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
+  { id: "hdmi", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104826", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "hdmi" },
   { id: "m6104829", cat: "dati", label: "HDMI", tipo: "MTG-HD F SWGR1", desc: "Supporto multim., HDMI, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104829", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
   { id: "m6104832", cat: "dati", label: "HDMI", tipo: "MTG-HD F AL1", desc: "Supporto multim., HDMI, con cavo, presa-presa — alluminio laccato", codice: "6104832", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "hdmi" },
-  { id: "m6104838", cat: "dati", label: "HDMI", tipo: "MTS-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104838", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
+  { id: "m6104838", cat: "dati", label: "HDMI", tipo: "MTS-HD F RW1", desc: "Supporto multim., HDMI, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104838", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "hdmi" },
   { id: "m6104841", cat: "dati", label: "HDMI", tipo: "MTS-HD F SWGR1", desc: "Supporto multim., HDMI, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104841", slot: 1, fin: "nero", colore: "#303236", emoji: "hdmi" },
   { id: "m6104844", cat: "dati", label: "HDMI", tipo: "MTS-HD F AL1", desc: "Supporto multim., HDMI, con cavo, presa-presa — alluminio laccato", codice: "6104844", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "hdmi" },
-  { id: "m6104848", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW0.5", desc: "Presa HDMI, presa-presa — bianco puro RAL 9010", codice: "6104848", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "hdmi" },
-  { id: "m6104874", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S RW1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — bianco puro RAL 9010", codice: "6104874", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "usb" },
+  { id: "m6104848", cat: "dati", label: "HDMI", tipo: "MTG-HD F RW0.5", desc: "Presa HDMI, presa-presa — bianco puro RAL 9010", codice: "6104848", slot: 0.5, fin: "bianco", colore: "#F39B00", emoji: "hdmi" },
+  { id: "m6104874", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S RW1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — bianco puro RAL 9010", codice: "6104874", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "usb" },
   { id: "m6104877", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S SWGR1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — Nero-grigio RAL 7021", codice: "6104877", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
   { id: "m6104880", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A S AL1", desc: "Supporto multim., USB 3.0 A, con collegamento a vite — alluminio laccato", codice: "6104880", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "usb" },
   { id: "m6104889", cat: "dati", label: "USB 3.0", tipo: "MTS-U3A S SWGR1", desc: "Supporto multimediale, USB 3.0 A, presa con collegamento a vite — Nero-grigio RAL 7021", codice: "6104889", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
-  { id: "m6104922", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F RW1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104922", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "usb" },
+  { id: "m6104922", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F RW1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — bianco puro RAL 9010", codice: "6104922", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "usb" },
   { id: "m6104925", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F SWGR1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — Nero-grigio RAL 7021", codice: "6104925", slot: 1, fin: "nero", colore: "#303236", emoji: "usb" },
   { id: "m6104928", cat: "dati", label: "USB 3.0", tipo: "MTG-U3A F AL1", desc: "Supporto multim., USB 3.0 A-A, con cavo, presa-presa — alluminio laccato", codice: "6104928", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "usb" },
-  { id: "tv", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD RW1", desc: "Presa antenna, singola, Radio-TV-SAT — bianco puro RAL 9010", codice: "6105282", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "antenna" },
+  { id: "tv", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD RW1", desc: "Presa antenna, singola, Radio-TV-SAT — bianco puro RAL 9010", codice: "6105282", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "antenna" },
   { id: "m6105284", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD SWGR1", desc: "Presa antenna, singola, Radio-TV-SAT — Nero-grigio RAL 7021", codice: "6105284", slot: 1, fin: "nero", colore: "#303236", emoji: "antenna" },
   { id: "m6105286", cat: "dati", label: "Radio/TV/SAT", tipo: "ANT-3SD AL1", desc: "Presa antenna, singola, Radio-TV-SAT — alluminio laccato", codice: "6105286", slot: 1, fin: "alluminio", colore: "#78909C", emoji: "antenna" },
-  { id: "m6105288", cat: "dati", label: "TV/SAT", tipo: "ANT-2SD RW0.5", desc: "Presa antenna, singola, TV/SAT — bianco puro RAL 9010", codice: "6105288", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "antenna" },
-  { id: "m6105332", cat: "dati", label: "Dati 1× tipo C", tipo: "MTG-KC RW0.5", desc: "Supporto presa dati, 1x Tipo C — bianco puro RAL 9010", codice: "6105332", slot: 0.5, fin: "bianco", colore: "#2E7D32", emoji: "dati" },
+  { id: "m6105288", cat: "dati", label: "TV/SAT", tipo: "ANT-2SD RW0.5", desc: "Presa antenna, singola, TV/SAT — bianco puro RAL 9010", codice: "6105288", slot: 0.5, fin: "bianco", colore: "#F39B00", emoji: "antenna" },
+  { id: "m6105332", cat: "dati", label: "Dati 1× tipo C", tipo: "MTG-KC RW0.5", desc: "Supporto presa dati, 1x Tipo C — bianco puro RAL 9010", codice: "6105332", slot: 0.5, fin: "bianco", colore: "#F39B00", emoji: "dati" },
   { id: "m6117346", cat: "dati", label: "Modulo RJ45 Cat.6A schermato", tipo: "ASM-C6A G", desc: "Modulo connessione CAT 6A, schermato — grigio", codice: "6117346", slot: 0, fin: "grigio", colore: "#607D8B", emoji: "dati" },
   { id: "m6117348", cat: "dati", label: "Modulo RJ45 Cat.6A non schermato", tipo: "ASM-C6A", desc: "Modulo connessione CAT 6A, non schermato — grigio", codice: "6117348", slot: 0, fin: "grigio", colore: "#607D8B", emoji: "dati" },
-  { id: "rj45", cat: "dati", label: "Dati 2× tipo C", tipo: "DTG-2C RW1", desc: "Supporto presa dati, 2x Tipo C — bianco puro RAL 9010", codice: "6119214", slot: 1, fin: "bianco", colore: "#2E7D32", emoji: "dati" },
+  { id: "rj45", cat: "dati", label: "Dati 2× tipo C", tipo: "DTG-2C RW1", desc: "Supporto presa dati, 2x Tipo C — bianco puro RAL 9010", codice: "6119214", slot: 1, fin: "bianco", colore: "#F39B00", emoji: "dati" },
   { id: "m6119216", cat: "dati", label: "Dati 2× tipo C", tipo: "DTG-2C SWGR1", desc: "Supporto presa dati, 2x Tipo C — Nero-grigio RAL 7021", codice: "6119216", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
   { id: "m6119282", cat: "dati", label: "Supporto RJ45", tipo: "DTG-02C SWGR1", desc: "Supporto per moduli RJ45 — Nero-grigio RAL 7021", codice: "6119282", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
   { id: "m6119288", cat: "dati", label: "Supporto RJ45", tipo: "DTS-02C SWGR1", desc: "Supporto per moduli RJ45 — Nero-grigio RAL 7021", codice: "6119288", slot: 1, fin: "nero", colore: "#303236", emoji: "dati" },
@@ -2661,8 +2661,8 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
           ...s.box_fisso_globale,
           tipo: haKeystone ? "MT R2 1-1+2C" : "MT R2 1-1",
           slotFissi: haKeystone
-            ? [{ idx: 4, label: "Keystone", colore: "#2E7D32", emoji: "dati" },
-               { idx: 5, label: "Keystone", colore: "#2E7D32", emoji: "dati" }]
+            ? [{ idx: 4, label: "Keystone", colore: "#F39B00", emoji: "dati" },
+               { idx: 5, label: "Keystone", colore: "#F39B00", emoji: "dati" }]
             : [],
         };
       }
@@ -2776,7 +2776,7 @@ function StepRigaGruppi({ s, colore, fam, onReset, onAddToCart, sistemaKey }) {
     }
     if (hasAccH && accH) {
       const a = s.accessorio_h;
-      rows.push({ label: "Accessorio altezza", codice: a.codice, nota: `${a.tipo} – ${a.desc}`, bg: "#F5FFF0" });
+      rows.push({ label: "Accessorio altezza", codice: a.codice, nota: `${a.tipo} – ${a.desc}`, bg: "#e4ebed" });
     }
     return rows;
   };
@@ -3094,7 +3094,7 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
       const haDTP  = accInterni.includes("7368494"); // DTP UH1 C — keystone dati
       const ha2M45 = accInterni.includes("7368485"); // MT UH1 2M45 — 2 Modul45
       if (ha2M45)  return { tipo: "UDHOME-ONE 2M", codice: null, slotFissi: [] };
-      if (haDTP)   return { tipo: "UDHOME-ONE+K",  codice: null, slotFissi: [{ idx: 2, label: "Keystone", colore: "#2E7D32", emoji: "dati" }] };
+      if (haDTP)   return { tipo: "UDHOME-ONE+K",  codice: null, slotFissi: [{ idx: 2, label: "Keystone", colore: "#F39B00", emoji: "dati" }] };
       return { tipo: "UDHOME-ONE 1M", codice: null, slotFissi: [] };
     }
     if (sistemaKey === "UDHOME2") {
@@ -3102,8 +3102,8 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
       return {
         tipo: haDT ? "UDHOME2+K" : "UDHOME2", codice: null,
         slotFissi: haDT
-          ? [{ idx: 4, label: "Keystone", colore: "#2E7D32", emoji: "dati" },
-             { idx: 5, label: "Keystone", colore: "#2E7D32", emoji: "dati" }]
+          ? [{ idx: 4, label: "Keystone", colore: "#F39B00", emoji: "dati" },
+             { idx: 5, label: "Keystone", colore: "#F39B00", emoji: "dati" }]
           : [],
       };
     }
@@ -3153,7 +3153,7 @@ function StepRiga({ sistemaKey, onBack, onReset, onAddToCart }) {
       );
     }
     if (hasAccH && accHSelezionato) {
-      rows.push({ label: "Accessorio altezza", codice: s.accessorio_h.codice, nota: `${s.accessorio_h.tipo} – ${s.accessorio_h.desc}`, bg: "#F5FFF0" });
+      rows.push({ label: "Accessorio altezza", codice: s.accessorio_h.codice, nota: `${s.accessorio_h.tipo} – ${s.accessorio_h.desc}`, bg: "#e4ebed" });
     }
     return rows;
   };
@@ -3643,8 +3643,8 @@ function FiltraSistema({ onSeleziona, filtri, setFiltri, risultati, setRisultati
 
   const CardRisultato = ({ r, tipo }) => {
     const colore = colFam(r.famiglia);
-    const bg = tipo === "ok" ? "#F0FFF4" : tipo === "parziale" ? "#FFFDE7" : "#FFF0F0";
-    const border = tipo === "ok" ? "#A5D6A7" : tipo === "parziale" ? "#FFE082" : "#FFCDD2";
+    const bg = tipo === "ok" ? "#f3f6f7" : tipo === "parziale" ? "#FFFDE7" : "#FFF0F0";
+    const border = tipo === "ok" ? "#c5d9de" : tipo === "parziale" ? "#FFE082" : "#FFCDD2";
     const fam = FAMIGLIE.find(f => f.sistemi.includes(r.key));
     return (
       <div style={{ background: bg, border: `1px solid ${border}`, borderLeft: `4px solid ${colore}`, borderRadius: 3, padding: "14px 16px", marginBottom: 10 }}>
@@ -3653,7 +3653,7 @@ function FiltraSistema({ onSeleziona, filtri, setFiltri, risultati, setRisultati
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: "#282a31" }}>{r.label}</span>
               <span style={{ fontSize: 10, background: `${colore}22`, color: colore, border: `1px solid ${colore}44`, borderRadius: 10, padding: "1px 8px", fontWeight: 700 }}>{r.famiglia}</span>
-              {tipo === "ok"      && <span style={{ fontSize: 10, color: "#2E7D32", fontWeight: 700 }}>✓ Compatibile</span>}
+              {tipo === "ok"      && <span style={{ fontSize: 10, color: "#41525d", fontWeight: 700 }}>✓ Compatibile</span>}
               {tipo === "parziale"&& <span style={{ fontSize: 10, color: "#F57F17", fontWeight: 700 }}>⚠ Compatibile con rinunce</span>}
             </div>
             <Caratteristiche chiavi={[r.key]} stile={{ margin: "6px 0 4px" }} />
@@ -3802,7 +3802,7 @@ function FiltraSistema({ onSeleziona, filtri, setFiltri, risultati, setRisultati
           {/* Compatibili */}
           {risultati.ok.length > 0 && (
             <div style={{ marginBottom: 24 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#2E7D32", letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#41525d", letterSpacing: 2, textTransform: "uppercase", marginBottom: 12 }}>
                 ✓ Sistemi completamente compatibili ({risultati.ok.length})
               </div>
               {risultati.ok.map(r => <CardRisultato key={r.key} r={r} tipo="ok" />)}
@@ -3932,7 +3932,7 @@ export default function Configuratore({ carrelloIniziale = [], onCarrello } = {}
                 <div key={i} style={{ display: "flex", alignItems: "center" }}>
                   <div style={{ padding: "8px 8px 7px", display: "flex", alignItems: "center", gap: 6, borderBottom: active ? "3px solid #F39B00" : "3px solid transparent", cursor: done ? "pointer" : "default" }}
                     onClick={() => { if (done && i === 0) { setStep(1); setFamiglia(null); setSistema(null); } else if (done && i === 1) { setStep(2); setSistema(null); } }}>
-                    <span style={{ width: 20, height: 20, borderRadius: "50%", background: done ? "#1d7a45" : active ? "#F39B00" : "var(--bordo, #dee2e6)", color: done || active ? "#fff" : "var(--tenue, #6c757d)", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>{done ? "✓" : i + 1}</span>
+                    <span style={{ width: 20, height: 20, borderRadius: "50%", background: done ? "#41525d" : active ? "#F39B00" : "var(--bordo, #dee2e6)", color: done || active ? "#fff" : "var(--tenue, #6c757d)", fontSize: 11, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>{done ? "✓" : i + 1}</span>
                     <span style={{ fontSize: 13, fontWeight: active ? 700 : 600, color: active ? "var(--testo, #212529)" : "var(--tenue, #6c757d)" }}>{label}</span>
                   </div>
                   {i < 2 && <span style={{ color: "var(--tenue, #6c757d)", margin: "0 2px" }}>›</span>}

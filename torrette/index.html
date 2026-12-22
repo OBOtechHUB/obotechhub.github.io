@@ -127,8 +127,8 @@
   #ufs div[style*="background: rgb(245, 245, 245)"] { background:#fff !important; }
   .progetto { background:var(--carta); border:1px solid var(--bordo); border-radius:12px; padding:10px 12px; }
   .chip { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:6px 12px; font-weight:700; font-size:calc(13px * var(--zoom,1)); }
-  .chip.ok { background:#e7f5ec; color:#14532d; } .chip.no { background:#fff4e0; color:#7a4b00; }
-  :root[data-theme="dark"] .chip.ok { background:#16351f; color:#a7e3bd; } :root[data-theme="dark"] .chip.no { background:#3d2a05; color:#ffd58a; }
+  .chip.ok { background:#e4ebed; color:#282a31; } .chip.no { background:#fff4e0; color:#7a4b00; }
+  :root[data-theme="dark"] .chip.ok { background:#41525d; color:#e4ebed; } :root[data-theme="dark"] .chip.no { background:#3d2a05; color:#ffd58a; }
   .pill-arancio { border-color:var(--arancio); color:var(--arancio); }
   .pannello-progetto { background:var(--carta); border:1px solid var(--bordo); border-radius:16px; padding:16px; margin:20px 0 32px; display:grid; gap:12px; scroll-margin-top:72px; }
   .pannello-progetto h2 { margin:0; font-size:calc(18px * var(--zoom,1)); }
@@ -168,8 +168,8 @@
   .guida .g-passi button { width:100%; display:flex; align-items:center; gap:7px; background:none; border:0 !important; border-top:3px solid var(--bordo) !important; border-radius:0 !important; padding:8px 4px 4px; color:var(--tenue); cursor:pointer; font-size:calc(13px * var(--zoom,1)); font-weight:600 !important; white-space:nowrap; }
   .guida .g-passi span { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--bordo); color:var(--testo); font-size:12px; font-weight:700; flex:none; }
   .guida .g-passi em { font-style:normal; }
-  .guida .g-passi li.fatto button { border-top-color:#1d7a45 !important; color:var(--testo); }
-  .guida .g-passi li.fatto span { background:#1d7a45; color:#fff; }
+  .guida .g-passi li.fatto button { border-top-color:#41525d !important; color:var(--testo); }
+  .guida .g-passi li.fatto span { background:#41525d; color:#fff; }
   .guida .g-passi li.ora button { border-top-color:var(--arancio) !important; color:var(--testo); font-weight:700 !important; }
   .guida .g-passi li.ora span { background:var(--arancio); color:#fff; }
   /* nastro: una scheda colorata per domanda, si scorre di lato (dito, trackpad o pulsanti); dentro la scheda si scorre in verticale */
@@ -308,7 +308,7 @@
   .ufs-radice .bx-slot.doppio { width:60px; }
   .ufs-radice button.bx-slot.pronto { border:2px dashed #f39b00; background:#fff8ec; color:#d98a00; cursor:pointer; }
   .ufs-radice button.bx-slot.pronto:hover { background:#ffefd2; }
-  .ufs-radice .bx-slot.pieno, .ufs-radice .bx-slot.fisso { border:1.5px solid var(--c); background:color-mix(in srgb, var(--c) 18%, #fff); color:var(--c); cursor:pointer; }
+  .ufs-radice .bx-slot.pieno, .ufs-radice .bx-slot.fisso { border:1.5px solid var(--c); background:color-mix(in srgb, var(--c) 18%, #fff); color:color-mix(in srgb, var(--c) 55%, #282a31); cursor:pointer; }
   .ufs-radice .bx-slot.fisso { border-style:dashed; cursor:default; }
   .ufs-radice button.bx-slot.pieno:hover { background:color-mix(in srgb, var(--c) 28%, #fff); }
   .bx-slot small { font-size:8px; font-weight:700; line-height:1.05; text-align:center; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; }
@@ -339,7 +339,7 @@
   .bx-info { display:flex; align-items:center; gap:8px; margin-top:12px; padding:9px 14px; border-radius:12px; background:#f3f6f7; border:1px solid #e4ebed; color:#41525d; font-size:13.5px; } .bx-info b { color:#282a31; } .bx-info svg { color:#41525d; flex:none; }
   .bx-invito { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:14px; padding:14px 16px; border-radius:14px; background:#fff; border:1px solid #e4ebed; }
   .bx-invito > div { display:flex; flex-direction:column; min-width:0; } .bx-invito b { font-size:14.5px; color:#282a31; } .bx-invito small { font-size:12.5px; color:#41525d; margin-top:2px; }
-  .bx-invito.fatto { background:#f3f9f5; border-color:#cfe6d6; }
+  .bx-invito.fatto { background:#e4ebed; border-color:#c5d9de; }
   :root[data-theme="dark"] .ufs-radice button.bx-btn.primario { filter:invert(1) hue-rotate(180deg); background:#f39b00; color:#fff; }
   @media (max-width: 720px) {
     .bx { padding:14px 12px; } .bx-corpo { grid-template-columns:minmax(0,1fr); }
@@ -436,7 +436,7 @@
   .guida .g-elenco h4 { margin:10px 0 0; font-size:calc(16px * var(--zoom,1)); }
   .guida .g-elenco details { border-top:1px solid var(--bordo); padding-top:12px; display:grid; gap:12px; }
   .guida .g-elenco summary { cursor:pointer; color:var(--tenue); font-weight:600; margin-bottom:12px; }
-  .guida .g-ris { display:flex; gap:0; align-items:stretch; background:#fff; border:1px solid var(--bordo); border-left:5px solid #1d7a45; border-radius:14px; overflow:hidden; }
+  .guida .g-ris { display:flex; gap:0; align-items:stretch; background:#fff; border:1px solid var(--bordo); border-left:5px solid #41525d; border-radius:14px; overflow:hidden; }
   .guida .g-ris.parziale { border-left-color:var(--arancio); }
   .guida .g-ris.ko { border-left-color:var(--tenue); opacity:.8; margin-bottom:10px; }
   .guida .g-ris img { width:170px; object-fit:cover; flex:none; }
@@ -460,7 +460,7 @@
   .guida .g-btn:disabled { opacity:.35; cursor:default; }
   .guida .g-btn.primario { background:var(--arancio); border-color:var(--arancio); color:#fff; }
   .guida .g-conteggio { flex:1; text-align:center; color:var(--tenue); font-size:calc(14px * var(--zoom,1)); }
-  .guida .g-conteggio b { color:#1d7a45; font-size:1.25em; }
+  .guida .g-conteggio b { color:#41525d; font-size:1.25em; }
   .guida .g-conteggio.zero b { color:var(--rosso, #b3261e); }
   @media (max-width: 760px) {
     .guida .g-dentro { padding:0 14px; }
@@ -542,7 +542,7 @@
 
 <script src="../manutenzione.js" data-sezione="app:torrette"></script>
 <script src="../aggiorna.js" data-versione="../version.json" data-app="torrette"></script>
-<script src="./ufs.js?v=db1a952d57"></script>
+<script src="./ufs.js?v=33001fc757"></script>
 <script src="../simile.js"></script>
 <script src="../cerca-progetto.js"></script>
 <script type="module" src="./ufs-app.js?v=9c6c50759a"></script>

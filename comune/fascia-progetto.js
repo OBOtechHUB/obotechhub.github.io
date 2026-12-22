@@ -7,11 +7,11 @@
 (function () {
   "use strict";
   if (window.oboFascia) return;
-  var TINTE = ["#41525d", "#7694a4", "#c77700", "#282a31", "#4f7f6a", "#8a5a6e", "#5a6aa0", "#7a6a3a"];
+  var TINTE = ["#41525d", "#7694a4", "#c77700", "#282a31", "#a45f00", "#8a5a6e", "#5a6aa0", "#7a6a3a"];
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function tinta(t) { var h = 0, i; t = String(t || ""); for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return TINTE[h % TINTE.length]; }
   function iniziali(n) { var p = String(n || "").replace(/[^A-Za-zÀ-ÿ0-9 ]/g, " ").replace(/^\s+|\s+$/g, "").split(/\s+/); if (!p[0]) return "P"; return (p.length === 1 ? p[0].slice(0, 2) : p[0].charAt(0) + p[1].charAt(0)).toUpperCase(); }
-  var COLORE = { ok: "#1d7a45", attesa: "#f39b00", avviso: "#f39b00", errore: "#c0392b" };
+  var COLORE = { ok: "#41525d", attesa: "#f39b00", avviso: "#f39b00", errore: "#c0392b" };
   function stile() {
     if (document.getElementById("obo-fascia-stile")) return;
     var s = document.createElement("style"); s.id = "obo-fascia-stile";
