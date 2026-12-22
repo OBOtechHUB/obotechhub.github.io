@@ -123,6 +123,21 @@ export const APP = [
     abilitataSe: (sezioni) => sezioni.includes("app_antincendio"),
   },
   {
+    id: "staffaggi",
+    nome: "Staffaggi OBO",
+    nome_en: "OBO support systems",
+    descrizione: "Staffaggi con binari MS, mensole e passerelle OBO: configura il supporto, verifica i carichi e scarica distinta, relazione e tavole DXF/PDF.",
+    descrizione_en: "Supports with OBO MS rails, brackets and cable trays: configure the support, check the loads and download parts list, report and DXF/PDF drawings.",
+    icona: "staffaggi",
+    // vive nel sito di Progettazione LPS, con barra e menu suoi; tolta il 22/11/2026, ripristinata il 22/12/2026 (Marco)
+    url: "/appOBOtechHUB/staffaggi",
+    // si abilita per persona (Amministrazione → Utenti → Cambia sezioni → Staffaggi OBO)
+    richiesta: "staffaggi",
+    intro: ["Scegli il tipo di supporto e i piani di passerelle.", "Verifica di profilati, mensole e pendini con le tabelle OBO.", "Distinta, relazione Word e tavole DXF e PDF."],
+    intro_en: ["Choose the support type and the cable tray levels.", "Rails, brackets and hangers checked with the OBO tables.", "Parts list, Word report and DXF and PDF drawings."],
+    abilitataSe: (sezioni) => sezioni.includes("app_staffaggi"),
+  },
+  {
     id: "antisismico",
     nome: "Antisismico",
     nome_en: "Seismic bracing",
