@@ -17,6 +17,11 @@ Repository delle app di OBO Hub senza compilazione (pagina iniziale, Mappa caric
 - Di notte `controllo.yml` prova il sito pubblicato e apre una issue se qualcosa non va.
 - Verifica dal vivo: il sito pubblicato si vede solo dal browser di Marco (Claude in Chrome); dalla sandbox github.io non si raggiunge. Dopo la pubblicazione il service worker può servire la versione vecchia: ricaricare con `?v=<ora>`.
 
+## Protezione di tutte le app, vecchie e nuove (regola di Marco, 22/12/2026: «sempre con firewall e crittografia»)
+- **Browser**: un solo elenco di siti permessi (CSP) in `comune/registro.js`; `strumenti/controllo/protezione.mjs` lo scrive in ogni pagina alla pubblicazione, comprese le app nuove. Un servizio esterno nuovo va aggiunto lì, e la funzione va provata. Senza protezione, o con un collegamento `http://`, il controllo ferma la pubblicazione. LPS ha la sua in `index.html`.
+- **Database**: ogni tabella nuova con RLS e senza permessi per `anon`; ogni funzione nuova nasce chiusa (SQL 35) e si apre solo con un `grant execute` scritto apposta. **Se una funzione si ricrea o si rinomina, rifare subito `revoke` e `grant`**: il 16/12 l'SQL 24 ha riaperto `app_resoconto_dati` a chi non aveva fatto l'accesso. Le funzioni aperte controllano sempre il token (`_sess`) o l'utente.
+- **File**: contenitori sempre privati, con link firmati a tempo. Collegamenti solo https; i dati a riposo li cifra Supabase.
+
 ## Database (Supabase, progetto `qzfosidvjsyivaibnadf`)
 - Le modifiche al database sono file SQL numerati (`mappa-carichi/database/N-….sql`, LPS `supabase/…`) che **Marco esegue a mano** nel SQL Editor: mandargli sempre il file, idempotente (`if not exists`, `create or replace`), con controllo finale in fondo.
 - Provare ogni SQL su Postgres locale (`pg_ctlcluster 16 main start`) **con `set role authenticated`** e l'utente simulato, non da superutente (il 25/11 una policy funzionava da superutente ma bloccava gli utenti).

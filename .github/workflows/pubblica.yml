@@ -56,6 +56,10 @@ jobs:
           sed -i "s|__SUPABASE_URL__|${MAPPA_SUPABASE_URL}|g; s|__SUPABASE_ANON_KEY__|${MAPPA_SUPABASE_ANON_KEY}|g" site/mappa-carichi/index.html
           if grep -q "__SUPABASE_" site/mappa-carichi/index.html; then echo "Segnaposto non sostituiti"; exit 1; fi
 
+      # Marco 22/12/2026: tutte le app, vecchie e nuove, sempre protette. Ogni pagina riceve la regola del browser (CSP) scritta in comune/registro.js
+      - name: Protezione di tutte le pagine
+        run: node strumenti/controllo/protezione.mjs site
+
       - name: Versione pubblicata (per il pulsante "Aggiorna app")
         run: |
           echo "{\"versione\":\"${GITHUB_SHA}\"}" > site/version.json

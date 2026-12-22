@@ -59,6 +59,17 @@ for (const f of files.filter((f) => TESTO.test(f))) {
   }
 }
 
+// 1d. protezione (Marco 22/12/2026: «tutte le app, vecchie e nuove, sempre con firewall e crittografia»): ogni pagina deve avere
+// la regola del browser che blocca i siti non autorizzati e usare solo collegamenti cifrati (https).
+for (const f of files.filter((f) => extname(f) === ".html")) {
+  const html = readFileSync(f, "utf8"), testa = html.slice(0, html.search(/<script\b/i) < 0 ? undefined : html.search(/<script\b/i));
+  if (!/http-equiv="Content-Security-Policy"/i.test(testa)) problemi.push(`${rel(f)} non ha la protezione del browser (CSP) prima degli script: manca il passaggio strumenti/controllo/protezione.mjs`);
+}
+for (const f of files.filter((f) => /\.(?:js|html|css)$/.test(f) && !/vendor|bundle|\.min\./.test(f))) {
+  const t = readFileSync(f, "utf8");
+  for (const m of t.matchAll(/(?:\bsrc|\baction)=["']http:\/\/[^"']+|\bfetch\(\s*["'`]http:\/\/[^"'`]+|\burl\(["']?http:\/\/[^"')]+|\bimport\(\s*["']http:\/\/[^"']+|["']ws:\/\/[^"']+/g)) problemi.push(`${rel(f)} usa un collegamento non cifrato: ${m[0].slice(0, 90)} (serve https)`);
+}
+
 // 1c. test dei calcoli (Marco 10/12/2026, controllo completo): le regole della Zavorra e del confronto SPD si provano
 // ad ogni pubblicazione; se un test fallisce il sito non si pubblica. I file .test.js stanno nel repository, non nel sito.
 {
