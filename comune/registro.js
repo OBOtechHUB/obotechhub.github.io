@@ -172,6 +172,8 @@
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mettiFx); else mettiFx();
       // intestazione del progetto come nel CRM (le app la riempiono con oboFascia)
       try { var bc = document.createElement("script"); bc.src = new URL("barra-crm.js", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000); (document.head || document.documentElement).appendChild(bc); } catch (e3) {}
+      // se il database non si raggiunge (rete dell'ufficio, servizio fermo) lo spiega invece di restare su «Caricamento…»
+      try { var ar = document.createElement("script"); ar.src = new URL("avviso-rete.js", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000); (document.head || document.documentElement).appendChild(ar); } catch (e5) {}
       try { var fp = document.createElement("script"); fp.src = new URL("fascia-progetto.js", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000); (document.head || document.documentElement).appendChild(fp); } catch (e2) {}
       // struttura come il CRM (barra scura, fondo grigio, blocchi bianchi, titoli e campi): per ultimo, vale su tutto
       var crm = document.createElement("link"); crm.rel = "stylesheet"; crm.href = new URL("crm.css", tag && tag.src ? tag.src : location.href).href + "?v=" + Math.floor(Date.now() / 300000);

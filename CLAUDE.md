@@ -20,6 +20,7 @@ Repository delle app di OBO Hub senza compilazione (pagina iniziale, Mappa caric
 ## Protezione di tutte le app, vecchie e nuove (regola di Marco, 22/12/2026: «sempre con firewall e crittografia»)
 - **Browser**: un solo elenco di siti permessi (CSP) in `comune/registro.js`; `strumenti/controllo/protezione.mjs` lo scrive in ogni pagina alla pubblicazione, comprese le app nuove. Un servizio esterno nuovo va aggiunto lì, e la funzione va provata. Senza protezione, o con un collegamento `http://`, il controllo ferma la pubblicazione. LPS ha la sua in `index.html`.
 - **Database**: ogni tabella nuova con RLS e senza permessi per `anon`; ogni funzione nuova nasce chiusa (SQL 35) e si apre solo con un `grant execute` scritto apposta. **Se una funzione si ricrea o si rinomina, rifare subito `revoke` e `grant`**: il 16/12 l'SQL 24 ha riaperto `app_resoconto_dati` a chi non aveva fatto l'accesso. Le funzioni aperte controllano sempre il token (`_sess`) o l'utente.
+- **Rete dell'ufficio (23/12/2026)**: Cisco Umbrella ha bloccato `qzfosidvjsyivaibnadf.supabase.co` («Newly Seen Domains») e dai PC aziendali non si entrava più: lo sblocca solo l'IT, mai cercare strade per aggirarlo. Se «non si entra», provare prima l'indirizzo del database dal Chrome di Marco. L'avviso comune è `comune/avviso-rete.js` (caricato da `registro.js` e, per LPS, da `pannelli-crm.js`).
 - **File**: contenitori sempre privati, con link firmati a tempo. Collegamenti solo https; i dati a riposo li cifra Supabase.
 
 ## Database (Supabase, progetto `qzfosidvjsyivaibnadf`)

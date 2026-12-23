@@ -304,6 +304,8 @@
 
   window.oboPannelli = { apri: apri, chiudi: chiudi, utente: utente, nonLette: nonLette, configura: function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) conf[k] = o[k]; } };
   try { document.dispatchEvent(new CustomEvent("obo-pannelli-pronti")); } catch (e) {}
+  // Progettazione LPS non carica registro.js: l'avviso «database non raggiungibile» arriva da qui (avviso-rete.js si avvia una volta sola)
+  try { if (!window.oboAvvisoRete && !document.querySelector('script[src*="avviso-rete.js"]')) { var ar = document.createElement("script"); ar.src = "/avviso-rete.js?v=" + Math.floor(Date.now() / 300000); document.head.appendChild(ar); } } catch (e) {}
   // dopo il cambio di lingua la pagina si ricarica: le impostazioni si riaprono da sole
   try { if (sessionStorage.getItem("obo-riapri") === "impostazioni") { sessionStorage.removeItem("obo-riapri"); setTimeout(function () { if (!aperto) apri("impostazioni", null); }, 600); } } catch (e) {}
 })();
