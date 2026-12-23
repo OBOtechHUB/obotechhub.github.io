@@ -9,12 +9,15 @@
   if (window.oboAvvisoRete) return;
   var DB = "https://qzfosidvjsyivaibnadf.supabase.co", ID = "obo-avviso-rete", falliti = 0, timer = null;
   function T(it, eng) { try { return localStorage.getItem("obo-lingua") === "en" ? eng : it; } catch (e) { return it; } }
-  // Risposta qualsiasi = raggiungibile. Se la rete rimanda a una pagina di blocco, la regola del browser (CSP) la ferma e la prova fallisce.
-  function prova(indirizzo, modo) {
+  // La stessa chiamata che fanno le app (stato della manutenzione, aperta a tutti, nessun dato). Conta solo una risposta leggibile:
+  // la pagina di blocco di Umbrella risponde al posto del database, ma senza il permesso CORS, e il browser la scarta.
+  var CHIAVE = "sb_publishable_4ZA8X-l1eNBTfhLahViHdg_Ih3aO38L";
+  var CHIAMATA = { method: "POST", mode: "cors", headers: { apikey: CHIAVE, "Content-Type": "application/json" }, body: "{}" };
+  function prova(indirizzo, opz) {
     return new Promise(function (ok) {
       var fine = false, t = setTimeout(function () { esito(false); }, 12000);
       function esito(v) { if (!fine) { fine = true; clearTimeout(t); ok(v); } }
-      try { fetch(indirizzo, { mode: modo, cache: "no-store", credentials: "omit" }).then(function () { esito(true); }, function () { esito(false); }); } catch (e) { esito(false); }
+      try { fetch(indirizzo, opz).then(function () { esito(true); }, function () { esito(false); }); } catch (e) { esito(false); }
     });
   }
   function togli() { var v = document.getElementById(ID); if (v) v.parentNode.removeChild(v); }
@@ -40,11 +43,11 @@
   }
   function controlla() {
     clearTimeout(timer);
-    return prova(DB + "/auth/v1/health", "no-cors").then(function (ok) {
+    return prova(DB + "/rest/v1/rpc/stato_manutenzione", CHIAMATA).then(function (ok) {
       if (ok) { falliti = 0; togli(); return true; }
       falliti++;
       if (falliti < 2) { timer = setTimeout(controlla, 2000); return false; }
-      return prova("/favicon-32.png?rete=" + Date.now(), "same-origin").then(function (sito) { mostra(!sito); timer = setTimeout(controlla, 60000); return false; });
+      return prova("/favicon-32.png?rete=" + Date.now(), { cache: "no-store" }).then(function (sito) { mostra(!sito); timer = setTimeout(controlla, 60000); return false; });
     });
   }
   window.oboAvvisoRete = { controlla: controlla };
